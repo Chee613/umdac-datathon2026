@@ -1,0 +1,83 @@
+
+### Duplicate v1: same pair + same amount within 2h
+flagged | true_hits | precision_pct | recall_pct | unlabelled
+915 | 679 | 74.21 | 100 | 216
+
+### Duplicate v2: v1 + identical route and identical duration
+flagged | true_hits | precision_pct | recall_pct | unlabelled
+707 | 679 | 96.04 | 100 | 8
+
+### Romance v2: same pair within 1h, different amount, identical route and duration
+flagged | true_hits | precision_pct | recall_pct | unlabelled
+3881 | 2468 | 63.59 | 99.68 | 1413
+
+### Romance v3: v2 + the pair has at most 8 payments in total
+flagged | true_hits | precision_pct | recall_pct | unlabelled
+2568 | 2468 | 96.11 | 99.68 | 100
+
+### Unlabelled duplicate look-alikes (v1 but not labelled): who are they?
+n | from_very_busy_pairs | round_100 | usd | also_same_route_and_duration | median_pair_payments
+216 | 0.741 | 0.111 | 0.111 | 0.078 | 117
+
+### Unlabelled look-alikes that are exact copies (same amount, route, duration within 2h): a sample
+s | r | a | d | t | pair_n
+_FAKE_00E69 0N 873 | _FAKE_TN25000900000000886993 | 1.146e+04 | 1591 | 1685617668 | 936
+_FAKE_00E69 0N 873 | _FAKE_TN25000900000000886993 | 1.146e+04 | 1591 | 1685621308 | 936
+_FAKE_00E69 0N 873 | _FAKE_00000690GHS872 | 6009 | 4314 | 1690540562 | 493
+_FAKE_00E69 0N 873 | _FAKE_00000690GHS872 | 6009 | 4314 | 1690544197 | 493
+_FAKE_GB25012300000000357179 | _FAKE_000Y0D000130P77O | 1323 | 29 | 1685724786 | 13
+_FAKE_GB25012300000000357179 | _FAKE_000Y0D000130P77O | 1323 | 29 | 1685727232 | 13
+_FAKE_IT34006200000000619282 | _FAKE_IT82012000000000619621 | 1174 | 806 | 1689349334 | 11
+_FAKE_IT34006200000000619282 | _FAKE_IT82012000000000619621 | 1174 | 806 | 1689351825 | 11
+
+### Unlabelled romance look-alikes (v2): pair size
+pair_payments | n | med_duration
+a <=8 | 100 | 40
+b 9-100 | 464 | 384
+c >100 | 849 | 1589
+
+### Cover method inside non-direct payments: scams vs others
+k | non_direct | covered | covered_pct
+normal | 3674109 | 415815 | 11.32
+scam | 1541 | 13 | 0.84
+mistake | 1070 | 134 | 12.52
+
+### Scam rows: direct share and hidden-link share vs normal
+k | direct_pct | hidden_link_pct | start_elsewhere_pct | end_elsewhere_pct
+scam | 62.1 | 8 | 2.26 | 0
+mistake | 63.6 | 7.4 | 5.07 | 5.18
+normal | 63.2 | 7.7 | 4.99 | 4.99
+
+### Start/end elsewhere by scam type
+anom | n | start_elsewhere_pct | end_elsewhere_pct
+ACCOUNT_REPLACEMENT_SCAM | 649 | 5.24 | 0
+CEO_SCAM | 945 | 6.14 | 0
+CUSTOMER_RECALL | 317 | 4.42 | 4.73
+DUPLICATE_PAYMENT | 679 | 5.15 | 4.42
+FAT_FINGER_MISTAKE | 1940 | 5.15 | 5.52
+ROMANCE_SCAM | 2476 | 0 | 0
+
+### Romance victims by country (distinct sender accounts), top 14
+o_cc | victims
+IN | 96
+CN | 86
+US | 24
+PK | 16
+NG | 16
+ID | 16
+BR | 14
+BD | 11
+MX | 9
+ET | 8
+EG | 8
+IR | 7
+SA | 7
+FR | 7
+
+### Persons vs accounts among receive-only IBAN receivers
+accounts | persons
+1269065 | 219319
+
+### Payments to the same PERSON (check digits + serial) vs the same ACCOUNT: repeat share among receive-only IBAN receipts
+receipts | repeat_by_account | repeat_by_person | persons | receipts_per_person
+1905961 | 0.1687 | 0.5271 | 219319 | 8.7

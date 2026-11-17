@@ -1,0 +1,27 @@
+route shapes: 783, payments: 10,000,000
+
+### Log-likelihood on all route shapes (higher is better)
+J fixed (p=0.4, q=1/8):            -13,703,928.0
+C fixed (a=1/e, r=5%, s=5%):       -13,703,912.0
+J fitted p=0.39929 q=0.12506:  -13,703,910.4   (2 parameters)
+C fitted a=0.36772 r=0.04992 s=0.05016: -13,703,909.9   (3 parameters)
+Fixed-constant difference C - J: 15.9 log units
+Fitted difference C - J:         0.5 log units (C has one extra parameter; AIC needs > 1)
+chi-square J fixed: 315.4 on 276 cells
+chi-square C fixed: 285.6 on 276 cells
+chi-square J fitted: 283.5 on 276 cells
+chi-square C fitted: 282.3 on 276 cells
+
+### Shapes where the two fixed models disagree most (observed vs expected)
+(direct) observed 6,008,014  J 6,000,000  C 6,005,145
+     XXX observed   255,935  J   257,250  C   256,337
+      XX observed   733,524  J   735,000  C   733,469
+    XXXX observed    89,637  J    90,037  C    89,586
+   XXXXX observed    31,145  J    31,513  C    31,309
+       X observed 2,097,906  J 2,100,000  C 2,098,711
+  XXXXXX observed    10,707  J    11,030  C    10,942
+ XXXXXXX observed     3,855  J     3,860  C     3,824
+       M observed   299,417  J   300,000  C   300,257
+    MXXX observed    12,667  J    12,862  C    12,817
+    XXMX observed    12,675  J    12,862  C    12,817
+    XMXX observed    12,789  J    12,862  C    12,817

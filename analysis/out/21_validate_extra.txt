@@ -1,0 +1,33 @@
+
+### T15 daily FX change: max abs change, share within 1.5%, kurtosis (uniform 1.8, normal 3)
+c | max_pct | within_1p5 | kurt | n_days
+EUR | 7.72 | 97.8 | 23.54 | 92
+GBP | 5.11 | 98.9 | 6.4 | 91
+CHF | 1.52 | 97.8 | 1.76 | 91
+
+### T16 whole-number share in own currency with the precise daily rate (payments under $50k)
+c | whole_local | n
+CHF | 38.8 | 650690
+GBP | 38.7 | 748683
+EUR | 38.8 | 2658138
+
+### T26 scam receiving accounts: seen once / twice (for a Chao1 pool-size estimate)
+observed | f1 | f2 | chao1
+1068 | 439 | 157 | 1682
+
+### T26b same, counting each romance pair once (a romance sequence reuses one account by design)
+observed | f1 | f2 | chao1
+1068 | 607 | 239 | 1839
+
+### T27 duplicate groups: time span of the group, and gap of the first copy to the window
+copies | groups | median_span_min | max_span_min
+2 | 37 | 50 | 116
+3 | 43 | 53 | 101
+4 | 49 | 71 | 117
+5 | 56 | 79 | 117
+
+### T29 customer recall per 100k payments by sender type, route type and weekly volume
+k | per100k
+all | 3.17
+busy weeks (top 4) | 3.35
+quiet weeks (bottom 4) | 3.47

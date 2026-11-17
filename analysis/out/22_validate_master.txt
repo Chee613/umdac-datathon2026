@@ -1,0 +1,98 @@
+
+### M1 within-path sd of duration (paths with 30+ payments, fast paths: median < 120 s)
+pc | paths | median_sd
+2 | 19214 | 6.91
+3 | 18 | 7.49
+
+### M2 delay of a fast middle bank: median(X;M;Y) minus median(X;Y), Indirect 3-bank paths
+triples | q
+411 | [1.0, 4.0, 7.0, 10.0, 18.0]
+
+### M3 CEO amounts by log10 band (looking for a cluster at ~$5.7M)
+band | n
+5 | 34
+5.25 | 38
+5.5 | 27
+5.75 | 23
+6 | 16
+6.25 | 16
+6.5 | 31
+6.75 | 58
+7 | 26
+7.25 | 15
+7.5 | 6
+8 | 1
+
+### M3b CEO amounts between $3M and $11M: count, median, spread
+n | med | sd_ln | total
+95 | 5.657e+06 | 0.34 | 945
+
+### M3c same window for normal business payments (share of all)
+pct_normal_B
+0.36
+
+### M4 share of payments whose payee account is used only once, by week
+wk | pct_one_off | payments
+2023-04-24 | 20.76 | 6161
+2023-05-01 | 20.24 | 745342
+2023-05-08 | 20.21 | 500252
+2023-05-15 | 20.21 | 503176
+2023-05-22 | 20.17 | 849087
+2023-05-29 | 20.21 | 849665
+2023-06-05 | 20.24 | 750832
+2023-06-12 | 20.22 | 854063
+2023-06-19 | 20.28 | 1198021
+2023-06-26 | 20.3 | 946874
+2023-07-03 | 20.25 | 500516
+2023-07-10 | 20.23 | 600413
+2023-07-17 | 20.17 | 751584
+2023-07-24 | 20.24 | 941703
+2023-07-31 | 21.51 | 2311
+
+### M5 share of consumer payee names containing a common Chinese surname
+k | pct | n
+address CN, bank not CN | 73.6 | 118512
+bank CN, address not CN | 0.8 | 28931
+neither CN | 2.4 | 721059
+
+### M6 city/post_code token country = country_code token (texts with both)
+pct_match | n
+100 | 532514
+
+### M6b sender address country = ordering bank country
+pct | n
+100 | 609526
+
+### M7 texts whose only non-account content is a BIC8 (any number of lines)
+sender_pct | payee_pct
+4.98 | 5
+
+### M8 HKD and AED: implied USD rate range over the period
+c | mn | mx | range_pct
+HKD | 0.1246 | 0.1408 | 13
+AED | 0.2471 | 0.2819 | 14.1
+
+### M9 the 15 sending banks with the highest Covered share among their pairs (40+ pairs): how many are slow?
+hubs | slow_hubs
+15 | 0
+
+### M9b distinct receiving banks per sending bank, by sender volume band (master: median 5 / 28 / 65)
+band | banks | median_partners
+a <100 | 4289 | 7
+b 100-999 | 2562 | 63
+c 1k-10k | 1326 | 273.5
+d 10k+ | 215 | 2078
+
+### M10 sent vs received per country (log correlation)
+r_log | countries
+0.978 | 228
+
+### M11 romance chain length distribution (master: uniform 2-8)
+k | pairs
+2 | 61
+3 | 95
+4 | 64
+5 | 71
+6 | 74
+7 | 66
+8 | 69

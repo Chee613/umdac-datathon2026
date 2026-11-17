@@ -1,0 +1,269 @@
+
+### T1 weekly volume in units of 50,000 (local Monday weeks)
+wk | n | units
+2023-04-24 | 10 | 0
+2023-05-01 | 749192 | 14.98
+2023-05-08 | 499621 | 9.992
+2023-05-15 | 500307 | 10.01
+2023-05-22 | 849977 | 17
+2023-05-29 | 850421 | 17.01
+2023-06-05 | 749710 | 14.99
+2023-06-12 | 851563 | 17.03
+2023-06-19 | 1200842 | 24.02
+2023-06-26 | 950027 | 19
+2023-07-03 | 498525 | 9.971
+2023-07-10 | 599440 | 11.99
+2023-07-17 | 750515 | 15.01
+2023-07-24 | 949726 | 19
+2023-07-31 | 122 | 0.002
+
+### T2 weekday shares on the first bank's local clock (%)
+dow | pct
+0 | 6.49
+1 | 18.98
+2 | 17
+3 | 17
+4 | 18
+5 | 19
+6 | 3.52
+ | 0
+
+### T2b weekday shares: spread across the 13 weeks (max-min, points)
+dow | spread
+0 | 0.142
+1 | 0.135
+2 | 0.088
+3 | 0.144
+4 | 0.114
+5 | 0.249
+6 | 0.091
+
+### T3 hourly share (%) by day type, local clock
+h | weekday | sat | sun
+0 | 1.65 | 3.19 | 2.81
+1 | 0.83 | 1.95 | 2.16
+2 | 0.82 | 1.26 | 1.49
+3 | 0.82 | 1.29 | 1.5
+4 | 0.82 | 1.27 | 1.49
+5 | 0.96 | 1.25 | 1.5
+6 | 2.18 | 2.52 | 2.17
+7 | 8.06 | 4.42 | 3.64
+8 | 6.14 | 6.86 | 6.6
+9 | 4.91 | 7.57 | 7.32
+10 | 5.58 | 7.09 | 6.37
+11 | 4.38 | 6.48 | 5.75
+12 | 4.09 | 5.31 | 5.74
+13 | 5.32 | 6.03 | 6.41
+14 | 4.64 | 5.24 | 4.95
+15 | 5.58 | 4.7 | 4.92
+16 | 7.87 | 5.45 | 5.6
+17 | 7.65 | 6.08 | 6.26
+18 | 7.95 | 6.05 | 6.25
+19 | 6.73 | 4.67 | 4.97
+20 | 5.08 | 4.02 | 4.23
+21 | 3.56 | 2.7 | 2.82
+22 | 2.88 | 2.63 | 2.85
+23 | 1.52 | 1.98 | 2.2
+
+### T4 romance: correlation of successive log-growth steps (anchored line predicts -0.5, compounding predicts 0)
+corr_successive_steps | n
+-0.494 | 1476
+
+### T4b romance: deviation from a fitted 1.5x line, spread at first vs last step (anchored: flat; compounding: grows)
+k | sd_dev | n
+1 | 0.242 | 500
+2 | 0.26 | 500
+3 | 0.259 | 439
+4 | 0.262 | 344
+5 | 0.267 | 280
+6 | 0.28 | 209
+7 | 0.271 | 135
+8 | 0.223 | 69
+
+### T7 middle-bank share / receiving share, by bank size octile (1=smallest)
+oct | ratio | banks
+1 | 0.68 | 1034
+2 | 0.61 | 1034
+3 | 0.62 | 1033
+4 | 0.59 | 1033
+5 | 0.56 | 1033
+6 | 0.58 | 1033
+7 | 0.56 | 1033
+8 | 1.07 | 1033
+
+### T8 bank-code-only text: share of payments, sender and receiver side
+sender_pct | receiver_pct
+3.08 | 3
+
+### T8b sender side per account: always / never / mixed (accounts with 5+ payments)
+k | accounts
+never | 145545
+mixed | 4
+always | 4489
+
+### T8c receiver side per account: always / never / mixed (accounts with 5+ receipts)
+k | accounts
+always | 1
+never | 117396
+mixed | 66420
+
+### T8d sender side: share of ACCOUNTS by country (top volume) vs share of PAYMENTS
+o_cc | pct_accounts | pct_payments | accounts
+US | 2.98 | 2.61 | 41905
+CH | 4.27 | 7.5 | 1428
+GB | 2.89 | 2.86 | 9103
+FR | 3.05 | 3.23 | 8818
+DE | 2.86 | 2.29 | 10521
+SG | 3.15 | 3.81 | 951
+CN | 3.08 | 3.1 | 68429
+IT | 3.28 | 2.68 | 7246
+
+### T9 sending banks (2,000+ direct payments): share of volume to their top 20 receiving banks (histogram)
+bin | banks
+0.1 | 206
+0.2 | 119
+0.3 | 32
+0.4 | 15
+0.5 | 18
+0.6 | 23
+0.7 | 16
+0.8 | 35
+0.9 | 75
+1 | 63
+
+### T9b baseline: share of ALL direct volume going to the 20 largest receiving banks
+round(((sum(n) FILTER (WHERE (rk <= 20)) * 1.0) / sum(n)), 3)
+0.169
+
+### T11 IBAN payees: paid at a bank in the country of their own customer block ('own bank') vs another country
+own_country_bank | payments
+0.838 | 4120535
+
+### T12 IBAN payees: repeat payments by account vs by customer number
+repeat_by_account | repeat_by_customer | customers | payments
+0.177 | 0.304 | 277734 | 5405035
+
+### T12b IBAN payee customers paid at 2+ accounts; accounts per such customer (median, max)
+multi | med_accounts | mx
+112385 | 3 | 1347
+
+### T13 same customer number as sender and as payee: same party type?
+same_type | customers
+0.539 | 91552
+
+### T13b same ACCOUNT string as sender and as payee: same party type?
+same_type | accounts
+0.496 | 253120
+
+### T13c base rate if types were independent (P(both B)+P(both C))
+independent_rate
+0.452
+
+### T14 romance victims vs consumer sender accounts per country: correlation
+r_consumers | r_accounts | countries
+0.659 | 0.812 | 228
+
+### T15 daily FX change: max |change|, share within 1.5%, kurtosis (uniform = 1.8, normal = 3)
+ERROR Parser Error: syntax error at or near "days"
+
+LINE 2: ...),1) within_1p5, round(kurtosis_pop(x)+3,2) kurtosis, count(*) days FROM ch WHERE x IS NOT NULL GROUP BY 1
+                                                                          ^^^^
+
+### T16 whole-number share in own currency after dividing by that day's rate (payments under $50k)
+c | whole_local | n
+CHF | 22.6 | 650690
+GBP | 25 | 748688
+EUR | 23 | 2658138
+USD | 38.6 | 1351338
+
+### T17 direct payments from a country: share paid in EUR, receiving bank in euro area vs not
+o_cc | eur_recv | non_eur_recv | ratio
+CH | 5.4 | 0.7 | 8.1
+GB | 10.1 | 1.3 | 7.7
+US | 9.9 | 1.3 | 7.4
+JP | 9.1 | 1.2 | 7.6
+SG | 11 | 1.5 | 7.4
+CN | 14.2 | 1.9 | 7.3
+
+### T19 bank tier (above/below country mean) vs bank size and speed
+hi | banks | median_payments | slow_share
+False | 1246 | 1401 | 0.478
+True | 1146 | 1534 | 0.481
+
+### T21 DE block: the first 30 customer numbers and their bank numbers
+sr | bank
+286304 | 0001
+286305 | 0002
+286307 | 0004
+286309 | 0006
+286310 | 0007
+286311 | 0008
+286312 | 0009
+286313 | 0010
+286315 | 0012
+286316 | 0013
+286317 | 0014
+286318 | 0015
+286319 | 0016
+286320 | 0017
+286321 | 0018
+286322 | 0019
+286323 | 0020
+286324 | 0021
+286325 | 0022
+286326 | 0023
+286327 | 0024
+286328 | 0025
+286329 | 0026
+286330 | 0027
+286331 | 0028
+286333 | 0030
+286334 | 0031
+286335 | 0032
+286336 | 0033
+286337 | 0034
+
+### T24 Covered share of scams vs normal payments on bank pairs used by both
+scam | n | covered_pct
+True | 354 | 2.54
+False | 3160 | 23.92
+
+### T24b share of scam multi-bank payments on pairs normal traffic never uses
+pct_unused_pairs | scams
+76.6 | 1511
+
+### T25 mule accounts per 1,000 sender accounts, by receiving-bank country (10+ mules)
+cc | mules | accts | over_representation
+NP | 26 | 577 | 16.5
+EG | 122 | 3517 | 12.7
+ID | 79 | 5077 | 5.7
+PK | 27 | 1954 | 5.1
+VE | 12 | 901 | 4.9
+SD | 15 | 1271 | 4.3
+PH | 39 | 3289 | 4.3
+IQ | 27 | 2394 | 4.1
+AO | 16 | 1726 | 3.4
+ET | 15 | 1658 | 3.3
+GB | 54 | 9103 | 2.2
+BD | 32 | 6338 | 1.8
+MX | 25 | 5317 | 1.7
+PL | 14 | 3380 | 1.5
+DE | 42 | 10521 | 1.5
+BR | 25 | 6724 | 1.4
+MY | 11 | 3750 | 1.1
+FR | 19 | 8818 | 0.8
+CN | 118 | 68429 | 0.6
+ES | 10 | 5923 | 0.6
+
+### T28 payments per sender account: geometric mean by type
+t | geo_mean | accounts
+C | 2.86 | 215523
+B | 6.07 | 175609
+
+### T35 sender accounts (5+ payments): share whose name line is identical every time
+identical_name_line
+0.989
+
+### T35b repeat payments to the same payee account (3-6 times): payee text identical across all of them
+identical_full_text | identical_name_line | pairs
+0.0022 | 0.0075 | 196926

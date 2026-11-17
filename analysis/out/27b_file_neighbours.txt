@@ -1,0 +1,42 @@
+
+### F0 rows
+count_star() | min(i) | max(i)
+10000000 | 0 | 9999999
+
+### F4 anomaly rows: a row within +-5 rows from the SAME sender (excluding same-label rows)
+anom | rows_ | pct_with_same_sender_neighbour | pct_same_sender_and_payee
+ACCOUNT_REPLACEMENT_SCAM | 649 | 0.2 | 0
+CEO_SCAM | 945 | 0.1 | 0
+CUSTOMER_RECALL | 317 | 0 | 0
+DUPLICATE_PAYMENT | 679 | 0.4 | 0
+FAT_FINGER_MISTAKE | 1940 | 0.2 | 0
+NONE | 4996 | 0 | 0
+ROMANCE_SCAM | 2476 | 0 | 0
+
+### F5 those neighbours: distance in rows (1 = adjacent)
+anom | dist | n
+ACCOUNT_REPLACEMENT_SCAM | 2 | 1
+CEO_SCAM | 2 | 1
+DUPLICATE_PAYMENT | 2 | 1
+DUPLICATE_PAYMENT | 3 | 1
+DUPLICATE_PAYMENT | 4 | 1
+FAT_FINGER_MISTAKE | 3 | 1
+FAT_FINGER_MISTAKE | 5 | 2
+
+### F6 FAT FINGER vs its same-sender neighbour: amount ratio in powers of ten
+log10_ratio | n | same_payee | same_ccy | same_path | med_dt
+
+### F7 ACCOUNT REPLACEMENT vs its adjacent same-sender row: same amount? same payee?
+amount_ratio | same_payee | same_ccy | n
+
+### F8 CEO and RECALL vs adjacent same-sender row
+anom | med_ratio | same_payee | same_amount | n
+
+### F9 adjacent rows that are an unlabelled copy (same sender, payee, ccy) of an anomaly row
+anom | with_adjacent_twin | rows_
+DUPLICATE_PAYMENT | 0 | 679
+CUSTOMER_RECALL | 0 | 317
+ACCOUNT_REPLACEMENT_SCAM | 0 | 649
+CEO_SCAM | 0 | 945
+ROMANCE_SCAM | 0 | 2476
+FAT_FINGER_MISTAKE | 0 | 1940

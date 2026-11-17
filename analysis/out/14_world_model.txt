@@ -1,0 +1,293 @@
+
+### Country tiers (B->C median): low / mid / high
+tier | countries | mn | mx
+1 | 37 | 57 | 685
+2 | 37 | 689 | 2280
+3 | 36 | 2382 | 2.238e+04
+
+### Start-swapped B->C rows: median amount by tier of the STATED customer country vs tier of the ROUTE's first country
+stated_tier | route_tier | n | med
+1 | 1 | 1390 | 368
+1 | 3 | 14875 | 326
+3 | 1 | 14444 | 4856
+3 | 3 | 151065 | 4884
+
+### Same rows: is the customer's detail-text country the stated country?
+text_is_stated | text_is_route
+1 | 0
+
+### Does a customer always use the same substitute start bank?
+distinct_start_banks | accounts
+8 | 4
+9 | 90
+10 | 913
+11 | 791
+12 | 679
+13 | 552
+14 | 464
+15 | 422
+
+### Per account: share of its payments that start at another bank (accounts >=200 payments)
+bin | accounts
+0 | 4412
+0.05 | 4120
+
+### End-swapped rows: receiver's detail text / account still belong to the stated receiver bank?
+iban_matches_stated
+1
+
+### Accounts: senders, receivers, both
+ERROR Parser Error: syntax error at or near "both"
+
+LINE 1: ...) receivers, (SELECT count(*) FROM snd JOIN rcv USING(acct)) both
+                                                                        ^^^^
+
+### Receipts: to accounts that also send (the 'customer universe') vs receive-only accounts
+in_universe | accounts | receipts | pct_of_payments | receipts_per_account | consumer
+False | 2337757 | 3573740 | 35.7 | 1.53 | 0.706
+True | 253120 | 6426260 | 64.3 | 25.39 | 0.705
+
+### Receive-only accounts: number of receipts
+receipts | accounts
+1 | 1959298
+2 | 201017
+3 | 68284
+4 | 33115
+5 | 19021
+6 | 57022
+
+### Sender-universe IBAN serials: block per country (ordered by first serial)
+cc | first | last | accounts | width
+AE | 16 | 1595 | 1552 | 1580
+AL | 6997 | 7300 | 299 | 304
+AT | 18164 | 19386 | 1201 | 1223
+AZ | 22930 | 24202 | 713 | 1273
+BA | 24203 | 24607 | 334 | 405
+BE | 46218 | 47835 | 1591 | 1618
+BG | 50799 | 51611 | 658 | 813
+BH | 51612 | 51866 | 245 | 255
+BR | 57126 | 83262 | 6724 | 26137
+BY | 83779 | 84904 | 615 | 1126
+CH | 91699 | 93157 | 1428 | 1459
+CR | 282614 | 283258 | 399 | 645
+CY | 284713 | 284928 | 209 | 216
+CZ | 284929 | 286302 | 1330 | 1374
+DE | 286304 | 297023 | 10521 | 10720
+DK | 297183 | 297988 | 790 | 806
+DO | 298002 | 299441 | 1012 | 1440
+EG | 307709 | 322240 | 3517 | 14532
+ES | 322686 | 328970 | 5923 | 6285
+FI | 345585 | 346316 | 727 | 732
+FR | 346465 | 355414 | 8818 | 8950
+GB | 355739 | 364991 | 9103 | 9253
+GE | 365012 | 365508 | 294 | 497
+GR | 372350 | 373650 | 887 | 1301
+GT | 373652 | 375955 | 1591 | 2304
+HR | 378889 | 379388 | 452 | 500
+HU | 380853 | 382059 | 1149 | 1207
+IE | 417115 | 417881 | 739 | 767
+IL | 417882 | 419147 | 1244 | 1266
+IQ | 598513 | 604321 | 2394 | 5809
+IT | 615703 | 623125 | 7246 | 7423
+JO | 623520 | 624948 | 891 | 1429
+KW | 660378 | 661030 | 622 | 653
+KZ | 661105 | 663685 | 2049 | 2581
+LB | 664676 | 665449 | 692 | 774
+LT | 669197 | 669578 | 379 | 382
+LU | 669579 | 669867 | 264 | 289
+LV | 669868 | 670107 | 236 | 240
+MD | 675805 | 676102 | 228 | 298
+MK | 680213 | 680449 | 219 | 237
+MR | 690876 | 691541 | 305 | 666
+NL | 753582 | 756003 | 2381 | 2422
+NO | 756004 | 756736 | 715 | 733
+PK | 782349 | 813612 | 1954 | 31264
+PL | 813613 | 818143 | 3380 | 4531
+PS | 818556 | 819231 | 315 | 676
+PT | 819232 | 820614 | 1131 | 1383
+QA | 821496 | 821907 | 404 | 412
+RO | 821911 | 824276 | 1970 | 2366
+RS | 824277 | 825098 | 444 | 822
+
+### Receive-only IBAN serials: uniform over 0-999,999? (accounts per 100k band)
+band | n
+0 | 182807
+1 | 68281
+2 | 113360
+3 | 179904
+4 | 65267
+5 | 56689
+6 | 173413
+7 | 103278
+8 | 159538
+9 | 166528
+
+### Sender type inside a serial block (DE): businesses first?
+dec | business | avg_sent | from_serial | to_serial
+1 | 0.391 | 46.4 | 286304 | 287711
+2 | 0.297 | 43.7 | 287712 | 289038
+3 | 0.311 | 57.8 | 289039 | 290367
+4 | 0.287 | 41.3 | 290368 | 291699
+5 | 0.3 | 53.4 | 291700 | 293028
+6 | 0.294 | 52.3 | 293029 | 294351
+7 | 0.298 | 45.6 | 294352 | 295687
+8 | 0.293 | 46.8 | 295688 | 297023
+
+### Payment currency = home currency of the route's first country
+normal_start | home_share | n
+False | 0.9348 | 498399
+True | 0.9341 | 9501601
+
+### Home-currency share by first-route country: spread (countries >=20k)
+mn | p10 | med | p90 | mx
+0.729 | 0.877 | 0.925 | 0.972 | 0.983
+
+### Non-home payments: currency equals the LAST route country's home currency: actual vs chance if drawn by global currency share
+actual | expected_by_chance | n
+0.6127 | 0.2018 | 619827
+
+### Non-home payments: currency mix vs the global mix (top 8)
+c | share_in_non_home | global_share
+EUR | 0.56 | 0.32
+USD | 0.256 | 0.17
+GBP | 0.061 | 0.087
+CHF | 0.034 | 0.08
+CNY | 0.023 | 0.032
+SGD | 0.009 | 0.037
+JPY | 0.007 | 0.018
+HKD | 0.004 | 0.02
+
+### Countries in the table
+count_star()
+143
+
+### Rank correlations between country attributes
+amount_vs_volume | amount_vs_consumer_share | amount_vs_payments_per_account | amount_vs_scam_rate | volume_vs_scam_rate | accounts_vs_romance_victims | amount_vs_banks
+0.55 | 0.35 | 0.67 | -0.23 | 0.1 | 0.8 | 0.3
+
+### Scam-receiving rate by sender-amount tier of the receiving country (quintiles of country amount level)
+qn | countries | scams_per_100k_received | typical_BC_amount
+1 | 29 | 473 | 129
+2 | 29 | 168 | 464
+3 | 29 | 74.2 | 995
+4 | 28 | 25.3 | 2310
+5 | 28 | 3.9 | 5702
+
+### Top scam-receiving countries with their amount level and rank (of all countries)
+cc | scam | per100k | bc_amount | amt_rank | of_n
+EG | 499 | 5495 | 200 | 21 | 143
+ID | 269 | 3533 | 308 | 32 | 143
+SD | 91 | 2228 | 69 | 6 | 143
+AO | 93 | 2116 | 132 | 13 | 143
+IQ | 126 | 1501 | 388 | 39 | 143
+CI | 43 | 1147 | 147 | 16 | 143
+PH | 123 | 1110 | 374 | 38 | 143
+NG | 46 | 880 | 67 | 5 | 143
+GR | 34 | 812 | 2256 | 102 | 143
+KE | 19 | 717 | 105 | 9 | 143
+BD | 136 | 662 | 114 | 12 | 143
+BR | 72 | 617 | 688 | 58 | 143
+RS | 22 | 528 | 1171 | 79 | 143
+MX | 80 | 509 | 612 | 54 | 143
+
+### Romance victims per 1,000 consumer sender accounts, by country (top victims)
+cc | victims | consumer_accts | per_1000 | bc_amount
+IN | 96 | 3571 | 26.88 | 227
+CN | 86 | 9464 | 9.09 | 900
+US | 24 | 8138 | 2.95 | 6000
+NG | 16 | 1628 | 9.83 | 67
+ID | 16 | 660 | 24.24 | 308
+BR | 14 | 944 | 14.84 | 688
+BD | 11 | 855 | 12.87 | 114
+MX | 9 | 950 | 9.47 | 612
+EG | 8 | 982 | 8.14 | 200
+
+### Local-hour profile: largest gap between any big country and the global profile (percentage points), whole-hour countries >=100k rows
+max_gap_pp | mean_gap_pp | countries
+0.95 | 0.076 | 21
+
+### Local-hour profile by party type and by country wealth tier (share % in three windows)
+k | morning | midday | late
+sender B | 29.48 | 20.01 | 29.34
+sender C | 28.25 | 19.22 | 29.94
+receiver B | 29.23 | 19.84 | 29.48
+receiver C | 29.21 | 19.84 | 29.46
+low-amount countries | 28.87 | 19.76 | 29.55
+high-amount countries | 29.23 | 19.84 | 29.47
+amount under $500 | 28.92 | 19.67 | 29.56
+amount over $50k | 29.44 | 19.94 | 29.4
+
+### US senders: does the receiver's part of the world shift the sending hour? (share % 07-11 / 12-15 / 16-19 local)
+k | n | morning | midday | late
+to Europe | 528964 | 29.19 | 19.83 | 29.52
+to Asia-Pacific | 211709 | 29.29 | 19.84 | 29.44
+domestic | 370366 | 29.16 | 19.79 | 29.55
+
+### Size residual by UTC hour: largest group gap
+max_gap_pct | groups
+1.2 | 24
+
+### Size residual by weekday: largest group gap
+max_gap_pct | groups
+0.6 | 7
+
+### Size residual by week: largest group gap
+max_gap_pct | groups
+1.2 | 13
+
+### Size residual by banks on route (2-6): largest group gap
+max_gap_pct | groups
+0.7 | 5
+
+### Size residual by conversions (0-4): largest group gap
+max_gap_pct | groups
+1.9 | 5
+
+### Size residual by domestic: largest group gap
+max_gap_pct | groups
+0.3 | 2
+
+### Size residual by hidden link: largest group gap
+max_gap_pct | groups
+0.1 | 2
+
+### Size residual by route type: largest group gap
+max_gap_pct | groups
+3.5 | 3
+
+### Size residual by paid in home currency: largest group gap
+max_gap_pct | groups
+0.8 | 2
+
+### Size residual by slow payment: largest group gap
+max_gap_pct | groups
+1.3 | 2
+
+### Size residual: paid in home currency vs not
+homeccy | pct_vs_cell_mean | n
+False | -0.7 | 625515
+True | 0.1 | 8869321
+
+### Size residual by payment currency among NON-home payments (top)
+ccy | pct | n
+CNY | 0.8 | 14342
+EUR | -0.8 | 350539
+USD | -1.2 | 160084
+GBP | -1.4 | 38193
+CHF | -1.4 | 21413
+
+### Daily rate changes: correlation between currencies, and first vs last rate
+ERROR Parser Error: syntax error at or near "days"
+
+LINE 2: ...(e.x,s.x),2) eur_chf, round(corr(g.x,s.x),2) gbp_chf, count(*) days FROM (SELECT * FROM ch WHERE c='EUR') e JOIN (SELECT...
+                                                                          ^^^^
+
+### Rate on first and last full day
+c | first_rate | last_rate
+GBP | 1.33 | 1.241
+CHF | 1.205 | 1.308
+EUR | 1.114 | 1.205
+
+### Autocorrelation of EUR daily changes (lag 1) and weekday effect
+lag1 | mean_daily_pct | sd_daily_pct
+-0.14 | 0.081 | 0.81

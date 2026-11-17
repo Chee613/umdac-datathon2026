@@ -1,0 +1,188 @@
+
+### Accounts in total / IBAN-style
+accounts | iban_accounts | distinct_lengths | len_min | len_max
+2728889 | 1380259 | 1 | 22 | 22
+
+### IBAN country = bank country? IBAN bank digits = bank number?
+country_match | bank_number_match | n
+1 | 1 | 1380259
+
+### Serial number: range and uniqueness
+mn | mx | accounts | distinct_serials
+0 | 999994 | 1380259 | 297376
+
+### Serial blocks by IBAN country (ordered by first serial)
+icc | first | last | seen | width | density
+DE | 0 | 999994 | 138289 | 999995 | 0.138
+IT | 0 | 999988 | 78392 | 999989 | 0.078
+FI | 0 | 999988 | 33034 | 999989 | 0.033
+AD | 0 | 997864 | 644 | 997865 | 0.001
+LU | 0 | 999968 | 70320 | 999969 | 0.07
+LT | 0 | 999966 | 5284 | 999967 | 0.005
+PT | 0 | 999753 | 5181 | 999754 | 0.005
+FR | 0 | 999994 | 140535 | 999995 | 0.141
+GB | 0 | 999990 | 172944 | 999991 | 0.173
+KZ | 0 | 999912 | 8396 | 999913 | 0.008
+CH | 0 | 999994 | 175153 | 999995 | 0.175
+AE | 0 | 999878 | 24024 | 999879 | 0.024
+BR | 0 | 999753 | 11568 | 999754 | 0.012
+NL | 0 | 999943 | 50373 | 999944 | 0.05
+UA | 0 | 999677 | 19862 | 999678 | 0.02
+TN | 1 | 999664 | 4530 | 999664 | 0.005
+SE | 2 | 999923 | 10000 | 999922 | 0.01
+BE | 2 | 999990 | 69739 | 999989 | 0.07
+QA | 3 | 999962 | 14623 | 999960 | 0.015
+LC | 3 | 999440 | 2753 | 999438 | 0.003
+CY | 3 | 999878 | 8358 | 999876 | 0.008
+AT | 3 | 999994 | 25327 | 999992 | 0.025
+CZ | 3 | 999940 | 10411 | 999938 | 0.01
+RO | 3 | 999956 | 8552 | 999954 | 0.009
+MU | 3 | 999845 | 5095 | 999843 | 0.005
+BG | 3 | 997662 | 2627 | 997660 | 0.003
+IE | 3 | 999878 | 15825 | 999876 | 0.016
+ES | 3 | 999985 | 40457 | 999983 | 0.04
+TR | 3 | 999878 | 21060 | 999876 | 0.021
+HU | 3 | 999783 | 7915 | 999781 | 0.008
+LI | 3 | 999940 | 14647 | 999938 | 0.015
+EE | 3 | 999251 | 998 | 999249 | 0.001
+AL | 3 | 999980 | 8977 | 999978 | 0.009
+MC | 3 | 999854 | 11259 | 999852 | 0.011
+IL | 3 | 999783 | 11020 | 999781 | 0.011
+SK | 3 | 999468 | 2613 | 999466 | 0.003
+SI | 7 | 999728 | 4311 | 999722 | 0.004
+BH | 7 | 999912 | 7976 | 999906 | 0.008
+KW | 7 | 999760 | 5930 | 999754 | 0.006
+PL | 7 | 999994 | 13160 | 999988 | 0.013
+IQ | 7 | 999658 | 5351 | 999652 | 0.005
+DK | 7 | 999940 | 17814 | 999934 | 0.018
+SA | 7 | 999940 | 25575 | 999934 | 0.026
+EG | 7 | 999771 | 6726 | 999765 | 0.007
+NO | 7 | 999988 | 6255 | 999982 | 0.006
+
+### Do blocks overlap? (next country's first serial minus this country's last)
+clean_boundaries | overlapping | n
+0 | 70 | 71
+
+### Within a country block: is the serial tied to activity? (rank correlation of serial with payments sent, senders only)
+icc | corr_log | n
+CH | 0.164 | 1428
+LU | 0.346 | 264
+DE | -0.014 | 10521
+IT | -0.007 | 7246
+FR | -0.001 | 8818
+GB | 0.021 | 9103
+
+### Within the DE block: type and activity by serial decile
+dec | business_share | avg_sent | avg_recv | receive_only | n
+1 |  | 0 | 1.5 | 1 | 13829
+2 |  | 0 | 1.5 | 1 | 13829
+3 | 0.317 | 21.9 | 15.2 | 0.549 | 13829
+4 | 0.297 | 15 | 11.2 | 0.691 | 13829
+5 |  | 0 | 1.5 | 1 | 13829
+6 |  | 0 | 1.2 | 1 | 13829
+7 |  | 0 | 1.6 | 1 | 13829
+8 |  | 0 | 1.4 | 1 | 13829
+9 |  | 0 | 1.4 | 1 | 13829
+10 |  | 0 | 1.4 | 1 | 13828
+
+### Serial vs bank inside DE: is the block sorted by bank?
+corr_serial_bank
+0.001
+
+### Global: accounts seen per serial slot (how many accounts never transact?)
+share_of_serials_seen
+1.38
+
+### BIC: characters 7-8 per country (top countries)
+cc | suffixes | banks | max_number
+US | 30 | 1010 | 1136
+CH | Z0 | 289 | 313
+GB | 20 | 603 | 677
+FR | P0 | 439 | 487
+DE | F0 | 405 | 452
+SG | S0 | 190 | 208
+CN | B0 | 388 | 447
+IT | 20 | 167 | 189
+BE | B0 | 119 | 142
+LU | L0 | 164 | 185
+NL | 20 | 164 | 188
+HK | H0 | 197 | 218
+IM | D0 | 12 | 11
+JP | J0 | 186 | 227
+AU | 20 | 115 | 124
+FI | H0 | 33 | 36
+ES | M0 | 181 | 218
+CA | T0 | 111 | 122
+KR | S0 | 85 | 99
+AT | 20 | 76 | 86
+AE | A0 | 135 | 154
+SA | R0 | 92 | 103
+RU | M0 | 98 | 108
+UA | U0 | 40 | 45
+
+### Countries with more than one suffix
+multi | countries
+0 | 229
+
+### Is the bank number a size rank? (US, correlation of log volume with log bank number)
+cc | r | banks
+US | nan | 1010
+GB | nan | 603
+DE | -0.025 | 405
+FR | nan | 439
+CH | nan | 289
+
+### Bank size distribution: share of volume in top 1% / 10% of banks
+top1 | top10 | banks
+0.324 | 0.804 | 8686
+
+### Pareto tail of account activity: accounts sending at least k payments
+k | accounts
+1 | 391132
+10 | 91602
+100 | 16419
+1000 | 1216
+10000 | 21
+
+### Swapped-start rows with an IBAN sender: the IBAN's bank number equals ...
+ordering_bic | first_hop | n
+1 | 0.0044 | 270934
+
+### Swapped rows: replacement bank chosen by size? (share that is a top-10% bank; all-payment baseline in 2nd row)
+k | top10_share
+replacement bank | 0.784
+any sender bank | 0.784
+
+### Swapped-start direct rows where the stated bank and the path bank differ in speed (receiver fast): which one sets the duration?
+stated_bank_slow | path_bank_slow | n | payment_slow | med
+False | True | 36490 | 0.975 | 1415
+True | False | 37621 | 0.089 | 26
+
+### Hidden-link direct rows (A;...;B): duration by number of slow banks, vs clean rows
+has_gap | nslow | n | med
+False | 0 | 3576329 | 26
+True | 0 | 187580 | 26
+False | 1 | 1581734 | 1444
+True | 1 | 83024 | 1445
+False | 2 | 216785 | 3100
+True | 2 | 11574 | 3082
+
+### Hidden-link rows: conversion count vs currency borders among the VISIBLE banks
+k | n | pct
+equal | 46003 | 100
+
+### Swapped-start rows (no gap): conversions follow the path, or the stated bank?
+match_path | match_if_stated_bank_prepended | n
+1 | 0.1295 | 27595
+
+### Swapped-start rows where stated bank and path bank are in different currency zones: conversion count minus visible borders
+diff | n
+0 | 24021
+
+### Payment currency in swapped-start rows: home currency of stated bank vs of path bank
+is_stated_bank_home | is_path_bank_home | n
+0.016 | 0.931 | 433741
+
+### Local-time rhythm in swapped-start rows: which country's clock? (share of payments in the stated bank's 07:00-18:59 window is not computable without tz; instead compare UTC-hour profile correlation)
+avg_weight_on_stated_country_clock | avg_weight_on_path_country_clock | n
+0.042 | 0.0549 | 112171

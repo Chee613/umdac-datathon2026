@@ -1,0 +1,275 @@
+
+### Local-hour profile, all senders (share %), after aligning on inferred offset
+lh | pct
+0 | 1.68
+1 | 1.88
+2 | 1.1
+3 | 1.02
+4 | 1
+5 | 0.99
+6 | 1.11
+7 | 2.26
+8 | 7.49
+9 | 6.11
+10 | 5.11
+11 | 5.63
+12 | 4.53
+13 | 4.25
+14 | 5.38
+15 | 4.68
+16 | 5.47
+17 | 7.51
+18 | 7.38
+19 | 7.63
+20 | 6.44
+21 | 4.94
+22 | 3.5
+23 | 2.9
+
+### Local weekday profile (0=Sun)
+ldow | pct
+0 | 6.45
+1 | 18.77
+2 | 17.04
+3 | 17.01
+4 | 17.98
+5 | 18.92
+6 | 3.82
+ | 0
+
+### Local business-hours share (08-18) and night (<06) by anomaly
+anom | biz | night | wkend | n
+ACCOUNT_REPLACEMENT_SCAM | 0.572 | 0.069 | 0.096 | 649
+CEO_SCAM | 0.53 | 0.077 | 0.11 | 945
+CUSTOMER_RECALL | 0.527 | 0.066 | 0.082 | 317
+DUPLICATE_PAYMENT | 0.529 | 0.094 | 0.108 | 679
+FAT_FINGER_MISTAKE | 0.571 | 0.074 | 0.103 | 1940
+NONE | 0.562 | 0.077 | 0.103 | 9992994
+ROMANCE_SCAM | 0.532 | 0.075 | 0.113 | 2476
+
+### Local hour of ROMANCE vs C->C normal
+lh | romance | normal_C
+0 | 1.3 | 1.8
+1 | 1.1 | 1.9
+2 | 2.3 | 1.1
+3 | 0.4 | 1
+4 | 1.6 | 1
+5 | 0.8 | 1
+6 | 1.1 | 1.1
+7 | 2.5 | 2.2
+8 | 6.7 | 7.6
+9 | 6.5 | 5.7
+10 | 3.3 | 4.8
+11 | 3.4 | 5.4
+12 | 5 | 4.4
+13 | 4 | 4.2
+14 | 7 | 5.2
+15 | 3.8 | 4.5
+16 | 6.6 | 5.3
+17 | 7 | 7
+18 | 8.2 | 7.4
+19 | 7.1 | 8.1
+20 | 7.8 | 6.9
+21 | 6.2 | 5.4
+22 | 3.6 | 3.8
+23 | 2.8 | 3.1
+
+### Decimal places of USD_AMOUNT by anomaly
+anom | more_than_2dp | whole | mult10
+ACCOUNT_REPLACEMENT_SCAM | 0.106 | 0.083 | 0.023
+CEO_SCAM | 0.111 | 0.058 | 0.033
+CUSTOMER_RECALL | 0.085 | 0.076 | 0.041
+DUPLICATE_PAYMENT | 0.093 | 0.074 | 0.054
+FAT_FINGER_MISTAKE | 0.118 | 0.135 | 0.084
+NONE | 0.107 | 0.074 | 0.033
+ROMANCE_SCAM | 0.106 | 0.013 | 0.001
+
+### FAT_FINGER sample with full precision
+amt | CURRENCY_CODE
+755739200.0 | USD
+696270.0 | BSD
+1641560.0 | USD
+45.13 | EUR
+156.73 | USD
+3580150.87 | EUR
+9920000.0 | USD
+3355394327.61 | KYD
+105.49 | EUR
+23.12 | EUR
+40708905.77 | EUR
+2795252.01 | EUR
+149559.1 | EUR
+10271000.0 | USD
+78237.6 | USD
+2099.55 | CNY
+4488830.35 | GBP
+136218.18 | CNY
+526477.89 | EUR
+332208946.18 | EUR
+166033723.6 | CNY
+51995.56 | GBP
+24646.0 | USD
+7691100.0 | USD
+81.6 | USD
+137528630.0 | USD
+25.84 | EUR
+334869.96 | CHF
+1225800.0 | USD
+241433.93 | EUR
+
+### FAT_FINGER: share above vs below sender median
+above | n
+0.768 | 1919
+
+### Amount quantiles: FAT_FINGER vs normal
+anom | q
+FAT_FINGER_MISTAKE | [7.694, 4295.1775, 260241.22999999998, 6442821.334999999, 256326660.13749978]
+NONE | [49.02, 634.65, 3662.58, 19951.1575, 229623.10999999993]
+
+### DUPLICATE: group sizes (same sender, beneficiary, amount)
+k | groups
+2 | 37
+3 | 43
+4 | 49
+5 | 56
+
+### DUPLICATE: fields that differ inside a group
+dur_differs | path_differs | time_differs
+0 | 0 | 1
+
+### DUPLICATE: singletons (no twin in data) - party pair
+pr | count_star()
+
+### DUPLICATE singletons: twin with same amount but different sender (C->C 'partner also paid')?
+count_star()
+2
+
+### Normal exact twins: time gap (to contrast with duplicates)
+quantile_cont(dt, list_value(0.1, 0.5, 0.9))
+[16060.600000000002, 1818341.0, 5286248.6]
+
+### Details country vs BIC countries
+o_has | o_det_eq_obic | b_has | b_det_eq_bbic | b_det_eq_obic | b_det_eq_odet
+0.609 | 0.609 | 0.611 | 0.006 | 0.009 | 0.158
+
+### Beneficiary details country - top values
+b_det | n
+ | 389470
+CN | 88214
+BR | 54605
+UA | 44091
+ET | 35501
+IN | 27532
+MX | 26065
+US | 25597
+JP | 24375
+KE | 21895
+BD | 20262
+VN | 17033
+KP | 14121
+MY | 11614
+EG | 9782
+
+### Beneficiary details country by beneficiary type
+BENEFICIARY_TYPE | eq_bic | missing
+B | 0.006 | 0.392
+C | 0.006 | 0.389
+
+### Token vocabulary (ordering)
+tok | n
+<chr | 1263296
+<street | 696488
+<business | 672223
+<city | 656029
+<country_code | 609225
+<line_break | 506276
+<iban | 505132
+<post_code | 433571
+<other_words | 377568
+<country_name | 236333
+<company_keyword | 206978
+<last_name | 205525
+<first_name | 128433
+<finance_word | 126002
+<separator | 100584
+<numerical | 94188
+<stop_word | 79903
+<other_word | 70980
+<truncation | 10
+
+### Token presence by ordering type
+ORDERING_TYPE | business | company_kw | first_name | last_name | iban | street | city
+B | 0.854 | 0.263 | 0 | 0 | 0.498 | 0.695 | 0.647
+C | 0 | 0 | 0.572 | 0.862 | 0.532 | 0.702 | 0.689
+
+### Detail-line structure: '1/ 2/ 3/' structured format share by sender country (top 12)
+o_cc | structured | n
+US | 0.141 | 158314
+CH | 0.163 | 78721
+GB | 0.146 | 66382
+FR | 0.14 | 53756
+DE | 0.131 | 51075
+SG | 0.056 | 39471
+CN | 0.151 | 34220
+IT | 0.144 | 29878
+BE | 0.071 | 29507
+LU | 0 | 29106
+NL | 0.153 | 20924
+HK | 0.168 | 20872
+
+### Structured format share by ordering type & anomaly
+anom | o_struct | b_struct
+ACCOUNT_REPLACEMENT_SCAM | 0.176 | 0.153
+CEO_SCAM | 0.163 | 0.162
+CUSTOMER_RECALL | 0.155 | 0.139
+DUPLICATE_PAYMENT | 0.144 | 0.161
+FAT_FINGER_MISTAKE | 0.156 | 0.159
+NONE | 0.154 | 0.158
+ROMANCE_SCAM | 0.148 | 0.172
+
+### Profile by anomaly: duration, conversions, participants, home currency, new beneficiary
+anom | med_dur | conv | parts | gap | first_mis | n
+ACCOUNT_REPLACEMENT_SCAM | 571 | 1.41 | 2.51 | 0.063 | 0.052 | 649
+CEO_SCAM | 741 | 1.45 | 2.57 | 0.072 | 0.061 | 945
+CUSTOMER_RECALL | 53 | 1.39 | 2.62 | 0.11 | 0.044 | 317
+DUPLICATE_PAYMENT | 261 | 1.35 | 2.64 | 0.068 | 0.052 | 679
+FAT_FINGER_MISTAKE | 53 | 1.31 | 2.55 | 0.07 | 0.052 | 1940
+NONE | 56 | 1.34 | 2.58 | 0.077 | 0.05 | 9992994
+ROMANCE_SCAM | 1148 | 1.5 | 2.58 | 0.087 | 0 | 2476
+
+### CUSTOMER_RECALL: details text keywords
+o | b
+/DE66015000000000289708 / LIEBELT DORIS-SORGATZ-RING 3-1 HELM / STEDT DE / PRESENT WATER | //CH71030000000000092027 / IELISAVETA G'ALAG'AN 59 SADOVII 176 / 60 UKRAINE / YOUR BE
+//UA72002600000000908671 / AO <<BRAGIN-ARKHIPOVA>> 1 MOSKETI 5 / 6466 SELISHCHE DROGOBICH UKRAINE / TH / EIR | //DE23001000000000290829 / IRENE OROSCO SAN CARMEN LOS BAJOS / 8
+/DE59017500000000295618 / KROKER SCHMIDT GMBH & CO. KGAA 6/6 / SCHMIDTKEPLATZ NABBURG DE / CX3UQ61RB | /0.0USD0000927017 / REBECA ABREU BR / BANK DKFKVPCXSI INC / OME
+/00000000000000857960 / HARJAYA HALIMAH 36 GG. ASTANA ANYAR / 34015 SUNGAI PENUH SG | /675LR/285 / AYALA S.L. 461 CALLEJON AMERICA BEC / ERRA 43292 ALMERIA ES
+/0000000001A59661 / WEI SI JING MEN LU  EZUO  718637 CN | /.000095Z 0 7 .5.Y4 / LEMAIRE / 9811
+/BE80009800000000047610 / DOMENICO DELFOSSE NICOLEHOF 70 4095 / FARCIENNES BE / WHY | //0000000-000047235 / D WRIGHT 37811 RACHEL BRIDGE 97039 / CARMENVILLE US / INCOME TRADE
+/ES91008400000000324750 / MARIA MANUELA CONDE SORIA S.A. 548 / CANADA ESTEFANIA MANZANARES 30045 B / ARCELONA ES | /000-00092204 --9 / RODRIGUES LARA TREVO KEVIN CAMARA 6 / 0 DA CRUZ DA PRAIA BR
+/0/0000 -00636O272 / YOU SHUA 661 LING MU  STREET 427-06 / 54 SHEN JIN DAO CUN  JAPAN | /NL60005900000000909532 / 1/FLEURY S.A.R.L. / 2/57 CHEMIN JULIEN BAILLY 94640 / 3/CF/PHILIPPE-SUR-MORIN
+
+### Anomaly share of payments to the 'risky' beneficiary countries (EG,CN,ID,IN,IQ,BD,PK)
+anom | risky_b | risky_o
+ACCOUNT_REPLACEMENT_SCAM | 0.439 | 0.006
+CEO_SCAM | 0.426 | 0.01
+CUSTOMER_RECALL | 0.013 | 0.009
+DUPLICATE_PAYMENT | 0.006 | 0.016
+FAT_FINGER_MISTAKE | 0.008 | 0.013
+NONE | 0.007 | 0.009
+ROMANCE_SCAM | 0.384 | 0.164
+
+### ACCOUNT_REPLACEMENT / CEO beneficiary account shared across many senders?
+anom | senders_per_ben_acct | mx
+ROMANCE_SCAM | 1.32 | 6
+CEO_SCAM | 1.49 | 10
+ACCOUNT_REPLACEMENT_SCAM | 1.4 | 13
+
+### ACCOUNT_REPLACEMENT: amount vs sender's usual payment to that beneficiary type
+ratio
+1.1
+
+### Do scam beneficiary accounts also receive normal payments?
+anom | also_normal
+ACCOUNT_REPLACEMENT_SCAM | 0.457
+ROMANCE_SCAM | 0.365
+CEO_SCAM | 0.47

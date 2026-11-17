@@ -1,0 +1,354 @@
+
+### Inferred UTC offsets (sample)
+o_cc | off
+GB | -1
+US | 4
+JP | -10
+RU | -4
+IN | -7
+DE | -2
+CA | 4
+AU | -12
+BR | 2
+AE | -5
+CN | -9
+SG | -9
+
+### Amount / sender's normal median (log10 bins)
+ERROR Binder Error: No function matches the given name and argument types 'avg(BOOLEAN)'. You might need to add explicit type casts.
+	Candidate functions:
+	avg(x DECIMAL) -> DECIMAL
+	avg(x SMALLINT, /) -> DOUBLE
+	avg(x INTEGER, /) -> DOUBLE
+	avg(x BIGINT, /) -> DOUBLE
+	avg(x HUGEINT, /) -> DOUBLE
+	avg(x INTERVAL, /) -> INTERVAL
+	avg(x DOUBLE, /) -> DOUBLE
+	avg(x TIMESTAMP, /) -> TIMESTAMP
+	avg(x TIMESTAMP WITH TIME ZONE, /) -> TIMESTAMP WITH TIME ZONE
+	avg(x TIME, /) -> TIME
+	avg(x TIME WITH TIME ZONE, /) -> TIME WITH TIME ZONE
+
+
+LINE 2:   round(avg((USD_AMOUNT/med_amt>10)::int),3) gt10x, round(avg(n_norm IS NULL)::int,3) no_baseline, count(*) n FROM...
+                                                                  ^^^^^^^^^^^^^^^^^^^
+
+### Local hour of anomalies vs normal (share in 08-18 local)
+anom | business_hours | night
+ACCOUNT_REPLACEMENT_SCAM | 0.507 | 0.233
+CEO_SCAM | 0.503 | 0.254
+CUSTOMER_RECALL | 0.495 | 0.243
+DUPLICATE_PAYMENT | 0.542 | 0.218
+FAT_FINGER_MISTAKE | 0.51 | 0.247
+NONE | 0.502 | 0.248
+ROMANCE_SCAM | 0.367 | 0.329
+
+### Weekday of anomalies (UTC, 0=Sun) share %
+anom | mon | fri | wkend
+ACCOUNT_REPLACEMENT_SCAM | 19.1 | 18.5 | 10.5
+CEO_SCAM | 16.9 | 18.1 | 12.3
+CUSTOMER_RECALL | 18 | 19.2 | 9.8
+DUPLICATE_PAYMENT | 20.5 | 21.5 | 12.4
+FAT_FINGER_MISTAKE | 18.2 | 16.6 | 11
+NONE | 18.3 | 18.3 | 11.2
+ROMANCE_SCAM | 15.8 | 18.6 | 12.9
+
+### Anomaly rate by currency = sender home? and cross-border
+domestic | anom | n
+False | ACCOUNT_REPLACEMENT_SCAM | 645
+True | ACCOUNT_REPLACEMENT_SCAM | 4
+False | CEO_SCAM | 933
+True | CEO_SCAM | 12
+False | CUSTOMER_RECALL | 300
+True | CUSTOMER_RECALL | 17
+False | DUPLICATE_PAYMENT | 623
+True | DUPLICATE_PAYMENT | 56
+False | FAT_FINGER_MISTAKE | 1812
+True | FAT_FINGER_MISTAKE | 128
+False | ROMANCE_SCAM | 2401
+True | ROMANCE_SCAM | 75
+
+### FAT_FINGER: log10(amount / sender median) histogram
+r | n
+-4 | 16
+-3 | 91
+-2 | 166
+-1 | 120
+0 | 134
+1 | 292
+2 | 359
+3 | 356
+4 | 248
+5 | 114
+6 | 21
+7 | 2
+ | 21
+
+### FAT_FINGER sample rows
+USD_AMOUNT | CURRENCY_CODE | med | ORDERING_TYPE | BENEFICIARY_TYPE
+7.557e+08 | USD | 2336 | C | C
+6.963e+05 | BSD | 914.4 | C | C
+1.642e+06 | USD | 1.061e+04 | B | B
+45.13 | EUR | 9954 | B | C
+156.7 | USD | 1.307e+04 | B | C
+3.58e+06 | EUR | 1.335e+04 | B | B
+9.92e+06 | USD | 6149 | B | C
+3.355e+09 | KYD | 2.311e+04 | B | C
+105.5 | EUR | 1192 | B | C
+23.12 | EUR | 2331 | B | C
+4.071e+07 | EUR | 4493 | B | C
+2.795e+06 | EUR | 1352 | C | C
+1.496e+05 | EUR | 8637 | B | C
+1.027e+07 | USD | 1.872e+04 | B | C
+7.824e+04 | USD | 2225 | B | B
+
+### FAT_FINGER: is there a twin payment (same sender+beneficiary) at amount/100, /1000?
+r | n | med_dt
+1.2 | 294 | 2.442e+06
+0.9 | 268 | 2.134e+06
+1.5 | 248 | 2.138e+06
+1.4 | 245 | 1.619e+06
+1 | 244 | 2.237e+06
+1.3 | 241 | 1.533e+06
+0.7 | 241 | 1.767e+06
+0.2 | 241 | 2.459e+06
+0.6 | 240 | 1.754e+06
+0.4 | 232 | 6.47e+05
+0.8 | 232 | 1.526e+06
+-1.3 | 231 | -1.135e+06
+1.7 | 225 | 1.329e+06
+0.5 | 223 | 2.491e+06
+1.1 | 221 | 1.964e+06
+
+### DUPLICATE: matching earlier row (same sender, beneficiary, amount)
+dups_with_match | total | med_dt_s | min_dt | max_dt | same_path | same_ccy | orig_label
+493 | 679 | 2147 | 1 | 7043 | 1 | 1 | DUPLICATE_PAYMENT
+
+### DUPLICATE: time-gap distribution (log10 seconds)
+b | n
+0 | 4
+1 | 27
+2 | 245
+3 | 743
+
+### DUPLICATE: label of the original
+anom | count_star()
+DUPLICATE_PAYMENT | 1019
+
+### Baseline: how often does a NORMAL row have an exact same-sender/beneficiary/amount twin?
+count_star()
+2435
+
+### ROMANCE: payments per (sender, beneficiary) pair
+k | pairs
+2 | 61
+3 | 95
+4 | 64
+5 | 71
+6 | 74
+7 | 66
+8 | 69
+
+### ROMANCE: victims per scammer account & scammers per victim
+victims_per_scammer | scammers_per_victim
+1.323 | 1
+
+### ROMANCE: amount by sequence number within pair
+seq | n | med | ratio_to_own_median
+1 | 500 | 33.3 | 0.42
+2 | 500 | 54.3 | 0.66
+3 | 439 | 87.9 | 0.96
+4 | 344 | 143.8 | 1.45
+5 | 280 | 205.7 | 2.46
+6 | 209 | 349.8 | 3.71
+7 | 135 | 544 | 7.99
+8 | 69 | 1926 | 20.47
+
+### ROMANCE: interval between successive payments (days)
+q
+[0.00037037037037037035, 0.0009837962962962962, 0.002488425925925926, 0.004971064814814815, 0.008211805555555556]
+
+### ROMANCE: does the scammer pay onward (beneficiary also sends)?
+beneficiary_also_sends
+0.463
+
+### ROMANCE: first-payment ratio vs C->C normal median
+round(median(USD_AMOUNT), 1)
+463.7
+
+### ROMANCE: top beneficiary countries
+b_cc | n
+EG | 287
+CN | 266
+GB | 144
+ID | 128
+IQ | 81
+BD | 77
+FR | 75
+PK | 71
+AO | 71
+SD | 66
+MZ | 58
+DE | 54
+
+### ROMANCE: top ordering countries
+o_cc | n
+IN | 467
+CN | 435
+US | 130
+BR | 84
+ID | 74
+PK | 69
+NG | 67
+BD | 59
+EG | 49
+MX | 45
+ET | 42
+TR | 38
+
+### CEO: beneficiary new for this sender? (seen before in normal rows)
+seen_before
+0.002
+
+### CEO: log10(amount/sender median) histogram
+r | n
+-5 | 1
+-4 | 5
+-3 | 18
+-2 | 39
+-1 | 141
+-0 | 255
+1 | 215
+2 | 76
+3 | 147
+4 | 18
+5 | 1
+ | 29
+
+### CEO: cross-border share & beneficiary country vs sender
+cross_border | b_ctry
+0.987 | 103
+
+### CEO: top beneficiary countries
+b_cc | n
+EG | 123
+CN | 107
+ID | 74
+IN | 42
+GB | 40
+PH | 38
+BD | 34
+IQ | 31
+PK | 28
+DE | 26
+MX | 23
+NP | 22
+
+### CEO: payments per CEO beneficiary account
+k | count_star()
+1 | 464
+2 | 99
+3 | 38
+4 | 17
+5 | 8
+6 | 1
+7 | 4
+8 | 1
+9 | 1
+10 | 1
+
+### ACCOUNT_REPLACEMENT: same sender paid same beneficiary NAME before, but a different account?
+name_seen_other_acct | acct_seen
+0.029 | 0
+
+### ACCOUNT_REPLACEMENT sample: beneficiary BIC country vs details country
+b_cc | det_cc | BENEFICIARY_ACCOUNT | det
+CN | PK | _FAKE_000002.1-506.0  | /000002.1-506.0  / VAHAR AAMIRAH 81 RAJU MARG 422852 P / K
+ID |  | _FAKE_ 000/382086A | / 000/382086A / LEONCAVALLO, SPA 77 CANALE DUSE 370 / 42 TORNOLO ITALY
+BD | US | _FAKE_00-44BDT162 | /00-44BDT162 / YOUNG-COOPER KIM VIADUCT 801 BROWNH / AVEN US / AMOUNT
+ID | IR | _FAKE_000000.38437-3 | /000000.38437-3 / 1/NYYSH ZNJNY / 2/9243 MHMDHSYN TQT` / 3/IR/BGT FTMH ZHR
+SN |  | _FAKE_0000//00000000862031 | /0000//00000000862031 / H DENG  LAN YING XIAN
+CN | RU | _FAKE_0000000001A58690 | 1/NPO / 2/9 NAB. LINEINAIA / 3/RU/S. MALOIAROSLAVETS
+BR |  | _FAKE_BR12006900000000082462 | /BR12006900000000082462 / GEMMA JONES MORLEY WELL 5 EAST MARG / ARETSHIRE UGANDA
+SS |  | _FAKE_0 00./8-65.710S.  | /0 00./8-65.710S.  / LI JUAN  HUANG  XU JIE  OZUO  83612 / 9 QIAN SHI  CHINA
+
+### Beneficiary BIC country == details country code, by anomaly
+anom | bic_eq_details | o_bic_eq_details | n
+ACCOUNT_REPLACEMENT_SCAM | 0.029 | 0.613 | 649
+CEO_SCAM | 0.021 | 0.597 | 945
+CUSTOMER_RECALL | 0.006 | 0.593 | 317
+DUPLICATE_PAYMENT | 0 | 0.66 | 679
+FAT_FINGER_MISTAKE | 0.008 | 0.615 | 1940
+NONE | 0.006 | 0.609 | 199662
+ROMANCE_SCAM | 0.006 | 0.611 | 2476
+
+### Beneficiary account IBAN country == BIC country, by anomaly
+anom | iban_eq_bic | is_iban
+ACCOUNT_REPLACEMENT_SCAM | 0.402 | 0.402
+CEO_SCAM | 0.4 | 0.4
+CUSTOMER_RECALL | 0.555 | 0.555
+DUPLICATE_PAYMENT | 0.51 | 0.51
+FAT_FINGER_MISTAKE | 0.537 | 0.537
+NONE | 0.541 | 0.541
+ROMANCE_SCAM | 0.457 | 0.457
+
+### CUSTOMER_RECALL: related rows from same sender within 30 days
+anom | n | med_dt | same_amt | same_ben
+NONE | 328424 | 9.435e+04 | 0 | 0.004
+FAT_FINGER_MISTAKE | 62 | 3.096e+04 | 0 | 0
+ACCOUNT_REPLACEMENT_SCAM | 27 | -2.442e+05 | 0 | 0
+CEO_SCAM | 17 | -4.804e+05 | 0 | 0
+DUPLICATE_PAYMENT | 13 | -3.37e+04 | 0 | 0
+CUSTOMER_RECALL | 12 | 0 | 0 | 0
+
+### CUSTOMER_RECALL: same-sender+beneficiary+amount twin?
+n | med_dt | lbl
+0 |  | 
+
+### CUSTOMER_RECALL: duration & amount ratio
+dur | ratio | to_scam_acct
+53 | 0.87 | 0.003
+
+### CUSTOMER_RECALL sample
+ts | USD_AMOUNT | CURRENCY_CODE | pr | o_cc | b_cc | med | n_norm
+2023-07-19 12:28:45 | 3517 | EUR | B->C | DE | CH | 1.273e+04 | 1670
+2023-07-06 05:17:36 | 519.9 | UAH | B->C | UA | DE | 519 | 788
+2023-05-24 07:14:33 | 5965 | EUR | B->C | DE | US | 8802 | 90
+2023-05-09 08:49:03 | 411.3 | SGD | C->B | SG | US | 1133 | 129
+2023-07-18 04:43:25 | 8.288e+05 | CNY | B->B | CN | US | 1136 | 13
+2023-05-07 14:23:17 | 97.03 | EUR | C->C | BE | US | 566 | 913
+2023-05-15 09:59:54 | 75.27 | EUR | B->C | ES | US | 2363 | 2226
+2023-06-23 03:42:27 | 67.94 | JPY | B->B | JP | NL | 1982 | 120
+2023-07-13 20:10:35 | 29.9 | USD | C->C | US | HU | 831 | 36
+2023-06-21 05:06:32 | 53.96 | CNY | B->C | CN | CH | 729 | 74
+
+### Anomaly rows per sender account (multi-anomaly senders?)
+k | count_star()
+5 | 2
+4 | 7
+2 | 201
+3 | 24
+1 | 3730
+
+### Anomaly timing within data window (by month)
+m | anom | count_star()
+2023-05 | ACCOUNT_REPLACEMENT_SCAM | 194
+2023-06 | ACCOUNT_REPLACEMENT_SCAM | 252
+2023-07 | ACCOUNT_REPLACEMENT_SCAM | 203
+2023-04 | CEO_SCAM | 1
+2023-05 | CEO_SCAM | 300
+2023-06 | CEO_SCAM | 381
+2023-07 | CEO_SCAM | 263
+2023-05 | CUSTOMER_RECALL | 92
+2023-06 | CUSTOMER_RECALL | 136
+2023-07 | CUSTOMER_RECALL | 89
+2023-05 | DUPLICATE_PAYMENT | 179
+2023-06 | DUPLICATE_PAYMENT | 302
+2023-07 | DUPLICATE_PAYMENT | 198
+2023-04 | FAT_FINGER_MISTAKE | 2
+2023-05 | FAT_FINGER_MISTAKE | 575
+2023-06 | FAT_FINGER_MISTAKE | 774
+2023-07 | FAT_FINGER_MISTAKE | 589
+2023-05 | ROMANCE_SCAM | 758
+2023-06 | ROMANCE_SCAM | 933
+2023-07 | ROMANCE_SCAM | 785
