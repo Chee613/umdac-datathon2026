@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift Datathon Dashboard</title>
+<meta name="description" content="UMDAC Datathon 2026, Swift case: every reconstructed rule by feature group, each shown against a baseline. Team DDoS 2.0.">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="dashboard.css">
+<script src="../shared/motion.js" defer></script>
+<script src="rules.js" defer></script>
+<script src="dashboard.js" defer></script>
+</head>
+<body data-filter="all">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.2v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+<aside class="sidebar screen-only" aria-label="Dashboard pages">
+  <p class="brand">Swift Datathon 2026<span>Team DDoS 2.0 · 14 dashboards</span></p>
+  <nav id="nav"><div class="pill" aria-hidden="true"></div></nav>
+  <p class="side-foot">J / K: next / previous page<br>Click a chart to enlarge · Esc closes<br><a href="../presentation/index.html">Open the slide deck →</a></p>
+</aside>
+
+<div class="main">
+<header class="topbar screen-only">
+  <p class="now" id="now"><span>D0</span>Overview</p>
+  <div class="filters" role="group" aria-label="Highlight rules by confidence">
+    <button type="button" data-f="all" aria-pressed="true">All rules</button>
+    <button type="button" data-f="high" aria-pressed="false"><i style="background:var(--conf-high)"></i>High</button>
+    <button type="button" data-f="partial" aria-pressed="false"><i style="background:var(--conf-partial)"></i>Size estimated</button>
+  </div>
+  <a class="btn" href="?print=1">Print layout</a>
+</header>
+
+<div class="sheets">
+
+<!-- ======================================================== D0 overview -->
+<div class="page-wrap" id="D0"><section class="page c" data-page="D0" data-name="Overview" aria-labelledby="t-D0">
+  <header class="pg-head">
+    <p class="eyebrow">D0 · Overview &amp; how to read · All 20 fields</p>
+    <div class="partner"><span>Case partner</span><img src="../shared/assets/swift-logo.png" alt="Swift"></div>
+    <h2 id="t-D0">We rebuilt the generator’s recipe: 15 ranked rules across 8 feature groups, re-tested on all 10,000,000 payments</h2>
+    <p class="hypo">Dataset: <b>10,000,000 payments</b> · 30 Apr – 31 Jul 2023 · 20 fields · <b>7,006 labelled anomalies</b> (0.07%) in 6 classes, 1 undocumented.</p>
+  </header>
+  <div class="cols" style="grid-template-columns: 5fr 7fr;">
+    <div style="display:flex;flex-direction:column;gap:26px">
+      <div class="card-line">
+        <p class="hero-fig">61 <small>of 81</small></p>
+        <p class="small" style="margin:8px 0 14px">team claims confirmed when re-run on all 10,000,000 rows</p>
+        <div class="segbar" role="img" aria-label="61 confirmed, 14 partly right, 4 not reproduced, 2 need outside data">
+          <span style="flex:61;background:var(--conf-high)">61 confirmed</span>
+          <span class="dark" style="flex:14;background:var(--conf-partial)">14</span>
+          <span style="flex:4;background:var(--conf-rejected)"></span>
+          <span class="dark" style="flex:2;background:var(--baseline)"></span>
+        </div>
+        <p class="seg-legend" style="font-size:15px"><span><i style="background:var(--conf-high)"></i>Confirmed 61</span><span><i style="background:var(--conf-partial)"></i>Partly right 14</span><span><i style="background:var(--conf-rejected)"></i>Not reproduced 4</span><span><i style="background:var(--baseline)"></i>Need outside data 2</span></p>
+      </div>
+      <div>
+        <h3 class="k">The story in 5 sentences</h3>
+        <ol class="story">
+          <li>The generator builds each payment in a fixed order: the customer sets the amount, then the route’s first bank sets currency, clock and speed (D1).</li>
+          <li>Duration is arithmetic: each bank on the route adds its own fixed delay (D3).</li>
+          <li>Hidden settings can be read straight off the data: a daily FX rate, January clocks, weekly quotas and account-number codes (D4, D6, D7).</li>
+          <li>Many “patterns” are side effects of that order: scams look slow only because scam money lands at small, slow banks (D11).</li>
+          <li>Some behaviour is invisible in a single row: the size of a fat-finger slip and the reason for a customer recall (D10, D13).</li>
+        </ol>
+      </div>
+    </div>
+    <div>
+      <h3 class="k">Rule index · the team’s top 15, ranked by exactness, non-obviousness, causal depth and rubric value</h3>
+      <table class="data" id="rule-index">
+        <thead><tr><th class="num">Rank</th><th>Rule</th><th>Page</th><th>Confidence</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Duration = sum of fixed bank delays + 0–10 min on Covered links + one ~10 s noise</td><td>D3</td><td>High</td></tr>
+          <tr><td class="num">2</td><td>5% “launched elsewhere” payments reveal the order of steps</td><td>D1</td><td>High</td></tr>
+          <tr><td class="num">3</td><td>“Scams are 17× slower” is an illusion (small, slow banks)</td><td>D11</td><td>High</td></tr>
+          <tr><td class="num">4</td><td>Account numbers decode: alphabetical list, mod-97 check digits, mirror address</td><td>D7</td><td>High</td></tr>
+          <tr><td class="num">5</td><td>Hidden daily FX rate per currency, uniform ±1.5% steps</td><td>D4</td><td>High</td></tr>
+          <tr><td class="num">6</td><td>Hand-typed calendar: weekly 50,000-unit quotas, weekday weights, January clocks</td><td>D6</td><td>High</td></tr>
+          <tr><td class="num">7</td><td>ln(amount) = country + 1 (bank tier) + 2 per business party + noise</td><td>D5</td><td>High</td></tr>
+          <tr><td class="num">8</td><td>Route: 1/e per extra bank, 5% masks, 5% extension</td><td>D2</td><td>High</td></tr>
+          <tr><td class="num">9</td><td>Romance recipe: 500 × 2–8 payments, ×1.5 line, ~18 min</td><td>D9</td><td>High</td></tr>
+          <tr><td class="num">10</td><td>What the generator does not do (chains, holidays, nesting…)</td><td>D11</td><td>High</td></tr>
+          <tr><td class="num">11</td><td><code>TOKENS</code> is a fill-in template</td><td>D8</td><td>High</td></tr>
+          <tr><td class="num">12</td><td>Conversions = currency borders crossed</td><td>D4</td><td>High</td></tr>
+          <tr><td class="num">13</td><td>Payees are people with several accounts; 20.2% one-off every week</td><td>D7</td><td>High</td></tr>
+          <tr><td class="num">14</td><td>Rule-based detectors: duplicates and romance ≥ 96% precision</td><td>D10</td><td>High</td></tr>
+          <tr><td class="num">15</td><td>Bank behaviour fixed per bank (Covered pairs, hubs, closed/open senders)</td><td>D2</td><td>High</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <footer class="band" style="grid-template-columns: 1fr;">
+    <div>
+      <h3>How to read every page</h3>
+      <p class="legend-row">
+        <span><i class="sw" style="background:var(--finding)"></i>Blue = the rule or finding</span>
+        <span><i class="sw" style="background:var(--contrast)"></i>Orange = anomaly or rejected model</span>
+        <span><i class="sw" style="background:var(--baseline)"></i>Gray = baseline / normal payments</span>
+        <span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span>
+        <span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Mechanism confirmed · size estimated</span>
+        <span class="chip chip--open"><span class="chip-dot"><svg class="i"><use href="#i-question"/></svg></span>Open</span>
+      </p>
+      <p class="small muted" style="margin-top:10px">Each page: takeaway title → hypothesis → rule cards (when · what changes · by how much · does not apply · recipe · evidence) → charts against a baseline → method, alternative tested, interpretation and limits. Evidence lines name the chart file and the calculation file in <code>analysis/out/</code>.</p>
+    </div>
+  </footer>
+</section></div>
+
+<!-- ======================================================== D1 pipeline -->
+<div class="page-wrap" id="D1"><section class="page" data-page="D1" data-name="Generator pipeline" aria-labelledby="t-D1">
+  <header class="pg-head">
+    <p class="eyebrow">D1 · Generator pipeline (cross-feature) · Fields: ORDERING_BIC8, BENEFICIARY_BIC8, BIC8_PATH, ANOMALY_TYPE</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D1">5% of payments are launched from another bank, revealing the order: amount from the customer; currency, clock and speed from the route</h2>
+    <p class="hypo">We expected: the 5% of routes that start at “the wrong bank” are noise to clean → <b>We found:</b> a built-in natural experiment that shows which fields follow the customer and which follow the route.</p>
+  </header>
+  <div class="rules" data-rules="D1"></div>
+  <div class="evidence" style="grid-template-columns: 1fr 1.05fr;">
+    <figure class="chart" id="c-D1-1"><img class="chart-img" tabindex="0" src="../analysis/charts/13_who_decides.png" alt="In the 5% of payments that start at another bank, the amount follows the customer ($4,856 vs $326), currency follows the route bank (93.1% vs 1.6%) and speed follows the route bank (97.5% vs 8.9% slow)."><figcaption>Evidence: <b>13_who_decides.png</b> · HIDDEN_LAYER H3 · n = 498,399</figcaption></figure>
+    <div class="side">
+      <h3 class="k" style="margin:0">Reconstructed generator (≈ = estimated; all else validated on 10M rows)</h3>
+<pre class="recipe-panel">for week in 13 weeks:                                 <span class="c"># TIME-1 units 15,10,10,17,17,15,17,24,19,10,12,15,19</span>
+  repeat units[week] × 50,000:
+    sender = pick_customer()                          <span class="c"># PTY-1/4</span>
+    payee  = pick_person()                            <span class="c"># PTY-3 2/3 home customers; 20.2% one-off</span>
+    ln_amt = level[country] + 1·high_tier + 2·n_business + noise   <span class="c"># VAL-1</span>
+    first  = other_bank() if rand() &lt; 0.05 else sender.bank   <span class="c"># GEN-1 ≈ by size</span>
+    last   = other_bank() if rand() &lt; 0.05 else payee.bank    <span class="c"># GEN-1</span>
+    ccy    = home_ccy[first]                          <span class="c"># FX-1 93.4%</span>
+    amount = round_like_people(ln_amt, ccy)           <span class="c"># VAL-2 38.5%; 1/5 snap ≈</span>
+    usd    = amount × rate[ccy][day]                  <span class="c"># FX-3 steps ≈ U(±1.5%)</span>
+    time   = clock of first.country, 1 Jan offset     <span class="c"># TIME-2/3</span>
+    k = 0; while rand() &lt; 1/e: k += 1                 <span class="c"># RTE-1</span>
+    middle = k banks drawn by size                    <span class="c"># RTE-4</span>
+    type   = Direct | Covered (fixed per pair) | Indirect   <span class="c"># RTE-3</span>
+    conv   = currency borders between visible banks   <span class="c"># FX-2</span>
+    dur    = Σ delay[b] + cover_extra + Gamma(2, 5 s) <span class="c"># DUR-1/2 ≈ Gamma(2, 13.5 min)</span>
+    path   = mask links "…" 5%, extend 5%             <span class="c"># RTE-2 display only</span>
+stamp payment-level anomalies (CEO, AR, FF, recall)   <span class="c"># GEN-2</span>
+write 500 romance blocks early; 185 duplicate blocks  <span class="c"># ANO-1, ERR-1</span>
+shuffle the remaining rows                            <span class="c"># V7</span></pre>
+    </div>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>A natural experiment: the swap separates the customer’s bank from the route’s first bank, so each field can be attributed to one of them.</p></div>
+    <div><h3>Alternative tested</h3><p>“The 5% are data errors to clean”: rejected. They are systematic (every busy account 0–10%), and each field follows exactly one of the two banks.</p></div>
+    <div><h3>Interpretation</h3><p class="interp" style="border:0;padding:0">A company paying through a foreign subsidiary or treasury centre: the payment runs in that bank’s currency and hours while the amount reflects the company.</p></div>
+    <div><h3>Limits</h3><p>How the substitute bank is chosen (by size) is estimated.</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D2 routing -->
+<div class="page-wrap" id="D2"><section class="page" data-page="D2" data-name="Routing behaviour" aria-labelledby="t-D2">
+  <header class="pg-head">
+    <p class="eyebrow">D2 · Routing behaviour · Fields: BIC8_PATH, PARTICIPANT_COUNT, TRANSACTION_TYPE_CODE, CONTINUITY_QFLAG</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D2">Every payment flips the same coin: 63.2% go Direct (= 1 − 1/e) in every segment, and “…” is a 5% mask that changes nothing</h2>
+    <p class="hypo">We expected: route length depends on amount, distance or currency, and “…” hides real banks → <b>We found:</b> one fixed coin per extra bank, and “…” is cosmetic.</p>
+  </header>
+  <div class="rules" data-rules="D2"></div>
+  <div class="evidence">
+    <figure class="chart" id="c-D2-1"><img class="chart-img" tabindex="0" src="../analysis/charts/16_route_model_test.png" alt="With round constants the 1/e model predicts 6,005,145 Direct payments, 1.9 SE from the observed 6,008,014; the 40% model predicts 6,000,000, 5.2 SE away."><figcaption>Evidence: <b>16_route_model_test.png</b> · out/23_route_model_test.txt · 783 route shapes, 10M payments</figcaption></figure>
+    <div class="side">
+      <figure class="chart" id="c-D2-2"><img class="chart-img" tabindex="0" src="../analysis/charts/32_gap_by_links.png" alt="Share of routes containing an ellipsis by number of links: 4.99, 9.74, 14.2, 18.5 and 30.9% observed, on the model line 1 − 0.95^links."><figcaption>Evidence: <b>32_gap_by_links.png</b> · FINDINGS R3</figcaption></figure>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-v">63.2%</div><div class="kpi-c">Direct in every segment (model 63.21%)</div></div>
+        <div class="kpi"><div class="kpi-v">+15.9</div><div class="kpi-c">log-likelihood, 1/e vs 40%</div></div>
+        <div class="kpi"><div class="kpi-v">0</div><div class="kpi-c">of 322,631 pairs mixed Covered / Indirect</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>Likelihood of all 783 route shapes under two models; invariance of the Direct share across segments; purity of “Covered” by pair, bank and country.</p></div>
+    <div><h3>Alternative tested</h3><p>40% per bank + 1-in-8 masks (fitted 0.3993 / 0.1251): ties when fitted freely, but the round 40% misses Direct by 5.2 SE. “Cover method set by sender country”: rejected; hub banks create the pattern.</p></div>
+    <div><h3>Interpretation</h3><p>Each hop is one more correspondent relationship; cover payments are set up where a hub has a standing arrangement with a busy partner. <b>Departs from reality:</b> route length ignores amount, distance and currency.</p></div>
+    <div><h3>Limits</h3><p>Exactly which pairs are Covered is a strong tendency (35.7% vs 10.3% by partner rank), not a recovered rule.</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D3 duration -->
+<div class="page-wrap" id="D3"><section class="page" data-page="D3" data-name="Processing duration" aria-labelledby="t-D3">
+  <header class="pg-head">
+    <p class="eyebrow">D3 · Processing duration · Fields: TOTAL_DURATION, BIC8_PATH</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D3">Duration is a sum: each bank’s fixed delay + 0–10 min on Covered links + one ~10 s noise term; 91% of unseen routes predicted within 10%</h2>
+    <p class="hypo">We expected: duration depends on time of day, FX conversions or fraud → <b>We found:</b> only the banks on the route matter; their fixed delays add up.</p>
+  </header>
+  <div class="rules" data-rules="D3"></div>
+  <div class="evidence">
+    <figure class="chart" id="c-D3-1"><img class="chart-img" tabindex="0" src="../analysis/charts/01_delay_prediction.png" alt="Predicted duration (sum of the banks' delays) against actual duration, log scale: points sit on the line of perfect prediction; 91% within 10%."><figcaption>Evidence: <b>01_delay_prediction.png</b> · DEEP_DIVE D1 (out/11) · 706,334 routes</figcaption></figure>
+    <div class="side">
+      <figure class="chart" id="c-D3-2"><img class="chart-img" tabindex="0" src="../analysis/charts/02_delay_steps.png" alt="Median duration by number of slow banks: about 26–50 s with none, 24–25 min with one, 51–52 min with two, 77–79 min with three, for 2-, 3- and 4-bank routes alike."><figcaption>Evidence: <b>02_delay_steps.png</b> · chart_data.json (slow_by_n)</figcaption></figure>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-v">91%</div><div class="kpi-c">unseen routes within 10% of the predicted sum</div></div>
+        <div class="kpi"><div class="kpi-v">98.5%</div><div class="kpi-c">of log-duration variance from the bank pair (country 5.1%)</div></div>
+        <div class="kpi"><div class="kpi-v">333 <small>vs 24 s</small></div><div class="kpi-c">Covered-type vs other fast-fast links</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>Estimated each bank’s delay on the simplest payments, then predicted longer routes it never saw (out-of-sample); KS test of four delay laws.</p></div>
+    <div><h3>Alternative tested</h3><p>Cut-off times or hourly queues: rejected (flat by hour and weekday). Country speed: rejected (98.5% bank pair vs 5.1% country). Per-bank noise: rejected (spread does not grow with route length).</p></div>
+    <div><h3>Interpretation</h3><p>Large banks process straight through in seconds; small banks queue payments for manual and compliance checks; a cover payment adds a funding leg. <b>Departs from reality:</b> a fixed, noise-free delay per bank.</p></div>
+    <div><h3>Limits</h3><p>The delay law (Gamma) and the 0–10 min cover extra are estimated distributions.</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D4 FX -->
+<div class="page-wrap" id="D4"><section class="page" data-page="D4" data-name="Currencies &amp; FX" aria-labelledby="t-D4">
+  <header class="pg-head">
+    <p class="eyebrow">D4 · Currencies &amp; FX · Fields: CURRENCY_CODE, CURRENCY_CONVERSION_COUNT, USD_AMOUNT</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D4">Currency follows the route’s first bank (93.4%), every currency border adds one conversion (100%), and a hidden daily rate converts to USD</h2>
+    <p class="hypo">We expected: conversions follow the payment currency, and amounts are made in USD → <b>We found:</b> conversions count borders; amounts are made in local currency, rounded, then converted at a hidden daily rate.</p>
+  </header>
+  <div class="rules" data-rules="D4"></div>
+  <div class="evidence">
+    <figure class="chart" id="c-D4-1"><img class="chart-img" tabindex="0" src="../analysis/charts/04_hidden_fx_rate.png" alt="The hidden USD per EUR rate for each day from 30 April to 30 July 2023, between 1.101 and 1.218."><figcaption>Evidence: <b>04_hidden_fx_rate.png</b> · chart_data.json (fx; 31 Jul excluded) · out/21 (T15)</figcaption></figure>
+    <div class="side">
+      <div class="card-line">
+        <h3 class="k">Currency of the payment, measured from the route’s first bank</h3>
+        <div class="segbar" role="img" aria-label="93.4% home currency, 3.8% receiver's currency, 2.8% a third currency" style="height:34px">
+          <span style="flex:93.4;background:var(--finding)">93.4% home currency of the route’s first bank</span>
+          <span style="flex:3.8;background:var(--contrast)"></span>
+          <span class="dark" style="flex:2.8;background:var(--baseline)"></span>
+        </div>
+        <p class="seg-legend" style="font-size:15px"><span><i style="background:var(--finding)"></i>Home 93.4%</span><span><i style="background:var(--contrast)"></i>Receiver’s 3.8%</span><span><i style="background:var(--baseline)"></i>Third currency 2.8% (mostly EUR, USD, GBP, CHF)</span></p>
+        <p class="evidence-line" style="margin-top:8px">Evidence: HIDDEN_LAYER H3 (measured from <code>ORDERING_BIC8</code> instead: 89.5%)</p>
+      </div>
+      <div class="kpis" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">
+        <div class="kpi"><div class="kpi-v">100%</div><div class="kpi-c">of 9.2M paths: conversions = currency borders</div></div>
+        <div class="kpi"><div class="kpi-v">38.8% <small>vs 38.6%</small></div><div class="kpi-c">whole euros at the day’s rate vs whole dollars</div></div>
+        <div class="kpi"><div class="kpi-v">±1.5%</div><div class="kpi-c">uniform daily steps (CHF kurtosis 1.76; uniform 1.8)</div></div>
+        <div class="kpi"><div class="kpi-v">13–14%</div><div class="kpi-c">drift of HKD and AED, pegged in reality</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>Read each day’s rate off the spike of exactly 100,000 EUR; validated by back-substitution (the whole-number share is restored).</p></div>
+    <div><h3>Alternative tested</h3><p>Conversions follow the payment currency: rejected (borders explain 100%). Amounts rounded in USD: rejected (38.7–38.8% whole in own currency ≈ USD 38.6%).</p></div>
+    <div><h3>Interpretation</h3><p>Payers invoice in their bank’s currency; USD and EUR are vehicle currencies; each hop into a new zone books an FX leg on a nostro account. <b>Departs from reality:</b> ±1.5% daily moves, drifting pegs, USD routes skipping US banks.</p></div>
+    <div><h3>Limits</h3><p>Rates are recovered only for currencies with enough round payments.</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D5 values -->
+<div class="page-wrap" id="D5"><section class="page" data-page="D5" data-name="Payment values" aria-labelledby="t-D5">
+  <header class="pg-head">
+    <p class="eyebrow">D5 · Payment values · Fields: USD_AMOUNT, ORDERING_TYPE, BENEFICIARY_TYPE</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D5">Each business party multiplies the amount by e² (7.4×), a high-tier bank by e (2.7×); then 38.5% of amounts are rounded</h2>
+    <p class="hypo">We expected: currency and route type change the amount → <b>We found:</b> only the customer’s country, bank tier and the two party types matter, in whole-number log steps.</p>
+  </header>
+  <div class="rules" data-rules="D5"></div>
+  <div class="evidence">
+    <figure class="chart" id="c-D5-1"><img class="chart-img" tabindex="0" src="../analysis/charts/24_amount_staircase.png" alt="Median amount by number of business parties on a log scale: $463, $3,119 and $3,229, then $22,890; about 7 times per business party."><figcaption>Evidence: <b>24_amount_staircase.png</b> · FINDINGS R8 (out/03) · within-country gap: out/20</figcaption></figure>
+    <div class="side">
+      <figure class="chart" id="c-D5-2"><img class="chart-img" tabindex="0" src="../analysis/charts/17_rounding_digits.png" alt="Leading digit of one-significant-digit USD amounts: 1 in 46% and 5 in 26%, against 18% and 9% under plain rounding."><figcaption>Evidence: <b>17_rounding_digits.png</b> · V4_FINDINGS V2 · out/25</figcaption></figure>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-v">×7.4</div><div class="kpi-c">per business party (ln gap 2.00, 15 countries)</div></div>
+        <div class="kpi"><div class="kpi-v">×2.7</div><div class="kpi-c">high- vs low-tier bank (47 countries)</div></div>
+        <div class="kpi"><div class="kpi-v">72%</div><div class="kpi-c">of one-digit amounts lead with 1 or 5 (plain: 27%)</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>Log gaps between party pairs inside each country; within-account contrasts; rounding shares band by band against plain rounding of unrounded amounts.</p></div>
+    <div><h3>Alternative tested</h3><p>“Some currencies carry bigger payments”: rejected (≤ 1.4% within an account; a country-mix illusion). “Amount follows the route bank”: rejected (it follows the customer, D1).</p></div>
+    <div><h3>Interpretation</h3><p>Corporates move working-capital sums; private and wholesale banks carry bigger tickets; people pay round sums while invoices keep cents. <b>Departs from reality:</b> exact e and e² steps, a fixed 38.5% rounding rate.</p></div>
+    <div><h3>Limits</h3><p>Why one-digit amounts snap to 1 and 5 (a list of “nice” amounts?) is open. GDP is not used (outside data).</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D6 time -->
+<div class="page-wrap" id="D6"><section class="page" data-page="D6" data-name="Time &amp; calendar" aria-labelledby="t-D6">
+  <header class="pg-head">
+    <p class="eyebrow">D6 · Time &amp; calendar · Field: EPOCH_SECONDS</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D6">The calendar is hand-typed: 13 weekly quotas in whole units of 50,000 payments, fixed weekday weights and every country on its January clock</h2>
+    <p class="hypo">We expected: real-world calendars (holidays, daylight saving, local weekends) → <b>We found:</b> round settings typed by hand, applied in each country’s January time.</p>
+  </header>
+  <div class="rules" data-rules="D6"></div>
+  <div class="evidence">
+    <figure class="chart" id="c-D6-1"><img class="chart-img" tabindex="0" src="../analysis/charts/22_weekly_units_local.png" alt="Payments per local week in units of 50,000: 15, 10, 10, 17, 17, 15, 17, 24, 19, 10, 12, 15 and 19, all within 0.3% of a whole unit."><figcaption>Evidence: <b>22_weekly_units_local.png</b> · out/20 (T1: local Monday weeks)</figcaption></figure>
+    <div class="side">
+      <figure class="chart" id="c-D6-2"><img class="chart-img" tabindex="0" src="../analysis/charts/05_january_clocks.png" alt="Clock offset read from the data against each country's real UTC offset on 1 January: all points on the line, including Australia +11 and New Zealand +13."><figcaption>Evidence: <b>05_january_clocks.png</b> · DEEP_DIVE D4 · UTC offsets: IANA time zone database (general knowledge)</figcaption></figure>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-v">26 <small>of 26</small></div><div class="kpi-c">countries on their 1 January offset</div></div>
+        <div class="kpi"><div class="kpi-v">0.03 <small>pts</small></div><div class="kpi-c">weekday shares vs 19/17/17/18/19/3.5/6.5%</div></div>
+        <div class="kpi"><div class="kpi-v">8.1% <small>vs 4.4%</small></div><div class="kpi-c">at 07:00: weekdays vs Saturday</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>Counted payments per local week in 50,000 units; read each country’s offset from its 07:00 jump and compared it with its 1 January UTC offset.</p></div>
+    <div><h3>Alternative tested</h3><p>Holidays: rejected (the 4 July dip appears in every country). Daylight saving: rejected (AU, NZ). Gulf weekends: rejected (same shares as the UK).</p></div>
+    <div><h3>Interpretation</h3><p>Business-day rhythm and a quarter-end swell (19–25 June = 24 units) are realistic. <b>Departs from reality:</b> round quotas, clocks frozen at January, identical weekends worldwide.</p></div>
+    <div><h3>Limits</h3><p>Why each week has its quota is unknown. UTC offsets are general knowledge, cited, not data.</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D7 parties -->
+<div class="page-wrap" id="D7"><section class="page" data-page="D7" data-name="Parties &amp; accounts" aria-labelledby="t-D7">
+  <header class="pg-head">
+    <p class="eyebrow">D7 · Parties &amp; accounts · Fields: ORDERING_ACCOUNT, BENEFICIARY_ACCOUNT, ORDERING_TYPE, BENEFICIARY_TYPE</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D7">Account numbers decode to one alphabetical customer list: check digits = customer number mod 97 (100% of 111,194 accounts)</h2>
+    <p class="hypo">We expected: account IDs are random tokens and payee addresses are random → <b>We found:</b> a structured customer census, with arithmetic rules linking accounts, countries and names.</p>
+  </header>
+  <div class="rules" data-rules="D7"></div>
+  <div class="evidence" style="grid-template-columns: 1fr 1fr;">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card-line">
+        <h3 class="k">Anatomy of an account number</h3>
+        <div class="anatomy" role="img" aria-label="_FAKE_ DE 49 0037 00000000292310: prefix, country, check digits equal to 292,310 mod 97, bank number, customer number in the German block.">
+          <div class="seg"><code>_FAKE_</code><b>Prefix</b><small>synthetic marker</small></div>
+          <div class="seg"><code>DE</code><b>Country</b><small>= BIC chars 5–6</small></div>
+          <div class="seg key"><code>49</code><b>Check</b><small>292,310 mod 97 = 49 ✓</small></div>
+          <div class="seg"><code>0037</code><b>Bank</b><small>= BIC bank no.</small></div>
+          <div class="seg key"><code>00000000292310</code><b>Customer no.</b><small>in DE block 286,304–297,023</small></div>
+        </div>
+        <p class="small" style="margin-top:14px">Payee rule: the address country is the block that contains <b>999,999 − 292,310 = 707,689</b>, and the name follows that country’s language.</p>
+      </div>
+      <div class="kpis" style="--fs-kpi:36px">
+        <div class="kpi"><div class="kpi-v">99.97%</div><div class="kpi-c">payee address = block of 999,999 − number (36,296 payees)</div></div>
+        <div class="kpi"><div class="kpi-v">73.6% <small>vs 0.8%</small></div><div class="kpi-c">Chinese surnames: CN address vs only a CN bank</div></div>
+        <div class="kpi"><div class="kpi-v">30.4% <small>vs 17.7%</small></div><div class="kpi-c">repeat payments counted by person vs by account</div></div>
+        <div class="kpi"><div class="kpi-v">45.9%</div><div class="kpi-c">of payments sent by the top 1% of accounts</div></div>
+      </div>
+    </div>
+    <figure class="chart" id="c-D7-1"><img class="chart-img" tabindex="0" src="../analysis/charts/29_one_off_payees_weekly.png" alt="Share of each week's payments going to a payee used only once: 20.17–20.30% in all 13 weeks."><figcaption>Evidence: <b>29_one_off_payees_weekly.png</b> · out/22 (M4)</figcaption></figure>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>Decoded the identifiers by position; tested each arithmetic rule on every account; found block edges per country.</p></div>
+    <div><h3>Alternative tested</h3><p>“Payee address is random” (only 0.6% match the bank’s country): replaced by the mirror rule (99.97%).</p></div>
+    <div><h3>Interpretation</h3><p>Real IBANs use mod-97 check digits (ISO 13616), here simplified; people do hold several accounts. <b>Departs from reality:</b> 8 banks in 5 countries for one person, and the mirror address rule.</p></div>
+    <div><h3>Limits &amp; privacy</h3><p>Block sizes resemble real populations, but that comparison needs outside data (calibration only, not used). All identities are synthetic; examples are masked.</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D8 text -->
+<div class="page-wrap" id="D8"><section class="page" data-page="D8" data-name="Party details &amp; tokens" aria-labelledby="t-D8">
+  <header class="pg-head">
+    <p class="eyebrow">D8 · Party details &amp; tokens · Fields: ORDERING/BENEFICIARY_DETAILS, ORDERING/BENEFICIARY_TOKENS</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D8">TOKENS is the generator’s fill-in template: token country = address country in 100% of 532,514 texts, sender address = bank country in 100%</h2>
+    <p class="hypo">We expected: free text written by people → <b>We found:</b> a template filled per field, with senders’ text fixed and payees’ text retyped each time.</p>
+  </header>
+  <div class="rules" data-rules="D8"></div>
+  <div class="evidence">
+    <figure class="chart" id="c-D8-1"><img class="chart-img" tabindex="0" src="../analysis/charts/31_text_retyped.png" alt="Name line identical across repeats: 98.9% of sender accounts vs 0.75% of payee accounts."><figcaption>Evidence: <b>31_text_retyped.png</b> · out/20 (T35, T35b)</figcaption></figure>
+    <div class="side">
+      <div class="card-line">
+        <h3 class="k">The template behind a consumer payee (masked synthetic example)</h3>
+        <p class="sample">G•••• MILLER<br>281 S•••• JUNCTION<br>51070 K••••CHESTER US</p>
+        <div class="token-row"><span>&lt;first_name&gt;</span><span>&lt;last_name&gt;</span><span>&lt;street_number&gt;</span><span>&lt;street_name&gt;</span><span>&lt;post_code&gt;</span><span>&lt;city&gt;</span><span>&lt;country_code&gt;</span></div>
+        <p class="small muted" style="margin-top:12px">Each token = field type + length. Lines break at 35 and 70 characters, the Swift MT line limit. The same payee reappears as “G MILLER …”, “MILLER … UNITED STATES”, or just a bank code.</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-v">100%</div><div class="kpi-c">token country = address country (532,514)</div></div>
+        <div class="kpi"><div class="kpi-v">98.9% <small>vs 0.75%</small></div><div class="kpi-c">identical name line: senders vs payees</div></div>
+        <div class="kpi"><div class="kpi-v">≈ 5%</div><div class="kpi-c">texts holding only a bank code</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>Token-by-token comparison with the raw text; per-account consistency counts.</p></div>
+    <div><h3>Alternative tested</h3><p>Text tokens reveal fraud: rejected (7 token types and text length within noise for every label).</p></div>
+    <div><h3>Interpretation</h3><p>The sender’s bank holds verified customer data, while payee details are typed by the payer each time: the real reason name-matching is hard in payments.</p></div>
+    <div><h3>Limits</h3><p>The exact template grammar is inferred from tokens, not recovered character by character.</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D9 fraud -->
+<div class="page-wrap" id="D9"><section class="page" data-page="D9" data-name="Anomaly types I: fraud" aria-labelledby="t-D9">
+  <header class="pg-head">
+    <p class="eyebrow">D9 · Anomaly types I: fraud · Field: ANOMALY_TYPE (romance, CEO, account replacement)</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D9">Scams follow recipes: romance = 500 victims × 2–8 payments rising ×1.5 in ~18 min; CEO = business senders with separately drawn amounts</h2>
+    <p class="hypo">We expected: scams are simply “large” or “unusual” payments → <b>We found:</b> each scam type is written by its own recipe, at its own level (customer or payment).</p>
+  </header>
+  <div class="rules" data-rules="D9"></div>
+  <div class="evidence">
+    <figure class="chart" id="c-D9-1"><img class="chart-img" tabindex="0" src="../analysis/charts/06_romance_growth.png" alt="Romance scams: each payment is about 1.5 times the one before, at every step from 2 to 8 (median growth 1.46 to 1.55)."><figcaption>Evidence: <b>06_romance_growth.png</b> · out/20 (T4: step correlation −0.494) · 500 sequences</figcaption></figure>
+    <div class="side">
+      <figure class="chart" id="c-D9-2"><img class="chart-img" tabindex="0" src="../analysis/charts/26_ceo_amounts.png" alt="CEO scam amounts of $100k or more: a tight cluster between $3M and $11M holding 95 of 945 CEO scams, median $5.66M."><figcaption>Evidence: <b>26_ceo_amounts.png</b> · out/22 (M3, M3b, M3c)</figcaption></figure>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-v">68%</div><div class="kpi-c">of romance victims never pay otherwise (others 0.3–3%)</div></div>
+        <div class="kpi"><div class="kpi-v">10% <small>vs 0.36%</small></div><div class="kpi-c">CEO vs normal business payments in $3M–$11M</div></div>
+        <div class="kpi"><div class="kpi-v">1,068</div><div class="kpi-c">mule accounts seen (≈ 1,700–1,800 est.)</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>Sequence reconstruction by pair; step ratios; anchored vs compounding test (step correlation); sender activity against a payment-weighted baseline.</p></div>
+    <div><h3>Alternative tested</h3><p>Romance amounts compound: rejected (step correlation −0.494 ≈ −0.5 anchored, not 0). CEO amounts scale with the company: rejected (correlation 0.03).</p></div>
+    <div><h3>Interpretation</h3><p>Romance fraud escalates once trust is built; business email compromise has a “big-ticket” tier; mule accounts are reused across schemes. <b>Departs from reality:</b> an 18-minute “relationship”.</p></div>
+    <div><h3>Limits</h3><p>Why 10% of CEO scams fall in the $3M–$11M cluster is unexplained; the mule pool size is an estimate.</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D10 errors -->
+<div class="page-wrap" id="D10"><section class="page" data-page="D10" data-name="Anomaly types II: errors" aria-labelledby="t-D10">
+  <header class="pg-head">
+    <p class="eyebrow">D10 · Anomaly types II: operational errors · Field: ANOMALY_TYPE (duplicate, fat finger, customer recall)</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D10">Two rules catch duplicates and romance scams with ≥ 96% precision and ≥ 99.7% recall; fat fingers and recalls are invisible in the row</h2>
+    <p class="hypo">We expected: every anomaly type leaves a signature in the row → <b>We found:</b> copies are detectable, while fat fingers hide in normal variation and recalls are random labels.</p>
+  </header>
+  <div class="rules" data-rules="D10"></div>
+  <div class="evidence">
+    <figure class="chart" id="c-D10-1"><img class="chart-img" tabindex="0" src="../analysis/charts/14_detector_scorecard.png" alt="Rule-based detectors: duplicates 100% recall and 96% precision; romance 99.7% and 96.1%; fat finger 27.8% and 8.8%; customer recall no rule found."><figcaption>Evidence: <b>14_detector_scorecard.png</b> · HIDDEN_LAYER H7 · out/15, out/16 · all 10M rows</figcaption></figure>
+    <div class="side">
+      <figure class="chart" id="c-D10-2"><img class="chart-img" tabindex="0" src="../analysis/charts/27_duplicate_windows.png" alt="Duplicate groups of 2 to 5 copies: median span 50 to 79 minutes, maximum 117 minutes, all inside a 2-hour window."><figcaption>Evidence: <b>27_duplicate_windows.png</b> · out/21 (T27)</figcaption></figure>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-v">100% <small>/ 96.0%</small></div><div class="kpi-c">duplicates: recall / precision</div></div>
+        <div class="kpi"><div class="kpi-v">27.8% <small>/ 8.8%</small></div><div class="kpi-c">fat finger: the best size rule fails</div></div>
+        <div class="kpi"><div class="kpi-v">3.2–3.5</div><div class="kpi-c">recalls per 100k, flat in every segment</div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="band">
+    <div><h3>How we found it</h3><p>Fingerprints from group structure (copies, timing, file adjacency); detectors scored against labels; ablations show which condition matters.</p></div>
+    <div><h3>Alternative tested</h3><p>Fat fingers keep a correct twin nearby: rejected (0 of 7,006). Recalls follow errors or scams: rejected (no link in 14 tests).</p></div>
+    <div><h3>Interpretation</h3><p>Duplicates come from back-office race conditions or two people paying one invoice; fat fingers are decimal slips. Banks can catch copies from the message; fat fingers need customer history.</p></div>
+    <div><h3>Limits</h3><p>The exact fat-finger factor per payment and the trigger for recalls cannot be read from the data.</p></div>
+  </footer>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D11 cause vs correlation -->
+<div class="page-wrap" id="D11"><section class="page c" data-page="D11" data-name="Cause vs correlation &amp; rejected" aria-labelledby="t-D11">
+  <header class="pg-head">
+    <p class="eyebrow">D11 · Cause vs correlation &amp; rejected hypotheses · Fields: TOTAL_DURATION × ANOMALY_TYPE, all</p>
+    <div class="chips" data-chips></div>
+    <h2 id="t-D11">“Scams are 17× slower” is an illusion: on the same banks the gap disappears; plus 12 more hypotheses we tested and rejected</h2>
+    <p class="hypo">We expected: fraud payments are processed more slowly (held for review) → <b>We found:</b> scam money lands at small, slow banks, and the scam label itself adds nothing.</p>
+  </header>
+  <div class="cols" style="grid-template-columns: 0.95fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr); align-content: stretch;">
+    <figure class="chart" id="c-D11-1"><img class="chart-img" tabindex="0" src="../analysis/charts/30_scam_speed_controls.png" alt="Median duration of scam vs normal payments under three comparisons: 10 to 20 times slower against all normal payments, 5 to 17 times against the same sending bank, 0.8 to 2.8 times with the same receiving country and route length."><figcaption>Evidence: <b>30_scam_speed_controls.png</b> · out/05 (raw) · out/06 (same bank; matched)</figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card-line">
+        <h3 class="k">The causal chain (07_scam_small_slow_banks.png)</h3>
+        <ol class="plain-list" style="font-size:17px">
+          <li>Scam money lands outside the top 10% of banks: <b>43% vs 8%</b></li>
+          <li>Small banks are slow banks: <b>54% vs 11%</b> slow</li>
+          <li>The route includes a slow bank: romance <b>71% vs 36%</b></li>
+          <li>→ long duration, with no effect of the scam label itself</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3 class="k">How we found it · alternative tested · prediction check</h3>
+        <p class="small">Matched comparisons of increasing strictness (same sending bank → same receiving country and route length → same banks). <i>Alternative: AML review holds slow scams down.</i> If true, scams would be slow even on fast routes. Observed: romance takes 20 s vs 30 s on routes with no slow bank; matched on receiving country and route length, CEO 741 vs 674 s (slow share 61.3% vs 61.4%). <b>Rejected.</b> Prediction ✓: scams are Covered in 0.84% of non-direct payments vs 11.3% (76.6% use pairs normal traffic never uses).</p>
+      </div>
+      <p class="small"><span class="chip chip--open" style="margin-right:6px"><span class="chip-dot"><svg class="i"><use href="#i-question"/></svg></span>Open</span>Even on shared bank pairs, scams are Covered 2.5% vs 23.9%: scam routes follow a recipe of their own.</p>
+    </div>
+    <figure class="chart" id="c-D11-2" style="grid-column:1;grid-row:2"><img class="chart-img" tabindex="0" src="../analysis/charts/28_scam_rate_per_head.png" alt="By wealth third: scam payments per 100,000 received fall from 309 to 62 to 12, but per 10,000 people they are flat at 88, 108 and 97."><figcaption>Evidence: <b>28_scam_rate_per_head.png</b> · out/18 (61 IBAN countries) · replaces the rejected “120× in poor countries” reading</figcaption></figure>
+    <div style="grid-column:2;grid-row:2">
+      <h3 class="k">Tested and rejected (NEG)</h3>
+      <table class="data" style="font-size:14.5px">
+        <thead><tr><th>Hypothesis</th><th>Test</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Money moves in chains</td><td>Similar payment out within 24 h after vs before a receipt</td><td>14.24% vs 14.19%</td></tr>
+          <tr><td>Standing orders</td><td>Repeat gaps; equal amounts</td><td>No peaks; 0.0–0.1%</td></tr>
+          <tr><td>National holidays</td><td>4 July by country</td><td>0.65 in US, UK, FR alike</td></tr>
+          <tr><td>Gulf weekend</td><td>SA, AE, QA weekday shares</td><td>Same as UK</td></tr>
+          <tr><td>Nesting</td><td>First middle bank in sender’s zone</td><td>14.16% vs 14.19% chance</td></tr>
+          <tr><td>“…” hides a bank</td><td>Duration, conversions, amount</td><td>Identical</td></tr>
+          <tr><td>Duration by hour / FX</td><td>Slow share by hour, weekday, conversions</td><td>Flat 28–30%</td></tr>
+          <tr><td>Tokens reveal fraud</td><td>7 token types, text length</td><td>Within noise</td></tr>
+          <tr><td>Fraud at night</td><td>Business-hours share by label</td><td>0.53–0.57 vs 0.56</td></tr>
+          <tr><td>Scams: wealth effect</td><td>Per 10,000 people by wealth third</td><td>88 / 108 / 97: flat</td></tr>
+          <tr><td>Cover = two rows</td><td>Same-amount twin within a day</td><td>101 of 415,962</td></tr>
+          <tr><td>File order hides more</td><td>Neighbour sender share; position vs time</td><td>0.048% vs 0.023%, all from blocks</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D12 prep & method -->
+<div class="page-wrap" id="D12"><section class="page c" data-page="D12" data-name="Data preparation &amp; method" aria-labelledby="t-D12">
+  <header class="pg-head">
+    <p class="eyebrow">D12 · Data preparation, method &amp; responsible use · All fields</p>
+    <h2 id="t-D12">13 data issues, each with a decision and what it changes; 9 simple methods, each chosen because it recovers a random draw exactly</h2>
+  </header>
+  <div class="cols" style="grid-template-columns: 1.35fr 1fr;">
+    <div>
+      <h3 class="k">Issues log</h3>
+      <table class="data" style="font-size:15px">
+        <thead><tr><th>#</th><th>Issue</th><th>Decision</th><th>Why</th><th>What it changes</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>DISCLAIMER column, row 1 only</td><td>Dropped</td><td>Legal text, not data</td><td>Nothing</td></tr>
+          <tr><td>2</td><td>Line breaks inside quoted text</td><td>Quote-aware reader (DuckDB); 10,000,000 rows verified</td><td>Naive readers split rows</td><td>Every count depends on it</td></tr>
+          <tr><td>3</td><td>Excel’s 1,048,576-row limit</td><td>Excel never used on the full file</td><td>Silent truncation</td><td>Would drop ≈ 90% of rows</td></tr>
+          <tr><td>4</td><td>Missing values: only ANOMALY_TYPE</td><td>Empty = normal (9,992,994, 99.93%)</td><td>Labels mark exceptions</td><td>Defines every baseline</td></tr>
+          <tr><td>5</td><td>Undocumented CUSTOMER_RECALL (317)</td><td>Kept as a 6th class</td><td>Report, don’t hide</td><td>A documented negative result</td></tr>
+          <tr><td>6</td><td>1 exact duplicate row (normal)</td><td>Kept</td><td>Negligible</td><td>None</td></tr>
+          <tr><td>7</td><td>Partial edge days (30 Apr, 31 Jul)</td><td>Excluded from weekly and daily-rate checks</td><td>Too few payments</td><td>Prevents a false −7.7% EUR step</td></tr>
+          <tr><td>8</td><td>Bank country</td><td>BIC8 characters 5–6</td><td>Standard BIC layout</td><td>Enables country analysis</td></tr>
+          <tr><td>9</td><td>5% route endpoints ≠ named banks</td><td>Kept and modelled (GEN-1)</td><td>Systematic, not noise</td><td>Reveals the order of steps; 93.4% not 89.5%</td></tr>
+          <tr><td>10</td><td>One payee, many account strings</td><td>Link by customer number</td><td>Accounts ≠ people</td><td>Repeats 30.4% vs 17.7%</td></tr>
+          <tr><td>11</td><td>Anomalies stamped per payment</td><td>Payment-weighted baselines</td><td>Like for like</td><td>No false “big companies” effect</td></tr>
+          <tr><td>12</td><td>4.95 GB CSV</td><td>1.26 GB Parquet, git-ignored</td><td>Speed; never shared</td><td>None (lossless)</td></tr>
+          <tr><td>13</td><td>Early checks on samples</td><td>Validated claims re-run on all 10M</td><td>Sampling noise</td><td>Published numbers are full-data</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div>
+        <h3 class="k">Method ladder: the simplest method that recovers each kind of rule</h3>
+        <table class="data" style="font-size:15px">
+          <thead><tr><th>Question</th><th>Method</th><th>Why it fits</th></tr></thead>
+          <tbody>
+            <tr><td>Fixed probabilities</td><td>Exact counts on 10M rows</td><td>SE ≈ 0.015 pts; counts recover the setting</td></tr>
+            <tr><td>Additive mechanism</td><td>Estimate simple cases, predict complex</td><td>Out-of-sample tests additivity</td></tr>
+            <tr><td>Rival structures</td><td>Likelihood on all route shapes</td><td>One number decides</td></tr>
+            <tr><td>Distribution shape</td><td>KS distance vs candidates</td><td>Standard, transparent</td></tr>
+            <tr><td>Confounders</td><td>Matched / stratified comparisons</td><td>Cause vs correlation, no model</td></tr>
+            <tr><td>Hidden settings</td><td>Read off sharp features; back-substitute</td><td>Exact, checkable by hand</td></tr>
+            <tr><td>Identifiers, text</td><td>Decode; test on every record</td><td>Deterministic rules → 100% checks</td></tr>
+            <tr><td>Anomaly recipes</td><td>If-then detectors vs labels</td><td>Validates the recipe</td></tr>
+            <tr><td>“Nothing happens”</td><td>Negative controls</td><td>Absence shown with evidence</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3 class="k">Responsible data use</h3>
+        <ul class="plain-list" style="margin-top:0">
+          <li><b>Only Swift’s dataset</b> is evidence; outside facts (time zones, standards) only interpret, cited, labelled calibration only.</li>
+          <li><b>Representativeness:</b> Swift randomised country sizes, geography and names, so country patterns are reported as generator settings.</li>
+          <li><b>Bias acted on:</b> payment-weighted baselines; payees linked by person; edge days excluded.</li>
+          <li><b>Privacy:</b> synthetic identities, still masked in examples.</li>
+          <li><b>Tools:</b> Python 3, DuckDB, matplotlib, pytz; generative AI for code drafting and wording; no outside analysis code.</li>
+        </ul>
+      </div>
+      <p class="small muted"><b>Reproduce:</b> <code>00_convert.py</code> → Parquet; scripts 01–30 write <code>analysis/out/</code>; <code>31_charts_v5.py</code> draws the new charts (no data needed). Validation: 20–22 (all member claims), 23 (route models), 29 (delay law).</p>
+    </div>
+  </div>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+<!-- ======================================================== D13 coverage -->
+<div class="page-wrap" id="D13"><section class="page c" data-page="D13" data-name="Coverage &amp; claim index" aria-labelledby="t-D13">
+  <header class="pg-head">
+    <p class="eyebrow">D13 · Coverage, confidence &amp; claim index · All fields</p>
+    <h2 id="t-D13">All 20 fields are covered by at least one rule; 15 headline claims are traceable; 9 rules are estimated and 5 behaviours remain open</h2>
+  </header>
+  <div class="cols" style="grid-template-columns: 1.05fr 0.85fr 1.1fr;">
+    <div>
+      <h3 class="k">Coverage: dataset field × dashboard page (dot = a rule covers it)</h3>
+      <table class="matrix" id="matrix"></table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card-line"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span><ul class="ladder-list" id="ladder-high"></ul></div>
+      <div class="card-line"><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Mechanism confirmed · size estimated</span><ul class="plain-list" id="ladder-partial"></ul></div>
+      <div class="card-line"><span class="chip chip--open"><span class="chip-dot"><svg class="i"><use href="#i-question"/></svg></span>Open: not explained</span><ul class="plain-list" id="ladder-open"></ul></div>
+    </div>
+    <div>
+      <h3 class="k">Claim index: every headline claim → page, chart, calculation, n</h3>
+      <table class="data" style="font-size:14.5px">
+        <thead><tr><th>#</th><th>Claim</th><th>Page</th><th>Chart</th><th>Calculation</th><th class="num">n</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Duration sum</td><td>D3</td><td>01, 02</td><td>out/11; out/22 M1–M2</td><td class="num">706,334 routes</td></tr>
+          <tr><td>2</td><td>Order of steps</td><td>D1</td><td>13</td><td>out/13 (H3)</td><td class="num">498,399</td></tr>
+          <tr><td>3</td><td>Scam-speed illusion</td><td>D11</td><td>30</td><td>out/05, 06; out/20 T24</td><td class="num">4,070 scams</td></tr>
+          <tr><td>4</td><td>Account identities</td><td>D7</td><td>anatomy</td><td>out/20 T21; out/22 M5</td><td class="num">111,194 / 36,296</td></tr>
+          <tr><td>5</td><td>Hidden FX rate</td><td>D4</td><td>04</td><td>out/21 T15–T16; out/22 M8</td><td class="num">90 days</td></tr>
+          <tr><td>6</td><td>Calendar</td><td>D6</td><td>22, 05</td><td>out/20 T1–T3</td><td class="num">10,000,000</td></tr>
+          <tr><td>7</td><td>Amount formula</td><td>D5</td><td>24</td><td>out/20 T19; out/03</td><td class="num">10,000,000</td></tr>
+          <tr><td>8</td><td>Route constants</td><td>D2</td><td>16, 32</td><td>out/23</td><td class="num">783 shapes</td></tr>
+          <tr><td>9</td><td>Romance recipe</td><td>D9</td><td>06</td><td>out/20 T4; out/22 M11</td><td class="num">500 / 2,476</td></tr>
+          <tr><td>10</td><td>Negative results</td><td>D11</td><td>28</td><td>out/19; DEEP_DIVE D10</td><td class="num">10,000,000</td></tr>
+          <tr><td>11</td><td>Token template</td><td>D8</td><td>31</td><td>out/22 M6</td><td class="num">532,514</td></tr>
+          <tr><td>12</td><td>Conversions = borders</td><td>D4</td><td>—</td><td>FINDINGS R5</td><td class="num">9.2M paths</td></tr>
+          <tr><td>13</td><td>Payees = people</td><td>D7</td><td>29</td><td>out/20 T12; out/22 M4</td><td class="num">5,405,035</td></tr>
+          <tr><td>14</td><td>Detectors</td><td>D10</td><td>14</td><td>out/15, out/16</td><td class="num">10,000,000</td></tr>
+          <tr><td>15</td><td>Bank behaviour</td><td>D2</td><td>—</td><td>out/22 M9–M9b; out/26</td><td class="num">322,631 pairs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <nav class="pg-foot"></nav>
+</section></div>
+
+</div>
+</div>
+<div class="sr-only" aria-live="polite" id="announce"></div>
+</body>
+</html>
