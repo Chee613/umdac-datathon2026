@@ -1,0 +1,30 @@
+
+### F0 rows
+count_star() | min(i) | max(i)
+10000000 | 0 | 9999999
+
+### F1 next row shares ... (all rows) vs chance
+same_sender_pct | same_payee_pct | same_bank_pct | within_1h_pct
+0.048 | 0.037 | 0.226 | 0.147
+
+### F1b chance level: same sender / same bank for two random rows
+same_sender_chance
+0.023
+0.198
+
+### F2 file position vs time, sender customer number, amount (rank correlations on a sample)
+row_vs_time | row_vs_amount
+-0.0018 | -0.0004
+
+### F3 share of anomaly rows by tenth of the file
+tenth | romance | ceo | account | fat | duplicate | customer
+0 | 1001 | 94 | 78 | 194 | 64 | 30
+1 | 1090 | 71 | 64 | 167 | 99 | 33
+2 | 385 | 103 | 68 | 177 | 92 | 40
+3 | 0 | 99 | 59 | 189 | 47 | 25
+4 | 0 | 86 | 61 | 212 | 61 | 33
+5 | 0 | 92 | 63 | 198 | 54 | 31
+6 | 0 | 102 | 63 | 210 | 61 | 38
+7 | 0 | 94 | 67 | 200 | 51 | 27
+8 | 0 | 102 | 62 | 184 | 102 | 27
+9 | 0 | 102 | 64 | 209 | 48 | 33

@@ -1,0 +1,12 @@
+
+### Workshop hint 'nesting': first middle bank in the sender's own currency zone, vs chance
+actual_pct_same_zone | expected_if_random
+14.16 | 14.19
+
+### Position in the raw file of each anomaly type (rows: 10,000,000); share of file that has passed at each quantile
+ACCOUNT_REPLACEMENT_SCAM: n=649, first..last file position 0.001 0.231 0.489 0.745 0.998, contiguous blocks=649
+CEO_SCAM: n=945, first..last file position 0.002 0.267 0.527 0.760 0.997, contiguous blocks=945
+CUSTOMER_RECALL: n=317, first..last file position 0.008 0.244 0.497 0.748 0.998, contiguous blocks=317
+DUPLICATE_PAYMENT: n=679, first..last file position 0.003 0.213 0.455 0.774 0.987, contiguous blocks=185
+FAT_FINGER_MISTAKE: n=1940, first..last file position 0.000 0.268 0.516 0.756 0.999, contiguous blocks=1940
+ROMANCE_SCAM: n=2476, first..last file position 0.000 0.066 0.117 0.182 0.237, contiguous blocks=500

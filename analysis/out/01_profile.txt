@@ -1,0 +1,562 @@
+
+### Row count, time range
+ERROR Invalid Input Error: Required module 'pytz' failed to import, due to the following Python exception:
+ModuleNotFoundError: No module named 'pytz'
+
+
+### Nulls per column
+epoch | ccy | amt | obic | bbic | path | dur | oacc | bacc | odet | bdet | otype | anom_null
+0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9992994
+
+### Exact duplicate rows (all key fields)
+dup
+1
+
+### BIC8 shape check
+l | count_star()
+8 | 10000000
+
+### Anomaly counts
+anom | n | pct
+NONE | 9992994 | 99.93
+ROMANCE_SCAM | 2476 | 0.025
+FAT_FINGER_MISTAKE | 1940 | 0.019
+CEO_SCAM | 945 | 0.009
+DUPLICATE_PAYMENT | 679 | 0.007
+ACCOUNT_REPLACEMENT_SCAM | 649 | 0.006
+CUSTOMER_RECALL | 317 | 0.003
+
+### Anomaly x party types
+anom | pair | n
+ACCOUNT_REPLACEMENT_SCAM | B->C | 370
+ACCOUNT_REPLACEMENT_SCAM | B->B | 138
+ACCOUNT_REPLACEMENT_SCAM | C->C | 107
+ACCOUNT_REPLACEMENT_SCAM | C->B | 34
+CEO_SCAM | B->C | 683
+CEO_SCAM | B->B | 262
+CUSTOMER_RECALL | B->C | 183
+CUSTOMER_RECALL | B->B | 63
+CUSTOMER_RECALL | C->C | 49
+CUSTOMER_RECALL | C->B | 22
+DUPLICATE_PAYMENT | B->C | 393
+DUPLICATE_PAYMENT | B->B | 152
+DUPLICATE_PAYMENT | C->C | 113
+DUPLICATE_PAYMENT | C->B | 21
+FAT_FINGER_MISTAKE | B->C | 1098
+FAT_FINGER_MISTAKE | B->B | 445
+FAT_FINGER_MISTAKE | C->C | 296
+FAT_FINGER_MISTAKE | C->B | 101
+NONE | B->C | 5600965
+NONE | B->B | 2269885
+NONE | C->C | 1512382
+NONE | C->B | 609762
+ROMANCE_SCAM | C->C | 1811
+ROMANCE_SCAM | C->B | 665
+
+### Anomaly x amount stats
+anom | n | med | mean | p90 | mx | share_whole
+NONE | 9992994 | 3663 | 7.96e+04 | 9.511e+04 | 1.395e+09 | 0.074
+ROMANCE_SCAM | 2476 | 109.5 | 1958 | 4260 | 1.234e+05 | 0.013
+FAT_FINGER_MISTAKE | 1940 | 2.602e+05 | 9.028e+07 | 7.703e+07 | 1.566e+10 | 0.135
+CEO_SCAM | 945 | 2.06e+04 | 1.385e+06 | 4.474e+06 | 8.848e+07 | 0.058
+DUPLICATE_PAYMENT | 679 | 2889 | 1.423e+05 | 6.204e+04 | 1e+07 | 0.074
+ACCOUNT_REPLACEMENT_SCAM | 649 | 3977 | 5.733e+04 | 9.369e+04 | 5.836e+06 | 0.083
+CUSTOMER_RECALL | 317 | 3164 | 9.844e+04 | 1.152e+05 | 1.286e+07 | 0.076
+
+### Anomaly x routing
+anom | tt | parts | med_dur | domestic | n
+ACCOUNT_REPLACEMENT_SCAM | Direct | 2 | 454 | 0.007 | 443
+ACCOUNT_REPLACEMENT_SCAM | Indirect | 3.61 | 999 | 0.005 | 203
+ACCOUNT_REPLACEMENT_SCAM | Covered | 3.33 | 333 | 0 | 3
+CEO_SCAM | Direct | 2 | 648 | 0.017 | 592
+CEO_SCAM | Indirect | 3.54 | 930 | 0.006 | 346
+CEO_SCAM | Covered | 3 | 72 | 0 | 7
+CUSTOMER_RECALL | Direct | 2 | 41 | 0.059 | 187
+CUSTOMER_RECALL | Indirect | 3.55 | 96 | 0.043 | 115
+CUSTOMER_RECALL | Covered | 3.33 | 539 | 0.067 | 15
+DUPLICATE_PAYMENT | Direct | 2 | 51 | 0.113 | 408
+DUPLICATE_PAYMENT | Indirect | 3.6 | 480 | 0.042 | 240
+DUPLICATE_PAYMENT | Covered | 3.65 | 589 | 0 | 31
+FAT_FINGER_MISTAKE | Direct | 2 | 40 | 0.072 | 1271
+FAT_FINGER_MISTAKE | Indirect | 3.59 | 232 | 0.048 | 581
+FAT_FINGER_MISTAKE | Covered | 3.72 | 584 | 0.102 | 88
+NONE | Direct | 2 | 39 | 0.071 | 6318885
+NONE | Indirect | 3.58 | 281 | 0.064 | 3258294
+NONE | Covered | 3.58 | 383 | 0.126 | 415815
+ROMANCE_SCAM | Direct | 2 | 1102 | 0.038 | 1494
+ROMANCE_SCAM | Indirect | 3.47 | 1402 | 0.018 | 979
+ROMANCE_SCAM | Covered | 4 | 989 | 0 | 3
+
+### Party type pairs
+pair | n | med_amt | mean_amt
+B->C | 5603692 | 3119 | 4.099e+04
+B->B | 2270945 | 2.289e+04 | 3.105e+05
+C->C | 1514758 | 463.2 | 8311
+C->B | 610605 | 3229 | 4.029e+04
+
+### Top currencies
+CURRENCY_CODE | n | pct | med
+EUR | 3198639 | 31.99 | 4604
+USD | 1702991 | 17.03 | 6373
+GBP | 873781 | 8.74 | 3586
+CHF | 803898 | 8.04 | 6099
+SGD | 367648 | 3.68 | 6405
+CNY | 324963 | 3.25 | 1347
+HKD | 197458 | 1.97 | 4893
+JPY | 184251 | 1.84 | 2812
+AUD | 166877 | 1.67 | 4623
+CAD | 111146 | 1.11 | 4706
+KRW | 108765 | 1.09 | 2859
+AED | 97143 | 0.97 | 4206
+SAR | 97116 | 0.97 | 3310
+UAH | 69006 | 0.69 | 221.9
+RUB | 65105 | 0.65 | 1674
+DKK | 63387 | 0.63 | 6270
+PAB | 61600 | 0.62 | 1024
+QAR | 59848 | 0.6 | 3414
+TRY | 55351 | 0.55 | 1227
+MYR | 54058 | 0.54 | 1028
+INR | 51163 | 0.51 | 354.9
+ILS | 49045 | 0.49 | 3359
+ARS | 46494 | 0.46 | 1117
+ZAR | 44481 | 0.44 | 717.7
+KYD | 41531 | 0.42 | 9138
+PLN | 40386 | 0.4 | 2139
+CZK | 39013 | 0.39 | 2532
+TWD | 38116 | 0.38 | 680.8
+BHD | 35322 | 0.35 | 2571
+HUF | 34676 | 0.35 | 3200
+SEK | 32872 | 0.33 | 5151
+BSD | 31971 | 0.32 | 3586
+VND | 29570 | 0.3 | 416.6
+RON | 29348 | 0.29 | 2212
+NZD | 28879 | 0.29 | 1805
+COP | 28670 | 0.29 | 630.9
+CLP | 27854 | 0.28 | 1121
+BWP | 27278 | 0.27 | 984.7
+XOF | 25887 | 0.26 | 145.2
+BBD | 24350 | 0.24 | 1854
+
+### Distinct counts
+ccy | o_ctry | b_ctry | o_bics | b_bics
+155 | 228 | 229 | 8392 | 8266
+
+### Conversion count distribution
+c | n
+0 | 1086531
+1 | 5895841
+2 | 2017992
+3 | 666605
+4 | 222062
+5 | 73963
+6 | 24675
+7 | 8263
+8 | 2681
+9 | 915
+10 | 312
+11 | 109
+12 | 36
+13 | 9
+14 | 1
+15 | 3
+16 | 1
+17 | 1
+
+### Conversion count vs path length
+path_len | c | n
+2 | 0 | 942226
+2 | 1 | 5065788
+3 | 0 | 124066
+3 | 1 | 708471
+3 | 2 | 1564786
+4 | 0 | 17289
+4 | 1 | 103537
+4 | 2 | 369423
+4 | 3 | 468056
+5 | 0 | 2491
+5 | 1 | 15231
+5 | 2 | 69225
+5 | 3 | 154018
+5 | 4 | 141020
+6 | 0 | 391
+6 | 1 | 2356
+6 | 2 | 12112
+6 | 3 | 35671
+6 | 4 | 59532
+6 | 5 | 42694
+7 | 0 | 58
+7 | 1 | 383
+7 | 2 | 2010
+7 | 3 | 7224
+7 | 4 | 16671
+7 | 5 | 21801
+7 | 6 | 12783
+8 | 0 | 9
+8 | 1 | 62
+8 | 2 | 359
+8 | 3 | 1337
+8 | 4 | 3837
+8 | 5 | 7106
+8 | 6 | 7869
+8 | 7 | 3745
+9 | 1 | 10
+9 | 2 | 68
+9 | 3 | 257
+9 | 4 | 820
+9 | 5 | 1830
+9 | 6 | 2937
+9 | 7 | 2818
+9 | 8 | 1111
+10 | 0 | 1
+10 | 1 | 2
+10 | 2 | 7
+10 | 3 | 37
+10 | 4 | 146
+10 | 5 | 425
+10 | 6 | 834
+10 | 7 | 1184
+10 | 8 | 896
+10 | 9 | 341
+11 | 1 | 1
+11 | 2 | 2
+11 | 3 | 5
+11 | 4 | 25
+11 | 5 | 94
+11 | 6 | 180
+11 | 7 | 381
+11 | 8 | 458
+11 | 9 | 314
+11 | 10 | 105
+12 | 4 | 11
+12 | 5 | 10
+12 | 6 | 60
+12 | 7 | 105
+12 | 8 | 145
+12 | 9 | 173
+12 | 10 | 115
+12 | 11 | 38
+13 | 5 | 3
+13 | 6 | 10
+13 | 7 | 24
+13 | 8 | 49
+13 | 9 | 62
+13 | 10 | 62
+13 | 11 | 43
+13 | 12 | 10
+14 | 6 | 1
+
+### Txn type x participants x path_len x gap
+tt | pc | path_len | has_gap | q | n
+Covered | 3 | 3 | False | Y | 237474
+Covered | 3 | 4 | True | N | 23677
+Covered | 3 | 5 | True | N | 1781
+Covered | 3 | 6 | True | N | 125
+Covered | 3 | 7 | True | N | 6
+Covered | 4 | 4 | False | Y | 82689
+Covered | 4 | 5 | True | N | 12530
+Covered | 4 | 6 | True | N | 1235
+Covered | 4 | 7 | True | N | 112
+Covered | 4 | 8 | True | N | 4
+Covered | 5 | 5 | False | Y | 28977
+Covered | 5 | 6 | True | N | 5774
+Covered | 5 | 7 | True | N | 762
+Covered | 5 | 8 | True | N | 69
+Covered | 5 | 9 | True | N | 7
+Covered | 5 | 10 | True | N | 1
+Covered | 6 | 6 | False | Y | 10124
+Covered | 6 | 7 | True | N | 2563
+Covered | 6 | 8 | True | N | 354
+Covered | 6 | 9 | True | N | 36
+Covered | 6 | 10 | True | N | 3
+Covered | 7 | 7 | False | Y | 3507
+Covered | 7 | 8 | True | N | 1105
+Covered | 7 | 9 | True | N | 183
+Covered | 7 | 10 | True | N | 25
+Covered | 7 | 11 | True | N | 5
+Covered | 8 | 8 | False | Y | 1229
+Covered | 8 | 9 | True | N | 436
+Covered | 8 | 10 | True | N | 93
+Covered | 8 | 11 | True | N | 9
+Covered | 8 | 12 | True | N | 3
+Covered | 9 | 9 | False | Y | 458
+Covered | 9 | 10 | True | N | 172
+Covered | 9 | 11 | True | N | 42
+Covered | 9 | 12 | True | N | 13
+Covered | 10 | 10 | False | Y | 148
+Covered | 10 | 11 | True | N | 73
+Covered | 10 | 12 | True | N | 16
+Covered | 10 | 13 | True | N | 2
+Covered | 11 | 11 | False | Y | 62
+Covered | 11 | 12 | True | N | 21
+Covered | 11 | 13 | True | N | 8
+Covered | 11 | 14 | True | N | 1
+Covered | 12 | 12 | False | Y | 22
+Covered | 12 | 13 | True | N | 7
+Covered | 12 | 14 | True | N | 1
+Covered | 13 | 13 | False | Y | 6
+Covered | 13 | 14 | True | N | 2
+Covered | 14 | 14 | False | Y | 3
+Covered | 14 | 15 | True | N | 3
+Covered | 14 | 16 | True | N | 2
+Covered | 15 | 15 | False | Y | 1
+Covered | 15 | 16 | True | N | 1
+Direct | 2 | 2 | False | Y | 6008014
+Direct | 2 | 3 | True | N | 299417
+Direct | 2 | 4 | True | N | 15076
+Direct | 2 | 5 | True | N | 739
+Direct | 2 | 6 | True | N | 30
+Direct | 2 | 7 | True | N | 4
+Indirect | 3 | 3 | False | Y | 1860432
+Indirect | 3 | 4 | True | N | 186028
+Indirect | 3 | 5 | True | N | 13857
+Indirect | 3 | 6 | True | N | 873
+Indirect | 3 | 7 | True | N | 63
+Indirect | 3 | 8 | True | N | 3
+Indirect | 4 | 4 | False | Y | 650835
+Indirect | 4 | 5 | True | N | 97143
+Indirect | 4 | 6 | True | N | 9927
+Indirect | 4 | 7 | True | N | 840
+Indirect | 4 | 8 | True | N | 66
+Indirect | 4 | 9 | True | N | 4
+Indirect | 4 | 10 | True | N | 1
+Indirect | 5 | 5 | False | Y | 226958
+Indirect | 5 | 6 | True | N | 45155
+Indirect | 5 | 7 | True | N | 5676
+Indirect | 5 | 8 | True | N | 580
+Indirect | 5 | 9 | True | N | 49
+Indirect | 5 | 10 | True | N | 6
+Indirect | 6 | 6 | False | Y | 79513
+Indirect | 6 | 7 | True | N | 19759
+
+### Ordering BIC == first path hop, beneficiary BIC == last hop
+first_is_ord | last_is_ben
+0.9502 | 0.9501
+
+### Domestic vs cross-border
+domestic | tt | n | med_dur
+False | Covered | 363737 | 372
+False | Direct | 5873498 | 39
+False | Indirect | 3051649 | 279
+True | Covered | 52225 | 446
+True | Direct | 449782 | 56
+True | Indirect | 209109 | 315
+
+### Duration by participant count
+pc | n | mn | med | p90 | mx
+2 | 6323280 | 2 | 39 | 2343 | 12711
+3 | 2324319 | 3 | 126 | 2696 | 13866
+4 | 855386 | 4 | 418 | 3042 | 13669
+5 | 314014 | 6 | 590 | 3396 | 17187
+6 | 115701 | 7 | 796 | 3718 | 13934
+7 | 42622 | 11 | 1033 | 4085 | 15584
+8 | 15481 | 15 | 1236 | 4423 | 18234
+9 | 5758 | 25 | 1480 | 4629 | 15182
+10 | 2205 | 29 | 1704 | 5094 | 13204
+11 | 769 | 50 | 2009 | 5460 | 11931
+12 | 310 | 50 | 2171 | 5666 | 13026
+13 | 91 | 105 | 2023 | 5838 | 9858
+14 | 43 | 66 | 2660 | 5338 | 7592
+15 | 12 | 308 | 2660 | 5695 | 6277
+16 | 4 | 512 | 925 | 1412 | 1536
+17 | 2 | 2429 | 3424 | 4220 | 4419
+19 | 1 | 3974 | 3974 | 3974 | 3974
+21 | 1 | 21649 | 2.165e+04 | 2.165e+04 | 21649
+22 | 1 | 8146 | 8146 | 8146 | 8146
+
+### Hour of day (UTC)
+h | n
+0 | 571034
+1 | 549128
+2 | 511858
+3 | 421224
+4 | 367728
+5 | 364237
+6 | 333826
+7 | 381626
+8 | 308404
+9 | 258682
+10 | 233387
+11 | 218010
+12 | 224509
+13 | 308543
+14 | 488784
+15 | 502613
+16 | 466923
+17 | 467648
+18 | 442088
+19 | 432747
+20 | 555110
+21 | 504019
+22 | 501984
+23 | 585888
+
+### Day of week (UTC, 0=Sun)
+d | n
+0 | 552588
+1 | 1426015
+2 | 1772728
+3 | 1700347
+4 | 1765465
+5 | 1862981
+6 | 919876
+
+### By month
+ERROR Invalid Input Error: Required module 'pytz' failed to import, due to the following Python exception:
+ModuleNotFoundError: No module named 'pytz'
+
+
+### Top ordering countries
+o_cc | n | med
+US | 1582415 | 7416
+CH | 786246 | 6058
+GB | 662529 | 3882
+FR | 538746 | 4159
+DE | 509341 | 5178
+SG | 393191 | 6640
+CN | 342194 | 1202
+IT | 298586 | 3371
+BE | 295928 | 6304
+LU | 290106 | 1.093e+04
+NL | 210608 | 5425
+HK | 209892 | 4943
+JP | 193331 | 2723
+AU | 183299 | 4911
+IM | 180162 | 4655
+FI | 153256 | 4596
+ES | 151548 | 2924
+CA | 124534 | 4809
+KR | 119542 | 2827
+AT | 107091 | 5891
+AE | 106600 | 4296
+SA | 102893 | 3332
+RU | 87964 | 1607
+UA | 72980 | 202.1
+IE | 69859 | 8562
+PA | 68107 | 981.5
+DK | 67685 | 6470
+QA | 65466 | 3436
+LI | 58563 | 1.245e+04
+TR | 58028 | 1172
+
+### Top beneficiary countries
+b_cc | n | med
+US | 1924035 | 3943
+CH | 830356 | 2658
+GB | 662166 | 3537
+FR | 561771 | 3961
+DE | 522715 | 3687
+SG | 390535 | 3938
+CN | 346005 | 3497
+IT | 337216 | 3813
+BE | 328693 | 3664
+LU | 294696 | 3129
+IM | 196496 | 3596
+NL | 192823 | 4019
+FI | 177704 | 4893
+HK | 173818 | 4579
+JP | 166088 | 3631
+AU | 161456 | 4259
+ES | 132207 | 4104
+CA | 106089 | 3454
+KR | 104152 | 2840
+AT | 94404 | 3708
+SA | 88739 | 4093
+AE | 86841 | 3405
+RU | 76082 | 3687
+UA | 72350 | 3836
+DK | 65311 | 3324
+LI | 64991 | 2228
+PA | 61445 | 3209
+QA | 59187 | 5872
+MY | 53692 | 4110
+MC | 53552 | 1.007e+04
+
+### Amount deciles
+q
+[0.01, 7.2, 120.54, 634.0875, 3661.895, 19959.855, 95243.34699999998, 1218752.8671999977, 8097826.3881801665, 15664132213.09]
+
+### Leading digit (Benford check)
+d | n
+1 | 3142839
+2 | 1682438
+3 | 1188214
+4 | 894163
+5 | 882051
+6 | 711478
+7 | 569239
+8 | 481233
+9 | 436456
+
+### Round-amount share
+r1000 | r100 | whole
+0.0194 | 0.0266 | 0.074
+
+### Accounts that both send and receive
+count_star()
+253120
+
+### Payments per ordering account
+k | accounts
+1 | 130259
+2 | 54054
+3 | 33144
+4 | 23637
+5 | 17755
+6 | 13777
+7 | 10871
+8 | 8816
+9 | 7217
+10 | 5996
+11 | 5138
+12 | 4325
+13 | 3865
+14 | 3432
+15 | 2968
+16 | 2796
+17 | 2400
+18 | 2278
+19 | 2004
+20 | 1949
+21 | 1785
+22 | 1594
+23 | 1516
+24 | 1405
+25 | 1315
+26 | 1227
+27 | 1190
+28 | 1094
+29 | 1056
+30 | 989
+
+### Account prefix style (IBAN-like vs other)
+o_cc | iban_share | n
+US | 0 | 1582415
+CH | 1 | 786246
+GB | 1 | 662529
+FR | 1 | 538746
+DE | 1 | 509341
+SG | 0 | 393191
+CN | 0 | 342194
+IT | 1 | 298586
+BE | 1 | 295928
+LU | 1 | 290106
+NL | 1 | 210608
+HK | 0 | 209892
+JP | 0 | 193331
+AU | 0 | 183299
+IM | 0 | 180162
+FI | 1 | 153256
+ES | 1 | 151548
+CA | 0 | 124534
+KR | 0 | 119542
+AT | 1 | 107091
+AE | 1 | 106600
+SA | 1 | 102893
+RU | 0 | 87964
+UA | 1 | 72980
+IE | 1 | 69859
+PA | 0 | 68107
+DK | 1 | 67685
+QA | 1 | 65466
+LI | 1 | 58563
+TR | 1 | 58028

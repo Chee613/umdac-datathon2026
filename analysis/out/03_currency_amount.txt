@@ -1,0 +1,322 @@
+
+### Home-currency purity per ordering country (lowest 25)
+cc | home_ccy | share
+RU | RUB | 0.693
+CU | CUP | 0.72
+NR | AUD | 0.75
+SE | SEK | 0.771
+GT | GTQ | 0.78
+TZ | TZS | 0.78
+MH | USD | 0.782
+UG | UGX | 0.787
+NO | NOK | 0.797
+SN | XOF | 0.804
+LC | XCD | 0.805
+EG | EGP | 0.805
+KM | KMF | 0.805
+AI | XCD | 0.807
+GQ | XAF | 0.808
+NE | XOF | 0.811
+BY | BYN | 0.813
+PH | PHP | 0.814
+TM | TMT | 0.817
+LI | CHF | 0.819
+SZ | SZL | 0.819
+MG | MGA | 0.822
+MK | MKD | 0.822
+NP | NPR | 0.822
+SS | SSP | 0.824
+
+### Home-currency purity per ordering country (top 15 by volume)
+cc | home_ccy | share
+US | USD | 0.905
+CH | CHF | 0.888
+GB | GBP | 0.886
+FR | EUR | 0.94
+DE | EUR | 0.945
+SG | SGD | 0.875
+CN | CNY | 0.862
+IT | EUR | 0.933
+BE | EUR | 0.935
+LU | EUR | 0.937
+NL | EUR | 0.939
+HK | HKD | 0.883
+JP | JPY | 0.883
+AU | AUD | 0.838
+IM | GBP | 0.884
+
+### Payment currency = sender home / receiver home / neither
+is_o_home | is_b_home | n | pct
+True | False | 7480937 | 74.81
+True | True | 1463851 | 14.64
+False | False | 631987 | 6.32
+False | True | 423223 | 4.23
+True |  | 2 | 0
+
+### Currency choice by party pair
+pr | sender_home | recv_home | third
+B->B | 0.893 | 0.044 | 0.063
+C->B | 0.894 | 0.043 | 0.062
+B->C | 0.895 | 0.042 | 0.063
+C->C | 0.896 | 0.041 | 0.063
+
+### Third-currency payments: which currency
+CURRENCY_CODE | n
+EUR | 213276
+USD | 127406
+GBP | 49392
+CHF | 41583
+CNY | 21672
+SGD | 19351
+JPY | 11117
+HKD | 10731
+AUD | 9167
+CAD | 5868
+
+### 2-party: conversions vs (ccy!=sender home) + (ccy!=receiver home)
+mismatches | c | n
+0 | 0 | 859324
+0 | 1 | 30891
+1 | 0 | 69838
+1 | 1 | 4745127
+2 | 0 | 13064
+2 | 1 | 289768
+ | 1 | 2
+
+### 2-party: conversions vs home currencies differ
+homes_differ | c | n
+False | 0 | 870411
+False | 1 | 60670
+True | 0 | 71815
+True | 1 | 5005116
+ | 1 | 2
+
+### Continuous paths: conversions vs # adjacent home-currency changes
+changes | c | n
+0 | 0 | 30867
+1 | 1 | 167148
+2 | 1 | 2
+2 | 2 | 54263
+3 | 3 | 16771
+4 | 1 | 1
+4 | 4 | 5220
+5 | 1 | 1
+5 | 5 | 1697
+6 | 2 | 1
+6 | 6 | 538
+7 | 7 | 170
+8 | 8 | 62
+9 | 9 | 18
+10 | 10 | 3
+11 | 11 | 1
+
+### Amount by sender country (top 20 by median, min 20k rows)
+o_cc | n | med
+MC | 49252 | 3.466e+04
+LI | 58563 | 1.246e+04
+LU | 290106 | 1.093e+04
+KY | 44380 | 9565
+IE | 69859 | 8562
+US | 1582415 | 7416
+SG | 393191 | 6640
+DK | 67685 | 6470
+NO | 25109 | 6389
+BE | 295928 | 6304
+CH | 786246 | 6058
+AT | 107091 | 5891
+NL | 210608 | 5425
+SE | 39561 | 5180
+DE | 509341 | 5178
+HK | 209892 | 4943
+AU | 183299 | 4911
+CA | 124534 | 4809
+IM | 180162 | 4655
+FI | 153256 | 4596
+
+### Amount by sender country (bottom 10)
+o_cc | n | med
+BD | 23979 | 173
+UA | 72980 | 202
+MU | 23862 | 284
+IN | 56033 | 310
+VN | 32469 | 380
+MQ | 32060 | 535
+CO | 32004 | 568
+TW | 40860 | 613
+ZA | 47682 | 659
+JE | 50915 | 731
+
+### Spread of median amount: sender vs receiver country
+side | sd_log_median
+sender | 1.085
+receiver | 0.314
+
+### Median amount: party pair x sender country
+o_cc | BB | BC | CB | CC
+UA | 2429 | 368 | 235 | 33
+LU | 7.598e+04 | 1.019e+04 | 1.034e+04 | 1254
+CN | 6916 | 900 | 850 | 119
+GB | 2.404e+04 | 3260 | 3349 | 469
+US | 4.617e+04 | 6000 | 5720 | 791
+CH | 4.352e+04 | 5959 | 6284 | 849
+
+### log10 amount histogram by party pair (normal rows)
+b | BB | BC | CB | CC
+-2 | 2 | 165 | 14 | 798
+-1 | 56 | 2660 | 290 | 7660
+0 | 1829 | 44738 | 4597 | 71063
+1 | 24485 | 347654 | 37060 | 305073
+2 | 175100 | 1328244 | 142863 | 576436
+3 | 603247 | 2175427 | 236523 | 426362
+4 | 878107 | 1370367 | 151058 | 114040
+5 | 485024 | 307663 | 34586 | 10615
+6 | 95546 | 23485 | 2702 | 333
+7 | 6360 | 555 | 68 | 2
+8 | 128 | 7 | 1 | 0
+9 | 1 | 0 | 0 | 0
+
+### Most frequent exact USD amounts
+USD_AMOUNT | CURRENCY_CODE | n
+1e+04 | USD | 35606
+1000 | USD | 32572
+5000 | USD | 21672
+1e+05 | USD | 16986
+500 | USD | 15493
+100 | USD | 13626
+5e+04 | USD | 13112
+2000 | USD | 5511
+50 | USD | 5111
+2e+04 | USD | 4546
+3000 | USD | 4373
+2500 | USD | 4237
+5e+05 | USD | 3493
+4000 | USD | 3427
+2.5e+04 | USD | 3419
+1e+06 | USD | 3415
+3e+04 | USD | 3190
+200 | USD | 2977
+6000 | USD | 2801
+10 | USD | 2751
+300 | USD | 2599
+250 | USD | 2453
+4e+04 | USD | 2298
+400 | USD | 2285
+7000 | USD | 2228
+
+### Round share in USD by payment currency
+CURRENCY_CODE | r100 | whole | n
+EUR | 0.0001 | 0.0094 | 3198639
+USD | 0.1555 | 0.3864 | 1702991
+GBP | 0.0001 | 0.0096 | 873781
+CHF | 0.0001 | 0.0102 | 803898
+SGD | 0.0002 | 0.012 | 367648
+CNY | 0.0001 | 0.0101 | 324963
+HKD | 0.0001 | 0.0097 | 197458
+JPY | 0.0001 | 0.0091 | 184251
+AUD | 0.0001 | 0.0097 | 166877
+CAD | 0.0002 | 0.0116 | 111146
+KRW | 0.0001 | 0.0092 | 108765
+AED | 0.0001 | 0.0093 | 97143
+
+### Amount: payment in sender home currency vs foreign
+home | med | n
+False | 3239 | 1055210
+True | 3715 | 8944790
+
+### Within-sender-account spread of log amount vs overall
+overall | within_acct
+2.583 | 2.203
+
+### Distinct currencies per sender account (>=20 payments)
+ccys | accts
+1 | 1811
+2 | 7733
+3 | 11659
+4 | 10065
+5 | 7063
+6 | 4647
+7 | 3163
+8 | 2165
+9 | 1573
+10 | 1214
+11 | 927
+12 | 739
+
+### Distinct sender BICs per sender account (>=20 payments)
+bics | accts
+1 | 56400
+
+### Distinct beneficiaries per sender account (>=20 payments)
+q | uniq_ratio
+[21.0, 46.0, 242.0] | 0.8954
+
+### Ordering type constant per account?
+k | count_star()
+1 | 391132
+
+### Activity per account by type
+ORDERING_TYPE | accts | n | per_acct
+C | 215523 | 2125363 | 9.9
+B | 175609 | 7874637 | 44.8
+
+### 2-party slow share spread across beneficiary BICs (>=2000 rows)
+mn | q1 | med | q3 | mx | banks
+0.003 | 0.23 | 0.278 | 0.364 | 1 | 558
+
+### 2-party slow share spread across ordering BICs (>=2000 rows)
+mn | q1 | med | q3 | mx | banks
+0.023 | 0.149 | 0.201 | 0.808 | 0.977 | 698
+
+### 2-party slow share by beneficiary country
+b_cc | slow | med | n
+IN | 0.608 | 674 | 32947
+IE | 0.571 | 552 | 33326
+ZA | 0.531 | 435 | 25564
+BS | 0.492 | 170 | 20442
+KY | 0.479 | 133 | 22259
+JP | 0.467 | 54 | 104924
+AE | 0.453 | 50 | 54967
+RU | 0.436 | 42 | 48184
+ES | 0.427 | 42 | 83575
+CY | 0.422 | 37 | 20694
+CN | 0.414 | 42 | 218619
+HK | 0.411 | 45 | 109897
+GB | 0.409 | 41 | 418224
+LU | 0.405 | 39 | 186477
+TR | 0.402 | 53 | 33367
+FR | 0.402 | 43 | 354840
+US | 0.393 | 40 | 1217444
+MY | 0.39 | 43 | 33876
+DE | 0.385 | 39 | 330331
+MT | 0.383 | 34 | 22901
+PL | 0.375 | 32 | 22462
+AT | 0.374 | 41 | 59792
+SA | 0.363 | 45 | 56037
+NL | 0.361 | 39 | 121720
+SG | 0.36 | 37 | 246746
+PA | 0.355 | 38 | 38852
+IT | 0.34 | 34 | 213671
+QA | 0.339 | 35 | 37464
+MQ | 0.336 | 47 | 20654
+KR | 0.334 | 34 | 65993
+CA | 0.333 | 33 | 67152
+DK | 0.329 | 36 | 41164
+CZ | 0.327 | 30 | 22206
+JE | 0.322 | 28 | 30342
+CH | 0.318 | 34 | 524903
+AR | 0.315 | 31 | 23551
+AU | 0.314 | 37 | 101725
+UA | 0.314 | 28 | 45767
+BE | 0.304 | 34 | 207989
+IM | 0.297 | 33 | 124599
+
+### Ordering BIC != path first hop vs last-hop mismatch
+first_mis | last_mis | n
+False | False | 9027029
+True | True | 24693
+False | True | 474572
+True | False | 473706
+
+### Mismatch rows: path first hop in same country as ordering BIC?
+same_cc
+0.0483

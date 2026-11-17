@@ -1,0 +1,239 @@
+
+### Duration: scam vs normal, same beneficiary country & participant count (matched medians)
+anom | n | scam_med | matched_normal_med | scam_slow | matched_normal_slow
+ACCOUNT_REPLACEMENT_SCAM | 649 | 571 | 709 | 0.595 | 0.608
+CEO_SCAM | 943 | 741 | 674 | 0.613 | 0.614
+CUSTOMER_RECALL | 317 | 53 | 43 | 0.448 | 0.444
+DUPLICATE_PAYMENT | 679 | 261 | 43 | 0.523 | 0.448
+FAT_FINGER_MISTAKE | 1940 | 53 | 42 | 0.432 | 0.438
+ROMANCE_SCAM | 2476 | 1148 | 415 | 0.718 | 0.592
+
+### Duration histogram (log2) for scams vs normal, 2-party
+b | scams | scam_pct | normal_pct
+1 | 0 | 0 | 0.3
+2 | 66 | 2.6 | 2.8
+3 | 246 | 9.7 | 11.5
+4 | 374 | 14.8 | 27
+5 | 182 | 7.2 | 16.4
+6 | 26 | 1 | 1.8
+7 | 55 | 2.2 | 2.8
+8 | 131 | 5.2 | 6.6
+9 | 269 | 10.6 | 8
+10 | 525 | 20.8 | 10.7
+11 | 499 | 19.7 | 10.1
+12 | 156 | 6.2 | 2.1
+13 | 0 | 0 | 0
+
+### Scam duration: is it the ordering bank? (scam vs normal from same ordering BIC)
+anom | scam_med | same_bank_normal
+ACCOUNT_REPLACEMENT_SCAM | 571 | 42
+CEO_SCAM | 740 | 43
+CUSTOMER_RECALL | 53 | 45
+DUPLICATE_PAYMENT | 261 | 66
+FAT_FINGER_MISTAKE | 53 | 42
+ROMANCE_SCAM | 1148 | 224
+
+### Scam rate per 100k payments by beneficiary country (top 20)
+b_cc | n | scams | per100k
+EG | 9081 | 499 | 5495
+ID | 7615 | 269 | 3532
+SD | 4085 | 91 | 2228
+AO | 4395 | 93 | 2116
+ET | 2080 | 44 | 2115
+IQ | 8396 | 126 | 1501
+TZ | 2011 | 26 | 1293
+CI | 3748 | 43 | 1147
+PH | 11084 | 123 | 1110
+NG | 5229 | 46 | 879.7
+GR | 4189 | 34 | 811.6
+KE | 2650 | 19 | 717
+BD | 20531 | 136 | 662.4
+BR | 11665 | 72 | 617.2
+RS | 4166 | 22 | 528.1
+MX | 15719 | 80 | 508.9
+TH | 5291 | 18 | 340.2
+DO | 7739 | 25 | 323
+MN | 2849 | 9 | 315.9
+MM | 4867 | 12 | 246.6
+
+### Scam rate per 100k, baseline (all)
+round((1e5 * avg(CAST((anom IN ('CEO_SCAM', 'ROMANCE_SCAM', 'ACCOUNT_REPLACEMENT_SCAM')) AS INTEGER))), 1)
+40.7
+
+### Normal-payment volume into the high-risk set vs elsewhere
+risky | n | med
+True | 72020 | 3843
+False | 9920974 | 3661
+
+### Indirect/Covered: intermediary bank's home currency == payment currency?
+tt | mid_in_ccy_zone | mid_US | n
+Covered | 0.198 | 0.182 | 11699
+Indirect | 0.173 | 0.18 | 92732
+
+### Indirect/Covered: intermediary country top list
+mid_cc | ind | cov
+US | 334577 | 42633
+CH | 195675 | 24770
+GB | 117333 | 15038
+DE | 113208 | 14366
+FR | 102850 | 13068
+SG | 83872 | 10725
+BE | 77872 | 10072
+CN | 76542 | 9780
+IT | 63828 | 8223
+IM | 54412 | 7008
+LU | 53785 | 6887
+FI | 43291 | 5584
+
+### Covered vs Indirect: sender/receiver home currency equal to payment ccy
+tt | ccy_is_sender_home | ccy_is_recv_home | same_zone
+Covered | 0.883 | 0.249 | 0.226
+Indirect | 0.872 | 0.177 | 0.146
+Direct | 0.907 | 0.191 | 0.155
+
+### Covered share by sender country (top volume)
+o_cc | cov | dir | n
+US | 0.036 | 0.632 | 1582415
+CH | 0.073 | 0.632 | 786246
+GB | 0.034 | 0.632 | 662529
+FR | 0.056 | 0.632 | 538746
+DE | 0.041 | 0.633 | 509341
+SG | 0.024 | 0.632 | 393191
+CN | 0.065 | 0.631 | 342194
+IT | 0.063 | 0.633 | 298586
+BE | 0.091 | 0.632 | 295928
+LU | 0.022 | 0.632 | 290106
+NL | 0.026 | 0.632 | 210608
+HK | 0.019 | 0.63 | 209892
+JP | 0.025 | 0.634 | 193331
+AU | 0.022 | 0.632 | 183299
+IM | 0.184 | 0.634 | 180162
+
+### Covered share by receiver country (top volume)
+b_cc | cov | dir | n
+US | 0.038 | 0.633 | 1924035
+CH | 0.041 | 0.632 | 830356
+GB | 0.039 | 0.632 | 662166
+FR | 0.046 | 0.632 | 561771
+DE | 0.043 | 0.632 | 522715
+SG | 0.049 | 0.632 | 390535
+CN | 0.044 | 0.632 | 346005
+IT | 0.04 | 0.634 | 337216
+BE | 0.042 | 0.633 | 328693
+LU | 0.042 | 0.633 | 294696
+IM | 0.042 | 0.634 | 196496
+NL | 0.036 | 0.631 | 192823
+FI | 0.048 | 0.631 | 177704
+HK | 0.041 | 0.632 | 173818
+JP | 0.038 | 0.632 | 166088
+
+### Covered share by ordering BIC spread (>=2000 rows)
+ERROR Binder Error: No function matches the given name and argument types 'round(DOUBLE[], INTEGER_LITERAL)'. You might need to add explicit type casts.
+	Candidate functions:
+	round(x TINYINT) -> TINYINT
+	round(x TINYINT, "precision" INTEGER) -> TINYINT
+	round(x SMALLINT) -> SMALLINT
+	round(x SMALLINT, "precision" INTEGER) -> SMALLINT
+	round(x INTEGER) -> INTEGER
+	round(x INTEGER, "precision" INTEGER) -> INTEGER
+	round(x BIGINT) -> BIGINT
+	round(x BIGINT, "precision" INTEGER) -> BIGINT
+	round(x HUGEINT) -> HUGEINT
+	round(x HUGEINT, "precision" INTEGER) -> HUGEINT
+	round(x FLOAT) -> FLOAT
+	round(x FLOAT, "precision" INTEGER) -> FLOAT
+	round(x DOUBLE) -> DOUBLE
+	round(x DOUBLE, "precision" INTEGER) -> DOUBLE
+	round(x DECIMAL) -> DECIMAL
+	round(x DECIMAL, "precision" INTEGER) -> DECIMAL
+
+
+LINE 1: SELECT round(quantile_cont(c,[0,0.1,0.5,0.9,1]),3) FROM (SELECT...
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+### Direct share by ordering BIC spread (>=2000 rows)
+ERROR Binder Error: No function matches the given name and argument types 'round(DOUBLE[], INTEGER_LITERAL)'. You might need to add explicit type casts.
+	Candidate functions:
+	round(x TINYINT) -> TINYINT
+	round(x TINYINT, "precision" INTEGER) -> TINYINT
+	round(x SMALLINT) -> SMALLINT
+	round(x SMALLINT, "precision" INTEGER) -> SMALLINT
+	round(x INTEGER) -> INTEGER
+	round(x INTEGER, "precision" INTEGER) -> INTEGER
+	round(x BIGINT) -> BIGINT
+	round(x BIGINT, "precision" INTEGER) -> BIGINT
+	round(x HUGEINT) -> HUGEINT
+	round(x HUGEINT, "precision" INTEGER) -> HUGEINT
+	round(x FLOAT) -> FLOAT
+	round(x FLOAT, "precision" INTEGER) -> FLOAT
+	round(x DOUBLE) -> DOUBLE
+	round(x DOUBLE, "precision" INTEGER) -> DOUBLE
+	round(x DECIMAL) -> DECIMAL
+	round(x DECIMAL, "precision" INTEGER) -> DECIMAL
+
+
+LINE 1: SELECT round(quantile_cont(c,[0,0.1,0.5,0.9,1]),3) FROM (SELECT...
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+### Mean ln(amount) gap per business party, by sender country (normal rows, top 15 countries)
+o_cc | BB_minus_BC | CB_minus_CC | BC_minus_CC
+GB | 2.01 | 2.01 | 1.98
+CN | 2.01 | 2 | 2.04
+IT | 2.03 | 1.98 | 2.06
+NL | 1.99 | 2.05 | 1.88
+DE | 2.01 | 1.99 | 2
+CH | 2.01 | 1.99 | 1.91
+US | 2 | 1.99 | 2.04
+HK | 1.98 | 1.97 | 1.94
+BE | 2 | 2 | 2.13
+FR | 1.99 | 2.01 | 2.05
+LU | 2.02 | 1.99 | 1.99
+IM | 2.1 | 1.95 | 1.86
+JP | 1.97 | 2.01 | 2.07
+AU | 2.01 | 1.96 | 1.99
+SG | 2.02 | 1.94 | 2.08
+
+### Std of ln(amount) within (sender country, party pair) cells
+pr | avg_sd
+C->C | 2.079
+B->C | 2.07
+B->B | 2.073
+C->B | 2.076
+
+### Variance explained of ln(amount): sender country + party pair
+r2_country_pair
+0.353
+
+### Variance explained adding sender account
+r2_account
+0.421
+
+### First-hop mismatch rate by txn type / anomaly / party
+tt | first_mis | last_mis
+Direct | 0.0498 | 0.05
+Indirect | 0.0499 | 0.0498
+Covered | 0.0493 | 0.0501
+
+### Romance rows: first/last mismatch
+first_mis | last_mis
+0 | 0
+
+### Mismatched first hop: same bank number prefix (chars 1-4) as ordering BIC?
+same_prefix
+0.004
+
+### Beneficiary accounts that later send: median delay & amount ratio
+both_roles | sends_after_receiving
+253120 | 0.41
+
+### Account type consistency: receiving type == sending type for dual-role accounts
+same_type | n
+0.496 | 253120
+
+### Dual-role accounts: receiving BIC == sending BIC?
+same_bic
+0.999
+
+### Beneficiary account receives from how many senders
+q
+[1.0, 3.0, 33.0, 20538.0]

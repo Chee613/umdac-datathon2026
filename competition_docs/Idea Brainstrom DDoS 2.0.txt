@@ -1,0 +1,111 @@
+﻿Dataset
+https://drive.google.com/drive/folders/1UemWCGpGXURrtzZVGtrQk9TzOVkAaHma?usp=sharing 
+Handbook
+https://drive.google.com/file/d/1nUaMYnvoHn-JCWnPORnOfeQu2e1LqnMX/view?usp=drive_link 
+
+
+
+
+
+
+19 Nov (Tuesday) 12PM
+
+
+Registration Period: Oct 27, 2026 – Nov 09, 2026
+• Opening Ceremony & Preliminary Round Start: Nov 13, 2026 at 11:40 AM
+• Preliminary Round Online Workshop: Nov 17, 2026
+• Preliminary Round Submission Deadline: Nov 19, 2026
+• Finalist Announcement: Nov 28, 2026
+• Final Round Online Workshop: Nov 30, 2026
+• Physical Final Round & Closing Ceremony: Dec 4, 2026
+
+
+What is Swift?
+- pos laju between bank
+* No directly invlove in bank money trasaction but pass the payment instruction
+
+
+For datathon
+* They based on existing data, they find out rule, then generate fake data that got same rule on true data
+
+
+
+
+What we need to do 
+* Swift 写了一份"食谱rule",也就是生成规则。
+* 程序按食谱做出了"蛋糕",也就是那个 4.95 GB、几千万行的 CSV。
+* 我们只拿到蛋糕，要尽可能还原出食谱rule
+
+
+
+
+  
+  
+  
+  
+  
+  
+
+Keytakeawaay get by covert qna de transcript o
+Here is every question from the Q&A, with the judge's answer and what it means for us. The most important ones come first.
+About the data and analysis
+1. How do we show "Evidence, Method & Data Integrity"?
+* Answer: First understand each field and how a payment works: person A sends to B, and B sends on to C and D. Once you understand that, reverse-engineer the rules. How you arrived at each rule is what gets judged.
+* For us: Link rows by account and follow the money chain; don't treat each row as independent. For every rule, show the steps that led to it.
+2. Is the data cleaned? Is it multiple CSVs that need data modelling?
+* Answer: It's a simplified table with timestamps; more details later. Data modelling is needed: the data is a graph, so work out where a payment starts and ends, and what a cover payment is. Google those industry terms, or ask the mentors.
+* For us: One payment may be several rows; a cover payment has two legs. Link related rows before analysing. Ask the mentor: "Is a cover payment one row or two?"
+3. Economic reasoning is 12%. Does real-world logic not match how the data was made?
+* Answer: "Yes and no." Discover it yourselves. Ask again after a day or two if you're stuck.
+* For us: Some rules follow real economics and some are arbitrary, like the currency-vowel example. Label each rule as one or the other.
+
+
+5. Slides: only insights, or also the technical workflow?
+* Answer: Include the methodology, but not code-level detail. What matters is the insights, how you reverse-engineered the rules, and the economic reasoning, e.g. "this island nation outperforms its neighbours".
+* For us: Explain the method in plain steps. His example also hints that some rules depend on country-level attributes.
+* About the submission format
+7. If we submit a PDF, how can judges see an interactive dashboard?
+* Answer: It doesn't need to be interactive. Static snapshots are fine.
+* For us: Screenshots of charts are enough.
+8. Is there a restriction on the dashboard platform?
+* Answer: Any platform, as long as you submit a PDF.
+* For us: Use whatever is fastest (Python, Looker Studio, Power BI).
+9. Is there a required colour scheme?
+* Answer: No. Aesthetics are not judged; spend the time on discovery.
+* For us: Don't spend time on design.
+10. Should the dashboard PDF have text, or only charts?
+* Answer: Charts and slides go together. Short pointers are fine if a chart needs context, but don't be wordy.
+* For us: Put the rule statement and a one-line note on each dashboard; explain in the slides.
+11. Do the 20 slides include the appendix?
+* Answer: He wasn't sure. He thinks the appendix and references can be excluded.
+* For us: That isn't official, so keep the core content within 20 slides.
+* Admin and not relevant
+13. Where is the dataset? Shared on Discord as a zip file.
+14. Will the briefing slides be shared? Yes, on Discord after the session.
+15. What challenges do companies face turning data into decisions? General talk about Swift; nothing for the competition.
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+Jud      
+Evaluation Criteria:
+
+
+● Dashboard: Visual clarity (35%), effectiveness of charts and supporting evidence
+(50%), and correctness and clarity of insights (15%).
+
+
+● Presentation Slides: Overall presentation quality (15%), methodology (65%), and
+economic explanations of the identified insights (20%).

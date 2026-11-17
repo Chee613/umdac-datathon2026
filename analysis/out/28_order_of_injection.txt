@@ -1,0 +1,51 @@
+
+### O1 observed digit pattern in own currency: normal vs fat finger
+n | whole | mult100 | mult10_only
+263160 | 37.5 | 14.6 | 3.8
+1250 | 40.6 | 13.2 | 8.9
+
+### O2 simulated digit pattern of fat-finger amounts under two orders (whole %, multiple of 100 %, multiple of 10 only %)
+order A, slip AFTER rounding : (23.1, 12.7, 5.8)
+order B, slip BEFORE rounding: (24.6, 13.0, 5.3)
+(rounding probability used: 0.376; k drawn from [-2, 1, 2, 3, 4], equal odds)
+
+### I1 activity (normal payments) of the sender behind each anomaly vs a random payment's sender and a random account
+k | median_activity
+ACCOUNT_REPLACEMENT_SCAM | 240
+CEO_SCAM | 101
+CUSTOMER_RECALL | 297
+DUPLICATE_PAYMENT | 267
+FAT_FINGER_MISTAKE | 333
+ROMANCE_SCAM | 0
+random account (business) | 4
+random account (consumer) | 2
+random payment (business) | 454
+random payment (consumer) | 63
+
+### I2 share of anomaly senders with no normal payment at all
+anom | pct_no_normal_payments | n
+ACCOUNT_REPLACEMENT_SCAM | 1.5 | 649
+CEO_SCAM | 3.1 | 945
+CUSTOMER_RECALL | 0.3 | 317
+DUPLICATE_PAYMENT | 0.9 | 679
+FAT_FINGER_MISTAKE | 1.1 | 1940
+ROMANCE_SCAM | 68.1 | 2476
+
+### I3 anomaly rate per 100k payments by the sender's activity decile (payment-level injection => flat)
+q5 | ceo | account | fat | duplicate | customer
+1 | 14 | 2.6 | 21.7 | 3.8 | 2.6
+2 | 10.5 | 6.7 | 20.1 | 11.5 | 5.7
+3 | 21.5 | 4.9 | 15.2 | 8.9 | 2.7
+4 | 17.6 | 6.3 | 16.3 | 6.9 | 2.4
+5 | 8.3 | 6.5 | 19.4 | 6.6 | 3.2
+
+### I4 romance victims: activity outside the scam
+normal_payments | victims
+0 | 344
+1-4 | 111
+5-49 | 41
+50+ | 4
+
+### I5 romance victims with no other payment: is their IBAN customer number inside their country's block? (they are real customers who never send otherwise)
+victims_with_iban | inside_own_block
+42 | 42
