@@ -69,11 +69,11 @@ code { font-family: var(--font-mono); }
 .rules .rule-card { padding: 18px 20px; gap: 10px; }
 .rules .rule-name { font-size: 21px; }
 .rules .rule-fields { display: block; font-size: 16px; line-height: 1.38; }
-.rules .rule-fields dt { display: inline; font-size: 13px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-2); margin-right: 6px; }
+.rules .rule-fields dt { display: inline; font-size: 14px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-2); margin-right: 6px; }
 .rules .rule-fields dd { display: inline; }
 .rules .rule-fields dd::after { content: ""; display: block; height: 6px; }
 .rules .rule-fields code { font-size: 14px; }
-.rules .evidence-line { font-size: 13.5px; }
+.rules .evidence-line { font-size: 14px; }
 .rules .chip { font-size: 14px; padding: 5px 10px 5px 5px; }
 .rules .chip--label { padding-left: 10px; }
 .rules .chip-dot { width: 18px; height: 18px; }
@@ -113,14 +113,14 @@ h3.k { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.02em; c
 table.data { font-size: 16px; }
 table.data th { font-size: 14px; }
 table.data td { padding-top: 7px; padding-bottom: 7px; }
-.matrix { border-collapse: collapse; font-size: 13px; width: 100%; }
-.matrix th { font-weight: 600; color: var(--ink-2); padding: 0 0 8px; font-size: 13px; }
+.matrix { border-collapse: collapse; font-size: 14px; width: 100%; }
+.matrix th { font-weight: 600; color: var(--ink-2); padding: 0 0 8px; font-size: 14px; }
 .matrix th.p { width: 38px; text-align: center; }
 .matrix td { padding: 4px 0; border-bottom: 1px solid var(--hairline); }
-.matrix td.f { font-family: var(--font-mono); font-size: 12.5px; padding-right: 10px; white-space: nowrap; }
+.matrix td.f { font-family: var(--font-mono); font-size: 14px; padding-right: 10px; white-space: nowrap; }
 .matrix td.p { text-align: center; }
 .matrix .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--finding); display: inline-block; }
-.ladder-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; font: 600 13px/1 var(--font-mono); }
+.ladder-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; font: 600 14px/1 var(--font-mono); }
 .ladder-list li { background: var(--plane); border-radius: 6px; padding: 5px 7px; }
 .plain-list { margin: 8px 0 0; padding-left: 20px; font-size: 15.5px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
 .anatomy .seg code { font-size: 40px; }

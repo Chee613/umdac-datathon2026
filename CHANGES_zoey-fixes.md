@@ -86,3 +86,20 @@ Each item below is a choice we made that a teammate may reasonably reverse. Our 
 | J5 | Slide 12 keeps "26 of 26 countries" (not 68 of 69) | Keep for now | Chart 05 shows 26 countries; switching only the text would mismatch the chart | Redraw chart 05 with 69 countries |
 | J6 | PDFs in `submission/` | **Do not commit PDFs from now on** (new team rule). The copies committed in `698e99f` are now out of date | The team rule says no PDFs or data in git | `git rm --cached submission/*.pdf` if the team agrees |
 | J7 | `analysis/out/33_round_amounts_in_own_currency.csv` (10 aggregate rows) was force-added past the `*.csv` ignore | Fine to keep (no raw rows) | Needed to redraw chart 34 | `git rm --cached` it if "no CSV at all" is preferred |
+
+## 6. Round 2 status (paused 18 Nov, before the visual-polish pass finished)
+
+Done and committed:
+- Slide 3 (wrong 6 times, plus stamps), slide 5 (two out-of-sample splits), slide 2 (big numbers), slide 7 (flowchart and step tags)
+- Country layer on slides 11 and 13 and on D2, D5, D7
+- Slide 13 non-IBAN fix
+- Slide 14, slide 17, D9, D10, D11: romance, duplicate and example-rule results
+- Dashboard minimum text size raised to 14 px
+- D2: RTE-5 card folded into a KPI tile and the Interpretation text, so the charts get their space back
+
+Still to do:
+- Re-draw all charts with in-chart text about 1.3× larger, keeping titles the same size. Today the drawn chart scale is 31–58%, so tick labels render at about 8–14 px. Script changes go in the `save()`/`fig()` helpers of analysis/12, 17, 31 and 33.
+- Then re-check every page for overlaps.
+- Recolour chart 02 (orange is used for "3-bank routes", but orange means anomaly) and chart 13 (orange used for the comparison group).
+- Turn the legends in charts 02, 14 and 34 into direct labels.
+- Re-export the PDFs locally. Do not commit them.
