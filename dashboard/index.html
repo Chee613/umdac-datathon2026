@@ -166,7 +166,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D2"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D2-1"><img class="chart-img" tabindex="0" src="../analysis/charts/16_route_model_test.png" alt="With round constants the 1/e model predicts 6,005,145 Direct payments, 1.9 SE from the observed 6,008,014; the 40% model predicts 6,000,000, 5.2 SE away."><figcaption>Evidence: <b>16_route_model_test.png</b> · out/23_route_model_test.txt · 783 route shapes, 10M payments</figcaption></figure>
+    <figure class="chart" id="c-D2-1"><img class="chart-img" tabindex="0" src="../analysis/charts/16_route_model_test.png" alt="With round constants the 1/e model predicts 6,005,145 Direct payments without “…”, 1.9 SE from the observed 6,008,014; the 40% model predicts 6,000,000, 5.2 SE away."><figcaption>Evidence: <b>16_route_model_test.png</b> · out/23_route_model_test.txt · 783 route shapes, 10M payments</figcaption></figure>
     <div class="side">
       <figure class="chart" id="c-D2-2"><img class="chart-img" tabindex="0" src="../analysis/charts/32_gap_by_links.png" alt="Share of routes containing an ellipsis by number of links: 4.99, 9.74, 14.2, 18.5 and 30.9% observed, on the model line 1 − 0.95^links."><figcaption>Evidence: <b>32_gap_by_links.png</b> · FINDINGS R3</figcaption></figure>
       <div class="kpis">
@@ -178,7 +178,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </div>
   <footer class="band">
     <div><h3>How we found it</h3><p>Likelihood of all 783 route shapes under two models; invariance of the Direct share across segments; purity of “Covered” by pair, bank and country.</p></div>
-    <div><h3>Alternative tested</h3><p>40% per bank + 1-in-8 masks (fitted 0.3993 / 0.1251): ties when fitted freely, but the round 40% misses Direct by 5.2 SE. “Cover method set by sender country”: rejected; hub banks create the pattern.</p></div>
+    <div><h3>Alternative tested</h3><p>40% per bank + 1-in-8 masks (fitted 0.3993 / 0.1251): ties when fitted freely, but the round 40% misses the count of Direct payments without “…” by 5.2 SE. “Cover method set by sender country”: rejected; hub banks create the pattern.</p></div>
     <div><h3>Interpretation</h3><p>Each hop is one more correspondent relationship; cover payments are set up where a hub has a standing arrangement with a busy partner. <b>Departs from reality:</b> route length ignores amount, distance and currency.</p></div>
     <div><h3>Limits</h3><p>Exactly which pairs are Covered is a strong tendency (35.7% vs 10.3% by partner rank), not a recovered rule.</p></div>
   </footer>
