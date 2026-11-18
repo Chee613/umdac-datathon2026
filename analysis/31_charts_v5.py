@@ -71,8 +71,8 @@ save(f, "09_round_number_digits")
 # 16 route model: dot plot on a standard-error axis (replaces bars on a truncated axis). out/23_route_model_test.txt
 obs, J, C = 6008014, 6000000, 6005145
 se = math.sqrt(1e7 * 0.6008 * 0.3992)
-f, ax = fig("Round constants decide it: 1/e lands within 2 SE; 40% misses Direct by 5.2 SE",
-            "Direct payments out of 10,000,000: each model's prediction minus the observed count, in SE (1 SE = 1,549).", left=0.27)
+f, ax = fig("Round constants decide it: 1/e lands within 2 SE; 40% misses by 5.2 SE",
+            "Direct payments without '…' (A;B) out of 10,000,000: prediction minus observed, in SE (1 SE = 1,549).\nAll Direct payments, with or without '…': 6,323,280 (63.23%).", left=0.27)
 ax.grid(axis="y", visible=False); ax.grid(axis="x", color=LINE, linewidth=0.7)
 ax.axvspan(-2, 2, color=WASH, linewidth=0, zorder=0)
 ax.text(0, 2.62, "within ±2 SE of observed", ha="center", fontsize=9.5, color=INK2)

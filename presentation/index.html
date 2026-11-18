@@ -143,7 +143,7 @@
       </figure>
     </div>
     <div class="right">
-      <div class="test"><h3 class="k">Model vs model · route constants</h3><span class="big">+15.9</span><p>Δ log-likelihood on all 783 route shapes. Both teammates’ models share one structure; the round 40% misses the Direct count by 5.2 SE, while 1/e lands within 1.9 SE.</p><p class="evidence-line">out/23_route_model_test.txt</p></div>
+      <div class="test"><h3 class="k">Model vs model · route constants</h3><span class="big">+15.9</span><p>Δ log-likelihood on all 783 route shapes. Both teammates’ models share one structure; the round 40% misses the count of Direct payments without “…” by 5.2 SE, while 1/e lands within 1.9 SE.</p><p class="evidence-line">out/23_route_model_test.txt</p></div>
       <div class="test"><h3 class="k">Distribution fit · slow-bank delays</h3><span class="big">KS 0.040</span><p>Gamma (shape 2, scale 13.5 min) beats log-normal 0.080, exponential 0.115, uniform 0.461. Best of four, not exact (5% critical value 0.028).</p><p class="evidence-line">out/29_delay_law.txt · <span class="chip chip--partial chip--est" style="padding:3px 8px"><span class="chip-dot" style="width:14px;height:14px"><svg class="i" style="width:10px;height:10px"><use href="#i-half"/></svg></span>size estimated</span></p></div>
       <div class="test"><h3 class="k">Negative control · money chains</h3><span class="big">14.24% vs 14.19%</span><p>A similar outgoing payment within 24 h after a receipt is no more likely than in the 24 h before it: no forwarding.</p><p class="evidence-line">DEEP_DIVE.md D10</p></div>
     </div>
@@ -241,7 +241,7 @@
         <dl class="rule-fields">
           <dt>When</dt><dd>Every payment. The Direct share is 63.2–63.4% in every amount band, party pair, sender and receiver country.</dd>
           <dt>What changes</dt><dd>Each extra visible bank is added with probability 1/e (0.368). Each link shows “…” with 5%; a mask grows by one more “…” with 5%.</dd>
-          <dt>By how much</dt><dd>Direct 6,008,014 of 10M (model 6,005,145). Routes with “…” = 1 − 0.95<sup>links</sup>: 5.0 / 9.7 / 14.2 / 18.5% for 1–4 links.</dd>
+          <dt>By how much</dt><dd>Direct 6,323,280 of 10M (63.23%; 1 − 1/e = 63.21%); 6,008,014 of them have no “…” (model 6,005,145). Routes with “…” = 1 − 0.95<sup>links</sup>: 5.0 / 9.7 / 14.2 / 18.5% for 1–4 links.</dd>
           <dt>Does not apply</dt><dd>“…” never changes duration, conversions or amount (display only). Covered vs Indirect is fixed per bank pair (0 mixed of 322,631), set by fast hub banks with their busiest partners (35.7% vs 10.3%).</dd>
           <dt>Recipe</dt><dd><code>k = 0; while rand() &lt; 1/e: k += 1</code></dd>
         </dl>
@@ -249,7 +249,7 @@
     </div>
     <div class="right">
       <figure class="chart">
-        <img class="chart-img" tabindex="0" src="../analysis/charts/16_route_model_test.png" alt="Dot plot: with round constants the 1/e model predicts 6,005,145 Direct payments, 1.9 standard errors from the observed 6,008,014; the 40% model predicts 6,000,000, 5.2 standard errors away.">
+        <img class="chart-img" tabindex="0" src="../analysis/charts/16_route_model_test.png" alt="Dot plot: with round constants the 1/e model predicts 6,005,145 Direct payments without “…”, 1.9 standard errors from the observed 6,008,014; the 40% model predicts 6,000,000, 5.2 standard errors away.">
       </figure>
       <div class="kpis">
         <div class="kpi"><div class="kpi-v">63.2%</div><div class="kpi-c">Direct in every segment (model 63.21%)</div></div>
@@ -259,7 +259,7 @@
     </div>
     <div class="band">
       <div><h3 class="k">How we found it</h3><p>Likelihood of all 783 route shapes under both teammates’ models. The structures tie when fitted freely, so we tested the round constants each side proposed.</p></div>
-      <div><h3 class="k">Alternative tested</h3><p>40% per bank + 1-in-8 masks: the same structure, but the round 40% misses the Direct count by 5.2 SE (1/e: 1.9 SE).</p></div>
+      <div><h3 class="k">Alternative tested</h3><p>40% per bank + 1-in-8 masks: the same structure, but the round 40% misses the count of Direct payments without “…” by 5.2 SE (1/e: 1.9 SE).</p></div>
       <div><h3 class="k">Interpretation</h3><p>Each hop is one more correspondent relationship; hubs use the cover method where volume justifies a standing arrangement. A route length that ignores amount, distance and currency is artificial.</p>
         <div class="chips"><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Which pairs are Covered: estimated</span></div></div>
     </div>

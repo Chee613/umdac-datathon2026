@@ -27,7 +27,7 @@ DD.rules = [
   { id: "RTE-1", page: "D2", rank: 8, name: "Route length: 1/e per extra bank", confidence: "high", realism: "Artificial",
     when: "Every payment; Direct share 63.2–63.4% in every amount band, party pair and country.",
     changes: "Each extra visible bank is added with probability 1/e (0.368); counts 3→4→5→6 fall by 0.368, 0.367, 0.369.",
-    size: "Direct 6,008,014 of 10M vs 6,005,145 predicted (1.9 SE); 40% model misses by 5.2 SE.",
+    size: "Direct 6,323,280 of 10M (63.23%; 1 − 1/e = 63.21%). Direct without “…”: 6,008,014 vs 6,005,145 predicted (1.9 SE); the 40% model misses by 5.2 SE.",
     notWhen: "Nothing changes the coin: 99.5% of busy bank pairs sit at 0.5–0.8 Direct.",
     recipe: "k = 0; while rand() < 1/e: k += 1",
     evidence: "16_route_model_test.png · out/23", fields: ["PARTICIPANT_COUNT", "BIC8_PATH", "TRANSACTION_TYPE_CODE"], chart: "c-D2-1" },
