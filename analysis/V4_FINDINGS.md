@@ -4,11 +4,11 @@ Fourth pass over all 10,000,000 payments, aimed at the questions the whole team 
 
 Scripts: `23`, `24–29` in `analysis/`. Outputs in `analysis/out/`. Charts 16–21 in `analysis/charts/`.
 
-**Not in any member doc before this pass:** V1, V2, V3, V5, V6 and V7. V4 settles a dispute between two docs. V8 adds new detail to an open item.
+**Not in any member doc before this pass:** V2, V3, V5, V6, V7 and V8. V1 independently confirms Zixin's Tab 24 route verdict (her fixed-constant test gives p = 0.55 for 1/e) with a different method. V4 adds detail to an open item.
 
 ---
 
-## V1. The route-length dispute is settled by a likelihood test, and the MASTER's verdict is wrong
+## V1. The route-length dispute is settled by a likelihood test
 
 **Question.** Is a route built as "1/e chance per extra visible bank, 5% '…' mark per link, 5% chance a mark grows" (Chee Keat, Zixin) or "40% per bank slot, 1-in-8 slots masked" (Junonn, MASTER)?
 

@@ -1,0 +1,51 @@
+================================================================================
+MICRO-1: R1-07 FOREIGN-BANK ACCOUNTS, TRUE DISJOINT BLOCKS, MIRROR RULE & SEEDING
+================================================================================
+  ORDERING-ONLY country blocks: n_cc=228, overlaps=0, alpha_inversions=0
+  BENEFICIARY-ONLY country blocks: n_cc=229, overlaps=225
+  ORDERING accounts with address token (n=343,585): bank_cc == address_tok_cc = 100.0000%
+  TRUE ORDERING-ADDRESS-DERIVED country blocks: n_cc=226, overlaps=0, alpha_inversions=0
+  Domestic vs Foreign-Bank Account Rates (bank_cc vs true cid_home_cc):
+    role=B, is_iban=False: n=1,244,640 | domestic= 21.20% | FOREIGN_BANK= 78.80%
+    role=B, is_iban=True : n=1,287,912 | domestic=  8.69% | FOREIGN_BANK= 91.31%
+    role=O, is_iban=False: n=  273,916 | domestic=100.00% | FOREIGN_BANK=  0.00%
+    role=O, is_iban=True : n=  109,845 | domestic=100.00% | FOREIGN_BANK=  0.00%
+  EXACT Mirror-Rule Check (using TRUE disjoint blocks):
+    is_iban=False: n_tot=1,135,935, n_in_blk=1,133,380, match=99.9856%, n_mismatch=163
+    is_iban=True : n_tot=1,240,942, n_in_blk=1,237,997, match=99.9875%, n_mismatch=155
+  EXACT Bank-Seeding Constant-Offset (DOMESTIC IBAN accounts only): 34/73 (46.58%) exact constant (cid-bnum) across 6,247 seeded accts (max_dist=450)!
+  Non-IBAN bank template consistency (DOMESTIC accounts only, non-0000): 4180/4182 (99.95%) single template (max=2)
+
+================================================================================
+MICRO-2: R1-08 FAT-FINGER PIPELINE ORDER PROOF (SIMULATION CHI-SQUARE TEST)
+================================================================================
+
+  [Uniform {-2,+1,+2,+3,+4}] (n_obs=316):
+    Observed USD FF     : 11.39%, 11.08%, 26.58%, 18.67%, 18.67%, 13.61%
+    Model A (Rnd ->10^k): 14.71%, 13.03%, 13.24%, 17.61%, 17.43%, 23.98% | chi2= 60.45 (p=9.79e-12)
+    Model B (10^k->Rnd) : 10.88%, 12.39%, 25.69%, 18.88%, 17.83%, 14.34% | chi2=  0.87 (p=0.9727)
+
+  [EM weights {-2,+1,+2,+3,+4}] (n_obs=316):
+    Observed USD FF     : 11.39%, 11.08%, 26.58%, 18.67%, 18.67%, 13.61%
+    Model A (Rnd ->10^k): 14.44%, 11.49%, 17.21%, 15.91%, 17.80%, 23.13% | chi2= 32.23 (p=5.35e-06)
+    Model B (10^k->Rnd) : 10.57%, 10.99%, 30.63%, 17.06%, 16.70%, 14.05% | chi2=  3.15 (p=0.6772)
+
+================================================================================
+MICRO-3: R1-05 DIAGNOSIS OF -0.20 LN DOWNWARD SHIFT ON USD ROUNDED-WHOLE PAYMENTS
+================================================================================
+  US-USD (USD >= $10) mean(ln(USD) - 2Bo - 2Bb) by exact rounding tier:
+    0_cents                     : n=  875,244 (61.32%) | mean_y=6.7699 | sd_y=2.0434
+    1_plain_int                 : n=  232,838 (16.31%) | mean_y=7.4181 | sd_y=1.7180
+    2_3sig_only                 : n=   67,706 ( 4.74%) | mean_y=5.2725 | sd_y=1.6911
+    3_2sig_only                 : n=   45,855 ( 3.21%) | mean_y=5.8264 | sd_y=2.3613
+    4_2.5_or_7.5                : n=   14,854 ( 1.04%) | mean_y=6.1959 | sd_y=2.1167
+    5_5x10^m                    : n=   50,240 ( 3.52%) | mean_y=6.2539 | sd_y=2.1240
+    6_1x10^m                    : n=   88,445 ( 6.20%) | mean_y=6.2063 | sd_y=2.1635
+    7_other_1sig(2,3,4,6,7,8,9) : n=   52,115 ( 3.65%) | mean_y=6.2135 | sd_y=2.1397
+
+================================================================================
+MICRO-4: R1-11 MULTINOMIAL(10M, q/200) CHI-SQUARE ON 13 LOCAL ISO WEEKS
+================================================================================
+  Sum obs=10,000,000, Sum exp=10,000,000 | Multinomial chi2=10.710 (df=12, p=0.5539)
+
+TOTAL MICRO RUNTIME: 61.2s

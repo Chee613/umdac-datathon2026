@@ -12,6 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
+from _chartstyle import enlarge
 
 D = json.load(open("out/chart_data.json"))
 os.makedirs("charts", exist_ok=True)
@@ -37,6 +38,7 @@ def fig(title, sub, w=8.4, h=4.7, n=1, left=0.1):
 
 
 def save(f, name):
+    enlarge(f)
     f.savefig(f"charts/{name}.png", dpi=170)
     plt.close(f)
     print("saved", name)
@@ -72,7 +74,7 @@ save(f, "09_round_number_digits")
 obs, J, C = 6008014, 6000000, 6005145
 se = math.sqrt(1e7 * 0.6008 * 0.3992)
 f, ax = fig("Round constants decide it: 1/e lands within 2 SE; 40% misses by 5.2 SE",
-            "Direct payments without '…' (A;B) out of 10,000,000: prediction minus observed, in SE (1 SE = 1,549).\nAll Direct payments, with or without '…': 6,323,280 (63.23%).", left=0.27)
+            "Direct payments without '…' (A;B) out of 10,000,000: prediction minus observed, in SE (1 SE = 1,549).\nAll Direct payments, with or without '…': 6,323,280 (63.23%).", left=0.34)
 ax.grid(axis="y", visible=False); ax.grid(axis="x", color=LINE, linewidth=0.7)
 ax.axvspan(-2, 2, color=WASH, linewidth=0, zorder=0)
 ax.text(0, 2.62, "within ±2 SE of observed", ha="center", fontsize=9.5, color=INK2)
@@ -113,7 +115,7 @@ ax.grid(axis="y", which="major", color=LINE, linewidth=0.9)
 ax.bar(range(13), units, color=BLUE, width=0.6, zorder=2)
 for i, u in enumerate(units):
     ax.text(i, u + 0.35, f"{round(u)}", ha="center", fontsize=10.5, color=INK, fontweight="bold")
-ax.set_xticks(range(13)); ax.set_xticklabels(WEEKS, fontsize=9)
+ax.set_xticks(range(13)); ax.set_xticklabels([w.replace(" ", "\n") for w in WEEKS], fontsize=9)
 ax.set_yticks(range(0, 26, 5)); ax.set_ylim(0, 26.5); ax.set_ylabel("Units of 50,000 payments")
 save(f, "22_weekly_units_local")
 
@@ -194,7 +196,7 @@ for y, (k, g, med, mx) in enumerate(rowsd):
     ax.text(mx - 2, y + 0.24, f"max {mx}", ha="right", fontsize=9.5, color=INK2)
 ax.axvline(120, color=INK, linewidth=1, linestyle="--")
 ax.text(119, 3.55, "2-hour window", ha="right", fontsize=9.5, color=INK2)
-ax.set_yticks(range(4)); ax.set_yticklabels([f"{k} copies ({g} groups)" for k, g, _, _ in rowsd])
+ax.set_yticks(range(4)); ax.set_yticklabels([f"{k} copies\n({g} groups)" for k, g, _, _ in rowsd])
 ax.set_xlim(0, 140); ax.set_ylim(-0.6, 3.8); ax.set_xlabel("Minutes from first to last copy")
 save(f, "27_duplicate_windows")
 
@@ -220,12 +222,12 @@ f, ax = fig("A constant 20.2% of payments each week go to a payee used only once
 ax.plot(range(13), oneoff, color=BLUE, linewidth=2, zorder=2)
 ax.scatter(range(13), oneoff, s=60, color=BLUE, edgecolors=SURF, linewidths=2, zorder=3)
 ax.text(6, 22.2, "20.17–20.30% in every week", ha="center", fontsize=10.5, color=INK)
-ax.set_xticks(range(13)); ax.set_xticklabels(WEEKS, fontsize=9); ax.set_ylim(0, 25); ax.set_ylabel("Payments to a one-off payee (%)")
+ax.set_xticks(range(13)); ax.set_xticklabels([w.replace(" ", "\n") for w in WEEKS], fontsize=9); ax.set_ylim(0, 25); ax.set_ylabel("Payments to a one-off payee (%)")
 save(f, "29_one_off_payees_weekly")
 
 # 30 scam speed under four comparisons. out/05_followups.txt (raw medians), out/06_confounders.txt (same bank, matched),
 #    out/32_scam_same_path.txt (same exact bank path: 620 scam payments, paired median difference 0 s, 99.8% within 30 s)
-f, ax = fig("Compare like with like and the scam 'slowness' disappears",
+f, ax = fig("Matched comparisons remove the apparent delay of scam payments",
             "Median duration (log scale): scam (orange) vs normal (gray), under four comparisons of increasing strictness.", h=5.9, left=0.27)
 ax.set_xscale("log"); ax.grid(axis="y", visible=False); ax.grid(axis="x", color=LINE, linewidth=0.7)
 groups = [("vs all normal payments", [("CEO", 741, 56), ("Account replacement", 571, 56), ("Romance", 1148, 56)]),
@@ -252,7 +254,7 @@ f.subplots_adjust(top=0.79, bottom=0.09)
 save(f, "30_scam_speed_controls")
 
 # 31 sender vs payee text. out/20_validate_members.txt T35, T35b
-f, ax = fig("Senders type their details once; payees are retyped every time",
+f, ax = fig("Sender details are fixed; payee details are re-entered for each payment",
             "Identical name line across repeats: sender accounts (5+ payments) vs payee accounts (paid 3–6 times).", left=0.3)
 ax.grid(axis="y", visible=False); ax.grid(axis="x", color=LINE, linewidth=0.7)
 vals = [98.9, 0.75]

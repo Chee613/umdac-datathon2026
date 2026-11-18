@@ -1,0 +1,125 @@
+VALIDATOR R2 INDEPENDENT VERIFICATION (D-V1 & D-V4) — Started at 2026-11-18 12:52:57
+
+================================================================================
+V2-1 (D-V1a): INDEPENDENT CHECK OF 1,000,000 - cid MIRROR UNIFICATION & SEEDING
+================================================================================
+  Ordering unique CIDs: 384,143 (mixed_type=0) | Beneficiary unique CIDs: 452,314 (mixed_type=0)
+mirror_formula | n_type | type_match% | type_err | n_cc | cc_match% | cc_err | jul_type%
+---------------------------------------------------------------------------------------------------------------
+Direct (b=o) | 296239 | 48.90511 | 151363 | 289552 | 5.57137 | 273420 | 45.95172
+999,999 - cid | 177782 | 53.22249 | 83162 | 170778 | 99.95023 | 85 | 51.49879
+1,000,000 - cid | 177668 | 100 | 0 | 170467 | 100 | 0 | 100
+  CID bounds: Ordering=[0, 999998] | Beneficiary=[0, 999998]
+
+  Independent Foreign-Bank Beneficiary Reconciliation (unswapped normal rows):
+is_iban | uniq_accts | n_rows | for_UNIQ% | for_ROWS% | mean_dom | mean_for
+--------------------------------------------------------------------------------------------------
+False | 1180542 | 4356521 | 78.16867 | 38.32193 | 10.42579 | 1.80914
+True | 1291488 | 5125763 | 91.32094 | 34.1158 | 30.12845 | 1.4827
+  Ordering-Only IBAN Seeding (ALL 76 IBAN countries, incl 0000): 66/76 exact constant (cid-bnum) across 3,884 seeded accts
+  Exact DISTINCT accounts across all 10M rows: [(False, 1348630), (True, 1380259)]
+[V2-1 finished in 91.4s]
+
+================================================================================
+V2-2 (D-V1b): FLOOR-TRUNCATION ROUNDING & NON-USD TOLERANCE RECONCILIATION
+================================================================================
+
+  Independent Floor vs Nearest Bin Test (USD mag=3):
+k | n_exact | unr_floor | unr_near | ratio_FLOOR% | ratio_NEAR%
+--------------------------------------------------------------------------------------
+1 | 32551 | 95175 | 129800 | 34.20121 | 25.07781
+2 | 5511 | 62799 | 75575 | 8.77562 | 7.29209
+3 | 4373 | 46780 | 53707 | 9.34801 | 8.14233
+4 | 3425 | 37258 | 41321 | 9.19266 | 8.28876
+5 | 21666 | 30962 | 33910 | 69.9761 | 63.89266
+6 | 2801 | 26439 | 28574 | 10.5942 | 9.80262
+7 | 2228 | 22772 | 24514 | 9.78395 | 9.08868
+8 | 1834 | 20034 | 21178 | 9.15444 | 8.65993
+9 | 1625 | 17742 | 18880 | 9.15906 | 8.60699
+
+  Independent Floor vs Nearest Bin Test (USD mag=4):
+k | n_exact | unr_floor | unr_near | ratio_FLOOR% | ratio_NEAR%
+--------------------------------------------------------------------------------------
+1 | 35590 | 112633 | 184872 | 31.5982 | 19.25116
+2 | 4545 | 60372 | 79585 | 7.52832 | 5.71088
+3 | 3189 | 39563 | 48096 | 8.06056 | 6.63049
+4 | 2298 | 28143 | 32962 | 8.16544 | 6.97166
+5 | 13110 | 21502 | 24618 | 60.97107 | 53.25372
+6 | 1571 | 17157 | 19019 | 9.15661 | 8.26016
+7 | 1198 | 14192 | 15700 | 8.44138 | 7.63057
+8 | 1028 | 11863 | 12829 | 8.6656 | 8.0131
+9 | 772 | 9974 | 10864 | 7.74012 | 7.10604
+
+  Exact Non-USD Rounding Audit (>=$1,000 across tol = 0.005, 0.015, 0.030) using HIGH-PRECISION daily FX:
+    EUR (>=$1k, n=2,326,424): tol.006=28.03%, tol.015=33.58%, tol.030=37.91% (debiased=34.21%) | div10: .015=16.09%, .030=17.58%
+    GBP (>=$1k, n=612,390): tol.006=30.01%, tol.015=34.90%, tol.030=38.73% (debiased=35.03%) | div10: .015=16.63%, .030=17.88%
+    CHF (>=$1k, n=617,488): tol.006=27.98%, tol.015=33.48%, tol.030=37.97% (debiased=34.26%) | div10: .015=15.92%, .030=17.55%
+[V2-2 finished in 7.6s]
+
+================================================================================
+V2-3 (D-V1c): 2-CONSTANT CORRIDOR UPLIFT LAW + OUT-OF-SAMPLE JUL VALIDATION
+================================================================================
+cc1 | cc2 | n | P(c2)_all% | AprJun% | Jul%
+------------------------------------------------------------------
+IT | GB | 13208 | 6.6172 | 6.57312 | 6.72922
+BE | GB | 10694 | 5.00281 | 4.84576 | 5.38045
+DE | GB | 17806 | 2.08357 | 2.04533 | 2.17772
+FR | GB | 22246 | 0.73721 | 0.77049 | 0.65502
+AT | US | 9913 | 9.78513 | 9.52313 | 10.42244
+FR | US | 58007 | 5.45107 | 5.43724 | 5.48491
+IT | US | 32258 | 4.20671 | 4.27463 | 4.04276
+DE | US | 51096 | 3.13723 | 3.18025 | 3.03214
+ES | US | 16383 | 3.07636 | 3.11529 | 2.98227
+
+  STRICT OUT-OF-SAMPLE JUL HOLDOUT (n=500 sender-country corridors with n_on_jul>=200 & k_off_tr>=5):
+    Jul uplift P_on_jul / P_off_train: EUR/USD med=12.06x (IQR [10.59, 13.67]) | Non-EUR/USD med=90.64x (IQR [50.63, 120.48])
+    ZERO-FIT 2-constant odds-boost prediction on Jul: log R^2=nan, linear r=0.9481, MAE=1.590 pp!
+[V2-3 finished in 9.1s]
+
+================================================================================
+V2-4 (D-V1d): PAIR-COUNT RECONCILIATION (643,199 vs 618,342) & 3-TIER MEGA-HUB CHECK
+================================================================================
+  ALL rows (incl. anomalies), Covered/Indirect      : pairs=618,954, Covered=21,435 (3.463%), mixed=0
+  anom='NONE' only, Covered/Indirect                : pairs=618,342, Covered=21,432 (3.466%), mixed=0
+  anom='NONE' & NOT has_gap, Covered/Indirect       : pairs=580,058, Covered=20,622 (3.555%), mixed=0
+  ALL rows, path_len > 2                            : pairs=643,851, Covered=21,435 (3.329%), mixed=0
+
+  Independent Gauge-Pinned (E[noise]=10.000s) Huber IRLS across 5,502 banks (736,862 pairs): median |err|=3.037s
+  Slices: Instant(<4s)=2337 (42.48%, med=1.16s) | Medium[4..60s)=353 (6.42%, med=13.36s) | Slow(>=80s)=2798 (50.85%, med=1407.2s)
+  Mega-Hub Volume Check (median / mean ordering tx): Instant=314/1513 | Medium=8666/12437 (27.6x Instant!) | Slow=238/725
+  Global KS of unified_rules.json 3-tier mixture against Validator's independent 5,502-bank delays: D=0.0623, p=0.0000
+[V2-4 finished in 29.5s]
+
+================================================================================
+V2-5 (D-V1e): INDEPENDENT CHECK OF CEO_SCAM LOW-TIER INVERSION & COUNTRY SCALING
+================================================================================
+  CEO_SCAM (matched to Apr-Jun train bank tiers, n=869):
+    corr(ln_amt, country_alpha) = +0.2784 (p=6.19e-17)
+    high-tier share: <$500k = 50.36% | >=$2.5M = 28.80% (Apr-Jun=26.3%, Jul=36.7%)
+    P(>=$2.5M | low-tier) = 19.10% vs P(>=$2.5M | high-tier) = 8.93% (ratio=2.14x, r=-0.1445, p=1.91e-05)
+[V2-5 finished in 11.0s]
+
+================================================================================
+V2-6 (D-V4): ZERO-DISCREPANCY NUMERICAL GATE ON unified_rules.json
+================================================================================
+  JSON parses cleanly: True | schema_version=2.0.0 | n_rules=10
+  20-column coverage check: 20/20 covered | missing=set() | extra=set()
+  Weekly weights sum = 200 (target 200)
+  Weekday PMF sum    = 1.000000 (target 1.0)
+  Hourly PMF WD_B  sum = 1.00002 (len=24)
+  Hourly PMF WD_C  sum = 1.00000 (len=24)
+  Hourly PMF SAT_B sum = 1.00001 (len=24)
+  Hourly PMF SAT_C sum = 1.00000 (len=24)
+  Hourly PMF SUN_B sum = 0.99999 (len=24)
+  Hourly PMF SUN_C sum = 0.99999 (len=24)
+  Party-pair PMF sum = 1.00000
+  Rounding weights sum = 1.0001
+  Tx-type shares sum = 1.000001
+  3-tier bank delay weights sum = 1.0000
+  CEO 3-GMM weights sum = 1.0000
+  Total anomalies sum = 7006 (target 7,006)
+  D-V4 Audit Flags (2):
+    * MINOR LABEL FIX NEEDED in S3-02: EUR 37.91%/GBP 38.73%/CHF 37.97% came from Validator tol=0.030 (using 10k-mode FX), whereas tol=0.015 gives ~35.0-36.4% and Analyst tol=0.030 (with higher-precision FX) gives 40.7-40.8% (~37.0-37.1% after subtracting 0.06*61.7%=3.7% false-positive cent noise).
+    * SCOPE CLARIFICATION in S4-01: 643,199 non-direct (h1,hl) pairs (21,432 Covered = 3.332%) vs Validator's 618,342 (3.466%) — check above table for exact filter (path_len>2 vs TRANSACTION_TYPE_CODE vs anom).
+
+TOTAL VALIDATOR R2 RUNTIME: 150.1s

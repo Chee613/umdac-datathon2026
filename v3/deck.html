@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DDoS 2.0 · The recipe behind 10 million synthetic Swift payments</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+.slide { padding: 50px 80px 36px; }
+.slide > * { flex-shrink: 0; }
+.slide .rule { font-size: 50px; margin-top: 12px; max-width: none; }
+.sec { font-size: 19px; color: var(--ink-2); display: flex; gap: 12px; align-items: center; }
+.sec .step { background: var(--blue-2); color: var(--blue-dark); border-radius: 999px; padding: 3px 12px; font-size: 16px; font-weight: 650; }
+.plainline { margin-top: 10px; font-size: 23px; color: var(--ink-2); line-height: 1.35; }
+.plainline .tag { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin-right: 10px; }
+.cols { display: flex; gap: 28px; margin-top: 18px; min-height: 0; }
+.rc2 { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 18px 24px; display: flex; flex-direction: column; gap: 9px; }
+.rc2 .hd { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.rc2 .ids { font-family: var(--mono); font-size: 16px; font-weight: 700; background: var(--ink); color: #fff; border-radius: 8px; padding: 2px 10px; }
+.rc2 h3 { font-size: 25px; width: 100%; }
+.rc2 p { font-size: 19.5px; line-height: 1.34; }
+.rc2 p .k { font-size: 13.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); margin-right: 8px; }
+.rc2 code, .mono-chip { font-family: var(--mono); font-size: 17.5px; background: var(--card); border-radius: 6px; padding: 1px 8px; }
+.frame { background: #fcfcfb; border: 2px solid var(--line); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.frame img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; margin: 0 auto; flex: 1; min-height: 0; }
+.cap { font-size: 16px; color: var(--ink-3); line-height: 1.3; }
+.cap b { color: var(--ink-2); }
+.kstrip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.kpi { background: var(--card); border-radius: 16px; padding: 14px 18px; }
+.kpi .v { font-size: 42px; font-weight: 700; letter-spacing: -0.02em; color: var(--blue); line-height: 1.02; }
+.kpi .v small { font-size: 24px; color: var(--ink-3); font-weight: 650; }
+.kpi .l { font-size: 16.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.28; }
+.band3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.band3 > div { background: var(--card); border-radius: 14px; padding: 12px 18px; font-size: 17.5px; line-height: 1.35; color: var(--ink-2); }
+.band3 .label { font-size: 13.5px; margin-bottom: 4px; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.badge.sm { font-size: 15px; padding: 3px 12px; gap: 7px; } .badge.sm::before { width: 10px; height: 10px; }
+.tagchip { display: inline-block; font-size: 15px; border-radius: 999px; padding: 3px 12px; background: var(--card-2); color: var(--ink-2); }
+.foot { margin-top: auto; padding-top: 10px; border-top: 2px solid var(--line); font-size: 15.5px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.32; }
+table.t th { text-align: left; font-size: 14px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); padding: 0 14px 8px 0; font-weight: 700; }
+table.t td { border-top: 2px solid var(--line); padding: 9px 14px 9px 0; vertical-align: top; }
+table.t.compact td { padding: 5px 12px 5px 0; } table.t.compact { line-height: 1.25; }
+.stamp { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .06em; border-radius: 6px; padding: 2px 8px; margin-right: 8px; color: #fff; }
+.st-rej { background: var(--no); } .st-rep { background: #d08a00; } .st-sh { background: var(--blue); }
+.small { font-size: 17px; line-height: 1.38; color: var(--ink-2); }
+.code { font-family: var(--mono); font-size: 18px; line-height: 1.52; background: var(--card); border-radius: 16px; padding: 18px 24px; white-space: pre; }
+.code .c { color: var(--ink-3); } .code .ok { color: var(--ok); font-weight: 700; } .code .est { color: var(--est); font-weight: 700; } .code .q { color: var(--open); font-weight: 700; }
+.slide.tight .rc2 p { font-size: 18px; }
+/* v3 three tiers */
+.t1 { display: flex; gap: 44px; align-items: center; margin-top: 12px; }
+.t1l { flex: 1.15; min-width: 0; }
+.simple { font-size: 50px; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.simple .hl { color: var(--blue); } .simple .hx { color: var(--orange); }
+.fullrule { font-size: 16.5px; color: var(--ink-3); margin-top: 10px; line-height: 1.35; }
+.fullrule b { color: var(--ink-2); font-weight: 650; }
+.fullrule .hl, .fullrule .hx { color: inherit; }
+.hero { flex: 1; min-width: 0; background: var(--card); border-radius: 20px; padding: 18px 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.tl { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 14px 0 8px; }
+.tl::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+.tl b { background: var(--ink); color: #fff; border-radius: 6px; padding: 1px 8px; font-size: 12px; letter-spacing: .04em; }
+.det { display: grid; grid-template-columns: 1.12fr 1fr; gap: 16px; flex: 1 0 auto; }
+.det .rc2 { padding: 12px 18px; gap: 6px; } .det .rc2 h3 { font-size: 21px; } .det .rc2 p { font-size: 16px; line-height: 1.32; }
+.det .side { display: flex; flex-direction: column; gap: 8px; }
+.det .side > div { background: var(--card); border-radius: 12px; padding: 9px 14px; font-size: 15.5px; line-height: 1.32; color: var(--ink-2); }
+.det .side .label { font-size: 12.5px; margin-bottom: 2px; }
+.dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; width: 210px; flex: none; }
+.dots i { aspect-ratio: 1; border-radius: 50%; display: block; }
+.leg { display: flex; flex-direction: column; gap: 8px; font-size: 19px; }
+.leg div { display: flex; gap: 10px; align-items: center; } .leg i { width: 16px; height: 16px; border-radius: 50%; flex: none; } .leg b { font-size: 24px; min-width: 52px; }
+.bars { display: flex; align-items: flex-end; gap: 14px; height: 150px; border-bottom: 2px solid var(--line); }
+.bars > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%; }
+.bars .c { width: 100%; border-radius: 6px 6px 0 0; background: var(--blue); } .bars .v { font-size: 18px; font-weight: 700; }
+.blab { display: flex; gap: 14px; } .blab div { flex: 1; text-align: center; font-size: 14.5px; color: var(--ink-2); line-height: 1.2; }
+.slide.tight .simple { font-size: 44px; } .slide.tight .det .rc2 p { font-size: 15px; } .slide.tight .det .side > div { font-size: 14.5px; } .slide.tight .kpi .l { font-size: 15px; }
+.slide.tighter .det .rc2 p { font-size: 14px; } .slide.tighter .det .side > div { font-size: 13.5px; } .slide.tighter .fullrule { font-size: 15px; } .slide.tighter .kpi { padding: 8px 14px; } .slide.tight .band3 > div { font-size: 16.5px; } .slide.tight .kpi .v { font-size: 36px; }
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<script>
+const IMG = f => '../analysis/charts/' + f;
+const B = { ok: ['b-ok', 'High confidence'], est: ['b-est', 'Mechanism confirmed · size estimated'], open: ['b-open', 'Open'] };
+const badge = (k, t) => `<span class="badge sm ${B[k][0]}">${t || B[k][1]}</span>`;
+const topbar = (sec, step, right) => `<div class="top"><div class="sec">${sec}${step ? `<span class="step">${step}</span>` : ''}</div><div style="display:flex;gap:10px;align-items:center">${right || ''}</div></div>`;
+const foot = (ev, link) => `<div class="foot"><span><b>Evidence:</b> ${ev}</span><span class="pg">${link || ''}</span></div>`;
+const plain = t => `<div class="plainline"><span class="tag">In plain words</span>${t}</div>`;
+const rc = (ids, conf, name, rows) => `<div class="rc2"><div class="hd"><span class="ids">${ids}</span>${conf}<h3>${name}</h3></div>${rows.map(([k, v]) => `<p><span class="k">${k}</span>${v}</p>`).join('')}</div>`;
+const kstrip = ks => `<div class="kstrip">${ks.map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}</div>`;
+const band3 = (a, b, c, extra) => `<div class="band3">${[['How we found it', a], ['Alternative tested', b], ['Interpretation', c + (extra || '')]].map(([k, v]) => `<div><div class="label">${k}</div>${v}</div>`).join('')}</div>`;
+const frame = (img, cap, h) => `<div class="frame fit" style="height:${h}px"><img src="${IMG(img)}" alt="">${cap ? `<div class="cap">${cap}</div>` : ''}</div>`;
+const S = [];
+
+/* 1 · Title */
+S.push(`<section class="slide" style="justify-content:center;padding-left:130px">
+  <div class="sec" style="position:absolute;top:56px;left:130px">UMDAC Datathon 2026 · Swift case study · Preliminary round</div>
+  <div style="font-size:96px;line-height:1.04;font-weight:700;letter-spacing:-0.03em;max-width:1550px">We rebuilt the recipe behind <span style="color:var(--blue)">10 million</span> synthetic Swift payments</div>
+  <div style="font-size:34px;line-height:1.4;color:var(--ink-2);max-width:1450px;margin-top:36px">A handful of simple rules, applied in a fixed order, rebuild all 20 fields. Each rule was tested on all 10,000,000 payments and checked on July data it never saw.</div>
+  <div style="margin-top:80px;font-size:30px"><b>Team DDoS 2.0</b> · Chee Keat · Zixin · Junonn · Shawn</div>
+  <div style="font-size:26px;color:var(--ink-2);margin-top:8px">19 November 2026</div>
+  <div style="position:absolute;bottom:52px;left:130px;display:flex;gap:16px;align-items:center;font-size:20px;color:var(--ink-3)">Case partner <img src="../shared/assets/swift-logo.png" alt="Swift" style="height:44px"></div>
+</section>`);
+
+/* 2 · The answer */
+S.push(`<section class="slide">${topbar('I · Answer & approach — The answer first')}
+  <div class="rule">Every payment is built in a fixed order, and 3 causal rules, each tested on all 10,000,000 payments, explain most “patterns”</div>
+  <div class="cols" style="flex:1 0 auto;align-items:stretch">
+    <div class="card" style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="label">01 · Duration</div><div style="font-size:30px;font-weight:700">Duration is arithmetic</div><div class="big" style="font-size:96px">R² 0.9999</div>
+      <div class="note" style="font-size:22px">Add up each bank’s fixed delay and you predict the duration of July payments the rule never saw (slide 9).</div>
+      <div style="margin-top:auto;font-family:var(--mono);font-size:22px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;line-height:1.6">bank A 2 s + bank B 25 min + bank C 2 s<br><b>= total ≈ 25 min</b></div>${badge('ok')}</div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="label">02 · Order of steps</div><div style="font-size:30px;font-weight:700">The order of steps is visible</div><div class="big" style="font-size:96px">93.1% <small>vs 1.6%</small></div>
+      <div class="note" style="font-size:22px">When a payment is launched from another bank, its currency follows that bank, while the amount still follows the customer (slide 7).</div>
+      <div style="margin-top:auto;display:flex;gap:10px;align-items:center;font-size:20px"><span class="tagchip">customer</span>→<span class="tagchip">amount</span>→<span class="tagchip" style="background:var(--blue-2)">5% bank swap</span>→<span class="tagchip">currency</span></div>${badge('ok')}</div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="label">03 · Scams</div><div style="font-size:30px;font-weight:700">Scams are not slow</div><div class="big or" style="font-size:96px">17× <small>→ 0 s</small></div>
+      <div class="note" style="font-size:22px">Scams look 17× slower only because they land at small, slow banks; on the same exact bank path the gap is 0 s (slide 15).</div>
+      <div style="margin-top:auto" class="hbars"><div class="hbar" style="grid-template-columns:170px 1fr;font-size:19px;gap:12px"><span class="lab">same sending bank</span><div class="track"><div class="fill" style="width:72%;height:30px;background:var(--orange)"></div><span class="val" style="font-size:22px">17×</span></div></div><div class="hbar" style="grid-template-columns:170px 1fr;font-size:19px;gap:12px"><span class="lab">same bank path</span><div class="track"><div class="fill" style="width:4%;height:30px;background:var(--gray)"></div><span class="val" style="font-size:22px">0 s</span></div></div></div>${badge('ok')}</div>
+  </div>
+  <div class="card" style="margin-top:16px;padding:14px 22px"><div class="small"><b style="color:var(--ink)">How we know.</b> Three checks a wrong rule would fail: a <b>July holdout</b> (rules fitted on April–June predict July: duration R² 0.9999, time of week r = 0.99994), a <b>re-simulation</b> from the rules alone, and a re-run of all 81 team claims on all 10,000,000 rows (61 confirmed, 14 partly right, 4 not reproduced, 2 need outside data).</div></div>
+  <div class="plainline" style="font-size:24px;color:var(--ink)"><span class="tag">In plain words</span>the fake payments come off an assembly line. Find the line, and the data explains itself.</div>
+  ${foot('slides 7, 9 and 15 · Dashboard D1, D3, D11 · all 10,000,000 payments', 'Overview → Dashboard D0')}</section>`);
+
+/* 3 · Task and hypotheses */
+const H = [['Data dictionary (case study)', '“…” in a path “appears to indicate an incomplete, hidden, or discontinuous path”', '315,266 A;…;B payments vs direct A;B on the same bank pair', 'rej', 'the data shows “…” hides nothing: 0.38% vs 0.36% run 30 s+ slower; 0% need an extra conversion (A;X;B: 74.6%)'],
+  ['Briefing hint', '“A pays B, B pays C”: money moves on in chains', 'Similar payment out in the 24 h after vs before a receipt', 'rej', '14.24% vs 14.19%: payments are drawn independently'],
+  ['Our guess', 'Scam payments take longer to process', 'Scam vs normal: same sending bank → same country and length → same exact bank path', 'rej', 'banks cause it: 17× → 0 s on the same path (99.8% within 30 s)'],
+  ['Our guess', 'The cover method is chosen by the sender’s country', 'Purity of “Covered” by country, bank and bank pair; July holdout', 'rep', 'fixed per bank pair: 0 of 618,342 mixed; pair explains 69% vs country 7.8%'],
+  ['Our guess', 'Duration noise is added per bank', 'Triangle test: 2·d(AXB) − d(AB) − d(AX) − d(XB) predicts −10, 0 or +10 s', 'rep', 'one noise term per payment: −10.6 s on 113 routes'],
+  ['Our guess', 'Each business party multiplies the amount by 7', 'Business vs consumer inside the same ordering bank', 'sh', '×7 → ×<i>e</i>² = 7.39, 25+ SE away from 7'],
+  ['Our guess', 'Route constants: 40% per extra bank, 1-in-8 masks', 'Likelihood of all 783 route shapes, each model with its round constants', 'sh', '40% → 1/<i>e</i>: the 40% misses by 5.2 SE (1/<i>e</i>: 1.9 SE)'],
+  ['Our guess', 'The working day starts at 08:00', 'Each country’s morning jump vs its real UTC offset', 'sh', '08:00 → 07:00 on the 1 January clock (26 of 26 countries)'],
+  ['Our guess', 'The payee is the mirror customer 999,999 − n', 'Payee type and address vs the customer at 999,999 − n and 1,000,000 − n', 'sh', '999,999 → 1,000,000 − n: type 59% → 100% (41,293), address 100%'],
+  ['Our guess', 'Slow-bank delays follow Gamma(2)', 'KS test on 2,412 slow banks: Gamma vs Weibull', 'rep', 'Weibull fits (p = 0.14); Gamma(2) rejected (p = 0.001)']];
+const ST = { rej: ['st-rej', 'REJECTED'], rep: ['st-rep', 'REPLACED'], sh: ['st-sh', 'SHARPENED'] };
+S.push(`<section class="slide">${topbar('I · Answer & approach — Task and hypotheses')}
+  <div class="rule">We were wrong 8 times — and so was the data dictionary: every failed guess made a rule sharper</div>
+  <div class="cols" style="flex:1 0 auto">
+    <div style="width:470px;display:flex;flex-direction:column;gap:14px;flex:none">
+      <div class="card" style="padding:16px 20px"><div class="label">The task</div><div style="display:flex;gap:14px;align-items:center;font-size:20px;margin-bottom:8px"><span style="font-size:44px">📜</span><b>recipe</b> (hidden) <span style="color:var(--ink-3)">→</span><span style="font-size:44px">🎂</span><b>cake</b> (10M rows)</div><div class="small">Swift’s generator is the recipe; the 10M-row file is the cake. For each rule we must say <b>when</b> it triggers, <b>what</b> changes, <b>by how much</b>, for <b>which</b> records, and <b>why</b> it would happen in real banking.</div></div>
+      <div class="card" style="padding:16px 20px"><div class="label">Priority order (most fields driven first)</div><div class="small">1. Route and duration (drive 6 fields)<br>2. Currency, time, amount<br>3. Identities and text<br>4. Anomalies</div></div>
+      <div class="card" style="padding:16px 20px"><div class="label">How to read the verdicts</div><div class="small" style="line-height:1.9"><span class="stamp st-rej">REJECTED</span>the idea is false<br><span class="stamp st-rep">REPLACED</span>a different mechanism<br><span class="stamp st-sh">SHARPENED</span>right idea, exact number</div></div>
+      <div class="small" style="font-size:15.5px">The tests behind each row are on slides 8, 9, 11, 12, 15 and 17.</div>
+    </div>
+    <div style="flex:1"><table class="t" style="font-size:17.5px"><thead><tr><th style="width:34%">Source · what was expected</th><th style="width:28%">Test that could prove it wrong</th><th>Verdict · by how much</th></tr></thead><tbody>${H.map(([src, exp, test, v, res]) => `<tr><td><div style="font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)">${src}</div>${exp}</td><td style="color:var(--ink-2)">${test}</td><td><span class="stamp ${ST[v][0]}">${ST[v][1]}</span>${res}</td></tr>`).join('')}</tbody></table></div>
+  </div>
+  ${foot('the tests behind each row → slides 8, 9, 11, 12, 15, 17 and Dashboard D2, D3, D5, D6, D11')}</section>`);
+
+/* 4 · Method */
+const M6 = [['Audit', 'Load all 10M rows with a quote-aware reader; log every issue and the decision taken.', '1 undocumented label; 5% “wrong-bank” rows kept'], ['Hypothesise', 'Per feature group, write the rule as when / what / how much / scope.', '“Each extra bank adds a fixed delay”'], ['Isolate', 'Compare like with like: same bank pair, same route, same account; payment-weighted baselines.', 'Scam vs normal on identical routes'], ['Recover settings', 'Read hidden parameters straight off sharp features in the data.', 'Daily FX rate from the 100,000 EUR spike; clocks from the 07:00 jump'], ['Test', 'July holdout, out-of-sample, model vs model, distribution fit, invariance, negative controls.', 'Rules from April–June predict July'], ['Cross-check', 'Four analysts’ 81 claims re-run on all rows; verdict, confidence and a realistic / artificial label.', '61 confirmed · 14 partly · 4 not reproduced · 2 outside data']];
+S.push(`<section class="slide">${topbar('I · Answer & approach — Methodology')}
+  <div class="rule">Method in 6 steps: isolate one cause at a time, read the hidden setting off the data, then make the rule <span class="hl">predict</span></div>
+  <div class="steps" style="margin-top:22px">${M6.map(([h, t, e], i) => `<div class="step" style="padding:18px 18px"><div class="num" style="width:44px;height:44px;font-size:24px">${i + 1}</div><h3 style="font-size:26px">${h}</h3><p style="font-size:18px">${t}</p><p style="font-size:16px;color:var(--blue-dark);margin-top:auto;border-top:1.5px solid var(--line);padding-top:8px">${e}</p></div>`).join('')}</div>
+  <div class="cols">
+    <div class="card" style="flex:1.2;padding:16px 22px"><div class="label">Why simple methods</div><div class="small" style="font-size:19px">The generator is a program of simple random draws. Counts, medians and like-for-like comparisons recover those draws exactly, and a judge can verify them by hand. A machine-learning model would fit the data without revealing the rule, so we deliberately used none.</div></div>
+    <div class="card" style="flex:1;padding:16px 22px"><div class="label">Tools</div><div class="small" style="font-size:19px">Python 3 · DuckDB (all 10M rows) · matplotlib · pytz<br>Team scripts (available on request) compute every number from all 10M rows<br>Generative AI for code drafting (disclosed on slide 20)</div></div>
+  </div>
+  <div class="card" style="margin-top:16px;padding:16px 22px;display:flex;gap:30px;align-items:center"><div class="small" style="flex:1.1;font-size:18.5px"><b style="color:var(--ink)">Final check: re-simulate.</b> We generate new payments from the reconstructed rule alone and compare them with the real file. A wrong rule would produce a different distribution.</div>
+    ${[['$658 <small>vs $655</small>', 'amount, 25th percentile: 100,000 simulated vs real'], ['$3,677 <small>vs $3,764</small>', 'amount, median: simulated vs real (99th: $1.15M vs $1.23M)'], ['−0.498 <small>vs −0.494</small>', 'romance: step-to-step correlation, 20,000 simulated chains vs real']].map(([v, l]) => `<div style="flex:1"><div class="v" style="font-size:38px;font-weight:700;color:var(--blue)">${v.replace('<small>', '<small style="font-size:22px;color:var(--ink-3)">')}</div><div class="small" style="font-size:15.5px">${l}</div></div>`).join('')}</div>
+  ${foot('method ladder and issues log → Dashboard D12 · every number comes from a team script run on all 10,000,000 payments')}</section>`);
+
+/* 5 · Tests that could fail */
+S.push(`<section class="slide">${topbar('I · Answer & approach — Methodology')}
+  <div class="rule">Every rule faced a test it could fail: a July holdout, out-of-sample prediction, model vs model, distribution fit, negative control</div>
+  <div class="cols" style="flex:1 0 auto">
+    <div style="flex:1.15;display:flex;flex-direction:column;gap:8px">${frame('01_delay_prediction.png', '<b>Out-of-sample prediction.</b> Delays learned only from 2-bank payments predict 3–5-bank routes: 91% within 10%, median error 0.1–2.1% (706,334 routes).', 440)}</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+      <div class="card" style="padding:14px 20px"><div class="label">Model vs model · route constants</div><div style="display:flex;gap:18px;align-items:baseline"><div style="font-size:46px;font-weight:700;color:var(--blue)">+15.9</div><div class="small">Δ log-likelihood on all 783 route shapes. Both teammates’ models share one structure; the round 40% misses the count of Direct payments without “…” by 5.2 SE, while 1/<i>e</i> lands within 1.9 SE.</div></div><div class="cap">Dashboard D2</div></div>
+      <div class="card" style="padding:14px 20px"><div class="label">Distribution fit · slow-bank delays</div><div style="display:flex;gap:18px;align-items:baseline"><div style="font-size:46px;font-weight:700;color:var(--blue);white-space:nowrap">KS 0.023</div><div class="small">Weibull (shape 1.46, scale 1,792 s) fits the slow-bank delays (p = 0.14); Gamma(2) is rejected (KS 0.040, p = 0.001), log-normal 0.080, exponential 0.115, uniform 0.461.</div></div><div class="cap">Dashboard D3 · ${badge('ok', 'law fits')}</div></div>
+      <div class="card" style="padding:14px 20px"><div class="label">Negative control · money chains</div><div style="display:flex;gap:18px;align-items:baseline"><div style="font-size:46px;font-weight:700;color:var(--blue);white-space:nowrap">14.24% <small style="font-size:24px;color:var(--ink-3)">vs 14.19%</small></div><div class="small">A similar outgoing payment within 24 h after a receipt is no more likely than in the 24 h before it: no forwarding.</div></div><div class="cap">Dashboard D11</div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px;padding:14px 22px;display:flex;gap:26px;align-items:center"><div class="small" style="flex:1.3"><b style="color:var(--ink)">Two out-of-sample splits.</b> By time: fitted on April–June, tested on July (right). By customer: found on 20% of senders, confirmed on the other 80% (bank-link delays r = 0.999999 over 7,244 links).</div>
+    ${[['R² 0.9999', 'duration: 99.55% within 30 s (1,693,923 July payments)'], ['r = 0.99994', 'time of week: 168 hour cells (2,630,798 July payments)'], ['0.001 · 2.026', 'amount: July residual mean · sd, rule says 0 · 2 (2,757,529 payments)']].map(([v, l]) => `<div style="flex:1"><div style="font-size:36px;font-weight:700;color:var(--blue)">${v}</div><div class="small" style="font-size:15.5px">${l}</div></div>`).join('')}</div>
+  ${foot('Dashboard D3 (delay prediction), D2 (route model test), D11 (negative controls); July holdout re-runs the D3, D5 and D6 rules on July only', 'Full evidence → Dashboard D3')}</section>`);
+
+/* 6 · Data preparation */
+const PREP = [['Line breaks inside quoted text fields', 'Quote-aware reader (DuckDB); 10,000,000 rows verified', 'A naive reader splits rows and corrupts every count'], ['Excel opens only 1,048,576 rows', 'Excel never used on the full file', 'Excel would silently drop ~90% of rows'], ['ANOMALY_TYPE empty for 99.93%', 'Empty = normal (9,992,994 rows)', 'Defines the baseline group for every comparison'], ['Undocumented label CUSTOMER_RECALL (317)', 'Kept as a 6th class', 'Reported as a negative result (no fingerprint)'], ['5% of routes start or end at another bank', 'Kept and modelled as a rule', 'Removing them would hide the order of steps (slide 7)'], ['Currency and clock follow the route’s first bank', 'Measured from that bank, not ORDERING_BIC8', 'Home-currency share 93.4% (not 89.5%)'], ['One payee under many account strings', 'Payees linked by customer number', 'Repeat payments 30.4% by person vs 17.7% by account'], ['Anomalies are stamped per payment', 'Payment-weighted baselines', 'Avoids a false “anomalies target big companies”'], ['Partial edge days (30 Apr, 31 Jul)', 'Excluded from weekly and daily-rate checks', 'The −7.7% EUR reading on 31 Jul is an artefact']];
+S.push(`<section class="slide">${topbar('I · Answer & approach — Data preparation')}
+  <div class="rule">Data preparation: 9 issues found, each with a decision and what it changes in the results</div>
+  <div class="cols" style="flex:1 0 auto">
+    <div style="flex:1.7"><table class="t" style="font-size:18.5px"><thead><tr><th>Issue</th><th>Decision</th><th>What it changes</th></tr></thead><tbody>${PREP.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td style="color:var(--ink-2)">${b}</td><td style="color:var(--ink-2)">${c}</td></tr>`).join('')}</tbody></table></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="padding:16px 20px"><div class="label">Why it matters · Excel vs the file</div><div style="display:flex;flex-direction:column;gap:8px;font-size:17px"><div style="display:flex;align-items:center;gap:10px"><div style="height:26px;width:100%;background:var(--blue);border-radius:5px;color:#fff;font-weight:700;padding-left:10px;display:flex;align-items:center">10,000,000 rows</div></div><div style="display:flex;align-items:center;gap:10px"><div style="height:26px;width:10.5%;background:var(--orange);border-radius:5px"></div><b>1,048,576 shown by Excel</b></div></div></div>
+      <div class="card" style="padding:16px 20px;flex:1"><div class="label">Responsible data use</div><div class="small" style="font-size:17.5px;line-height:1.45"><b style="color:var(--ink)">Only Swift’s dataset is evidence.</b> Outside facts (time zones, populations) only interpret results; they are cited and labelled <i>calibration only</i>.<br><b style="color:var(--ink)">Representativeness:</b> Swift randomised country sizes, geography and name origins, so country stories are read as generator settings, not real-world facts.<br><b style="color:var(--ink)">Bias acted on:</b> payment-weighted baselines; payees linked by person.<br><b style="color:var(--ink)">Privacy:</b> identities are synthetic; examples are still masked.<br><b style="color:var(--ink)">Data handling:</b> 4.95 GB CSV → 1.26 GB Parquet, kept locally; never committed or shared.</div></div>
+    </div>
+  </div>
+  ${foot('full issues log, with the decision and its effect → Dashboard D12', 'Full log → Dashboard D12')}</section>`);
+
+/* ---------- v3 helpers ---------- */
+const dots = spec => `<div class="dots">${spec.map(([n, c]) => Array(n).fill(`<i style="background:${c}"></i>`).join('')).join('')}</div>`;
+const leg = items => `<div class="leg">${items.map(([c, n, t]) => `<div><i style="background:${c}"></i><b>${n}</b><span>${t}</span></div>`).join('')}</div>`;
+const bars = (items, max) => `<div class="bars">${items.map(([v, h, c]) => `<div><span class="v">${v}</span><div class="c" style="height:${h}%;${c ? 'background:' + c : ''}"></div></div>`).join('')}</div><div class="blab">${items.map(i => `<div>${i[3]}</div>`).join('')}</div>`;
+const T1 = (simple, plainTxt, full, hero) => `<div class="t1"><div class="t1l"><div class="simple">${simple}</div><div class="plainline" style="font-size:23px;margin-top:12px"><span class="tag">In plain words</span>${plainTxt}</div><div class="fullrule"><b>Full rule:</b> ${full}</div></div><div class="hero">${hero}</div></div>`;
+const TL = (n, t) => `<div class="tl"><b>${n}</b>${t}</div>`;
+const side = items => `<div class="side">${items.map(([k, v]) => `<div><div class="label">${k}</div>${v}</div>`).join('')}</div>`;
+const HERO = {
+  route: () => `<div class="label">100 payments, by banks on the route</div><div style="display:flex;gap:26px;align-items:center">${dots([[63, 'var(--blue)'], [23, '#5b9be6'], [9, 'var(--blue-2)'], [5, 'var(--gray)']])}${leg([['var(--blue)', '63', 'direct (2 banks)'], ['#5b9be6', '23', '+1 bank in the middle'], ['var(--blue-2)', '9', '+2 banks'], ['var(--gray)', '5', '+3 or more']])}</div><div class="small" style="font-size:15px">Each step keeps 37% (1/<i>e</i>) of the one before: 63.2 → 23.2 → 8.6 → 5.0%.</div>`,
+  duration: () => `<div style="display:flex;gap:22px;align-items:center"><div style="font-family:var(--mono);font-size:18px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;line-height:1.6;flex:none"><div class="label" style="font-family:var(--font)">Example receipt</div>bank A · fast&nbsp;&nbsp;&nbsp;2 s<br>bank B · slow&nbsp;25 min<br>bank C · fast&nbsp;&nbsp;&nbsp;2 s<br>+ noise&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~10 s<br><b style="border-top:2px dashed var(--ink-3);display:block">total&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;≈ 25 min</b></div><div style="flex:1"><div class="label">Median minutes by slow banks on route</div>${bars([['½', 2, 'var(--blue-2)', '0'], ['≈25', 32, '', '1'], ['≈52', 66, '', '2'], ['≈78', 98, 'var(--blue-dark)', '3']])}</div></div>`,
+  currency: () => `<div style="display:flex;gap:24px;align-items:center">${dots([[93, 'var(--blue)'], [4, 'var(--blue-2)'], [3, 'var(--gray)']])}${leg([['var(--blue)', '93', 'first bank’s currency'], ['var(--blue-2)', '4', 'receiving bank’s'], ['var(--gray)', '3', 'a third currency']])}</div><div style="display:flex;gap:8px;align-items:center;font-size:17px;flex-wrap:wrap"><span class="tagchip">DE bank · EUR</span>→<span class="tagchip">FR bank · EUR</span>→<span class="tagchip" style="background:var(--blue-2)">US bank · USD</span><b style="margin-left:6px">= 1 border = 1 conversion</b></div>`,
+  amount: () => `<div class="label">Typical payment by who pays whom</div>${bars([['$463', 6, 'var(--blue-2)', 'person → person'], ['$3,119', 26, '', 'business → person'], ['$3,229', 27, '', 'person → business'], ['$22,890', 100, 'var(--blue-dark)', 'business → business']])}<div class="small" style="font-size:15px">Each business on either end: ×7.4 (= <i>e</i>²). Bar heights on a square-root scale.</div>`,
+  calendar: () => { const W = [15, 10, 10, 17, 17, 15, 17, 24, 19, 10, 12, 15, 19]; return `<div class="label">Payments per week, in blocks of 50,000</div><div style="display:flex;gap:6px;align-items:flex-end;height:170px;border-bottom:2px solid var(--line)">${W.map(u => `<div style="flex:1;display:flex;flex-direction:column-reverse;gap:2px">${Array(u).fill(`<div style="height:5px;border-radius:1px;background:${u === 24 ? 'var(--blue-dark)' : 'var(--blue)'}"></div>`).join('')}<div style="text-align:center;font-size:14px;font-weight:700">${u}</div></div>`).join('')}</div><div class="small" style="font-size:15px">13 weeks from 1 May; the 24-block week is the quarter-end rush (19–25 June).</div>`; },
+};
+const FHERO = { 'II · The recipe — Routing behaviour': 'route', 'II · The recipe — Processing duration': 'duration', 'II · The recipe — Currencies & FX': 'currency', 'II · The recipe — Payment values': 'amount', 'II · The recipe — Time & calendar': 'calendar' };
+const FSIMPLE = {
+  route: 'Each extra bank is a coin flip: <span class="hl">63 of every 100</span> payments go straight from bank to bank',
+  duration: 'A payment’s time is <span class="hl">each bank’s fixed delay, added up</span>; each slow bank adds about 25 minutes',
+  currency: 'The bank that sends the money out <span class="hl">picks the currency</span> (93 in 100), and every border costs one exchange',
+  amount: 'Each business on a payment makes it about <span class="hl">7× bigger</span>; 38.5% of amounts are then rounded down',
+  calendar: 'Each week got a whole number of <span class="hl">50,000-payment blocks</span>, on every country’s January clock',
+};
+
+/* 7 · Order of steps */
+const STEPS = [['Step 1 · Parties & amount', 'Pick customer and payee; <b>set the amount</b> (country, bank tier, party types)', 'slides 11, 13'], ['Step 2 · Bank swap', '5%: start at another bank · 5%: end at another bank', 'this slide'], ['Step 3 · Currency & clock', 'Read <b>currency and local clock</b> from the route’s first bank', 'slides 10, 12'], ['Step 4 · Route', 'Length and middle banks; <b>add bank delays</b>; count borders', 'slides 8–10'], ['Step 5 · Display', 'Mask links with “…” (hides nothing)', 'slide 8'], ['Step 6 · Anomalies', 'Per payment; romance per customer, on its own code path', 'slide 14']];
+const CONVEYOR = `<div class="label">The assembly line (step 2 is the clue)</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${['Customer & amount', 'Bank swap (5%)', 'Currency & clock', 'Route & delays', 'Hide links “…”', 'Anomalies'].map((t, i) => `<div style="display:flex;gap:8px;align-items:center;background:${i === 1 ? 'var(--blue-2)' : '#fff'};border:2px solid ${i === 1 ? 'var(--blue)' : 'var(--line)'};border-radius:10px;padding:8px 10px;font-size:17px;font-weight:600"><span style="width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none;font-size:15px">${i + 1}</span>${t}</div>`).join('')}</div><div class="small" style="font-size:15px">Set <b>before</b> the swap → follows the customer. Set <b>after</b> → follows the new bank.</div>`;
+S.push(`<section class="slide">${topbar('II · The recipe — How the generator works (cross-feature)', '', badge('ok') + '<span class="tagchip">Realistic mechanism · artificial parameters</span>')}
+  ${T1('Every payment is built in the <span class="hl">same 6 steps</span>, and a 5% bank swap shows their order', 'The amount is set before the bank swap, so it follows the customer; everything set after the swap follows the new bank.', '5% of payments are launched from another bank, revealing the order: amount from the customer; currency, clock and speed from the route', CONVEYOR)}
+  ${TL(2, 'Three numbers to remember')}${kstrip([['4.985%', 'of payments start at a bank other than the customer’s (4.995% end at one)'], ['93.1% <small>vs 1.6%</small>', 'currency of the route bank vs the customer’s bank after a swap'], ['$4,856 <small>vs $326</small>', 'the amount still follows the customer (rich customer, poor route vs the reverse)']])}
+  ${TL(3, 'Details · every number behind the rule')}
+  <div class="det"><div style="display:flex;flex-direction:column;gap:6px"><div class="label">The generator’s order of steps (the step tag on slides 8–14 points here)</div>${STEPS.map(([h, t, r], i) => `<div style="display:flex;gap:12px;align-items:center;background:${i === 1 ? 'var(--blue-2)' : 'var(--card)'};border-radius:10px;padding:5px 14px"><span style="width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center;flex:none">${i + 1}</span><div style="flex:1"><div style="font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-dark)">${h}</div><div style="font-size:16px">${t}</div></div><span style="font-size:13.5px;color:var(--ink-3)">${r}</span></div>`).join('')}</div>
+  ${side([['When · what changes', '4.985% of payments start at a bank other than the customer’s; independently 4.995% end elsewhere (both: 0.247% vs 0.249% expected). Then currency (93.1% route bank vs 1.6% customer bank), clock, speed (97.5% vs 8.9% slow) and conversions (100%) follow the route.'], ['Unchanged · does not apply', 'The amount follows the customer ($4,856 vs $326); account and name text follow the customer in 100%. Never in romance scams (0 of 2,476); scams never end at a swapped bank (0 of 4,070).'], ['How we found it', 'A natural experiment: the 5% swap separates the customer’s bank from the route’s first bank, so each field can be assigned to one of the two.'], ['Interpretation', 'A company paying through a foreign subsidiary or treasury centre: the payment runs in that bank’s currency and hours while the amount reflects the company. Realistic idea; the random substitute bank is artificial.']])}</div>
+  ${foot('Dashboard D1 · n = 498,399 payments launched from another bank', 'Full evidence → Dashboard D1')}</section>`);
+
+/* 8–12 · feature slides (same template) */
+const F = [
+{ sec: 'II · The recipe — Routing behaviour', step: 'Step 4 · Route', chips: badge('ok'),
+  title: 'Route length is one coin flip per extra bank: <span class="hl">63.2%</span> of payments go Direct (= 1 − 1/<i>e</i>) in every segment',
+  plain: 'After each bank the generator flips a loaded coin: heads (37%) adds one more bank, tails stops. “…” only hides a link on display.',
+  ids: 'RTE-1 · RTE-2 · RTE-3', name: 'Route length, “…” masks and the cover method',
+  rows: [['When', 'Every payment. The Direct share is 63.2–63.4% in every amount band, party pair, sender and receiver country.'], ['What changes', 'Each extra visible bank is added with probability 1/<i>e</i> (0.368). Each link shows “…” with 5%; a mask grows by one more “…” with 5%.'], ['By how much', 'Direct 6,323,280 of 10M (63.23%; 1 − 1/<i>e</i> = 63.21%); 6,008,014 of them have no “…” (model 6,005,145). Routes with “…” = 1 − 0.95<sup>links</sup>: 5.0 / 9.7 / 14.2 / 18.5% for 1–4 links.'], ['Does not apply', '“…” hides no bank. The case study says it “appears to indicate an incomplete, hidden, or discontinuous path”, yet the 315,266 A;…;B payments behave like A;B: 0.38% vs 0.36% run 30 s+ slower than the pair’s direct median (A;X;B: 25.8%), and 0% need an extra conversion (A;X;B: 74.6%). Covered vs Indirect is fixed per bank pair (0 mixed of 618,342), set by fast hub banks with their busiest partners (35.7% vs 10.3%).'], ['Recipe', '<code>k = 0; while rand() &lt; 1/e: k += 1</code>']],
+  img: '16_route_model_test.png', cap: '<b>Model vs model:</b> both teammates’ round constants scored on all 783 route shapes.',
+  kpis: [['63.2%', 'Direct in every segment (model 63.21%)'], ['+15.9', 'log-likelihood, 1/<i>e</i> vs 40% on 783 route shapes'], ['0 <small>of 618,342</small>', 'bank pairs mixed Covered / Indirect']],
+  band: ['Likelihood of all 783 route shapes under both teammates’ models. The structures tie when fitted freely, so we tested the round constants each side proposed.', '40% per bank + 1-in-8 masks: the same structure, but the round 40% misses the count of Direct payments without “…” by 5.2 SE (1/<i>e</i>: 1.9 SE).', 'Each hop is one more correspondent relationship; hubs use the cover method where volume justifies a standing arrangement. A route length that ignores amount, distance and currency is artificial.', '<div class="chips">' + badge('est', 'Which pairs are Covered: estimated') + '</div>'],
+  ev: 'Dashboard D2 · all 10,000,000 payments, 783 route shapes', link: 'Full evidence → Dashboard D2' },
+{ sec: 'II · The recipe — Processing duration', step: 'Step 4 · Route (delays)', chips: badge('ok'),
+  title: 'Duration is a sum: each bank’s <span class="hl">fixed delay</span> + 0–10 min on Covered links + one ~10 s noise; each slow bank adds ~25 min',
+  plain: 'Like a till receipt: every bank on the route charges its own fixed amount of time, and the total is the sum.',
+  ids: 'DUR-1 · DUR-2', name: 'Duration adds up bank by bank',
+  rows: [['When', 'Every payment.'], ['What changes', 'TOTAL_DURATION = Σ fixed delay of each visible bank + U(0, 10 min) on each visible Covered link + one noise term per payment (≈ Gamma(2, 5 s), ~10 s).'], ['By how much', 'Fast bank ≈ 1–3 s at the route ends; a fast middle bank (usually a large bank) adds ≈ 6–7 s. Slow bank (49% of banks, 18% of volume): median 23.6 min, Weibull (1.46, ~30 min) fits; Gamma(2) rejected.'], ['Does not apply', 'Hour, weekday, conversions and “…” add nothing; the scam label adds nothing (slide 15); the payment’s own Covered label adds nothing: 3-bank fast routes with 0 / 1 / 2 Covered links take 30 / 340 / 637 s.'], ['Recipe', '<code>dur = sum(delay[b] for b in visible) + sum(cover_extra[link]) + gamma(2, 5)</code>']],
+  img: '02_delay_steps.png', cap: '<b>Steps of ~25 min</b> per slow bank, whatever the route length.',
+  kpis: [['91%', 'of unseen 3–5-bank routes within 10% of the predicted sum'], ['333 <small>vs 24 s</small>', 'Covered-type vs other fast-fast Direct links'], ['−10.6 s', 'triangle test, 113 fast A–X–B routes: one noise per payment predicts −10, per bank 0']],
+  band: ['Learned each bank’s delay from 2-bank payments, then predicted 3–5-bank routes it never saw (median error 0.1–2.1%); KS test of four delay laws.', 'Cut-off times or hourly queues: rejected (slow share flat at 28–30% by hour and weekday). Country speed: rejected (the bank pair explains 98.5% of log-duration variance vs 5.1%).', 'Large banks process straight through; small banks queue payments for manual and compliance checks; a cover payment adds a funding leg. A fixed, noise-free delay per bank is a simplification.', '<div class="chips">' + badge('est', 'Speed classes: estimated') + '</div>'],
+  ev: 'Dashboard D3 · 706,334 routes tested out of sample', link: 'Full evidence → Dashboard D3' },
+{ sec: 'II · The recipe — Currencies & FX', step: 'Step 3 · Currency & clock', chips: badge('ok'),
+  title: 'Currency follows the route’s first bank (<span class="hl">93.4%</span>), each currency border adds one conversion (100%), and a hidden daily rate converts to USD',
+  plain: 'The bank that sends the money out decides the currency; every border crossing costs one exchange; a secret daily rate turns it into dollars.',
+  ids: 'FX-1 · FX-2 · FX-3', name: 'Currency, conversions and the hidden rate',
+  rows: [['When', 'Every payment.'], ['What changes', 'Currency = home currency of the route’s first bank. Conversions = adjacent visible banks in different currency zones (euro area = one zone). Amounts are rounded in their own currency, then converted at one rate per currency per day.'], ['By how much', 'Daily steps uniform within ±1.5% (CHF kurtosis 1.76 ≈ uniform 1.8); EUR: 90 daily rates, 1.101–1.218. A euro-area receiving bank makes EUR 7.3–8.1× more likely; any route bank can impose its currency (middle 4.12% = last 4.01%); the rate flips at UTC 00:00.'], ['Does not apply', 'The payment currency never affects conversions (USD from Germany to France = 0). HKD and AED, pegged in reality, drift 13–14%.'], ['Recipe', '<code>rate[c][d] = rate[c][d-1] * (1 + U(-0.015, 0.015))</code>']],
+  img: '34_fx_whole_share.png', cap: '<b>Baseline: chance.</b> At our recovered daily rate ~40% of amounts are whole, as in USD.',
+  kpis: [['93.4%', 'home currency of the route’s first bank (receiver’s 3.8%, third 2.8%)'], ['100%', 'of 9.2M paths: conversions = currency borders'], ['39.75% <small>vs 39.74%</small>', 'whole euros at the day’s rate vs whole dollars (chance: 1.7%)']],
+  band: ['Read each day’s rate off the spike of exactly 100,000 EUR; validated by re-rounding: the whole-number share in each currency matches USD’s.', 'Conversions follow the payment currency: rejected (borders explain 100%). Rounding happens in USD: rejected (39.4–39.8% of EUR, GBP, CHF amounts are whole in their own currency; chance 1.5–1.7%).', 'Payers invoice in their bank’s currency; USD and EUR are vehicle currencies; each hop into a new zone books an FX leg. Departs from reality: ±1.5% daily moves, drifting pegs.', '<div class="chips"><span class="tagchip">Realistic mechanism · artificial parameters</span></div>'],
+  ev: 'Dashboard D4 · 9.2M complete paths; 90 daily EUR rates', link: 'Full evidence → Dashboard D4' },
+{ sec: 'II · The recipe — Payment values', step: 'Step 1 · Parties & amount', chips: badge('ok'),
+  title: 'Each business party multiplies the amount by <i>e</i>² (<span class="hl">7.4×</span>), a high-tier bank by <i>e</i> (2.7×); 38.5% are rounded, one-digit ones to a 1 or 5 (72%)',
+  plain: 'Companies move bigger sums than people, so each business on either end multiplies the amount; people like round sums such as 1,000 or 5,000.',
+  ids: 'VAL-1 · VAL-2', name: 'The amount formula and the rounding step',
+  rows: [['When', 'Every normal payment.'], ['What changes', 'ln(USD amount) = sender-country level + 1 if the customer’s bank is high-tier + 2 × (business parties) + noise. Then 38.5% are rounded in their own currency.'], ['By how much', 'ln gap per business party 2.00 (15 countries, 1.86–2.13); tiers 2.70× apart (47 countries). Rounded: 55% whole units, 34% one digit, 8% two, 3% three; one-digit amounts lead with 1 (45.9%) or 5 (26.2%) vs 18% / 9% under plain rounding.'], ['Country level', 'Tracks GDP per capita: r = 0.98, elasticity 0.99 across 57 countries, so a country twice as rich sends payments twice as large. <span class="tagchip">calibration only · outside data</span>'], ['Does not apply', 'Currency (≤ 1.4% within an account); bank size and speed (slow 47.8% vs 48.1%). Romance payments are never rounded (2.2% whole vs 38.6%). Rounding cuts down (floor: −0.16 to −0.20 ln); no account personality (ICC ≈ 0).'], ['Recipe', '<code>ln_amt = level[country] + 1*high_tier + 2*n_business + noise</code>']],
+  img: '24_amount_staircase.png', cap: '<b>Baseline:</b> person → person ($463); each business party is one equal step.',
+  kpis: [['×7.4', 'per business party (ln gap 2.00 in 15 countries)'], ['×2.7', 'high- vs low-tier bank (47 countries)'], ['72%', 'of one-digit amounts lead with 1 or 5 (plain rounding: 27%)']],
+  band: ['Log gaps between party pairs inside each country; within-account contrasts for currency; rounding shares band by band against plain rounding.', '“Some currencies carry bigger payments”: rejected. Within one account, currency moves the amount by ≤ 1.4%; the apparent effect is country mix.', 'Corporates move working-capital sums; private and wholesale banks carry bigger tickets; people pay round sums while invoices keep cents. Exact <i>e</i> and <i>e</i>² steps are artificial.', '<div class="chips">' + badge('est', 'Why 1 and 5: estimated') + '</div>'],
+  ev: 'Dashboard D5 · normal payments', link: 'Full evidence → Dashboard D5' },
+{ sec: 'II · The recipe — Time & calendar', step: 'Step 3 · Currency & clock', chips: badge('ok'),
+  title: 'The calendar is hand-typed: 13 weekly quotas in whole units of <span class="hl">50,000 payments</span>, fixed weekday weights and January clocks',
+  plain: 'Someone typed in how many payments each week gets, in round blocks, and froze every country’s clock in January.',
+  ids: 'TIME-1 · TIME-2 · TIME-3', name: 'Quotas, weekday weights and clocks',
+  rows: [['When', 'Every timestamp, on the route’s first bank’s local clock.'], ['What changes', 'Each Monday–Sunday week gets whole 50,000-payment units: 15, 10, 10, 17, 17, 15, 17, 24, 19, 10, 12, 15, 19 (= 10,000,000). Weekdays: Mon 19 · Tue 17 · Wed 17 · Thu 18 · Fri 19 · Sat 3.5 · Sun 6.5%.'], ['By how much', 'Every week within 0.3% of its quota; weekday shares exact to 0.03 points; 26 of 26 countries on their 1 January UTC offset; jump at 07:00, peak 16:00–18:00.'], ['Does not apply', 'No daylight saving (AU +11, NZ +13 all summer), no national holidays (4 July = 0.65 of normal in US, UK and France alike), no Friday–Saturday weekend in the Gulf.'], ['Recipe', '<code>n_week = units[w] * 50_000; local = utc + jan1_offset[country]</code>']],
+  img: '22_weekly_units_local.png', cap: '<b>13 of 13 weeks</b> land on a whole number of 50,000-payment units.',
+  kpis: [['26 <small>of 26</small>', 'countries on their 1 January clock'], ['0.03 <small>pts</small>', 'weekday weights vs 19/17/17/18/19/3.5/6.5%'], ['8.1% <small>vs 4.4%</small>', 'of the day’s payments at 07:00: weekdays vs Saturday']],
+  band: ['Counted payments per local week in 50,000 units; read each country’s offset from its 07:00 jump and compared it with its 1 January UTC offset (IANA, general knowledge).', 'Holiday dips: rejected (the 4 July dip appears in every country). Daylight saving: rejected (Australia and New Zealand keep summer offsets in May–July).', 'Business-day rhythm and a quarter-end swell (19–25 June = 24 units) are realistic. Round quotas and clocks frozen at January are generator settings.', '<div class="chips"><span class="tagchip">Artificial settings</span></div>'],
+  ev: 'Dashboard D6 · 13 full local weeks; UTC offsets from the IANA time zone database (general knowledge)', link: 'Full evidence → Dashboard D6' },
+];
+F.forEach(f => { const h = FHERO[f.sec]; S.push(`<section class="slide">${topbar(f.sec, f.step, f.chips)}
+  ${T1(FSIMPLE[h], f.plain, f.title, HERO[h]())}
+  ${TL(2, 'Three numbers to remember')}${kstrip(f.kpis)}
+  ${TL(3, 'Details · every number behind the rule')}
+  <div class="det"><div>${rc(f.ids, badge('ok'), f.name, f.rows)}</div>${side([['How we found it', f.band[0]], ['Alternative tested', f.band[1]], ['Interpretation', f.band[2] + (f.band[3] || '')], ['Chart in the dashboard', f.cap.replace(/<\/?b>/g, '')]])}</div>
+  ${foot(f.ev, f.link)}</section>`); });
+
+/* 13 · Accounts */
+const ANAT = `<div class="label">Anatomy of an account number</div><div style="display:flex;gap:5px;font-family:var(--mono);align-items:flex-start;justify-content:center">${[['_FAKE_', 'Prefix', 'synthetic marker', '#fff', ''], ['DE', 'Country', '= BIC chars 5–6', '#fff', ''], ['49', 'Check', '292,310 mod 97 = 49 ✓', 'var(--blue)', '#fff'], ['0037', 'Bank no.', '= BIC bank no.', '#fff', ''], ['00000000292310', 'Customer no.', 'in DE block 286,304–297,023', 'var(--blue-2)', '']].map(([v, l, s, bg, c]) => `<div style="text-align:center"><div style="font-size:${v.length > 6 ? 22 : 26}px;padding:4px 7px;border-radius:8px;background:${bg};color:${c || 'var(--ink)'}">${v}</div><div style="font-family:var(--font);font-size:13.5px;font-weight:700;margin-top:3px">${l}</div><div style="font-family:var(--font);font-size:12px;color:var(--ink-2);max-width:150px">${s}</div></div>`).join('')}</div><div style="display:flex;gap:10px;align-items:center;justify-content:center;font-size:17px"><span class="tagchip">sender = customer 292,310</span>→<span class="tagchip" style="background:var(--blue-2)">payee profile = customer 1,000,000 − n</span></div>`;
+S.push(`<section class="slide">${topbar('II · The recipe — Parties & accounts', 'Step 1 · Parties & amount', badge('ok'))}
+  ${T1('Every account number hides a <span class="hl">customer number</span> from one A–Z list', 'Customers are numbered A–Z by country; the “check digits” are just the customer number’s remainder after dividing by 97.', 'Account numbers decode to one alphabetical customer list: check digits = customer number mod 97 in 100% of 1,355,669 IBANs', ANAT)}
+  ${TL(2, 'Three numbers to remember')}${kstrip([['100%', 'of 1,355,669 IBANs: check digits = customer number mod 97'], ['100%', 'payee address and type = customer 1,000,000 − n (36,298 / 41,293)'], ['73.6% <small>vs 0.8%</small>', 'Chinese surnames: CN address vs only a CN bank']])}
+  ${TL(3, 'Details · every number behind the rule')}
+  <div class="det"><div>${rc('PTY-1 · PTY-2 · PTY-3', badge('ok'), 'Accounts, addresses and payees', [['When', 'Every account: its last six digits are the customer number (IBAN-style accounts: 1,380,259; country and bank match the BIC in 100%).'], ['What changes', 'Customer numbers come in alphabetical country blocks (AE 16–1,595 … DE 286,304–297,023 … PK 782,349–813,612). A payee is the customer at 1,000,000 − number: address country (100%), name language and party type (100%) come from that row.'], ['By how much', 'All 2.66M payee accounts belong to 452,314 customer numbers (195,355 paid at 2+ accounts, with one type and one address country at every account); two-thirds are home customers; 20.2% of payments every week go to a one-off payee (20.17–20.30%).'], ['Does not apply', 'Non-IBAN countries (US, CN, JP, SG, HK, AU…) carry no check digits, but use the same A–Z customer blocks: their digits decode 100% (279,938 accounts, 0 overlaps). Sender and payee records are unrelated (type match 49.6% vs 45.2% by chance).'], ['Recipe', '<code>check = n % 97; payee = customers[1_000_000 - n]</code>']])}</div>
+  ${side([['Country layer · calibration only · outside data', 'Customers per country ∝ population (≈131 per million, r = 0.994, 58 countries). Business share of sender accounts falls with GDP per capita (r = −0.69: India ≈73%, US 29%). Small financial centres are 1–2 giant accounts: 2 accounts send 70% of the Isle of Man’s payments (Monaco 56%, Jersey 51%), which is why “islands beat their neighbours” on volume per customer.'], ['How we found it', 'Decoded each identifier by position and tested every arithmetic rule on every account. These rules need no outside data; the country layer uses population and GDP only to calibrate.'], ['Text fields (dashboard D8)', 'TOKENS is the generator’s fill-in template: token country = address country in 100% of 532,514 texts; senders type once, payees are retyped.'], ['Interpretation', 'Real IBANs carry an ISO 13616 mod-97 checksum; here the digits are the customer number mod 97, so the real checksum passes only 1.03% (= 1/97). People do bank in several places; 8 banks in 5 countries and the mirror rule are artificial. <span class="tagchip">Artificial settings</span>']])}</div>
+  ${foot('Dashboard D7 (accounts) and D8 (text) · outside data (population, GDP) for the country layer only, as calibration', 'Full evidence → Dashboard D7, D8')}</section>`);
+
+/* 14 · Anomalies */
+const AN = [['💔 Romance scam', '2,476', 'customer (500 victims)', '2–8 payments, ×1.5 line, ~18 min, unrounded, consecutive rows. 27% go to business payees: departs from the definition (consumer → consumer)', 'copied route & duration'], ['👔 CEO scam', '945', 'payment (business senders)', 'amount drawn separately (median $26,650); 10% in a $3M–$11M cluster', 'new payee 99.8%'], ['🔁 Account replacement', '649', 'payment', 'normal invoice (1.1× usual) paid to a never-seen account', 'new account (0% seen)'], ['📑 Duplicate', '679', 'payment', '2–5 identical copies within 2 h, adjacent rows, all labelled; same timing for business and consumer senders (p = 0.20). The “two partners both pay” variant never occurs (0 of 185 groups)', 'identical route & duration'], ['⌨️ Fat finger', '1,940', 'payment', 'amount shifted by powers of ten in place (3 in 4 up), before rounding (est.)', 'none: hides in normal spread'], ['↩️ Customer recall*', '317', 'payment', 'random label, flat 3.2–3.5 per 100k', 'none in 14 tests']];
+const ANHERO = `<div class="label">7,006 labelled rows, six recipes</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[['💔', 'Romance', '2,476', 'var(--orange-2)'], ['👔', 'CEO', '945', 'var(--orange-2)'], ['🔁', 'Account swap', '649', 'var(--orange-2)'], ['📑', 'Duplicate', '679', '#fff'], ['⌨️', 'Fat finger', '1,940', '#fff'], ['↩️', 'Recall', '317', '#fff']].map(([i, t, n, bg]) => `<div style="background:${bg};border:2px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center"><span style="font-size:26px">${i}</span><div><div style="font-size:15px;font-weight:650">${t}</div><div style="font-size:20px;font-weight:700">${n}</div></div></div>`).join('')}</div><div class="small" style="font-size:15px">Orange = scams (fraud); white = operational errors and recalls.</div>`;
+S.push(`<section class="slide">${topbar('II · The recipe — Anomaly types', 'Step 6 · Anomalies', badge('ok', 'Romance, duplicate, recall') + badge('est', 'Fat-finger factor, CEO cluster'))}
+  ${T1('Each of the 6 anomaly types follows <span class="hx">its own recipe</span>; two can be caught from the payment alone', 'Scams follow scripts and errors follow slips; two of them leave a clear mark on the payment itself.', 'Six anomaly labels, six recipes: two are caught from the row alone with ≥ 96% precision, two are invisible', ANHERO)}
+  ${TL(2, 'Three numbers to remember')}${kstrip([['≥ 96%', 'precision: duplicates and romance scams caught from the row alone'], ['1,068', 'shared mule accounts (28.46% business)'], ['0.07%', 'of payments carry a label (7,006 rows)']])}
+  ${TL(3, 'Details · every number behind the rule')}
+  <div class="det" style="grid-template-columns:1.6fr 1fr"><div><table class="t compact" style="font-size:15px"><thead><tr><th>Label</th><th>n</th><th>Stamped on</th><th>Recipe</th><th>Fingerprint</th></tr></thead><tbody>${AN.map(([a, n, s, r, f]) => `<tr><td><b style="white-space:nowrap">${a}</b></td><td>${n}</td><td style="color:var(--ink-2)">${s}</td><td>${r}</td><td style="color:var(--ink-2)">${f}</td></tr>`).join('')}</tbody></table><div class="cap" style="margin-top:4px">* Undocumented in the case study; kept as a 6th class.</div></div>
+  ${side([['One mule pool', 'Scams share one pool: 1,068 receiving accounts seen (28.46% business, matching romance’s 27% business payees; 33% used by 2+ scam types; ≈ 1,700–1,800 estimated), placed by country, not wealth.'], ['Interpretation', 'Fraudsters escalate once trust is built (romance), spoof executives for big tickets (CEO) and reuse mule accounts; errors come from back-office races and decimal slips.'], ['Confidence', 'Artificial: an 18-minute “relationship” and victims with no other activity.'], ['Chart in the dashboard', 'Rules as detectors, scored against Swift’s labels on all 10M rows (D10).']])}</div>
+  ${foot('Dashboard D9 (fraud) and D10 (errors) · 7,006 labelled rows', 'Full evidence → Dashboard D9, D10')}</section>`);
+
+/* 15 · Cause vs correlation */
+const SCAMHERO = `<div class="label">CEO scams: how much slower than normal, as the comparison gets fairer</div>${[['vs all normal payments', 13, '13×', 'var(--orange)'], ['same sending bank', 17, '17×', 'var(--orange)'], ['same country & route length', 1.1, '1.1×', 'var(--orange-2)'], ['same exact bank path', 1, '1.0× · 0 s gap', 'var(--gray)']].map(([l, v, t, c]) => `<div style="display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:center;font-size:16px"><span style="text-align:right;color:var(--ink-2)">${l}</span><div style="display:flex;align-items:center;gap:10px"><div style="height:26px;width:${Math.max(2, v / 17 * 78)}%;background:${c};border-radius:5px"></div><b style="font-size:18px;white-space:nowrap">${t}</b></div></div>`).join('')}`;
+S.push(`<section class="slide">${topbar('II · The recipe — Method showcase (cross-feature: duration × anomalies) — Cause vs correlation', '', badge('ok'))}
+  ${T1('Scams look <span class="hx">17× slower</span>, but on the exact same banks the gap is <span class="hl">0 seconds</span>', 'The bank is slow, not the scam. Compare like with like and the “slow scam” pattern disappears.', '“Scams are 17× slower” is an illusion: compare scams with normal payments on the same banks and the gap disappears', SCAMHERO)}
+  ${TL(2, 'Three numbers to remember')}${kstrip([['0 s', 'median paired gap on the same exact bank path (99.8% within 30 s)'], ['43% <small>vs 8%</small>', 'scam money that lands outside the top 10% of banks'], ['2.45% <small>vs 2.45%</small>', 'Covered: scams vs normal payments on shared bank pairs']])}
+  ${TL(3, 'Details · every number behind the rule')}
+  <div class="det"><div style="display:flex;flex-direction:column;gap:6px"><div class="label">The causal chain</div>${[['Scam money lands at a <b>small bank</b>: 43% outside the top 10% of banks vs 8%', 0], ['Small banks are <b>slow banks</b>: 54% slow vs 11% of top-10% banks', 0], ['The route includes a slow bank: romance <b>71%</b> vs 36% normal', 0], ['→ <b>Long duration</b>, with no effect of the scam label itself', 1]].map(([t, last], i) => `<div style="display:flex;gap:10px;align-items:center;background:${last ? 'var(--blue-2)' : 'var(--card)'};border-radius:10px;padding:7px 14px;font-size:16.5px"><span style="width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;flex:none">${i + 1}</span><span>${t}</span></div>`).join('')}<div class="cap">Chart in the dashboard (D11): four comparisons of increasing strictness; gray = normal payments, orange = scams.</div></div>
+  ${side([['Alternative tested', '<i>Banks hold suspicious payments for review.</i> If true, a scam would be slower than a normal payment on the very same banks. Observed: on the same exact bank path, the paired difference is 0 s (median; 99.8% within 30 s, 620 scam payments of all three types). <b style="color:var(--no)">Rejected:</b> the banks on the route explain it.'], ['Prediction check ✓', 'Money landing at small banks with no established relationship should rarely use the cover method. Observed: scams are Covered in 0.84% of multi-bank payments vs 11.3% normal, because 76.6% of them (1,173 of 1,541) run on bank pairs normal traffic never uses.'], ['No scam routing rule ✓', 'Covered is fixed per bank pair (0 of 618,342 pairs mixed). On the 368 scam payments whose pair also carries normal traffic, Covered is 2.45% for scams and 2.45% for normal payments, with 0 disagreements.']])}</div>
+  ${foot('Dashboard D11 · 4,070 scam payments; 620 of them on a bank path also used by normal payments', 'Full evidence → Dashboard D11')}</section>`);
+
+/* 16 · Economic reading */
+const EC = [['Duration = sum of bank delays', 'Straight-through processing at large banks vs manual and compliance queues at small ones', 'Realistic mechanism · fixed delays artificial'], ['Currency and clock follow the route’s first bank', 'Payments instructed via a subsidiary or treasury centre abroad', 'Realistic idea · random bank artificial'], ['Conversions = currency borders', 'Each correspondent hop into a new currency zone books an FX leg (nostro/vostro)', 'Realistic'], ['Cover method on hubs’ busiest pairs', 'Cover payments (a separate funding message) where a standing arrangement exists', 'Realistic tendency · exact selection open'], ['×<i>e</i>² per business party, ×<i>e</i> per high-tier bank', 'Corporates move working-capital sums; private and wholesale banks carry bigger tickets', 'Realistic direction · exact steps artificial'], ['38.5% rounded, snapped to 1 or 5', 'Round-number habit in personal payments; invoices keep their cents', 'Realistic · fixed rate artificial'], ['Hidden daily FX rate', 'An end-of-day reference rate per currency', 'Realistic idea · ±1.5% steps and drifting pegs artificial'], ['Weekly quotas, January clocks', 'Business-day rhythm and a quarter-end swell', 'Rhythm realistic · round quotas and frozen offsets artificial']];
+S.push(`<section class="slide">${topbar('III · What it means — Economic reading')}
+  <div class="rule">Real banking logic, synthetic parameters: what 8 rules mean, and where the data <span class="hx">departs from reality</span></div>
+  ${plain('Swift copied how real banking behaves, then filled in simple made-up numbers. We mark exactly where that boundary is.')}
+  <div style="margin-top:16px"><table class="t" style="font-size:19px"><thead><tr><th>Rule</th><th>Real-world mechanism (interpretation)</th><th>Verdict</th></tr></thead><tbody>${EC.map(([a, b, c]) => { const [ok, art] = c.split(' · '); return `<tr><td><b>${a}</b></td><td style="color:var(--ink-2)">${b}</td><td><span style="color:var(--ok);font-weight:650">✓ ${ok}</span>${art ? `<br><span style="color:var(--orange)">✗ ${art}</span>` : ''}</td></tr>`; }).join('')}</tbody></table></div>
+  <div class="band3" style="margin-top:auto;margin-bottom:12px"><div><div class="label">Alternative 1 · scam slowness</div><i>AML review holds</i> vs <b>small slow banks</b>. We prefer banks: on the same exact bank path the gap is 0 s (99.8% within 30 s; slide 15).</div><div><div class="label">Alternative 2 · cover method</div><i>The sender country’s rules</i> vs <b>hub banks’ relationships</b>. We prefer hubs: purity is 100% by bank pair vs 8% by sending bank.</div><div><div class="label">Alternative 3 · round amounts</div><i>Rounded in USD</i> vs <b>rounded in their own currency</b>. We prefer own currency: 39.4–39.8% of EUR/GBP/CHF amounts are whole at the day’s rate, as USD’s 39.74% (chance 1.5–1.7%).</div></div>
+  <div class="foot"><span>General industry knowledge only; no outside data is used as evidence (rubric 2.1) · <b>Evidence:</b> slides 7–15 → Dashboard D1–D10</span><span class="pg">Interpretation panels → Dashboard D1–D10</span></div></section>`);
+
+/* 17 · Negative results */
+const NG = [['Money moves in chains', 'Similar payment out within 24 h after vs before a receipt', '14.24% vs 14.19%: none'], ['Standing orders / salaries', 'Repeat gaps; equal amounts', 'No 7/14/30-day peaks; repeats 0.0–0.1%'], ['National holidays', 'Volume on 4 July by country', '0.65 in US, UK, FR alike: none'], ['Gulf Friday–Saturday weekend', 'SA, AE, QA weekday shares vs UK', 'Identical: none'], ['“Nesting” via a big same-zone bank', 'First middle bank in sender’s zone vs chance', '14.16% vs 14.19%: none'], ['“…” hides a bank', 'Duration, conversions, amount with vs without “…”', 'Identical: hides nothing'], ['Duration depends on hour, weekday or FX', 'Slow share by hour, weekday, conversions', 'Flat 28–30%: none'], ['Text tokens reveal fraud', '7 token types and text length by label', 'Within noise: none'], ['Fraud happens at night or weekends', 'Business-hours share by label', '0.53–0.57 vs 0.56: none'], ['Scam rate is a wealth effect (120×)', 'Scams per head by wealth third (in-data)', '88 / 108 / 97 per 10,000: flat'], ['The case study’s example rule (stated as fictitious): richer countries, more business payees at 15:00–17:00', 'Business-payee share by local hour; 15–17 h lift vs country amount level', '28.8% in every hour (28.4–29.3%); lift r = −0.25: none'], ['Scams have their own routing (Covered 0.84% vs 11.3%)', 'Covered on bank pairs shared with normal traffic', '2.45% vs 2.45%: none'], ['Payee mirror at 999,999 − n', 'Payee type vs customer 999,999 − n / 1,000,000 − n', '59% vs 100%: off by one'], ['Slow delays follow Gamma(2)', 'KS test on 2,412 slow banks', 'p = 0.001; Weibull p = 0.14'], ['The Covered label adds the 0–10 min', '3-bank fast routes by number of Covered links', '30 / 340 / 637 s whatever the label'], ['Accounts have a spending personality', 'Between-account variance, 53,272 accounts', 'ICC −0.002: none'], ['Amounts are rounded to the nearest', 'Rounded vs unrounded USD amounts, 4 party pairs', '0.16–0.20 ln lower: floor']];
+S.push(`<section class="slide">${topbar('III · What it means — Negative results & limitations')}
+  <div class="rule">What the generator does <span class="hx">not</span> do: 17 hypotheses rejected with numbers, and 5 behaviours we could not fully explain</div>
+  <div class="cols" style="flex:1 0 auto">
+    <div style="flex:1.75"><table class="t compact" style="font-size:15px"><thead><tr><th>Hypothesis</th><th>Test</th><th>Result</th></tr></thead><tbody>${NG.map(([a, b, c]) => `<tr><td><span style="color:var(--no);font-weight:700">✕</span> <b>${a}</b></td><td style="color:var(--ink-2)">${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="padding:14px 20px;border-top:8px solid var(--est);border-radius:0 0 16px 16px">${badge('est', 'Partly right · mechanism confirmed, size estimated')}<ul style="margin:10px 0 0 20px" class="small">${['Fast banks: ≈ 1–3 s at the route ends, ≈ 6–7 s as a middle bank; likely a third ‘medium hub’ class (≈ 13 s)', 'A route bank imposes its currency 7.3–8.1× (not 8.5–9×)', 'Mule pool ≈ 1,700–1,800 accounts (not 1,360)', 'Fat finger “×10<sup>k</sup>, five equal options”, applied before rounding: consistent, not provable per payment', 'CEO $5.7M group: a tight cluster, not one fixed amount'].map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="card" style="padding:14px 20px;border-top:8px solid var(--open);border-radius:0 0 16px 16px">${badge('open', 'Open · could not fully explain')}<ul style="margin:10px 0 0 20px" class="small">${['Each fat finger’s exact factor (no correct twin kept: 0 of 7,006)', 'What triggers a customer recall', 'Exactly which bank pairs are Covered', 'Why each week has its quota', 'Why one-digit amounts snap to 1 and 5'].map(x => `<li>${x}</li>`).join('')}</ul></div>
+    </div>
+  </div>
+  ${foot('Dashboard D11 (rejected hypotheses, each with its number) and D13 (open and estimated items)', 'Full evidence → Dashboard D11, D13')}</section>`);
+
+/* 18 · Generator in 23 lines */
+S.push(`<section class="slide">${topbar('III · What it means — The whole recipe on one page')}
+  <div class="rule">The generator in 23 lines: the recipe behind all 20 fields, in the order it runs, each line marked with our confidence</div>
+  <div class="cols" style="flex:1 0 auto">
+    <div class="code" style="flex:1.9;font-size:17px;line-height:1.5"><span class="c"># set once: the world</span>
+bank.speed = instant | medium | slow (slow ≈ Weibull(1.46, 30 min)) <span class="ok">✓</span> <span class="est">tiers ≈</span>
+bank.tier  = low | high    (independent of speed and size)      <span class="ok">✓</span>
+customers  = one A–Z list by country (~1M); check = n mod 97    <span class="ok">✓</span>
+pair_type  = Covered | Indirect, fixed per (start, end) bank pair  <span class="ok">✓</span> <span class="q">which pairs ?</span>
+<span class="c"># every payment: weekly quota × 50,000; Mon–Sun 19/17/17/18/19/3.5/6.5%</span>
+sender, payee = customer n, customers[1,000,000 − n] (B 78.76% / 28.82%) <span class="ok">✓</span>
+ln_amt = level[country] + 1·high_tier + 2·n_business + N(0, 2)  <span class="ok">✓</span>
+start  = random bank if rand() &lt; 5% else sender.bank             <span class="ok">✓</span>
+end    = random bank if rand() &lt; 5% else payee.bank              <span class="ok">✓</span>
+ccy    = home_ccy[start] (93.4%);  time = start’s 1 January clock <span class="ok">✓</span>
+amount = floor-round in ccy (38.5%; 1 digit → 1 or 5) × rate[ccy][day]  <span class="ok">✓</span> <span class="est">1/5 snap ≈</span>
+rate[ccy][d] = rate[ccy][d−1] × (1 + U(−1.5%, +1.5%)), d = UTC day <span class="ok">✓</span>
+k = 0; while rand() &lt; 1/e: k += 1          (Direct = 63.2%)      <span class="ok">✓</span>
+path   = start + k middle banks (top 5% by size favoured) + end  <span class="ok">✓</span> <span class="est">step ≈</span>
+label  = Direct if k == 0 else pair_type[start, end]            <span class="ok">✓</span>
+conv   = currency borders between visible banks                <span class="ok">✓</span>
+dur    = Σ delay[bank] + U(0, 600 s) per visible Covered link + Gamma(2, 5 s)  <span class="ok">✓</span>
+show   = each link “…” with 5%, extended with 5% (display only) <span class="ok">✓</span>
+text   = sender details fixed; payee details retyped; TOKENS = template  <span class="ok">✓</span>
+<span class="c"># anomalies: 7,006 rows (0.07%)</span>
+romance   500 consumers × 2–8 payments, ×1.5 per step, unrounded  <span class="ok">✓</span>
+CEO       business sender, new payee, own amount (10% at $3M–$11M) <span class="ok">✓</span> <span class="est">cluster ≈</span>
+replace   normal amount, new payee from one shared mule pool      <span class="ok">✓</span>
+duplicate 2–5 copies in 2 h; fat finger ×10^k, k ∈ {−2, 1, 2, 3, 4}  <span class="ok">✓</span> <span class="est">k ≈</span>
+recall    random relabel; no field changes                      <span class="q">trigger ?</span></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+      <div class="card" style="padding:16px 20px"><div class="label">How to read it</div><div class="small"><b style="color:var(--ok)">✓</b> validated on all 10,000,000 payments · <b style="color:var(--est)">≈</b> mechanism confirmed, size estimated · <b style="color:var(--open)">?</b> open. Lines run in this order: the amount is set before the 5% bank swap, so it follows the customer; currency, clock and speed are read from the route (slide 7).</div></div>
+      <div class="card" style="padding:16px 20px"><div class="label">It rebuilds the data</div><div class="small">Fitted on April–June, it predicts July (duration R² 0.9999; time of week r = 0.99994). Re-simulated amounts match the real ones (median $3,677 vs $3,764). Slides 4–5.</div></div>
+      <div class="card" style="padding:16px 20px"><div class="label">Not in the recipe</div><div class="small">Money chains, standing orders, holidays, daylight saving, Gulf weekends, a scam routing rule, hidden banks behind “…” (slide 17).</div></div>
+    </div>
+  </div>
+  ${foot('slides 4–17 → Dashboard D1 (pipeline) and D13 (confidence ladder)', 'Pipeline → Dashboard D1')}</section>`);
+
+/* 19 · Conclusion */
+S.push(`<section class="slide">${topbar('III · What it means — Conclusion')}
+  <div class="rule">A handful of ordered, simple rules rebuild all 20 fields, and we mark which are <span style="color:var(--ok)">certain</span> and which are <span style="color:var(--est)">estimates</span></div>
+  <div class="cols" style="flex:1 0 auto">
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+      <div class="card" style="padding:14px 20px;border-left:8px solid var(--ok);border-radius:0 16px 16px 0">${badge('ok')}<div class="small" style="margin-top:8px;font-size:18px">Order of steps · duration sum · scam-speed illusion · account identities · hidden FX rate · hand-typed calendar · amount formula · route constants · romance recipe · negative results</div></div>
+      <div class="card" style="padding:14px 20px;border-left:8px solid var(--est);border-radius:0 16px 16px 0">${badge('est')}<div class="small" style="margin-top:8px;font-size:18px">Bank speed classes · which pairs are Covered · fat-finger factor · CEO big-ticket cluster · the 1/5 rounding snap</div></div>
+      <div class="card" style="padding:14px 20px;border-left:8px solid var(--open);border-radius:0 16px 16px 0">${badge('open')}<div class="small" style="margin-top:8px;font-size:18px">What triggers a customer recall · why each week has its quota</div></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+      ${[['🧪', 'For Swift’s data team', 'The recipe is a test suite for the generator: it flags settings that break realism, such as pegged currencies drifting 13–14% and clocks frozen at January.'], ['🛡️', 'For fraud operations', 'Duplicates and romance scams are detectable from the payment message alone (≥ 96% precision); fat fingers and recalls need customer history.'], ['📊', 'For anyone using this data', 'Compare anomalies with payment-weighted baselines and link payees by person, or you will report artefacts.']].map(([i, h, t]) => `<div class="card" style="padding:14px 20px;display:flex;gap:16px;align-items:flex-start"><span style="font-size:40px;line-height:1">${i}</span><div><div class="label" style="margin-bottom:4px">${h}</div><div class="small" style="font-size:18px">${t}</div></div></div>`).join('')}
+    </div>
+  </div>
+  <div style="margin-top:18px;font-size:32px;line-height:1.35;font-weight:650;border-left:8px solid var(--blue);padding-left:24px">Swift’s synthetic payments come off an assembly line: the customer sets the amount, the route’s first bank sets currency, clock and speed, and every bank adds a fixed delay. Once you see the line, “patterns” such as slow scams explain themselves.</div>
+  ${foot('slides 2–18 · coverage of all 20 fields and claim index → Dashboard D13', 'Coverage → Dashboard D13')}</section>`);
+
+/* 20 · References */
+S.push(`<section class="slide">${topbar('III · What it means — References, tools & disclosures')}
+  <div class="rule" style="font-size:44px">References, tools and disclosures: 1 dataset as evidence, 10 sources for general knowledge and calibration only</div>
+  <div class="cols" style="flex:1 0 auto;gap:48px">
+    <div style="flex:1.7;font-size:17.5px;line-height:1.42;color:var(--ink-2);display:flex;flex-direction:column;gap:8px">
+      <div class="label">References (APA 7) · general knowledge and calibration only, never evidence</div>
+      <div>Bank for International Settlements, Committee on Payments and Market Infrastructures. (2016). <i>Correspondent banking.</i> https://www.bis.org/cpmi/publ/d147.htm</div>
+      <div>Basel Committee on Banking Supervision. (2009). <i>Due diligence and transparency regarding cover payment messages related to cross-border wire transfers.</i> Bank for International Settlements. https://www.bis.org/publ/bcbs154.htm</div>
+      <div>Internet Assigned Numbers Authority. (2023). <i>Time zone database</i> [Data set]. https://www.iana.org/time-zones</div>
+      <div>International Organization for Standardization. (2020). <i>Financial services — International bank account number (IBAN) — Part 1: Structure of the IBAN</i> (ISO 13616-1:2020). https://www.iso.org/standard/81090.html</div>
+      <div>International Organization for Standardization. (2022). <i>Banking — Banking telecommunication messages — Business identifier code (BIC)</i> (ISO 9362:2022). https://www.iso.org/standard/84108.html</div>
+      <div>Federal Bureau of Investigation, Internet Crime Complaint Center. (2024). <i>Internet crime report 2023.</i> https://www.ic3.gov/Media/PDF/AnnualReport/2023_IC3Report.pdf</div>
+      <div>UK Finance. (2024, May 22). <i>Annual fraud report 2024</i> [Press release]. https://www.ukfinance.org.uk/news-and-insight/press-release/fraud-remains-major-problem-over-ps1-billion-stolen-criminals-in</div>
+      <div>Lynn, M., Flynn, S. M., &amp; Helion, C. (2013). Do consumers prefer round prices? <i>Journal of Economic Psychology, 36</i>, 96–102. https://doi.org/10.1016/j.joep.2013.01.010</div>
+      <div>World Bank. (n.d.). <i>GDP per capita (current US$)</i> [Data set]. World Development Indicators. https://data.worldbank.org/indicator/NY.GDP.PCAP.CD</div>
+      <div>United Nations, Department of Economic and Social Affairs, Population Division. (2022). <i>World population prospects 2022.</i> https://population.un.org/wpp/</div>
+      <div>Swift. (2026). <i>UMDAC Datathon 2026 – Swift payments</i> [Case study]. Universiti Malaya Data Analytics Club.</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+      <div class="card"><div class="label">Tools and code</div><div class="small" style="font-size:18.5px">Python 3, DuckDB, matplotlib, pytz. Excel was not used on the data. All analysis code is the team’s own (two independent script sets, available on request); no pre-existing analysis code from outside the team.</div></div>
+      <div class="card"><div class="label">AI disclosure</div><div class="small" style="font-size:18.5px">Generative AI assisted with code drafting and wording. Every number was produced by our scripts on Swift’s data and re-checked by the team.</div></div>
+      <div class="card"><div class="label">Data compliance</div><div class="small" style="font-size:18.5px">Only Swift’s dataset is used as evidence. Outside facts are labelled calibration only and cited. The dataset was never committed or shared.</div></div>
+      <div style="display:flex;gap:14px;align-items:center;font-size:18px;color:var(--ink-3);margin-top:auto">Case partner <img src="../shared/assets/swift-logo.png" alt="Swift" style="height:40px"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Team DDoS 2.0 · UMDAC Datathon 2026 · Swift case study</span><span class="pg"></span></div></section>`);
+
+document.getElementById('deck').innerHTML = S.join('');
+/* section label + page number in every footer; fit each slide inside 1080 px */
+const secs = ['', 'I · Answer & approach', 'I · Answer & approach', 'I · Answer & approach', 'I · Answer & approach', 'I · Answer & approach', 'II · The recipe', 'II · The recipe', 'II · The recipe', 'II · The recipe', 'II · The recipe', 'II · The recipe', 'II · The recipe', 'II · The recipe', 'II · The recipe', 'III · What it means', 'III · What it means', 'III · What it means', 'III · What it means', 'III · What it means'];
+document.querySelectorAll('.slide').forEach((sl, i) => {
+  const pg = sl.querySelector('.pg');
+  if (pg) pg.innerHTML = `${secs[i]} &nbsp; <b>${String(i + 1).padStart(2, '0')} / 20</b>${pg.innerHTML ? ' &nbsp; <span style="color:var(--blue)">' + pg.innerHTML + '</span>' : ''}`;
+  const fr = [...sl.querySelectorAll('.frame.fit')];
+  const over = () => sl.scrollHeight > sl.clientHeight + 1;
+  let g = 0;
+  while (over() && fr.length && parseInt(fr[0].style.height) > 220 && g++ < 60) fr.forEach(f => f.style.height = (parseInt(f.style.height) - 10) + 'px');
+  if (over()) sl.classList.add('tight');
+  if (over() && !fr.length) sl.classList.add('tighter');
+  while (over() && fr.length && parseInt(fr[0].style.height) > 180 && g++ < 90) fr.forEach(f => f.style.height = (parseInt(f.style.height) - 10) + 'px');
+  if (!over()) { while (!over() && fr.length && parseInt(fr[0].style.height) < 520 && g++ < 140) fr.forEach(f => f.style.height = (parseInt(f.style.height) + 10) + 'px'); if (over()) fr.forEach(f => f.style.height = (parseInt(f.style.height) - 10) + 'px'); }
+  sl.dataset.fit = (fr[0] ? fr[0].style.height : '-') + (sl.classList.contains('tight') ? ' tight' : '') + ' sh=' + sl.scrollHeight;
+});
+</script>
+</body>
+</html>
