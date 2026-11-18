@@ -27,7 +27,7 @@
 <div class="track">
 
 <!-- ============================================================ 1 · Title -->
-<div class="slot"><section class="slide t1" id="s1" data-act="I · Answer &amp; approach" data-title="Title" role="group" aria-roledescription="slide" aria-label="1 of 19: Title">
+<div class="slot"><section class="slide t1" id="s1" data-act="I · Answer &amp; approach" data-title="Title" role="group" aria-roledescription="slide" aria-label="1 of 20: Title">
   <div class="hero">
     <p class="eyebrow">UMDAC Datathon 2026 · Swift case study · Preliminary round</p>
     <h1 class="display">We rebuilt the recipe behind 10 million synthetic Swift payments</h1>
@@ -39,7 +39,7 @@
 </section></div>
 
 <!-- ============================================================ 2 · The answer -->
-<div class="slot"><section class="slide t2" id="s2" data-act="I · Answer &amp; approach" data-title="The answer: three findings" role="group" aria-roledescription="slide" aria-label="2 of 19: The answer">
+<div class="slot"><section class="slide t2" id="s2" data-act="I · Answer &amp; approach" data-title="The answer: three findings" role="group" aria-roledescription="slide" aria-label="2 of 20: The answer">
   <div class="head">
     <p class="eyebrow">I · Answer &amp; approach — The answer first</p>
     <h1 class="title">Every payment is built in a fixed order, and 3 causal rules, each tested on all 10,000,000 payments, explain most “patterns”</h1>
@@ -56,12 +56,12 @@
     </div>
     <p class="plain">In plain words: the fake payments come off an assembly line. Find the line, and the data explains itself.</p>
   </div>
-  <div class="foot"><p class="ev">Evidence: slides 7, 9 and 15 · Dashboard D1, D3, D11 · all 10,000,000 payments</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>02 / 19</b><span class="dash">Overview → Dashboard D0</span></p></div>
+  <div class="foot"><p class="ev">Evidence: slides 7, 9 and 15 · Dashboard D1, D3, D11 · all 10,000,000 payments</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>02 / 20</b><span class="dash">Overview → Dashboard D0</span></p></div>
   <aside class="notes">Three findings carry the story. Each is causal, not a correlation, and each is tested on all ten million rows. Everything else in the deck hangs off these three.</aside>
 </section></div>
 
 <!-- ============================================================ 3 · Hypotheses -->
-<div class="slot"><section class="slide t6" id="s3" data-act="I · Answer &amp; approach" data-title="Task, hypotheses and what changed" role="group" aria-roledescription="slide" aria-label="3 of 19: Hypotheses">
+<div class="slot"><section class="slide t6" id="s3" data-act="I · Answer &amp; approach" data-title="Task, hypotheses and what changed" role="group" aria-roledescription="slide" aria-label="3 of 20: Hypotheses">
   <div class="head">
     <p class="eyebrow">I · Answer &amp; approach — Task and hypotheses</p>
     <h1 class="title">We turned “find the recipe” into testable hypotheses, and 6 early results replaced our first guesses</h1>
@@ -95,12 +95,12 @@
       </tbody>
     </table>
   </div>
-  <div class="foot"><p class="ev">Evidence: the tests behind each row → slides 5, 8, 9, 12, 15 and Dashboard D2, D3, D6, D11</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>03 / 19</b></p></div>
+  <div class="foot"><p class="ev">Evidence: the tests behind each row → slides 5, 8, 9, 12, 15 and Dashboard D2, D3, D6, D11</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>03 / 20</b></p></div>
   <aside class="notes">We did not mine for patterns. We wrote hypotheses in the order of how many fields they could explain, and tried to break each one. Six of our first guesses did not survive; each failure made a rule sharper.</aside>
 </section></div>
 
 <!-- ============================================================ 4 · Method I -->
-<div class="slot"><section class="slide t3" id="s4" data-act="I · Answer &amp; approach" data-title="Method in 6 steps" role="group" aria-roledescription="slide" aria-label="4 of 19: Method">
+<div class="slot"><section class="slide t3" id="s4" data-act="I · Answer &amp; approach" data-title="Method in 6 steps" role="group" aria-roledescription="slide" aria-label="4 of 20: Method">
   <div class="head">
     <p class="eyebrow">I · Answer &amp; approach — Methodology</p>
     <h1 class="title">Method in 6 steps: isolate one cause at a time, read the hidden setting off the data, then make the rule predict</h1>
@@ -116,16 +116,16 @@
     </ol>
     <div class="why">
       <div class="card"><h3 class="k">Why simple methods</h3><p>The generator is a program of simple random draws. Counts, medians and like-for-like comparisons recover those draws exactly, and a judge can verify them by hand. A machine-learning model would fit the data without revealing the rule, so we deliberately used none.</p></div>
-      <div class="card-line"><h3 class="k">Tools</h3><p class="tools">Python 3 · DuckDB (all 10M rows) · matplotlib · pytz<br>Team scripts (available on request) compute every number from all 10M rows<br>Generative AI for code drafting (disclosed on slide 19)</p></div>
+      <div class="card-line"><h3 class="k">Tools</h3><p class="tools">Python 3 · DuckDB (all 10M rows) · matplotlib · pytz<br>Team scripts (available on request) compute every number from all 10M rows<br>Generative AI for code drafting (disclosed on slide 20)</p></div>
     </div>
     <div class="strip" style="margin-top:26px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;column-gap:28px;align-items:start"><div><b>Final check: re-simulate.</b> We generate new payments from the reconstructed rule alone and compare them with the real file. A wrong rule would produce a different distribution.</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin:6px 0 4px">$658 vs $655</b>amount, 25th percentile: 100,000 simulated vs real</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin:6px 0 4px">$3,677 vs $3,764</b>amount, median: simulated vs real (99th: $1.15M vs $1.23M)</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin:6px 0 4px">−0.498 vs −0.494</b>romance: step-to-step correlation, 20,000 simulated chains vs real</div></div>
   </div>
-  <div class="foot"><p class="ev">Evidence: method ladder and issues log → Dashboard D12 · every number comes from a team script run on all 10,000,000 payments</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>04 / 19</b></p></div>
+  <div class="foot"><p class="ev">Evidence: method ladder and issues log → Dashboard D12 · every number comes from a team script run on all 10,000,000 payments</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>04 / 20</b></p></div>
   <aside class="notes">Six steps, repeated per feature. The key move is step 3: we never compare a scam with an average payment; we compare it with a normal payment on the same banks. And step 4: when the generator has a hidden setting, we read it off directly.</aside>
 </section></div>
 
 <!-- ============================================================ 5 · Method II -->
-<div class="slot"><section class="slide t5" id="s5" data-act="I · Answer &amp; approach" data-title="Tests a rule could fail" role="group" aria-roledescription="slide" aria-label="5 of 19: Tests">
+<div class="slot"><section class="slide t5" id="s5" data-act="I · Answer &amp; approach" data-title="Tests a rule could fail" role="group" aria-roledescription="slide" aria-label="5 of 20: Tests">
   <div class="head">
     <p class="eyebrow">I · Answer &amp; approach — Methodology</p>
     <h1 class="title">Every rule faced a test it could fail: a July holdout, out-of-sample prediction, model vs model, distribution fit, negative control</h1>
@@ -144,12 +144,12 @@
     </div>
     <div class="wide strip" style="display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;column-gap:28px;align-items:start"><div><b>July holdout.</b> Rules were fitted on April–June only, then tested on July, payments they never saw.</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin-bottom:4px">R² 0.9999</b>duration: 99.55% within 30 s (1,693,923 July payments)</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin-bottom:4px">r = 0.99994</b>time of week: 168 hour cells (2,630,798 July payments)</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin-bottom:4px">0.001 · 2.026</b>amount: July residual mean · sd, rule says 0 · 2 (2,757,529 payments)</div></div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D3 (delay prediction), D2 (route model test), D11 (negative controls); July holdout re-runs the D3, D5 and D6 rules on July only</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>05 / 19</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D3 (delay prediction), D2 (route model test), D11 (negative controls); July holdout re-runs the D3, D5 and D6 rules on July only</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>05 / 20</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
   <aside class="notes">Each rule had to make a prediction that could fail. First, time: everything was fitted on April to June and then checked on July, which the rules never saw. The duration rule predicts routes it never saw. The route rule beats a rival model by 15.9 log-likelihood units. And when a rule says nothing happens, we show a control where something could have.</aside>
 </section></div>
 
 <!-- ============================================================ 6 · Data preparation -->
-<div class="slot"><section class="slide t6" id="s6" data-act="I · Answer &amp; approach" data-title="Data preparation and responsible use" role="group" aria-roledescription="slide" aria-label="6 of 19: Data preparation">
+<div class="slot"><section class="slide t6" id="s6" data-act="I · Answer &amp; approach" data-title="Data preparation and responsible use" role="group" aria-roledescription="slide" aria-label="6 of 20: Data preparation">
   <div class="head">
     <p class="eyebrow">I · Answer &amp; approach — Data preparation</p>
     <h1 class="title">Data preparation: 9 issues found, each with a decision and what it changes in the results</h1>
@@ -182,12 +182,12 @@
       </div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: full issues log, with the decision and its effect → Dashboard D12</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>06 / 19</b><span class="dash">Full log → Dashboard D12</span></p></div>
+  <div class="foot"><p class="ev">Evidence: full issues log, with the decision and its effect → Dashboard D12</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>06 / 20</b><span class="dash">Full log → Dashboard D12</span></p></div>
   <aside class="notes">Each issue changes a result. The most important: we kept the 5% wrong-bank rows, because they turned out to be the key to the generator's order of steps.</aside>
 </section></div>
 
 <!-- ============================================================ 7 · Order of steps -->
-<div class="slot"><section class="slide t4" id="s7" data-act="II · The recipe" data-title="Order of steps" role="group" aria-roledescription="slide" aria-label="7 of 19: Order of steps">
+<div class="slot"><section class="slide t4" id="s7" data-act="II · The recipe" data-title="Order of steps" role="group" aria-roledescription="slide" aria-label="7 of 20: Order of steps">
   <div class="head">
     <p class="eyebrow">II · The recipe — How the generator works (cross-feature)</p>
     <h1 class="title">5% of payments are launched from another bank, revealing the order: amount from the customer; currency, clock and speed from the route</h1>
@@ -219,12 +219,12 @@
         <div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span><span class="chip chip--label">Realistic mechanism · artificial parameters</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D1 · n = 498,399 payments launched from another bank</p><p class="where"><span class="act-name">II · The recipe</span><b>07 / 19</b><span class="dash">Full evidence → Dashboard D1</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D1 · n = 498,399 payments launched from another bank</p><p class="where"><span class="act-name">II · The recipe</span><b>07 / 20</b><span class="dash">Full evidence → Dashboard D1</span></p></div>
   <aside class="notes">These 5% looked like noise. They are a gift: the generator moved the starting bank and kept the customer, so we can see which fields listen to which. Amount listens to the customer; currency, clock and speed listen to the bank.</aside>
 </section></div>
 
 <!-- ============================================================ 8 · Routing -->
-<div class="slot"><section class="slide t4" id="s8" data-act="II · The recipe" data-title="Routing behaviour" role="group" aria-roledescription="slide" aria-label="8 of 19: Routing behaviour">
+<div class="slot"><section class="slide t4" id="s8" data-act="II · The recipe" data-title="Routing behaviour" role="group" aria-roledescription="slide" aria-label="8 of 20: Routing behaviour">
   <div class="head">
     <p class="eyebrow">II · The recipe — Routing behaviour</p>
     <h1 class="title">Route length is one coin flip per extra bank: 63.2% of payments go Direct (= 1 − 1/e) in every segment</h1>
@@ -259,12 +259,12 @@
         <div class="chips"><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Which pairs are Covered: estimated</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D2 · all 10,000,000 payments, 783 route shapes</p><p class="where"><span class="act-name">II · The recipe</span><b>08 / 19</b><span class="dash">Full evidence → Dashboard D2</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D2 · all 10,000,000 payments, 783 route shapes</p><p class="where"><span class="act-name">II · The recipe</span><b>08 / 20</b><span class="dash">Full evidence → Dashboard D2</span></p></div>
   <aside class="notes">Every payment flips the same coin for each extra bank, whatever its size or country. Two teammates had the same structure with different constants; the full likelihood test picks the round 1/e.</aside>
 </section></div>
 
 <!-- ============================================================ 9 · Duration -->
-<div class="slot"><section class="slide t4" id="s9" data-act="II · The recipe" data-title="Processing duration" role="group" aria-roledescription="slide" aria-label="9 of 19: Processing duration">
+<div class="slot"><section class="slide t4" id="s9" data-act="II · The recipe" data-title="Processing duration" role="group" aria-roledescription="slide" aria-label="9 of 20: Processing duration">
   <div class="head">
     <p class="eyebrow">II · The recipe — Processing duration</p>
     <h1 class="title">Duration is a sum: each bank’s fixed delay + 0–10 min on Covered links + one ~10 s noise; each slow bank adds ~25 min</h1>
@@ -299,12 +299,12 @@
         <div class="chips"><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Delay law: estimated</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D3 · 706,334 routes tested out of sample</p><p class="where"><span class="act-name">II · The recipe</span><b>09 / 19</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D3 · 706,334 routes tested out of sample</p><p class="where"><span class="act-name">II · The recipe</span><b>09 / 20</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
   <aside class="notes">Every bank has its own fixed delay. Add them up along the route and you have the payment's duration. That one rule also explains why scams look slow, which we test on slide 15.</aside>
 </section></div>
 
 <!-- ============================================================ 10 · Currency & FX -->
-<div class="slot"><section class="slide t4" id="s10" data-act="II · The recipe" data-title="Currencies and FX" role="group" aria-roledescription="slide" aria-label="10 of 19: Currencies and FX">
+<div class="slot"><section class="slide t4" id="s10" data-act="II · The recipe" data-title="Currencies and FX" role="group" aria-roledescription="slide" aria-label="10 of 20: Currencies and FX">
   <div class="head">
     <p class="eyebrow">II · The recipe — Currencies &amp; FX</p>
     <h1 class="title">Currency follows the route’s first bank (93.4%), each currency border adds one conversion (100%), and a hidden daily rate converts to USD</h1>
@@ -339,12 +339,12 @@
         <div class="chips"><span class="chip chip--label">Realistic mechanism · artificial parameters</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D4 · 9.2M complete paths; 90 daily EUR rates</p><p class="where"><span class="act-name">II · The recipe</span><b>10 / 19</b><span class="dash">Full evidence → Dashboard D4</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D4 · 9.2M complete paths; 90 daily EUR rates</p><p class="where"><span class="act-name">II · The recipe</span><b>10 / 20</b><span class="dash">Full evidence → Dashboard D4</span></p></div>
   <aside class="notes">The generator keeps one exchange rate per currency per day. We read it off the spike of round-euro payments and confirmed it: divide by the day's rate and the round numbers come back. Pegged currencies drift too, which tells us this part is synthetic.</aside>
 </section></div>
 
 <!-- ============================================================ 11 · Payment values -->
-<div class="slot"><section class="slide t4" id="s11" data-act="II · The recipe" data-title="Payment values" role="group" aria-roledescription="slide" aria-label="11 of 19: Payment values">
+<div class="slot"><section class="slide t4" id="s11" data-act="II · The recipe" data-title="Payment values" role="group" aria-roledescription="slide" aria-label="11 of 20: Payment values">
   <div class="head">
     <p class="eyebrow">II · The recipe — Payment values</p>
     <h1 class="title">Each business party multiplies the amount by e² (7.4×), a high-tier bank by e (2.7×); 38.5% are rounded, one-digit ones to a 1 or 5 (72%)</h1>
@@ -379,12 +379,12 @@
         <div class="chips"><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Why 1 and 5: estimated</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D5 · normal payments</p><p class="where"><span class="act-name">II · The recipe</span><b>11 / 19</b><span class="dash">Full evidence → Dashboard D5</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D5 · normal payments</p><p class="where"><span class="act-name">II · The recipe</span><b>11 / 20</b><span class="dash">Full evidence → Dashboard D5</span></p></div>
   <aside class="notes">Amounts move in whole steps on a log scale: one step for a high-tier bank, two per business party. Then about four in ten are rounded like people round: whole units, or a 1 or a 5 up front.</aside>
 </section></div>
 
 <!-- ============================================================ 12 · Time & calendar -->
-<div class="slot"><section class="slide t4" id="s12" data-act="II · The recipe" data-title="Time and calendar" role="group" aria-roledescription="slide" aria-label="12 of 19: Time and calendar">
+<div class="slot"><section class="slide t4" id="s12" data-act="II · The recipe" data-title="Time and calendar" role="group" aria-roledescription="slide" aria-label="12 of 20: Time and calendar">
   <div class="head">
     <p class="eyebrow">II · The recipe — Time &amp; calendar</p>
     <h1 class="title">The calendar is hand-typed: 13 weekly quotas in whole units of 50,000 payments, fixed weekday weights and January clocks</h1>
@@ -419,12 +419,12 @@
         <div class="chips"><span class="chip chip--label">Artificial settings</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D6 · 13 full local weeks; UTC offsets from the IANA time zone database (general knowledge)</p><p class="where"><span class="act-name">II · The recipe</span><b>12 / 19</b><span class="dash">Full evidence → Dashboard D6</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D6 · 13 full local weeks; UTC offsets from the IANA time zone database (general knowledge)</p><p class="where"><span class="act-name">II · The recipe</span><b>12 / 20</b><span class="dash">Full evidence → Dashboard D6</span></p></div>
   <aside class="notes">Someone typed the calendar by hand: whole weekly quotas, fixed weekday weights, and every country frozen on its January clock. Real holidays and daylight saving do not exist in this data.</aside>
 </section></div>
 
 <!-- ============================================================ 13 · Parties & accounts -->
-<div class="slot"><section class="slide t4" id="s13" data-act="II · The recipe" data-title="Parties and accounts" role="group" aria-roledescription="slide" aria-label="13 of 19: Parties and accounts">
+<div class="slot"><section class="slide t4" id="s13" data-act="II · The recipe" data-title="Parties and accounts" role="group" aria-roledescription="slide" aria-label="13 of 20: Parties and accounts">
   <div class="head">
     <p class="eyebrow">II · The recipe — Parties &amp; accounts</p>
     <h1 class="title">Account numbers decode to one alphabetical customer list: check digits = customer number mod 97 in 100% of 1,355,669 IBANs</h1>
@@ -467,12 +467,12 @@
         <div class="chips"><span class="chip chip--label">Artificial settings</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D7 (accounts) and D8 (text) · no outside data used</p><p class="where"><span class="act-name">II · The recipe</span><b>13 / 19</b><span class="dash">Full evidence → Dashboard D7, D8</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D7 (accounts) and D8 (text) · no outside data used</p><p class="where"><span class="act-name">II · The recipe</span><b>13 / 20</b><span class="dash">Full evidence → Dashboard D7, D8</span></p></div>
   <aside class="notes">The account numbers are not random. They are one customer list, numbered country by country in alphabetical order, with check digits we can recompute. Even the payee's address country is arithmetic.</aside>
 </section></div>
 
 <!-- ============================================================ 14 · Anomaly types -->
-<div class="slot"><section class="slide t4" id="s14" data-act="II · The recipe" data-title="Anomaly types" role="group" aria-roledescription="slide" aria-label="14 of 19: Anomaly types">
+<div class="slot"><section class="slide t4" id="s14" data-act="II · The recipe" data-title="Anomaly types" role="group" aria-roledescription="slide" aria-label="14 of 20: Anomaly types">
   <div class="head">
     <p class="eyebrow">II · The recipe — Anomaly types</p>
     <h1 class="title">Six anomaly labels, six recipes: two are caught from the row alone with ≥ 96% precision, two are invisible</h1>
@@ -504,12 +504,12 @@
         <div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>Romance, duplicate, recall</span><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Fat-finger factor, CEO cluster</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D9 (fraud) and D10 (errors) · 7,006 labelled rows</p><p class="where"><span class="act-name">II · The recipe</span><b>14 / 19</b><span class="dash">Full evidence → Dashboard D9, D10</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D9 (fraud) and D10 (errors) · 7,006 labelled rows</p><p class="where"><span class="act-name">II · The recipe</span><b>14 / 20</b><span class="dash">Full evidence → Dashboard D9, D10</span></p></div>
   <aside class="notes">Each anomaly label has its own recipe. Copies are easy to catch: duplicates and romance both reuse one route and one duration. Fat fingers hide inside normal variation, and recalls are random labels.</aside>
 </section></div>
 
 <!-- ============================================================ 15 · Cause vs correlation -->
-<div class="slot"><section class="slide t5" id="s15" data-act="II · The recipe" data-title="Method showcase: cause vs correlation" role="group" aria-roledescription="slide" aria-label="15 of 19: Method showcase: cause vs correlation">
+<div class="slot"><section class="slide t5" id="s15" data-act="II · The recipe" data-title="Method showcase: cause vs correlation" role="group" aria-roledescription="slide" aria-label="15 of 20: Method showcase: cause vs correlation">
   <div class="head">
     <p class="eyebrow">II · The recipe — Method showcase (cross-feature: duration × anomalies) — Cause vs correlation</p>
     <h1 class="title">“Scams are 17× slower” is an illusion: compare scams with normal payments on the same banks and the gap disappears</h1>
@@ -538,12 +538,12 @@
       <p class="strip"><b>No scam routing rule ✓</b> Covered is fixed per bank pair (0 of 322,631 pairs mixed). On the 368 scam payments whose pair also carries normal traffic, Covered is 2.45% for scams and 2.45% for normal payments, with 0 disagreements.</p>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D11 · 4,070 scam payments; 620 of them on a bank path also used by normal payments</p><p class="where"><span class="act-name">II · The recipe</span><b>15 / 19</b><span class="dash">Full evidence → Dashboard D11</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D11 · 4,070 scam payments; 620 of them on a bank path also used by normal payments</p><p class="where"><span class="act-name">II · The recipe</span><b>15 / 20</b><span class="dash">Full evidence → Dashboard D11</span></p></div>
   <aside class="notes">This is our favourite result because it is a negative one. The raw data says scams are 17 times slower. Compare like with like and the scam label adds nothing; the money simply lands at small, slow banks.</aside>
 </section></div>
 
 <!-- ============================================================ 16 · Economic reading -->
-<div class="slot"><section class="slide t6 t6-full" id="s16" data-act="III · What it means" data-title="Economic reading" role="group" aria-roledescription="slide" aria-label="16 of 19: Economic reading">
+<div class="slot"><section class="slide t6 t6-full" id="s16" data-act="III · What it means" data-title="Economic reading" role="group" aria-roledescription="slide" aria-label="16 of 20: Economic reading">
   <div class="head">
     <p class="eyebrow">III · What it means — Economic reading</p>
     <h1 class="title">Real banking logic, synthetic parameters: what 8 rules mean, and where the data departs from reality</h1>
@@ -568,12 +568,12 @@
       <div class="card" style="padding:16px 20px"><h3 class="k">Alternative 3 · round amounts</h3><p class="small"><i>Rounded in USD</i> vs <b>rounded in their own currency</b>. We prefer own currency: 39.4–39.8% of EUR/GBP/CHF amounts are whole at the day’s rate, as USD’s 39.74% (chance 1.5–1.7%).</p></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">General industry knowledge only; no outside data is used as evidence (rubric 2.1) · Evidence: slides 7–15 → Dashboard D1–D10</p><p class="where"><span class="act-name">III · What it means</span><b>16 / 19</b><span class="dash">Interpretation panels → Dashboard D1–D10</span></p></div>
+  <div class="foot"><p class="ev">General industry knowledge only; no outside data is used as evidence (rubric 2.1) · Evidence: slides 7–15 → Dashboard D1–D10</p><p class="where"><span class="act-name">III · What it means</span><b>16 / 20</b><span class="dash">Interpretation panels → Dashboard D1–D10</span></p></div>
   <aside class="notes">The mechanisms are real banking logic; the numbers are generator settings. Where they part ways, we say so, and for three rules we show the alternative explanation we rejected and why.</aside>
 </section></div>
 
 <!-- ============================================================ 17 · Negative results -->
-<div class="slot"><section class="slide t6" id="s17" data-act="III · What it means" data-title="Negative results and limits" role="group" aria-roledescription="slide" aria-label="17 of 19: Negative results">
+<div class="slot"><section class="slide t6" id="s17" data-act="III · What it means" data-title="Negative results and limits" role="group" aria-roledescription="slide" aria-label="17 of 20: Negative results">
   <div class="head">
     <p class="eyebrow">III · What it means — Negative results &amp; limitations</p>
     <h1 class="title">What the generator does not do: 11 hypotheses rejected with numbers, and 6 behaviours we could not fully explain</h1>
@@ -606,12 +606,55 @@
       </div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D11 (rejected hypotheses, each with its number) and D13 (open and estimated items)</p><p class="where"><span class="act-name">III · What it means</span><b>17 / 19</b><span class="dash">Full evidence → Dashboard D11, D13</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D11 (rejected hypotheses, each with its number) and D13 (open and estimated items)</p><p class="where"><span class="act-name">III · What it means</span><b>17 / 20</b><span class="dash">Full evidence → Dashboard D11, D13</span></p></div>
   <aside class="notes">A well-argued negative result scores above a lucky guess, so here are ours, each with the number that rejects it, plus what we still cannot explain.</aside>
 </section></div>
 
-<!-- ============================================================ 18 · Conclusion -->
-<div class="slot"><section class="slide t7" id="s18" data-act="III · What it means" data-title="Conclusion" role="group" aria-roledescription="slide" aria-label="18 of 19: Conclusion">
+<!-- ============================================================ 18 · The whole recipe -->
+<div class="slot"><section class="slide t6" id="s18" data-act="III · What it means" data-title="The whole recipe" role="group" aria-roledescription="slide" aria-label="18 of 20: The whole recipe">
+  <div class="head">
+    <p class="eyebrow">III · What it means — The whole recipe on one page</p>
+    <h1 class="title">The generator in 23 lines: the recipe behind all 20 fields, in the order it runs, each line marked with our confidence</h1>
+  </div>
+  <div class="body">
+<pre class="recipe-panel"><span class="h"># set once: the world</span>
+bank.speed  = fast | slow   (slow delay ≈ Gamma(2, 13.5 min))               <span class="c">✓</span>  <span class="e">law ≈</span>
+bank.tier   = low | high    (independent of speed and size)                 <span class="c">✓</span>
+customers   = one A–Z list by country (~1M); check = n mod 97               <span class="c">✓</span>
+pair_type   = Covered | Indirect, fixed per (start, end) bank pair          <span class="c">✓</span>  <span class="e">which pairs ?</span>
+<span class="h"># every payment: weekly quota × 50,000; Mon–Sun 19/17/17/18/19/3.5/6.5%</span>
+sender, payee = customer, payee   (business 78.76% / 28.82%)                <span class="c">✓</span>
+ln_amt = level[country] + 1·high_tier + 2·n_business + N(0, 2)              <span class="c">✓</span>
+start  = random bank if rand() &lt; 5% else sender.bank                        <span class="c">✓</span>
+end    = random bank if rand() &lt; 5% else payee.bank                         <span class="c">✓</span>
+ccy    = home_ccy[start] (93.4%);  time = start’s 1 January clock           <span class="c">✓</span>
+amount = round in ccy (38.5%; one digit → 1 or 5) × rate[ccy][day]          <span class="c">✓</span>  <span class="e">1/5 snap ≈</span>
+rate[ccy][d] = rate[ccy][d−1] × (1 + U(−1.5%, +1.5%))                       <span class="c">✓</span>
+k = 0; while rand() &lt; 1/e: k += 1          (Direct = 63.2%)                 <span class="c">✓</span>
+path   = start + k middle banks (top 5% by size favoured) + end             <span class="c">✓</span>  <span class="e">step ≈</span>
+label  = Direct if k == 0 else pair_type[start, end]                        <span class="c">✓</span>
+conv   = currency borders between visible banks                             <span class="c">✓</span>
+dur    = Σ delay[bank] + U(0, 600 s) per Covered-type link + Gamma(2, 5 s)  <span class="c">✓</span>
+show   = each link “…” with 5%, extended with 5% (display only)             <span class="c">✓</span>
+text   = sender details fixed; payee details retyped; TOKENS = template     <span class="c">✓</span>
+<span class="h"># anomalies: 7,006 rows (0.07%)</span>
+romance   500 consumers × 2–8 payments, ×1.5 per step, unrounded            <span class="c">✓</span>
+CEO       business sender, new payee, own amount (10% at $3M–$11M)          <span class="c">✓</span>  <span class="e">cluster ≈</span>
+replace   normal amount, new payee from one shared mule pool                <span class="c">✓</span>
+duplicate 2–5 copies in 2 h;  fat finger ×10^k, k ∈ {−2, 1, 2, 3, 4}        <span class="c">✓</span>  <span class="e">k ≈</span>
+recall    random relabel; no field changes                                  <span class="e">trigger ?</span></pre>
+    <div class="side">
+      <div class="card"><h3 class="k">How to read it</h3><p class="small"><b>✓</b> validated on all 10,000,000 payments · <b>≈</b> mechanism confirmed, size estimated · <b>?</b> open. Lines run in this order: the amount is set before the 5% bank swap, so it follows the customer; currency, clock and speed are read from the route (slide 7).</p></div>
+      <div class="card"><h3 class="k">It rebuilds the data</h3><p class="small">Fitted on April–June, it predicts July (duration R² 0.9999; time of week r = 0.99994). Re-simulated amounts match the real ones (median $3,677 vs $3,764). Slides 4–5.</p></div>
+      <div class="card-line"><h3 class="k">Not in the recipe</h3><p class="small">Money chains, standing orders, holidays, daylight saving, Gulf weekends, a scam routing rule, hidden banks behind “…” (slide 17).</p></div>
+    </div>
+  </div>
+  <div class="foot"><p class="ev">Evidence: slides 4–17 → Dashboard D1 (pipeline) and D13 (confidence ladder)</p><p class="where"><span class="act-name">III · What it means</span><b>18 / 20</b><span class="dash">Pipeline → Dashboard D1</span></p></div>
+  <aside class="notes">This is the whole answer in one page. Each line is one rule from the earlier slides, in the order the generator runs it, and each line says how sure we are. Another team could run this and get data that looks like Swift's file.</aside>
+</section></div>
+
+<!-- ============================================================ 19 · Conclusion -->
+<div class="slot"><section class="slide t7" id="s19" data-act="III · What it means" data-title="Conclusion" role="group" aria-roledescription="slide" aria-label="19 of 20: Conclusion">
   <div class="head">
     <p class="eyebrow">III · What it means — Conclusion</p>
     <h1 class="title">A handful of ordered, simple rules rebuild all 20 fields, and we mark which are certain and which are estimates</h1>
@@ -629,12 +672,12 @@
     </div>
     <p class="closing">Swift’s synthetic payments come off an assembly line: the customer sets the amount, the route’s first bank sets currency, clock and speed, and every bank adds a fixed delay. Once you see the line, “patterns” such as slow scams explain themselves.</p>
   </div>
-  <div class="foot"><p class="ev">Evidence: slides 2–17 · coverage of all 20 fields and claim index → Dashboard D13</p><p class="where"><span class="act-name">III · What it means</span><b>18 / 19</b><span class="dash">Coverage → Dashboard D13</span></p></div>
+  <div class="foot"><p class="ev">Evidence: slides 2–18 · coverage of all 20 fields and claim index → Dashboard D13</p><p class="where"><span class="act-name">III · What it means</span><b>19 / 20</b><span class="dash">Coverage → Dashboard D13</span></p></div>
   <aside class="notes">If you remember one thing: the payments come off an assembly line, and we have the blueprint, including the parts we are not sure about.</aside>
 </section></div>
 
-<!-- ============================================================ 19 · References -->
-<div class="slot"><section class="slide t6 t19" id="s19" data-act="III · What it means" data-title="References and disclosures" role="group" aria-roledescription="slide" aria-label="19 of 19: References">
+<!-- ============================================================ 20 · References -->
+<div class="slot"><section class="slide t6 t19" id="s20" data-act="III · What it means" data-title="References and disclosures" role="group" aria-roledescription="slide" aria-label="20 of 20: References">
   <div class="head">
     <p class="eyebrow">III · What it means — References, tools &amp; disclosures</p>
     <h1 class="title">References, tools and disclosures: 1 dataset as evidence, 9 sources for general knowledge only</h1>
@@ -662,7 +705,7 @@
       <p class="partner"><span>Case partner</span><img src="../shared/assets/swift-logo.png" alt="Swift"></p>
     </div>
   </div>
-  <div class="foot"><p class="ev">Team DDoS 2.0 · UMDAC Datathon 2026 · Swift case study</p><p class="where"><span class="act-name">III · What it means</span><b>19 / 19</b></p></div>
+  <div class="foot"><p class="ev">Team DDoS 2.0 · UMDAC Datathon 2026 · Swift case study</p><p class="where"><span class="act-name">III · What it means</span><b>20 / 20</b></p></div>
   <aside class="notes">Every outside source here is general knowledge or calibration, never evidence. All numbers come from Swift's dataset and our own scripts.</aside>
 </section></div>
 
