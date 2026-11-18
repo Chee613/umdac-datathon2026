@@ -3,6 +3,7 @@ import json, math, os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from _chartstyle import enlarge
 
 D = json.load(open("out/chart_data.json"))
 os.makedirs("charts", exist_ok=True)
@@ -17,10 +18,10 @@ def fig(title, sub, w=8.4, h=4.7):
     f.subplots_adjust(top=0.78, left=0.1, right=0.96, bottom=0.14)
     ax.grid(axis="y", color=LINE, linewidth=0.7); ax.set_axisbelow(True); ax.tick_params(length=0)
     return f, ax
-def save(f, name): f.savefig(f"charts/{name}.png", dpi=170); plt.close(f); print("saved", name)
+def save(f, name): enlarge(f); f.savefig(f"charts/{name}.png", dpi=170); plt.close(f); print("saved", name)
 
 # 1. Delay model scatter
-f, ax = fig("Add up each bank's fixed delay and you get the payment's duration", "Out-of-sample: delays learned from 2-bank payments, tested on other routes. 91% land within 10%.")
+f, ax = fig("Predicted vs actual duration: the sum of fixed bank delays", "Out-of-sample: delays learned from 2-bank payments, tested on other routes. 91% land within 10%.")
 x = [r[0] for r in D["scatter"]]; y = [r[1] for r in D["scatter"]]
 ax.scatter(x, y, s=5, color=BLUE, alpha=0.35, linewidths=0)
 ax.plot([100, 12000], [100, 12000], color=INK, linewidth=1, linestyle="--"); ax.text(6500, 9500, "perfect prediction", fontsize=9.5, color=INK2, rotation=38)
@@ -29,14 +30,14 @@ save(f, "01_delay_prediction")
 
 # 2. Steps by number of slow banks
 f, ax = fig("Each slow bank on the route adds about 25 minutes", "Median duration by number of slow banks on the route. Route length barely matters.")
-lab = {2: "2-bank routes", 3: "3-bank routes", 4: "4-bank routes"}; col = {2: BLUE, 3: ORANGE, 4: "#1baf7a"}
+lab = {2: "2-bank routes", 3: "3-bank routes", 4: "4-bank routes"}; col = {2: "#9dc3ee", 3: BLUE, 4: "#17477f"}
 for pc in (2, 3, 4):
     pts = [(n, m) for p_, n, m in D["slow_by_n"] if p_ == pc]
     xs = [n + (pc - 3) * 0.26 for n, _ in pts]
     ax.bar(xs, [m / 60 for _, m in pts], width=0.24, color=col[pc], label=lab[pc])
     for xx, (_, m) in zip(xs, pts): ax.text(xx, m / 60 + 1.2, f"{m/60:.0f}" if m > 90 else f"{m:.0f}s", ha="center", fontsize=9, color=INK)
+    ax.text(xs[0], pts[0][1] / 60 + 5.5, lab[pc], rotation=90, ha="center", va="bottom", fontsize=9, color=INK2)  # direct label
 ax.set_xticks([0, 1, 2, 3]); ax.set_xticklabels(["no slow bank", "1 slow bank", "2 slow banks", "3 slow banks"]); ax.set_ylabel("Median duration (minutes)")
-ax.legend(frameon=False, loc="upper left", fontsize=10)
 save(f, "02_delay_steps")
 
 # 3. Weekly volume
@@ -58,14 +59,14 @@ save(f, "04_hidden_fx_rate")
 # 5. Clocks
 jump = {"US": 12, "GB": 7, "DE": 6, "CN": 23, "JP": 22, "AU": 20, "CA": 12, "AE": 3, "RU": 4, "IN": 1, "AR": 10, "ZA": 5, "CL": 10, "BR": 10, "MX": 13, "LK": 1, "NZ": 18, "PY": 10, "ID": 0, "EG": 5, "PH": 23, "MM": 0, "UY": 10, "IR": 3, "NP": 1, "AF": 2}
 jan = {"US": -5, "GB": 0, "DE": 1, "CN": 8, "JP": 9, "AU": 11, "CA": -5, "AE": 4, "RU": 3, "IN": 5.5, "AR": -3, "ZA": 2, "CL": -3, "BR": -3, "MX": -6, "LK": 5.5, "NZ": 13, "PY": -3, "ID": 7, "EG": 2, "PH": 8, "MM": 6.5, "UY": -3, "IR": 3.5, "NP": 5.75, "AF": 4.5}
-f, ax = fig("Every country runs on its January clock: no daylight saving", "Clock offset read from the data (morning jump = 07:00) vs each country's real UTC offset on 1 January.")
+f, ax = fig("Time-zone offsets match 1 January in every country (no daylight saving)", "Clock offset read from the data (morning jump = 07:00) vs each country's real UTC offset on 1 January.")
 for c in jump:
     inf = min((7 - jump[c] + k for k in (-24, 0, 24)), key=lambda v: abs(v - jan[c]))
     ax.scatter(jan[c], inf, s=42, color=BLUE, zorder=3, edgecolors=SURF, linewidths=1.2)
     if c in ("US", "GB", "DE", "CN", "AU", "NZ", "IN", "BR", "MX"): ax.text(jan[c] + 0.35, inf - 0.75, c, fontsize=9.5, color=INK2)
 ax.plot([-7, 14], [-7, 14], color=INK, linewidth=1, linestyle="--", zorder=1); ax.grid(axis="x", color=LINE, linewidth=0.7)
 ax.set_xlabel("Real UTC offset on 1 January (hours)"); ax.set_ylabel("Offset read from the data (hours)")
-ax.text(4.6, -4.5, "AU and NZ sit on their January (summer) offset.\nHalf-hour countries (IN, NP) sit just above the line\nbecause we read whole hours.", fontsize=9.5, color=INK2)
+ax.text(4.4, -6.3, "AU and NZ sit on their January\n(summer) offset. Half-hour countries\n(IN, NP) sit just above the line\nbecause we read whole hours.", fontsize=9.5, color=INK2, va="bottom")
 save(f, "05_january_clocks")
 
 # 6. Romance growth
@@ -73,8 +74,8 @@ f, ax = fig("Romance scams: every payment is 1.5 times the one before", "Median 
 g = [1.49, 1.50, 1.46, 1.51, 1.55, 1.53, 1.46]
 ax.bar(range(2, 9), g, color=ORANGE, width=0.6)
 for i, v in zip(range(2, 9), g): ax.text(i, v + 0.03, f"x{v:.2f}", ha="center", fontsize=10, color=INK)
-ax.axhline(1, color=INK, linewidth=1, linestyle="--"); ax.text(8.45, 1.03, "no growth", fontsize=9.5, color=INK2, ha="right")
-ax.set_ylim(0, 1.9); ax.set_xlabel("Payment number in the sequence"); ax.set_ylabel("Amount / previous amount"); ax.set_xticks(range(2, 9))
+ax.axhline(1, color=INK, linewidth=1, linestyle="--"); ax.text(8.36, 1.04, "no growth", fontsize=9.5, color=INK2, ha="left", va="bottom")
+ax.set_ylim(0, 1.9); ax.set_xlim(1.5, 9.45); ax.set_xlabel("Payment number in the sequence"); ax.set_ylabel("Amount / previous amount"); ax.set_xticks(range(2, 9))
 save(f, "06_romance_growth")
 
 # 7. Scam banks

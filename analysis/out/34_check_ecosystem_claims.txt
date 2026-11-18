@@ -1,0 +1,83 @@
+
+### C1a address country = block of 999,999 - n
+pct_match | misses | n
+99.97 | 11 | 36296
+
+### C1b payee type = type of sender customer 999,999 - n
+pct_match | misses | n
+59.02 | 16896 | 41234
+
+### C1a address country = block of 1,000,000 - n
+pct_match | misses | n
+100 | 0 | 36298
+
+### C1b payee type = type of sender customer 1,000,000 - n
+pct_match | misses | n
+100 | 0 | 41293
+
+### C1c baseline: payee type = type of the sender with the SAME number n
+pct_match | n
+53.02 | 157965
+
+### C2 USD normal payments: mean ln(amount), whole dollars vs not, by party pair
+pair | ln_whole | ln_not | gap
+B->B | 10.42 | 10.62 | -0.2
+B->C | 8.422 | 8.616 | -0.194
+C->B | 8.364 | 8.548 | -0.184
+C->C | 6.404 | 6.561 | -0.158
+
+### C3 between-account variance of residuals vs pure noise (accounts with 20+ payments)
+accounts | var_of_account_means | expected_if_no_personality | icc_estimate
+53272 | 0.0816 | 0.0898 | -0.002
+
+### C4 slow-bank delays (n = 2412 banks): best-fit laws, KS distance and p
+Gamma(shape 2) fixed: KS = 0.0396, p = 0.0010
+Gamma free (shape 1.84): KS = 0.0341, p = 0.0071
+Weibull (shape 1.46, scale 1792 s): KS = 0.0234, p = 0.1402
+
+### C5 fast-fast Direct pairs: median duration per pair, 2-second bins (two classes would show 3 humps: ~10, ~22, ~34 s)
+sec | pairs
+6 | 24
+8 | 666
+10 | 2419
+12 | 2177
+14 | 2176
+16 | 2407
+18 | 2233
+20 | 1946
+22 | 1910
+24 | 2039
+26 | 2053
+28 | 1916
+30 | 1830
+32 | 1652
+34 | 1254
+36 | 1011
+38 | 848
+40 | 663
+42 | 511
+44 | 404
+46 | 329
+48 | 267
+50 | 199
+52 | 148
+54 | 110
+56 | 75
+58 | 52
+
+### C6 3-bank all-fast routes: median duration by route label and number of Covered-type edges (A-X, X-B)
+tt | covered_edges | n | med_s | mean_s
+Covered | 0 | 88704 | 30 | 33
+Covered | 1 | 55323 | 343 | 338
+Covered | 2 | 9242 | 637 | 637
+Indirect | 0 | 915471 | 32 | 34
+Indirect | 1 | 170460 | 340 | 338
+Indirect | 2 | 8948 | 637 | 641
+
+### C7 scam payee accounts: count, business share, how many also receive normal payments
+accounts | pct_business | also_normal
+1068 | 28.46 | 441
+
+### C8 3-bank routes where first, middle and last bank have 3 different home currencies: whose currency is used?
+first_bank | middle_bank | last_bank | n
+90.7 | 4.12 | 4.01 | 1313259

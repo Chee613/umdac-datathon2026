@@ -1,0 +1,289 @@
+================================================================================
+SECTION 1: GOOGLE DOC TAB MAP, OPEN ITEMS, QNA & WORKSHOP AUDIT
+================================================================================
+Google Doc length: 189,900 chars
+Total lines: 7,701
+
+Detected structural/tab headers (0):
+
+--- KEYWORD HIT COUNTS & REPRESENTATIVE EXCERPTS IN GOOGLE DOC ---
+
+[Open items / unresolved] -> 2 line hits
+  L 4313: * Open question: exactly how the program chooses which pairs are Covered was not solved.
+  L 5243: * 8 findings. Six are new to every member doc (V2, V3, V5, V6, V7, V8); V1 independently confirms Zixin's Tab 24 route verdict with a different test. V4 adds de
+
+[Currency jurisdiction / clearing] -> 30 line hits
+  L  565: Junonn: A;...;B takes the same time as A→B (r = 0.99998). Small addition: it stands for a hidden middle bank, but the program gives that bank no time.
+  L  709: * Currency conversions: count how many times the route crosses into a different currency zone. Right 100% of the time, on 9.2 million payments.
+  L  793: One number isn't settled yet: the route coin flip. Junonn says each extra bank is a 40% chance with 1 in 8 middle banks hidden as "...". We say 1/e (36.8%) with
+  L 3209: 1. The two route models are the same model. A 40% chance per extra bank with 1-in-8 middle banks hidden produces exactly the 1/e visible chain and 5% hidden lin
+  L 3215: 4. No "nesting": the first middle bank is in the sender's own currency zone 14.16% of the time, against 14.19% by chance.
+  L 3265: Romance amounts anchored to a rising line (correlation −0.49); fat finger as five equal factors; middle banks favouring big banks more than in proportion; bank-
+  L 3643: The first bank's home currency is kept about 91% of the time; a later bank can impose its own, more often the stronger the currency
+  L 4321: 16. One in eight middle banks is hidden
+  L 4671: -   Middle Banks Picked from a Hat: The simulator didn't care about real bank partnerships; it just picked layover banks at random based on bank size.
+  L 5143: -   An evening rush from 5:00 PM to 7:00 PM before the payment clearing cutoff.
+  L 5559: * Non-home currency imposed by a route bank (Zixin): uplift 7.3–8.1×, not 8.5–9×.
+  L 6127: And we'll come back on that later one, but so it's really important. So in a jurisdiction of origin, so whichever country or group of countries that use a certa
+
+[Covered delay attachment] -> 37 line hits
+  L  589: All three numbers hold. But “rarely Covered” is not a scam-specific rule. Covered is fixed per bank pair, and scams mostly use bank pairs that normal traffic ra
+  L  695: * Covered or not: Decided by which two banks are at the ends of the route. The same pair always gets the same label (0 pairs ever mixed).
+  L 2837: * EN: Duration = sum of fixed per-bank delays + extra delay on Covered links + noise (R² 0.9999 on July).
+  L 3137: Covered-type bank pairs add a fixed 0–10 min delay on their link
+  L 3491: A Covered pair's link carries an extra fixed delay spread evenly over 0–10 minutes; apart from that a link takes the same time in both directions
+  L 3889: 4. “Covered” payments wait an extra 0–10 minutes
+  L 3901: * Where neither direction is Covered, the two directions agree within 3 seconds in 90% of pairs.
+  L 3909: Extra time on the Covered direction compared with the reverse direction: flat between 0 and 600 seconds.
+  L 4287: 15. Covered or Indirect is fixed for each pair of banks
+  L 4473: -   What we discovered now: Every single bank has a fixed stopwatch delay:
+  L 5403: Predicts 3–5-bank routes with 0.1–2.1% median error; Covered-type link 333 s vs 24 s; spread inside a route 6.9 s (2 banks) vs 7.5 s (3)
+  L 7397: Rule — Duration: Every bank has one fixed processing delay (~2 s if fast, ~23 min if slow). Duration = sum of the delays of the banks on the path + a fixed 0–10
+
+[Slow bank distribution / tiers] -> 27 line hits
+  L  603: Here's the whole story in the v2 style: we follow one payment through the "payment factory" from start to finish, and every rule turns out to be one step on the
+  L  763: * "Scams are 17× slower" ❌ Scam money lands at small, slow banks. On the exact same route, scams take exactly as long.
+  L 3101: ~13 s per bank
+  L 3105: Each extra fast bank adds 6 s (fastest 5%) to 10–13 s (median)
+  L 3417: * Amounts and durations are probably generated from parametric distributions (log-normal, exponential, etc.). Fit them for each segment and report the parameter
+  L 3571: Scams look 18× slower and are rarely Covered only because they land at small, slow banks on bank pairs ordinary traffic rarely uses; on the same route they take
+  L 3781: Each bank has one fixed processing delay: about 2 seconds for a fast bank, about 23 minutes for a slow one. A payment's total time is the delays of the banks sh
+  L 3811: Notes B (#1) had the stopwatch idea right. Correction: a fast bank takes about 2 seconds, not 13 seconds (13 seconds is a whole fast payment including the noise
+  L 4249: Scam payments follow exactly the same timing and routing rules as normal payments. They look slow only because mule accounts sit at small, slow banks, and they 
+  L 4503: -   Tiny banks happen to be the slow banks with long manual timers.
+  L 5267: Scored on all 783 route shapes: log-likelihood +15.9; chi-square 286 vs 315 on 276 cells; 40% misses Direct by 5.2 SE, 1/e by 1.9 SE; fitted constants tie
+  L 5317: 2,412 slow banks: KS 0.040 for Gamma(2) vs 0.080 log-normal, 0.115 exponential, 0.461 uniform
+
+[Amount formula / residual / ICC / account RE] -> 15 line hits
+  L 3079: Bank level, two tiers (onnv1 says 2.4× apart)
+  L 3081: Two humps at ±0.5, gap 2.70× = e, 47 countries
+  L 3165: Yes, gap e (2.70×)
+  L 3241: Country × bank tier (two tiers, e apart) × e² per business party
+  L 3255: Bank tiers 2.4× apart
+  L 3257: e (2.70×)
+  L 3667: Banks fall into two ticket-size tiers 2.4× apart, and the tier follows the customer's own bank
+  L 4027: In 5% of payments the bank that actually sends is not the customer’s own bank (and, separately, 5% arrive at a bank other than the receiver’s own). By then the 
+  L 4745: -   What we looked at: In the data, bank account numbers look like long random strings: DE 49 0037 00000000292310.
+  L 4815: 1.  Step 1: Pick the sender and receiver, and calculate the money amount based on the sender's home country.
+  L 4899: | Duplicate Payment | Same sender, receiver, and amount within 2 hours, with identical path and duration | 100% (Caught every single one!) | 96.0% (Almost zero 
+  L 5463: e² gap 2.00 in 15 countries; tiers 2.70× apart in 47 countries; currency effect ≤1.4% within an account
+
+[Non-IBAN / mirror / seeding] -> 19 line hits
+  L   89: 如 DE49 0037 0000…:DE = 德国，0037 = 银行号，后面是账号
+  L  335: _FAKE_000002.1-506.0
+  L  657: * One-third go to a foreign customer who has an account at that bank.
+  L  659: * The mirror trick: The receiver's address country isn't where their bank is. The program flips the customer number (999,999 minus the number) and uses whatever
+  L  779: Most teams will say "companies send more money" and "scams happen in poor countries." We can show the judges the whole factory: the order of the stations, the e
+  L 2905: * Four teammate-only rules are confirmed exactly: the Covered-link delay, IBAN check digits = customer number mod 97, the mirror address rule, and romance scams
+  L 3149: Payee address country = country at 999,999 − customer number
+  L 3483: The payee's address country is the country at the mirror position (999,999 − customer number) of that list, which is why it runs against the alphabet
+  L 3675: IBAN check digits are the customer number modulo 97, and each bank's first customer is numbered by its bank number
+  L 3833: * Two more programming fingerprints: an IBAN’s two “check digits” are just the customer number’s remainder after dividing by 97, and the first customers in each
+  L 3855: 3. The receiver’s address comes from a mirror
+  L 3861: The receiver’s address country is not the country of their bank. The program flips the receiver’s customer number (999,999 minus the number) and uses the countr
+
+[Fat finger / duplicate / CEO / recall / mule] -> 37 line hits
+  L  159: FAT_FINGER_MISTAKE 小数点输错
+  L  247: 官方说明只列了 5 种异常，但数据里还有一种 CUSTOMER_RECALL。例子：一家美国企业付了 $108,248 给一个从没付过的收款人。
+  L  399: 1. CUSTOMER_RECALL 是什么意思?
+  L  747: * Fat finger: the amount gets a decimal slip (÷100, ×10, ×100, ×1,000 or ×10,000).
+  L 3005: No money chains, no standing orders, recall has no signature
+  L 3329: * Fat finger: amount is roughly ×10, ×100 or ×1000 (or ÷) the same pair’s usual amount. Look at log-amount residuals against the pair’s history.
+  L 3441: * Then use a shallow tree or simple threshold rules for each anomaly type. Precision and recall from those rules make great evidence.
+  L 3747: Account-replacement scams do not reuse a real payee's name, and customer recalls have no signature
+  L 4903: | Fat Finger (Typo) | Amount 1,000× bigger than the sender's median | 27.8% | 8.8% (Terrible!) |
+  L 5335: The $5.7M CEO cluster is a second size range, not one fixed amount
+  L 5489: Negative results: no money chains, standing orders, holidays, Gulf weekends or nesting; recalls random; cover = one row
+  L 5533: Duplicates 100% / 96%; romance 99.7% / 96.1%; fat finger 27.8% / 8.8%
+
+[FX walk / peg / midnight / rollover] -> 14 line hits
+  L  631: * A fake exchange rate for every day. Each currency starts near its real 2023 rate. Every day it randomly moves up or down by up to 1.5%.
+  L  779: Most teams will say "companies send more money" and "scams happen in poor countries." We can show the judges the whole factory: the order of the stations, the e
+  L 2521: 背景：每笔付款有一个时间。数据里的时间是"世界标准时间"（UTC），不是当地时间。比如 UTC 12 点，在纽约是早上，在北京是晚上。要看"人们几点付款"，得先换成当地时间。
+  L 2529: 图怎么看：横轴是 UTC 的 0–23 点，纵轴是这个小时的付款占全天的百分比。四条线是四个国家。
+  L 2857: * EN: Timestamps use the first bank's January UTC offset; we recovered the generator's daily FX rates from round amounts.
+  L 3177: Consistent (75.5% up, 21.5% down); not proven
+  L 3199: * The three FX series are independent random walks (daily-change correlations 0.01–0.08).
+  L 3847: Notes A (#1) found this “secret census”. Two adjustments: numbering starts with Andorra at 0 (Albania is around #7,000), and the brief only says populations “do
+  L 5439: A hidden FX rate per currency per day, moving in uniform ±1.5% steps (even pegged HKD/AED); amounts round in their own currency
+  L 5443: 38.7–38.8% of EUR/GBP/CHF amounts whole vs USD 38.6%; CHF steps uniform (kurtosis 1.76); HKD/AED drift 13–14%
+  L 7563: 6. 汇率每天在 ±1.5% 之间均匀随机变动（10 分）
+  L 7607: * People always send clean, round numbers in their own currency (€1,000, £500). The computer converted them to US Dollars using a secret exchange rate that jump
+
+[Calendar / weekly 50k / DST / timezone] -> 26 line hits
+  L  633: * A hand-written calendar. The programmer typed in how busy each of the 13 weeks is (whole numbers adding up to 200 units of 50,000 payments = 10 million), plus
+  L  779: Most teams will say "companies send more money" and "scams happen in poor countries." We can show the judges the whole factory: the order of the stations, the e
+  L 2951: January clocks, no daylight saving
+  L 3167: Weekday weights 19/17/17/18/19/3.5/6.5%
+  L 3595: Weekday shares are 19 / 17 / 17 / 18 / 19 / 3.5 / 6.5% in the sender's local days, the same in every country, even where the real weekend is Friday–Saturday
+  L 4075: Payments per week ÷ 50,000: every bar is a whole number.
+  L 4405: 18. One daily clock, set to January time
+  L 4417: * The three exceptions (Australia, New Zealand, Paraguay) are exactly their January, southern-summer offsets.
+  L 4439: Notes B (#4, “the January bug”) found this; confirmed.
+  L 4547: -   Instead of adjusting for Daylight Saving Time (summer clocks), they hardcoded every country to their January 1st clock.
+  L 4695: 1.  We found the programmer's human shortcuts (the January clock bug, the 18-minute romance scam, the hand-typed weekly quotas).
+  L 5449: Hand-typed calendar: weekly 50,000-payment units; weekday 19/17/17/18/19/3.5/6.5%; separate weekend hours; January clocks
+
+[External data / GDP / population / APA / Q&A] -> 81 line hits
+  L  469: 评委自己在 Q&A 里提示过"A 付 B、B 再付 C、D"和 cover payment。把记录按账户串起来看资金链，很多队伍不会做。
+  L  625: * A phone book of 1 million customers. The program wrote one giant customer list, sorted A to Z by country (Andorra first, Zimbabwe last). Each country gets a b
+  L 2909: * Rubric risk: the official rubric (2.1) says explanations may not use data from outside the dataset. Population and GDP matches should be labelled as calibrati
+  L 3291: What the judges are telling you:
+  L 3511: Strong (external)
+  L 3837: * A simulator needs a customer base that looks like the world, so it sizes each country by population.
+  L 3981: * Caveat: the GDP figures are approximate values typed from memory. Replace them with World Bank data before presenting.
+  L 4785: 4.  Who Gets Scammed by "Romance": Romance scam victims are picked completely at random from the world population. India, China, and the US have the most victim
+  L 5211: The judges award massive points for catching these traps. Here is the big one we cracked:
+  L 5377: * The MASTER list mostly holds up: 11 of its untested claims were re-run here and hold, two with a caveat. One verdict does not hold: the route model (next poin
+  L 5647: 1. The rubric (2.1) says explanations may not use data from outside the dataset. Population blocks, GDP correlations and real time zones should be labelled "cal
+  L 5811: Datathon 2026 Judging Rubric — Preliminary Round
+
+Marker 'QNA' short-line occurrences: 1 -> lines [5679]
+
+Marker 'Q&A' short-line occurrences: 1 -> lines [469]
+
+Marker 'Keytakeway' short-line occurrences: 0 -> lines []
+
+Marker 'Workshop' short-line occurrences: 2 -> lines [31, 37]
+
+Marker 'Open items' short-line occurrences: 0 -> lines []
+
+Marker 'MASTER' short-line occurrences: 4 -> lines [4767, 5565, 5589, 6673]
+
+Marker 'Tab 25' short-line occurrences: 1 -> lines [5639]
+
+Marker 'Tab 24' short-line occurrences: 0 -> lines []
+
+>>> EXTRACT AROUND L5679: Keytakeawaay get by covert qna de transcript o
+  L 5679: Keytakeawaay get by covert qna de transcript o
+  L 5680: 
+  L 5681: Here is every question from the Q&A, with the judge's answer and what it means for us. The most important ones come first.
+  L 5682: 
+  L 5683: About the data and analysis
+  L 5684: 
+  L 5685: 1. How do we show "Evidence, Method & Data Integrity"?
+  L 5686: 
+  L 5687:          * Answer: First understand each field and how a payment works: person A sends to B, and B sends on to C and D. Once you understand that, reverse-engineer the rules. How yo
+  L 5688: 
+  L 5689:          * For us: Link rows by account and follow the money chain; don't treat each row as independent. For every rule, show the steps that led to it.
+  L 5690: 
+  L 5691: 2. Is the data cleaned? Is it multiple CSVs that need data modelling?
+  L 5692: 
+  L 5693:          * Answer: It's a simplified table with timestamps; more details later. Data modelling is needed: the data is a graph, so work out where a payment starts and ends, and what
+  L 5694: 
+  L 5695:          * For us: One payment may be several rows; a cover payment has two legs. Link related rows before analysing. Ask the mentor: "Is a cover payment one row or two?"
+  L 5696: 
+  L 5697: 3. Economic reasoning is 12%. Does real-world logic not match how the data was made?
+  L 5698: 
+  L 5699:          * Answer: "Yes and no." Discover it yourselves. Ask again after a day or two if you're stuck.
+  L 5700: 
+  L 5701:          * For us: Some rules follow real economics and some are arbitrary, like the currency-vowel example. Label each rule as one or the other.
+  L 5702: 
+  L 5703: 
+  L 5704: 
+  L 5705: 
+  L 5706: 
+  L 5707: 5. Slides: only insights, or also the technical workflow?
+  L 5708: 
+  L 5709:          * Answer: Include the methodology, but not code-level detail. What matters is the insights, how you reverse-engineered the rules, and the economic reasoning, e.g. "this is
+  L 5710: 
+  L 5711:          * For us: Explain the method in plain steps. His example also hints that some rules depend on country-level attributes.
+  L 5712: 
+  L 5713:          * About the submission format
+  L 5714: 
+  L 5715: 7. If we submit a PDF, how can judges see an interactive dashboard?
+  L 5716: 
+  L 5717:          * Answer: It doesn't need to be interactive. Static snapshots are fine.
+  L 5718: 
+  L 5719:          * For us: Screenshots of charts are enough.
+  L 5720: 
+  L 5721: 8. Is there a restriction on the dashboard platform?
+  L 5722: 
+  L 5723:          * Answer: Any platform, as long as you submit a PDF.
+  L 5724: 
+  L 5725:          * For us: Use whatever is fastest (Python, Looker Studio, Power BI).
+  L 5726: 
+  L 5727: 9. Is there a required colour scheme?
+  L 5728: 
+  L 5729:          * Answer: No. Aesthetics are not judged; spend the time on discovery.
+  L 5730: 
+  L 5731:          * For us: Don't spend time on design.
+  L 5732: 
+  L 5733: 10. Should the dashboard PDF have text, or only charts?
+  L 5734: 
+  L 5735:          * Answer: Charts and slides go together. Short pointers are fine if a chart needs context, but don't be wordy.
+  L 5736: 
+  L 5737:          * For us: Put the rule statement and a one-line note on each dashboard; explain in the slides.
+  L 5738: 
+  L 5739: 11. Do the 20 slides include the appendix?
+  L 5740: 
+  L 5741:          * Answer: He wasn't sure. He thinks the appendix and references can be excluded.
+  L 5742: 
+  L 5743:          * For us: That isn't official, so keep the core content within 20 slides.
+  L 5744: 
+  L 5745:          * Admin and not relevant
+  L 5746: 
+  L 5747: 13. Where is the dataset? Shared on Discord as a zip file.
+  L 5748: 
+
+================================================================================
+SECTION 2: 10M-ROW CROSS-STATION CONSISTENCY & EDGE-CASE AUDITS
+================================================================================
+
+[C1] Station 4->5: CURRENCY_CONVERSION_COUNT vs visible-hop currency borders (ALL 10M rows)
+  qflag=N: n=767,204, match=767,204 (100.0%), mismatch=0 (with_0000=0)
+  qflag=Y: n=9,232,796, match=9,232,794 (99.99998%), mismatch=2 (with_0000=2)
+  Sample conversion mismatches (2 shown):
+    path=0002MOM0;0000ERA0 | conv=1 | pred=0 | n_rows=1
+    path=0033PTP0;0000ERA0 | conv=1 | pred=0 | n_rows=1
+
+[C2] Station 0/2: Dual-Role Account & CID Party-Type Consistency (ALL 10M rows)
+  Exact same ACCOUNT string in both O and B: (253120, 252785, 125536, 37020, 90017, 37567, 88516)
+  TRUE numeric CID (0..999,999) across O and B: (391132, 0, 452782, 0, 299740, 146658, 48.928, 45299, 110400, 42682, 101359)
+
+[C3] Station 3: Diagnosing USD Rounded -0.183 ln Shift BY MAGNITUDE & WITHIN-DECADE MEAN
+  mag | n | whole% | mean_y_cents | mean_y_whole | mant_ln_cents | mant_ln_whole | diff_mant_ln
+    0 |   4,258 | 41.475% |       1.2479 |       0.9926 |        1.6645 |        1.4886 | -0.1759
+    1 |  48,644 | 41.458% |       2.9858 |       2.7985 |         1.536 |        1.4277 | -0.1083
+    2 | 235,157 | 39.975% |       4.5556 |       4.3881 |        1.3852 |        1.2722 | -0.1130
+    3 | 492,732 | 38.523% |       6.1341 |       5.9908 |        1.2187 |        1.1021 | -0.1166
+    4 | 446,421 | 38.058% |       7.7143 |       7.5767 |        1.0481 |        0.9185 | -0.1296
+    5 | 174,099 | 38.077% |       9.2941 |       9.1529 |        0.8855 |         0.738 | -0.1475
+    6 |  28,415 | 39.370% |      10.9854 |      10.8516 |         0.733 |        0.5791 | -0.1539
+    7 |   1,798 | 37.542% |      12.8946 |      12.7319 |        0.5931 |        0.4182 | -0.1749
+    8 |      30 | 56.667% |      15.3512 |      14.8031 |        0.7766 |        0.3825 | -0.3941
+    9 |       1 |  0.000% |      17.0562 |         None |        0.3329 |          None | +0.0000
+
+  US-USD rounding rates by amount band:
+    10k-100k  : n=446,421 | whole%=38.058% | 1x10^m= 6.928% | 5x10^m= 2.619%
+    100k-1M   : n=174,099 | whole%=38.077% | 1x10^m= 8.735% | 5x10^m= 1.812%
+    1-10      : n=  4,258 | whole%=41.475% | 1x10^m= 3.664% | 5x10^m=12.330%
+    >=1M      : n= 30,244 | whole%=39.277% | 1x10^m=10.924% | 5x10^m= 1.323%
+    <1        : n=    120 | whole%= 0.000% | 1x10^m=19.167% | 5x10^m=14.167%
+    100-1k    : n=235,157 | whole%=39.975% | 1x10^m= 4.408% | 5x10^m= 5.373%
+    1k-10k    : n=492,732 | whole%=38.523% | 1x10^m= 5.465% | 5x10^m= 3.780%
+    10-100    : n= 48,644 | whole%=41.458% | 1x10^m= 3.522% | 5x10^m= 7.682%
+
+[C4] Station 0: Forensic Check of '0000XXXX' BICs
+  Country summary for 0000-prefixed BICs: (228, 194, 18, 34)
+  Top 12 countries with 0000-prefixed BICs (cc, n_bics, n_0000, min_num, max_num, tot_tx):
+    ('US', 979, 1, '0000', '1136', 1582415)
+    ('CH', 283, 1, '0000', '0313', 786246)
+    ('GB', 583, 1, '0000', '0677', 662529)
+    ('FR', 420, 1, '0000', '0487', 538746)
+    ('SG', 183, 1, '0000', '0208', 393191)
+    ('CN', 370, 1, '0000', '0447', 342194)
+    ('IT', 161, 1, '0000', '0189', 298586)
+    ('LU', 161, 1, '0000', '0185', 290106)
+    ('NL', 161, 1, '0000', '0188', 210608)
+    ('HK', 195, 1, '0000', '0218', 209892)
+    ('AU', 112, 1, '0000', '0124', 183299)
+    ('IM', 11, 1, '0000', '0011', 180162)
+
+[C5] Station 1->6: UTC Boundary Dates (2023-04-30 & 2023-07-31) Row Counts & EUR FX Rates
+  2023-04-30: n_all=    211, n_eur=    14, time=[19:22:26..23:59:21]
+  2023-05-01: n_all= 91,639, n_eur=29,681, time=[00:00:14..23:59:59]
+  2023-07-30: n_all= 52,245, n_eur=16,920, time=[00:00:00..23:59:56]
+  2023-07-31: n_all= 19,237, n_eur= 5,890, time=[00:00:00..17:56:01]
+
+DuckDB cross-checks finished in 302.7s

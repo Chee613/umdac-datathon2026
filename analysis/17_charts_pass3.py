@@ -3,6 +3,7 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from _chartstyle import enlarge
 from _db import con
 
 os.makedirs("charts", exist_ok=True)
@@ -17,7 +18,7 @@ def fig(title, sub, w=8.4, h=4.7, n=1):
     for a in ([ax] if n == 1 else ax):
         a.grid(axis="y", color=LINE, linewidth=0.7); a.set_axisbelow(True); a.tick_params(length=0)
     return f, ax
-def save(f, name): f.savefig(f"charts/{name}.png", dpi=170); plt.close(f); print("saved", name)
+def save(f, name): enlarge(f); f.savefig(f"charts/{name}.png", dpi=170); plt.close(f); print("saved", name)
 
 # 10. Customer blocks vs real population
 block = {"PK": 31264, "BR": 26137, "EG": 14532, "DE": 10720, "TR": 10590, "GB": 9253, "FR": 8950, "IT": 7423, "ES": 6285, "IQ": 5809, "UA": 4823, "SA": 4641, "PL": 4531, "KZ": 2581, "NL": 2422, "RO": 2366,
@@ -56,27 +57,28 @@ ax.set_xticks(range(5)); ax.set_xticklabels(lab, fontsize=9.5); ax.set_ylabel("S
 save(f, "12_scam_by_wealth")
 
 # 13. Who decides what in the 5% rows
-f, axs = fig("Route starts at another bank: the route sets all but the amount", "The 5% of payments whose route starts at a bank that is not the customer's bank.", n=3, h=4.9)
+f, axs = fig("Payments initiated at another bank: the route determines all but the amount", "The 5% of payments whose route starts at a bank that is not the customer's bank.", n=3, h=4.9)
 def pair(ax, title, labels, vals, fmt, ylab):
-    ax.bar([0, 1], vals, color=[BLUE, ORANGE], width=0.55)
+    ax.bar([0, 1], vals, color=[BLUE, GRAY], width=0.55)
     for i, x in enumerate(vals): ax.text(i, x * 1.02 + (max(vals) * 0.01), fmt(x), ha="center", fontsize=10.5, color=INK)
     ax.set_xticks([0, 1]); ax.set_xticklabels(labels, fontsize=9.5); ax.set_title(title, fontsize=11, color=INK, loc="left", pad=8); ax.set_ylabel(ylab, fontsize=9.5); ax.set_ylim(0, max(vals) * 1.18)
-pair(axs[0], "Amount follows the customer", ["rich customer,\npoor route", "poor customer,\nrich route"], [4856, 326], lambda x: f"${x:,.0f}", "Median amount (B to C)")
-pair(axs[1], "Currency follows the route", ["route bank's\nhome currency", "customer bank's\nhome currency"], [93.1, 1.6], lambda x: f"{x:.1f}%", "Share of payments")
-pair(axs[2], "Speed follows the route", ["route bank slow,\ncustomer's fast", "route bank fast,\ncustomer's slow"], [97.5, 8.9], lambda x: f"{x:.1f}%", "Share of slow payments")
+f.subplots_adjust(top=0.69, bottom=0.24, wspace=0.5)
+pair(axs[0], "Amount follows\nthe customer", ["rich\ncustomer,\npoor route", "poor\ncustomer,\nrich route"], [4856, 326], lambda x: f"${x:,.0f}", "Median amount (B to C)")
+pair(axs[1], "Currency follows\nthe route", ["route\nbank's home\ncurrency", "customer\nbank's home\ncurrency"], [93.1, 1.6], lambda x: f"{x:.1f}%", "Share of payments")
+pair(axs[2], "Speed follows\nthe route", ["route bank\nslow,\ncustomer's\nfast", "route bank\nfast,\ncustomer's\nslow"], [97.5, 8.9], lambda x: f"{x:.1f}%", "Share of slow payments")
 save(f, "13_who_decides")
 
 # 14. Detector scorecard
-f, ax = fig("Two anomaly types are caught almost perfectly; two are invisible", "Simple detectors built only from the reconstructed rules, scored against Swift's labels.")
+f, ax = fig("Rule-based detection: two anomaly types detected, two not detectable", "Simple detectors built only from the reconstructed rules, scored against Swift's labels.")
 ax.grid(axis="y", visible=False); ax.grid(axis="x", color=LINE, linewidth=0.7)
-det = [("Duplicate payment\n(same pair, amount, route, duration in 2 h)", 100, 96.0), ("Romance scam\n(same pair in 1 h, copied route, rising amounts)", 99.7, 96.1), ("Fat finger\n(amount 1,000x off sender's usual)", 27.8, 8.8), ("Customer recall\n(no rule found)", 0, 0)]
+det = [("Duplicate payment\n(same pair, amount, route,\nduration, within 2 h)", 100, 96.0), ("Romance scam\n(same pair within 1 h, copied\nroute, rising amounts)", 99.7, 96.1), ("Fat finger\n(amount 1,000x off sender's usual)", 27.8, 8.8), ("Customer recall\n(no rule found)", 0, 0)]
 for i, (l, rec, prec) in enumerate(det):
     y = len(det) - 1 - i
-    ax.barh(y + 0.19, rec, height=0.3, color=BLUE); ax.text(rec + 1.2, y + 0.19, f"{rec:g}%", va="center", fontsize=10, color=INK)
-    ax.barh(y - 0.15, prec, height=0.3, color=GRAY); ax.text(prec + 1.2, y - 0.15, f"{prec:g}%", va="center", fontsize=10, color=INK)
-ax.set_yticks([3.02, 2.02, 1.02, 0.02]); ax.set_yticklabels([d[0] for d in det], fontsize=9.5); ax.set_xlim(0, 115); ax.set_xlabel("Percent")
-ax.barh(0, 0, color=BLUE, label="Recall: share of labelled cases caught"); ax.barh(0, 0, color=GRAY, label="Precision: share of flags that are right"); ax.legend(frameon=False, loc="lower right", fontsize=9.5)
-f.subplots_adjust(left=0.42)
+    r_lab, p_lab = (" recall", " precision") if i == 0 else ("", "")  # direct labels on the top row
+    ax.barh(y + 0.19, rec, height=0.3, color=BLUE); ax.text(rec + 1.2, y + 0.19, f"{rec:g}%{r_lab}", va="center", fontsize=10, color=INK)
+    ax.barh(y - 0.15, prec, height=0.3, color=GRAY); ax.text(prec + 1.2, y - 0.15, f"{prec:g}%{p_lab}", va="center", fontsize=10, color=INK2 if p_lab else INK)
+ax.set_yticks([3.02, 2.02, 1.02, 0.02]); ax.set_yticklabels([d[0] for d in det], fontsize=9.5); ax.set_xlim(0, 135); ax.set_xticks(range(0, 101, 20)); ax.set_xlabel("Percent")
+f.subplots_adjust(left=0.40)
 save(f, "14_detector_scorecard")
 
 # 15. Business vs consumer hours

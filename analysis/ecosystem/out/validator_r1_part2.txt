@@ -1,0 +1,291 @@
+VALIDATOR R1 PART 2 — Started at 2026-11-18 11:41:08
+
+================================================================================
+PART A: CLEAN COVERED-PAIR KEY, U[0,600] EXACT TEST, & MEDIUM-TIER VERIFICATION
+================================================================================
+  Pair key (ORDERING_BIC8, BENEFICIARY_BIC8)  : pairs=753,904, Covered=51,686 (6.856%), mixed=20,247
+  Pair key (hops[1], hops[-1])                : pairs=618,342, Covered=21,432 (3.466%), mixed=0
+
+A1. Exact 3-hop all-fast Covered attachment (using clean (h1, hl) pair_cov):
+cov_AB | cov_AX | cov_XB | n_all | med_all | mean_all | med_jul
+--------------------------------------------------------------------------------------
+False | False | False | 376919 | 34 | 34.8014 | 33
+False | False | True | 86024 | 342 | 339.78108 | 341
+False | True | False | 30285 | 341 | 335.07175 | 342.5
+False | True | True | 8956 | 637 | 640.71695 | 642
+True | False | False | 46813 | 32 | 33.13415 | 32
+True | False | True | 8145 | 340 | 338.55899 | 339
+True | True | False | 33343 | 345 | 337.54566 | 345
+True | True | True | 9244 | 637 | 636.71906 | 620.5
+
+A2. Fast-fast direct pairs (n_dir>=10) with EXACT (h1, hl) pair_cov (checks hidden Covered direct-only edges!):
+group | n_pairs | n_med>80 | pct_med>80% | med(pmed) | med(sd)
+-------------------------------------------------------------------------------------
+Direct-Only (n_nd=0) | 139 | 8 | 5.7554 | 24 | 6.8501
+Known Covered (n_nd>=1) | 6051 | 5516 | 91.15849 | 328 | 6.8858
+Known Indirect (n_nd>=1) | 74350 | 177 | 0.23806 | 24 | 6.73781
+
+A3. Clean Fast-Bank OLS (nb=1265, exact (h1,hl) Indirect pairs, med<=80s):
+  E[noise]=19.0445s (Gamma(2,5) theory=10.000s) | Apr-Jun vs Jul corr r=0.968885, MAE=0.496s
+  Clean fast-bank histogram: [0-1):29, [1-2):14, [2-3):22, [3-5):42, [5-10):76, [10-20):107, [20-40):16, [40-60):6, [60-100):3, [100-999):0
+  Quantiles [min, p05, p25, p50, p75, p95, max]: -5.83, -3.95, -3.59, -3.38, -0.43, 15.46, 64.94
+  Pair-level Medium-tier proof (n_med_banks=119, n_inst_banks=22):
+    (Instant, Instant) pairs (n=47): med(pair_med - d_u - d_v) = 17.03s [p10=15.97, p90=19.05] (Gamma(2,5) median=8.39s!)
+    (Medium, Instant)  pairs (n=567): med(pair_med - d_inst - 8.4s) = 23.25s [p10=20.05, p90=29.16], pct>8s=100.00%
+
+A4. Exact Covered Edge Delay Distribution (CLEAN (h1,hl) key, n=5,817 fast-fast edges):
+  min=-1.54s, p05=33.8s, med=304.8s, mean=303.82s, p95=568.9s, max=606.97s, std=172.30s (U[0,600] theory: mean=300.0, std=173.21)
+  KS vs Uniform[0, 600s]: D=0.01296, p=0.27979
+  Apr-Jun vs Jul stability (n=4,819 edges): r=0.999899, MAE=1.82s
+  SAME-EDGE CROSS-PATH IDENTITY (clean key, n=4,281 edges): r=0.999882, MAE=4.71s, mean_bias=+4.68s
+[Part A finished in 28.7s]
+
+================================================================================
+PART B: SOLVING THE USD ROUNDED-WHOLE -0.1115 LN SHIFT (B vs C & FLOOR vs ROUND)
+================================================================================
+
+B1. USD Rounding Rate by (ORDERING_TYPE, BENEFICIARY_TYPE):
+O_type | B_type | n | whole% | div10% | med_usd
+----------------------------------------------------------------------
+B | B | 405293 | 38.76652 | 19.60286 | 40218.35
+B | C | 956300 | 38.67845 | 19.22462 | 5227.72
+C | B | 100890 | 38.50729 | 19.20408 | 5000
+C | C | 239556 | 38.30169 | 17.8931 | 695.12
+
+B2. Density Around $10,000 and $50,000 (Testing Round vs Floor & Why Rounded Mean is -0.11 ln Lower):
+bin | n_total | n_cents | n_whole
+--------------------------------------------------------
+(10k, 11k) | 21732 | 15905 | 5827
+(50k, 55k) | 16014 | 11473 | 4541
+=10k | 35590 | 0 | 35590
+=50k | 13110 | 0 | 13110
+[45k, 50k) | 18359 | 13145 | 5214
+[9k, 10k) | 26435 | 17742 | 8693
+
+B3. US-USD mean(ln(USD) - 2Bo - 2Bb) & SD by Party Pair x is_whole:
+O | B | is_whole | n | mean_y | sd_y
+-----------------------------------------------------------
+B | B | False | 210503 | 6.76268 | 2.0641
+B | B | True | 133509 | 6.56272 | 2.11633
+B | C | False | 496018 | 6.76224 | 2.06031
+B | C | True | 313287 | 6.56509 | 2.11319
+C | B | False | 50622 | 6.71244 | 2.06084
+C | B | True | 31787 | 6.51873 | 2.11534
+C | C | False | 120713 | 6.71588 | 2.0823
+C | C | True | 75236 | 6.53838 | 2.10027
+[Part B finished in 1.3s]
+
+================================================================================
+PART C: CLEAN NON-IBAN BLOCKS, 0000-BANK FORENSICS, MIRROR EXCEPTIONS & 76-IBAN SEEDING
+================================================================================
+
+C1. What are '0000' BICs?! Traffic breakdown:
+o_0000 | b_0000 | n_tx | n_o0000_bics | n_b0000_bics
+---------------------------------------------------------------------------
+False | False | 9756929 | 0 | 0
+False | True | 103002 | 0 | 195
+True | False | 138614 | 194 | 0
+True | True | 1455 | 73 | 84
+role | n | pct_unswapped% | n_cc | n_accts
+-----------------------------------------------------------------
+ORDERING_0000 | 140069 | 95.03316 | 194 | 5979
+BENEF_0000 | 104457 | 94.6667 | 195 | 31486
+
+C2. CLEAN (normal + unswapped) country-block check across ALL 229 countries: overlaps=224, alpha_inversions=108
+  Sample overlapping blocks (total printed=15):
+prev_cc | cc | n | lo | hi | prev_hi | q01 | prev_q99
+----------------------------------------------------------------------------
+AD | AE | 21530 | 0 | 999854 | 997864 | 230.29 | 9.8889e+05
+AE | GF | 215 | 114 | 996564 | 999854 | 343.82 | 9.8907e+05
+GF | KN | 489 | 7 | 999154 | 996564 | 649.16 | 9.7177e+05
+KN | TO | 388 | 124 | 991073 | 999154 | 948.42 | 9.8433e+05
+TO | BI | 368 | 124 | 971556 | 991073 | 960.67 | 9.6102e+05
+BI | KY | 8508 | 0 | 999940 | 971556 | 1093 | 9.4278e+05
+KY | AW | 816 | 480 | 999652 | 999940 | 1307.25 | 9.8798e+05
+AW | SY | 1280 | 23 | 998542 | 999652 | 1458.94 | 9.8789e+05
+SY | AF | 891 | 817 | 999214 | 998542 | 1651.5 | 9.6935e+05
+AF | CW | 218 | 534 | 990453 | 999214 | 4297.99 | 9.4556e+05
+CW | LB | 3615 | 84 | 999750 | 990453 | 4864.54 | 9.8535e+05
+LB | KW | 5333 | 7 | 999760 | 999750 | 5011 | 9.8549e+05
+KW | SH | 113 | 2297 | 991108 | 999760 | 5208.04 | 9.8776e+05
+SH | XK | 1148 | 84 | 999728 | 991108 | 5320.57 | 9.8532e+05
+XK | AG | 1026 | 223 | 999272 | 999728 | 5429.25 | 9.8839e+05
+
+  Clean accounts split by is_0000 x is_iban:
+is_0000 | is_iban | n_accts | n_bics | n_cc
+------------------------------------------------------------------
+False | False | 1269865 | 4234 | 134
+False | True | 1223074 | 4205 | 75
+True | False | 15051 | 133 | 133
+True | True | 15822 | 69 | 69
+  EXCLUDING '0000' banks: 209 countries -> overlaps=208, alpha_inversions=107!!
+
+  Non-IBAN bank template consistency (split by is_0000):
+is_0000 | n_bics | single_tmpl | pct_single% | max_nt
+----------------------------------------------------------------------------
+False | 4234 | 3795 | 89.63155 | 2
+True | 133 | 115 | 86.46617 | 2
+
+C3. Exact Mirror-Rule Check using 209 clean non-0000 disjoint country blocks:
+is_iban | n_tot | n_in_blk | mir_match% | n_mismatch
+---------------------------------------------------------------------------
+False | 233642147 | 233642117 | 0.48132 | 232517541
+True | 255233908 | 255233877 | 0.47903 | 254011242
+  Sample Mirror-Rule Mismatches (checking why ~0.013% don't match):
+acct | cid | mcid | mir_cc | tok_cc | blk_lo | blk_hi
+----------------------------------------------------------------------------
+_FAKE_AT45001600000000018378 | 18378 | 981621 | WS | VN | 95083 | 982012
+_FAKE_DE37027600000000018467 | 18467 | 981532 | WS | VN | 95083 | 982012
+_FAKE_UA37003500000000018564 | 18564 | 981435 | WS | VN | 95083 | 982012
+_FAKE_AT79007000000000018606 | 18606 | 981393 | WS | VN | 95083 | 982012
+_FAKE_CH41026100000000018665 | 18665 | 981334 | WS | VN | 95083 | 982012
+_FAKE_DE41010700000000018665 | 18665 | 981334 | WS | VN | 95083 | 982012
+_FAKE_DE50011200000000018674 | 18674 | 981325 | WS | VN | 95083 | 982012
+_FAKE_AT88002400000000018712 | 18712 | 981287 | WS | VN | 95083 | 982012
+_FAKE_CH28017200000000018749 | 18749 | 981250 | WS | VN | 95083 | 982012
+_FAKE_AT81007000000000018802 | 18802 | 981197 | WS | VN | 95083 | 982012
+_FAKE_000-00000O018 969 | 18969 | 981030 | WS | VN | 95083 | 982012
+_FAKE_CH59030900000000019071 | 19071 | 980928 | WS | VN | 95083 | 982012
+
+C4. Bank-Seeding Constant-Offset across ALL 75 IBAN countries: 45/75 (60.00%) exact constant (cid - bank_num) over 1,212 seeded accts (max_dist=236)
+[Part C finished in 50.5s]
+
+================================================================================
+PART D: INDEPENDENT VALIDATION OF R1-08 (MULES, DUPLICATE, FAT-FINGER, CEO, RECALL)
+================================================================================
+
+D1. Mule Pool: 1068 unique accounts, 0 mixed B/C, 28.46% B / 71.54% C, 615 also in normal traffic
+
+D2. DUPLICATE_PAYMENT Order-Statistic Timing Check:
+  Rows=679, blocks=185 | Identical: amt=185/185, path=185/185, dur=185/185
+  B (n=149, med=4089.0s) vs C (n=36, med=3434.0s): MW p=0.3204
+k | n_blk | obs_mean | obs_med | obs_max | E_iid_U | KS_p_iidU | E_t0+U | KS_p_t0+U
+----------------------------------------------------------------------------------------------------------
+2 | 37 | 2875.62162 | 2992 | 6940 | 2400 | 0.10028 | 3600 | 0.01748
+3 | 43 | 3397.39535 | 3197 | 6057 | 3600 | 0.62553 | 4800 | 2.0858e-06
+4 | 49 | 4300.65306 | 4233 | 7039 | 4320 | 0.95722 | 5400 | 7.1146e-06
+5 | 56 | 4621.30357 | 4732.5 | 7043 | 4800 | 0.32402 | 5760 | 5.7098e-11
+
+D3. FAT_FINGER_MISTAKE Deep Audit (Exact Station-3 Residual + USD tz=2 Mystery):
+  Station-3-model EM on n=1764 fat-finger rows:
+    k=-3: 0.00% | k=-2: 18.99% | k=-1: 1.37% | k=+0: 0.04% | k=+1: 17.40% | k=+2: 26.32% | k=+3: 17.40% | k=+4: 18.47%
+  USD fat-finger (n=304): tz breakdown + mean d_log10:
+    tz=0 : n= 34 (11.18%) | med_amt=$       94.45 | mean_dl=-1.86
+    tz=1 : n= 34 (11.18%) | med_amt=$   67,060.65 | mean_dl=+0.74
+    tz=2 : n= 80 (26.32%) | med_amt=$   71,063.50 | mean_dl=+0.71
+    tz=3 : n= 57 (18.75%) | med_amt=$3,337,290.00 | mean_dl=+2.23
+    tz=4 : n= 58 (19.08%) | med_amt=$47,952,050.00 | mean_dl=+3.46
+    tz>=5: n= 41 (13.49%) | med_amt=$2,500,000.00 | mean_dl=+2.57
+  Largest USD fat-finger with tz=2 (whole, not div10): ['778,171,928.00', '61,788,431.00', '29,691,872.00', '24,194,513.00', '15,804,801.00', '15,786,686.00', '13,614,561.00', '12,926,679.00', '8,900,831.00', '7,479,796.00', '6,731,953.00', '6,108,455.00']
+  Largest USD fat-finger with tz=3 (div10, not div100): ['876,418,970.00', '358,628,440.00', '303,075,220.00', '232,349,190.00', '137,528,630.00', '96,222,760.00', '90,263,060.00', '87,704,440.00', '82,174,710.00', '48,465,850.00', '33,333,340.00', '30,125,680.00']
+  Largest USD fat-finger with tz=4 (div100, not div1000): ['4,287,956,200.00', '2,150,539,400.00', '1,813,853,500.00', '1,637,859,200.00', '874,215,800.00', '755,739,200.00', '526,823,600.00', '488,034,300.00', '373,384,100.00', '368,251,800.00', '260,896,500.00', '210,873,500.00']
+
+D4. CEO_SCAM Deep Audit (Testing Low-Tier Bank Anomaly Across ALL Bands Without Upper Cap!):
+  1-comp GMM (n=945): BIC=5150.8 | w=1.000/med=$21,460/sd=3.67
+  2-comp GMM (n=945): BIC=5168.2 | w=0.524/med=$3,644/sd=3.40, w=0.476/med=$151,380/sd=2.87
+  3-comp GMM (n=945): BIC=5044.9 | w=0.212/med=$331/sd=3.26, w=0.626/med=$20,967/sd=1.96, w=0.162/med=$5,493,198/sd=0.84
+USD_band | n | low_tier | high_tier | hi_tier%
+---------------------------------------------------------------------
+<$1k | 145 | 82 | 63 | 43.44828
+$1k-$100k | 460 | 216 | 244 | 53.04348
+$100k-$1M | 116 | 61 | 55 | 47.41379
+$1M-$2.5M | 23 | 18 | 5 | 21.73913
+$2.5M-$12M | 100 | 77 | 23 | 23
+$12M-$50M | 25 | 12 | 13 | 52
+>$50M | 0 | 0 | 0 | nan
+ALL >=$2.5M | 125 | 89 | 36 | 28.8
+  CEO_SCAM overall: low_tier n=466 (med=$28,519, q90=$5,176,781, max=$39,179,783)
+  CEO_SCAM overall: hi_tier  n=403 (med=$17,147, q90=$1,000,738, max=$32,062,934)
+
+D5. CUSTOMER_RECALL CSV-Order Neighbor & Reverse-Payment Check:
+  Recall n=317 | CSV neighbors: prev_sender=0, next_sender=0, prev_amt=0, next_amt=0, next_rev=0 | Global exact reverse match=0
+[Part D finished in 36.6s]
+
+================================================================================
+PART E: INDEPENDENT VALIDATION OF R1-09 (CLEAN (h1,hl) KEY, TEMPORAL & GROUP-BY-SENDER CV)
+================================================================================
+  Clean (h1,hl) pairs=618,342 (Cov=21,432, 3.466%) | Train=522,617 | NEW Jul-only=95,725 (Cov=2.067%)
+  Temporal Holdout (NEW Jul pairs): Exog+SenderRate GBDT AUC=0.7472 (R2=0.0442)
+  Temporal Holdout (NEW Jul pairs): Full(+PairVol)  GBDT AUC=0.8120 (R2=0.1683)
+  GroupKFold-by-Sender (UNSEEN senders): Full GBDT AUC=0.9019 (R2=0.3294)
+[Part E finished in 145.4s]
+
+================================================================================
+PART F: INDEPENDENT VALIDATION OF R1-10 (FX WALK, 2 EUR EXCEPTIONS & EXTRA PEGS)
+================================================================================
+  EUR daily steps (n=92): min=-1.470%, max=1.513%, sd=0.8022%, KS vs U[-1.5%,1.5%]: D=0.1102, p=0.1985
+  EUR big-step rollover counts (n_days=34):
+after_mid | match_prev | match_cur
+---------------------------------------------------------
+False | 6216 | 38
+True | 19 | 3738
+  Forensic inspection of rollover exceptions (15 rows):
+ts | sec_from_mid | USD_AMOUNT | anom | ORDERING_BIC8 | loc_prev | loc_cur
+-------------------------------------------------------------------------------------------------
+2023-07-13 00:24:20 | 1460 | 2245.69 | NONE | 0132IT20 | 1899.95194 | 1922.28645
+2023-06-06 00:56:16 | 3376 | 12975.53 | NONE | 0055US30 | 11399.97382 | 11265.29
+2023-07-16 22:53:53 | -3967 | 1.6748e+05 | NONE | 0412FRP0 | 1.4253e+05 | 1.4440e+05
+2023-07-20 23:23:23 | -2197 | 8119.69 | NONE | 0336FRP0 | 6961.08673 | 6900.00977
+2023-05-08 01:46:25 | 6385 | 11169.33 | NONE | 0256FRP0 | 9899.96623 | 9783.61755
+2023-05-13 22:54:55 | -3905 | 4541.62 | NONE | 0354FRP0 | 3952.75445 | 4000.00352
+2023-07-13 00:50:44 | 3044 | 11110.54 | NONE | 0380CNB0 | 9400.00271 | 9510.50256
+2023-05-03 01:45:42 | 6342 | 26240.38 | NONE | 0003SXS0 | 23500.01925 | 23839.33033
+2023-05-18 01:14:49 | 4489 | 2131.58 | NONE | 0399CNB0 | 1900.01221 | 1924.7276
+2023-06-26 23:13:51 | -2769 | 18153.01 | NONE | 0042CY20 | 15705.12992 | 15900.03819
+2023-05-02 23:17:44 | -2536 | 33571.87 | NONE | 0075AU20 | 30065.86 | 30499.97365
+2023-05-11 01:42:53 | 6173 | 56248.04 | NONE | 0085BEB0 | 48500.01681 | 49176.24945
+2023-06-15 22:43:15 | -4605 | 48742.15 | NONE | 0506US30 | 41849.92732 | 42199.97264
+2023-07-10 23:16:35 | -2605 | 1079.16 | NONE | 0128SGS0 | 910.86956 | 899.95547
+2023-06-15 22:01:34 | -7106 | 4735.62 | NONE | 0035FIH0 | 4065.9953 | 4100.0045
+
+  Extra pegged currencies check:
+ccy | days | 1d_steps | min% | max% | sd% | KS_U_p | 90d_range%
+--------------------------------------------------------------------------------------
+HKD | 92 | 91 | -1.46952 | 1.5059 | 0.76799 | 0.11879 | 13.00872
+AED | 89 | 86 | -1.46087 | 1.50747 | 0.93252 | 0.34546 | 14.07802
+SAR | 90 | 88 | -1.39339 | 1.49335 | 0.84048 | 0.68427 | 12.09741
+QAR | 87 | 82 | -1.41408 | 1.51323 | 0.86508 | 0.36723 | 14.84939
+XOF | 67 | 52 | -1.50725 | 1.52422 | 0.9432 | 0.55484 | 23.59005
+[Part F finished in 10.8s]
+
+================================================================================
+PART G: INDEPENDENT VALIDATION OF R1-11 (EXACT LOCAL 13 ISO WEEKS, START-SWAP TZ, INTRA-HOUR)
+================================================================================
+  Inferred half-hour January UTC offsets (top 15 + IN/IR): US:UTC-5.0, CH:UTC+1.0, GB:UTC+0.0, FR:UTC+1.0, DE:UTC+1.0, SG:UTC+8.0, CN:UTC+8.0, IT:UTC+1.0, BE:UTC+1.0, LU:UTC+1.0, NL:UTC+1.0, HK:UTC+8.0, JP:UTC+9.0, AU:UTC+11.0, IM:UTC+0.0, IN:UTC+5.5, IR:UTC+3.5, NP:UTC+5.5
+
+G1. EXACT 13 ISO WEEKLY COUNTS IN LOCAL JANUARY TIME (ALL 10,000,000 rows):
+local_iso_mon | n_all | units_50k | target_50k | diff_rows
+---------------------------------------------------------------------------------
+2023-05-01 00:00:00 | 749294 | 14.98588 | 750000 | -706
+2023-05-08 00:00:00 | 499579 | 9.99158 | 500000 | -421
+2023-05-15 00:00:00 | 500310 | 10.0062 | 500000 | 310
+2023-05-22 00:00:00 | 850029 | 17.00058 | 850000 | 29
+2023-05-29 00:00:00 | 850425 | 17.0085 | 850000 | 425
+2023-06-05 00:00:00 | 749704 | 14.99408 | 750000 | -296
+2023-06-12 00:00:00 | 851543 | 17.03086 | 850000 | 1543
+2023-06-19 00:00:00 | 1200930 | 24.0186 | 1200000 | 930
+2023-06-26 00:00:00 | 949975 | 18.9995 | 950000 | -25
+2023-07-03 00:00:00 | 498457 | 9.96914 | 500000 | -1543
+2023-07-10 00:00:00 | 599471 | 11.98942 | 600000 | -529
+2023-07-17 00:00:00 | 750519 | 15.01038 | 750000 | 519
+2023-07-24 00:00:00 | 949764 | 18.99528 | 950000 | -236
+
+  Local-time boundary check (half-hour offsets):
+bucket | n_rows | n_cc | n_dup
+-----------------------------------------------------
+IN_13_WEEKS | 10000000 | 228 | 679
+  Top countries with out-of-window rows (multi-TZ check!):
+cc | tz_h | n_before_May1 | n_after_Jul30
+----------------------------------------------------------------
+
+G2. Cross-TZ Start-Swapped Timezone Attribution (n=248,897, |tz_o - tz_h1| >= 5h):
+  Using ORDERING_BIC8 tz: Sat% = 6.881% (target 3.50%) | WD hr6->hr7 = 3.907% -> 3.696% (0.95x)
+  Using FIRST_HOP     tz: Sat% = 3.483% (target 3.50%) | WD hr6->hr7 = 2.185% -> 8.134% (3.72x)
+
+G3. Intra-Hour Uniformity (all normal rows, n=9,992,994):
+  Minute (0..59): min=165,259, max=167,580, chi2=83.16 (p=0.0208)
+  Second (0..59): min=165,265, max=167,596, chi2=73.81 (p=0.0928)
+  Apr-Jun vs Jul 24h Weekday PMF (7 clean single-TZ countries): max |diff|=0.0580 pp, mean |diff|=0.0220 pp
+
+[Part G finished in 23.1s]
+TOTAL PART 2 RUNTIME: 297.2s

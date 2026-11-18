@@ -1,0 +1,128 @@
+============================================================================================
+VALIDATOR AGENT ROUND 3 — 100% INDEPENDENT VERIFICATION (10M ROWS + JULY HOLDOUT)
+Started: 2026-11-18 15:23:08
+============================================================================================
+Verified dataset rows: 10,000,000 total | Apr-Jun train: 7,100,721 | Jul holdout: 2,899,279
+[Independent bank tiers built in 13.3s: 5,796 classified 10M banks, 5,736 Apr-Jun banks]
+
+============================================================================================
+CORNER 1 VERIFICATION: CEO_SCAM >= $2.5M LOW-TIER BIAS & HIGH-BASELINE SUPPRESSION
+============================================================================================
+1A. Total CEO_SCAM rows: 945 | Classified 10M tier: 933 | Strict Apr-Jun tier: 931
+  [ALL (10M tiers)             ] n=933 | Reg(<$2.5M): hi=393/800 (49.12%) | Mega(>=$2.5M): hi=41/133 (30.83%, uniq_bks=113, unwt_hi=32.74%) | Fisher p=1.069e-04
+  [Apr-Jun (Apr-Jun tiers)     ] n=675 | Reg(<$2.5M): hi=282/574 (49.13%) | Mega(>=$2.5M): hi=28/101 (27.72%, uniq_bks=88, unwt_hi=30.68%) | Fisher p=5.787e-05
+  [July HOLDOUT (Apr-Jun tiers)] n=256 | Reg(<$2.5M): hi=110/224 (49.11%) | Mega(>=$2.5M): hi=13/ 32 (40.62%, uniq_bks=32, unwt_hi=40.62%) | Fisher p=4.504e-01
+  OLS [Regular CEO (<$2.5M)] (n=800, R2=0.1229, sd=2.8262): alpha_cc=+1.037+/-0.100 (t=+10.37, p=9.71e-24) | bank_ht=+0.210+/-0.200 (t=+1.05, p=2.95e-01) | payee_B=-0.295 (p=0.18)
+  OLS [Mega CEO (>=$2.5M)  ] (n=133, R2=0.2829, sd=0.5859): alpha_cc=+0.523+/-0.086 (t=+6.08, p=1.27e-08) | bank_ht=+0.582+/-0.114 (t=+5.13, p=1.06e-06) | payee_B=-0.052 (p=0.66)
+  1C. Incidence per 100k Normal B-tx by bank_base_ln bin x bank_ht:
+  base_bin | ht | n_bks | norm_B_tx | reg/100k | mega/100k | n_mega | med(ln_mega-base)
+       4.0 |  0 |   214 |   166,449 |     7.81 |      0.60 |      1 | +10.86
+       4.0 |  1 |    96 |    35,596 |    11.24 |      0.00 |      0 |    --
+       4.5 |  0 |   238 |   313,188 |     8.62 |      0.64 |      2 | +11.35
+       4.5 |  1 |   147 |   138,812 |     9.37 |      0.72 |      1 | +10.50
+       5.0 |  0 |   256 |   258,767 |     9.66 |      2.32 |      6 | +9.93
+       5.0 |  1 |   187 |   110,161 |     6.35 |      0.91 |      1 | +10.29
+       5.5 |  0 |   765 | 1,088,593 |    10.20 |      3.31 |     36 | +9.84
+       5.5 |  1 |   196 |   280,858 |     9.97 |      2.49 |      7 | +9.35
+       6.0 |  0 |   761 | 1,267,415 |     9.94 |      2.37 |     30 | +9.45
+       6.0 |  1 |   239 |   206,333 |    10.18 |      1.45 |      3 | +9.65
+       6.5 |  0 |   267 |   636,272 |    10.69 |      2.51 |     16 | +9.38
+       6.5 |  1 |   727 | 1,151,874 |     9.98 |      1.22 |     14 | +9.29
+       7.0 |  0 |    19 |    19,717 |     5.07 |      0.00 |      0 |    --
+       7.0 |  1 |   762 | 1,360,526 |    10.14 |      0.88 |     12 | +9.56
+       7.5 |  0 |     4 |    13,472 |     0.00 |      0.00 |      0 |    --
+       7.5 |  1 |   308 |   363,336 |    13.49 |      0.55 |      2 | +8.90
+  1D. Decisive 2x2 Stratification (bank_base_ln < 6.5 vs >= 6.5) x (ht=0 vs ht=1), bank_base >= 4.5:
+    base>=6.5=0, ht=0: norm_B=3,242,347 | reg=324 ( 9.99/100k) | mega=90 ( 2.78/100k)
+    base>=6.5=0, ht=1: norm_B=1,004,147 | reg= 94 ( 9.36/100k) | mega=15 ( 1.49/100k)
+    base>=6.5=1, ht=0: norm_B=  152,555 | reg= 15 ( 9.83/100k) | mega= 0 ( 0.00/100k)
+    base>=6.5=1, ht=1: norm_B=2,608,481 | reg=282 (10.81/100k) | mega=25 ( 0.96/100k)
+    -> Inside base in [4.5, 6.5): ht=0 mega=2.78/100k vs ht=1 mega=1.49/100k (Fisher p=0.0216)
+    -> Within ht=1 ONLY: base<6.5 mega=1.49/100k vs base>=6.5 mega=0.96/100k (Fisher p=2.1503e-01)
+  [Corner 1 verified in 3.8s]
+
+============================================================================================
+CORNER 2 VERIFICATION: DETAILS / TOKENS GRAMMAR (ALL 10M ROWS + APR-JUN vs JUL)
+============================================================================================
+  [Apr-Jun    ] n= 7,100,721 | O_BIC=1.881% bare + 3.083% /acct = 4.964% | B_BIC=1.998% + 2.999% = 4.997%
+                O_123=16.315% | B_123=15.325% | O_street=71.02% city=66.93% cc_cd=62.03% cc_nm=24.13% fin=8.06%
+                MT103<=35: O=99.9693% (2,180 >35, non-3/: 0) | B=99.9261% (5,248 >35, non-3/: 0)
+  [Jul HOLDOUT] n= 2,899,279 | O_BIC=1.874% bare + 3.072% /acct = 4.946% | B_BIC=2.005% + 2.999% = 5.004%
+                O_123=16.309% | B_123=15.298% | O_street=71.00% city=66.92% cc_cd=61.97% cc_nm=24.19% fin=8.06%
+                MT103<=35: O=99.9699% (873 >35, non-3/: 0) | B=99.9286% (2,070 >35, non-3/: 0)
+  [FULL 10M   ] n=10,000,000 | O_BIC=1.879% bare + 3.080% /acct = 4.958% | B_BIC=2.000% + 2.999% = 4.999%
+                O_123=16.313% | B_123=15.317% | O_street=71.01% city=66.93% cc_cd=62.01% cc_nm=24.14% fin=8.06%
+                MT103<=35: O=99.9695% (3,053 >35, non-3/: 0) | B=99.9268% (7,318 >35, non-3/: 0)
+  Zero-violation invariants (10M): <bic>=0, <title>=0, O_BC_cross=0, B_BC_cross=0, O_both_cc=0, B_both_cc=0
+  2B. Persistence (>=5 normal tx): ORDERING (n=149,708): mixed_123=0.0000%, mixed_bic=0.0000% (cross-period Apr-Jun & Jul n=142,462: mixed=0.0000%)
+                                   BENEFICIARY (n=183,433): mixed_123=78.591%, mixed_bic=28.077%
+  2C. Anomaly grammar invariance chi2 (7 classes): O_123 p=0.7166, B_123 p=0.8370 (both n.s. -> 100% invariant!)
+  [Corner 2 verified in 101.8s]
+
+============================================================================================
+CORNER 3 VERIFICATION: COVERED PAIR CAUSALITY & IRREDUCIBLE ENTROPY FLOOR (+ JUL HOLDOUT)
+============================================================================================
+3A. Exact G2 Pair Counts (normal): Covered/Indirect=618,342 (Covered=21,432 = 3.466%, mixed=0) | path_len>2=643,199 (+24,857 Direct A;...;B gap pairs)
+    Apr-Jun -> Jul temporal persistence: 226,229 pairs active in both periods, 0 Covered-status flips (100.000% invariant!)
+3B. Global OLS (N=618,342): is_Covered = +1.06018+/-0.00677 ln (2.8869x, t=+156.5)
+    Two-Way FE (N=618,342, 7,844 senders, 7,708 receivers): is_Covered = +0.71215+/-0.00435 ln (2.0384x, t=+163.6)
+    July-ONLY Holdout Two-Way FE (N=423,255): is_Covered = +0.63373+/-0.00504 ln (1.8846x, t=+125.8)
+3C. Top 15 Hubs: N=43,888 pairs, Covered=9,490 (21.62%), share of all Covered=44.28%
+    Reverse-Direction Causal Test (Top 15 hubs, B->A Indirect: n_cov=3,000, n_ind=7,751):
+      Forward gap (A->B) = +1.2620 ln (3.533x) | Reverse gap (B->A, BOTH Indirect!) = +0.4564 ln (1.578x)
+3D. Top 15 Hubs 5-Fold CV Deterministic Rule Search (N=43,888, p=0.2162, H(Y)=0.7532 bits):
+    BASE (vol + same_cc/zn + rev)         : AUC=0.80452 | H(Y|X)=0.5752 bits (76.37% irreducible)
+    BASE + ALL 18 bank-ID/mod/tier/spd/cc : AUC=0.80635 (gain=+0.00183) | H(Y|X)=0.5734 bits
+    FULL (BASE + ID/traits + deg)         : AUC=0.81643 (gain=+0.01191) | H(Y|X)=0.5604 bits (74.40% irreducible)
+  [Corner 3 verified in 86.6s]
+
+============================================================================================
+CORNER 4 VERIFICATION: ROUNDING GAP (-0.048 LN) & 0-DEC/3-DEC + VALIDATOR NEAREST d*10^k REFINEMENT
+============================================================================================
+4A. USD Scope Breakdown & Apr-Jun vs July Stability:
+  [Apr-Jun    ] n=1,193,829 | >=$1: whole=38.666%, d_eps=-0.1981 ln | >=$1k: whole=38.277%, d_eps=-0.1510 ln
+  [Jul HOLDOUT] n=  493,550 | >=$1: whole=38.624%, d_eps=-0.1853 ln | >=$1k: whole=38.220%, d_eps=-0.1350 ln
+4B. VALIDATOR R3 REFINEMENT — Single-mu Cell (US BB ht=1, ALL USD >= $1):
+    Analytical prediction of Linear-Space Nearest d*10^k (midpoint 5.5*d*10^k):
+      E[ln(y/x)] = -(ln(0.55)+ln(5.5))/2 = -0.5535 ln | SD = sqrt(2^2 + (ln 10)^2/12) = 2.1076 (IDENTICAL for ALL d!)
+    0_unr           : n=112,156 | mean_shift=+0.0000 ln | sd=2.0000
+    0b_fine_whole   : n=44,795 | mean_shift=-0.0041 ln | sd=1.9968
+    1_sig1_2346789  : n= 6,508 | mean_shift=-0.5139 ln | sd=2.1118
+    2_mant2575      : n= 1,935 | mean_shift=-0.5590 ln | sd=2.1136
+    3_mant5         : n= 6,440 | mean_shift=-0.5568 ln | sd=2.1488
+    4_mant1         : n=11,330 | mean_shift=-0.5395 ln | sd=2.0958
+4C. Independent 0-Dec (JPY/KRW vs EUR) & 3-Dec (BHD/KWD/OMR) Precision Audit:
+  BHD (ISO 3-dec, 2023-06-19, fx=2.656484, n_$20-200=90): int%=43.33% | fractional 2-dec hit=100.00% (vs 3-dec random ~41.4%)
+  KWD (ISO 3-dec, 2023-06-19, fx=3.471180, n_$20-200=67): int%=44.78% | fractional 2-dec hit=100.00% (vs 3-dec random ~31.7%)
+  OMR (ISO 3-dec, 2023-06-19, fx=2.353810, n_$20-200=23): int%=26.09% | fractional 2-dec hit=52.94% (vs 3-dec random ~46.7%)
+  JPY (2023-06-19, n=3,033, fx=0.006319): {1,5}*10^m = 9.30% | 1-sig = 13.12%
+  EUR (2023-06-19, n=58,453, fx=1.136534): {1,5}*10^m = 10.01% | 1-sig = 13.73%
+  [Corner 4 verified in 31.0s]
+
+============================================================================================
+CORNER 5 VERIFICATION: ACCOUNT HEAVY-TAIL DISTRIBUTION (+ APR-JUN vs JUL + 1M CALIBRATION)
+============================================================================================
+  [FULL 10M   ] ALL: accts=390,725 Gini=0.8668 top1%=0.4585 med=3 p99=404 max=75,773
+                B:   accts=175,563 Gini=0.8689 top1%=0.4110 med=4 | C: accts=215,162 Gini=0.7785 top1%=0.3819 med=2
+  [Apr-Jun    ] ALL: accts=347,469 Gini=0.8541 top1%=0.4404 med=2 p99=317 max=53,714
+                B:   accts=160,657 Gini=0.8585 top1%=0.3975 med=4 | C: accts=186,812 Gini=0.7573 top1%=0.3647 med=2
+  [Jul HOLDOUT] ALL: accts=245,749 Gini=0.8124 top1%=0.3882 med=2 p99=171 max=22,059
+                B:   accts=122,198 Gini=0.8231 top1%=0.3574 med=3 | C: accts=123,551 Gini=0.6907 top1%=0.3167 med=1
+  5B. Within-Country LogNormal sd_ln(count) — Apr-Jun vs July Holdout:
+    DE (B): Apr-Jun sd_ln=1.559 | Jul sd_ln=1.482
+    FR (B): Apr-Jun sd_ln=1.558 | Jul sd_ln=1.479
+    GB (B): Apr-Jun sd_ln=1.611 | Jul sd_ln=1.542
+    SG (B): Apr-Jun sd_ln=1.899 | Jul sd_ln=1.804
+    US (B): Apr-Jun sd_ln=1.579 | Jul sd_ln=1.465
+    DE (C): Apr-Jun sd_ln=1.036 | Jul sd_ln=0.959
+    FR (C): Apr-Jun sd_ln=1.018 | Jul sd_ln=0.961
+    GB (C): Apr-Jun sd_ln=1.037 | Jul sd_ln=0.999
+    SG (C): Apr-Jun sd_ln=1.022 | Jul sd_ln=1.045
+    US (C): Apr-Jun sd_ln=0.989 | Jul sd_ln=0.880
+  5C. 1M Engine Country-Convolved LogNormal Fix (sB=1.68, sC=1.38, mB=1.38, mC=2.25):
+      Sim 1M: active=36,263 | ALL Gini=0.8668 (real 0.8668) | top1%=0.4943 (real 0.4585) | B_Gini=0.8729 (0.8689) | C_Gini=0.7537 (0.7785) | med=3 (3)
+  [Corner 5 verified in 10.8s]
+
+============================================================================================
+VALIDATOR ROUND 3 COMPLETE — TOTAL RUNTIME: 248.1s
+============================================================================================

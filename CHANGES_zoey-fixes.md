@@ -97,9 +97,11 @@ Done and committed:
 - Dashboard minimum text size raised to 14 px
 - D2: RTE-5 card folded into a KPI tile and the Interpretation text, so the charts get their space back
 
-Still to do:
-- Re-draw all charts with in-chart text about 1.3× larger, keeping titles the same size. Today the drawn chart scale is 31–58%, so tick labels render at about 8–14 px. Script changes go in the `save()`/`fig()` helpers of analysis/12, 17, 31 and 33.
-- Then re-check every page for overlaps.
-- Recolour chart 02 (orange is used for "3-bank routes", but orange means anomaly) and chart 13 (orange used for the comparison group).
-- Turn the legends in charts 02, 14 and 34 into direct labels.
-- Re-export the PDFs locally. Do not commit them.
+Visual-polish pass (done 18 Nov, on `v1`):
+- In-chart text is 1.3× larger on every chart; titles and subtitles keep their size. One helper, `analysis/_chartstyle.py` (`enlarge()`), is called from `save()` in analysis/12, 17, 31 and before `savefig` in 33.
+- Layout fixes where the larger text collided: chart 05 note re-wrapped; 06 "no growth" moved clear of the bars; 13 panel titles and labels wrapped; 14 and 16 left labels no longer clipped; 22 and 29 week labels on two lines; 27 row labels on two lines.
+- Chart 02 is now light-to-dark blue by route length (no orange); chart 13's comparison bars are gray.
+- Legends in charts 02, 14 and 34 are now direct labels (34 uses leader lines).
+- All 18 charts used by the deck and dashboard were checked by eye. The deck (20 pages) and dashboard (14 pages) were re-exported and every page was viewed at reduced size. **Not done:** a full-resolution check of the dashboard PDF at 100%.
+- PDFs were exported with headless **Chrome**, because Edge is not installed at the §4 path on this machine. The flags are the same.
+- The PDFs are re-exported locally, not committed (J6).

@@ -1,0 +1,215 @@
+VALIDATOR R1 INDEPENDENT VERIFICATION — Started at 2026-11-18 11:04:08
+Total rows: 10,000,000 | Apr-Jun train: 7,100,721 (71.01%) | Jul holdout: 2,899,279 (28.99%)
+Independent cc_home table: 228 countries -> 152 home currencies (min purity=0.6929, med=0.8722)
+
+================================================================================
+V1: INDEPENDENT VALIDATION OF R1-01 & R1-02 (CURRENCY JURISDICTION & VOTE FORMULA)
+================================================================================
+
+1A. Universal Middle-Bank Imposition + Apr-Jun vs Jul Temporal Stability (path_len=3, no gap, c1!=X, c3!=X):
+X | n_elig | P(mid)% | P(mid|X)% | P(X|mid)% | P(X|!mid)% | uplift | Train_P(X|mid)% | Jul_P(X|mid)%
+------------------------------------------------------------------------------------------------------------------------
+EUR | 1054130 | 30.35546 | 77.83908 | 10.93517 | 1.35695 | 8.05861 | 10.89587 | 11.0307
+USD | 1428298 | 18.36949 | 66.50111 | 5.71557 | 0.6479 | 8.82173 | 5.71311 | 5.72164
+GBP | 1738590 | 9.6764 | 91.62588 | 3.00476 | 0.02942 | 102.13307 | 3.03471 | 2.93121
+CHF | 1750553 | 11.04434 | 92.75109 | 1.6479 | 0.01599 | 103.05767 | 1.67116 | 1.59079
+SGD | 1936747 | 4.5105 | 81.97243 | 0.88487 | 0.00919 | 96.26344 | 0.90224 | 0.84277
+CNY | 1956440 | 4.11513 | 80.83609 | 2.42579 | 0.02468 | 98.28518 | 2.39688 | 2.49688
+JPY | 2022665 | 1.5927 | 60.96606 | 1.44964 | 0.01502 | 96.50256 | 1.45287 | 1.44158
+AUD | 2023590 | 1.7207 | 65.77381 | 0.63469 | 0.00578 | 109.76155 | 0.6385 | 0.62555
+KRW | 2050095 | 1.27355 | 57.04698 | 0.32556 | 0.00316 | 102.95708 | 0.30819 | 0.36774
+UAH | 2066440 | 1.16906 | 52.19298 | 0.49259 | 0.00534 | 92.29437 | 0.54029 | 0.37437
+
+1B. MATCHED Confounder-Controlled Gap Test (vis_hops=2, matched on exact (c1, c_last) pairs with >=20 gap & >=20 no-gap tx):
+  Matched (c1, cl) pairs: 1,023 | Gap tx: 234,279
+  Matched No-Gap P(outside visible) = 1.3700% vs Gap('...') = 1.4274% | Diff = +0.0574 pp (SE=0.0249 pp, z=+2.30)
+  Matched No-Gap P(c1) = 93.7942% vs Gap('...') = 93.7506%
+
+1C. Systematic Position Symmetry Test on k=3 (c1, X, Y) vs (c1, Y, X) across ALL triples with >=100 tx each:
+  Tested 752 ordered triple-pairs (1366 currency-position comparisons)
+  Inverse-variance pooled (P_mid - P_last) = -0.0068 pp (SE=0.0181 pp, z=-0.37)
+  Mean unweighted diff = +0.0452 pp | Median diff = -0.0146 pp | Frac(mid > last) = 49.49%
+
+1D. Sender-Currency Dependence Test (k=2 no gap): P(ccy=c2 | c1, c2) when c2 is FIXED to EUR, USD, or GBP:
+c1 | n_all | overall_p(c1)% | P(EUR|c2=EUR)% | P(USD|c2=USD)% | P(GBP|c2=GBP)% | P(ext=EUR)%
+-------------------------------------------------------------------------------------------------------------------
+EUR | 1212975 | 97.18659 |  | 4.68637 | 3.00823 | 97.9565
+SAR | 61465 | 94.95485 | 9.03153 | 5.11507 | 1.83188 | 1.18764
+USD | 728166 | 94.49233 | 10.35968 |  | 1.4832 | 1.21466
+JPY | 112719 | 94.05868 | 9.40441 | 5.44125 | 4.03397 | 1.11807
+GBP | 477996 | 93.7376 | 9.85934 | 5.27206 |  | 1.15884
+CHF | 454571 | 93.50003 | 6.61989 | 9.44738 | 4.83451 | 0.76054
+SGD | 222744 | 93.28871 | 11.37768 | 4.87976 | 1.24801 | 1.33198
+CNY | 192709 | 92.05123 | 14.63781 | 5.49687 | 2.26251 | 1.8399
+KRW | 71170 | 92.0163 | 13.07025 | 4.43005 | 6.7325 | 1.50923
+AED | 62832 | 91.59823 | 14.40878 | 9.05392 | 2.36035 | 1.73081
+CAD | 74300 | 90.46299 | 12.77075 | 12.95246 | 1.91083 | 1.48054
+AUD | 110129 | 90.4067 | 15.0425 | 7.45255 | 6.44209 | 1.84288
+RUB | 52582 | 76.95789 | 44.59011 | 8.6239 | 3.63115 | 8.0849
+
+1E. Start-Swap & End-Swap Currency Attribution (when ORDERING_BIC8 != h1 and home currencies differ):
+  START-SWAPPED (n=295,993, all 3 home ccys distinct): P(ORDERING_BIC8 ccy)=0.718% | P(first_hop ccy)=92.942% | P(last_hop ccy)=4.036%
+  END-SWAPPED   (n=292,054, all 3 home ccys distinct): P(BENEFICIARY_BIC8 ccy)=0.768% | P(last_hop ccy)=4.035% | P(first_hop ccy)=92.898%
+[V1 finished in 60.4s]
+
+================================================================================
+V2 & V3: INDEPENDENT VALIDATION OF R1-03 & R1-04 (COVERED DELAY, NOISE, TIERS, SLOW LAW)
+================================================================================
+Pair Covered table: 753,904 pairs with >=1 non-direct, 51,686 Covered (6.856%), 20247 mixed
+Bank speed table (>=20 known-Indirect direct tx): [(False, 2425), (True, 2486)]
+
+2A. Independent 3-hop all-fast Covered attachment test (plus Jul-only holdout check):
+cov_AB | cov_AX | cov_XB | n_all | med_all | mean_all | med_jul
+--------------------------------------------------------------------------------------
+False | False | False | 267474 | 35 | 35.84372 | 35
+False | False | True | 137743 | 47 | 159.71866 | 47
+False | True | False | 57748 | 37 | 100.54364 | 37
+False | True | True | 63288 | 137 | 233.76975 | 136
+True | False | False | 57069 | 34 | 34.90953 | 34
+True | False | True | 37092 | 41 | 131.84042 | 40
+True | True | False | 64980 | 63 | 189.78697 | 64
+True | True | True | 60837 | 265 | 307.56875 | 269
+
+2B. ADVERSARIAL CHECK: Fast-fast direct pairs with ZERO non-direct payments (has_nd=False, n_dir>=10):
+group | n_pairs | n_med>80 | pct_med>80% | n_min>80 | pct_min>80% | med(pmed) | med(sd)
+--------------------------------------------------------------------------------------------------------------
+Direct-Only (n_nd=0) | 110 | 5 | 4.54545 | 5 | 4.54545 | 23.25 | 6.58532
+Known Covered (n_nd>=1) | 13189 | 5324 | 40.36697 | 5253 | 39.82865 | 37 | 6.85264
+Known Indirect (n_nd>=1) | 60785 | 155 | 0.255 | 117 | 0.19248 | 24 | 6.71383
+
+2C. ADVERSARIAL CHECK: Is the Medium (~10-20s) Fast-Bank Tier REAL or Direct-Only Covered Contamination?
+  Solved fast-bank OLS (nb=1219 banks with >=200 known-Indirect tx, 105,508 pairs; med<=80s: 105,230 pairs):
+  Full: E[noise]=20.470s | Clean(med<=80): E[noise]=19.249s | Apr-Jun vs Jul bank delay corr r = 0.96841, MAE = 0.510s
+  Clean(med<=80) fast-bank histogram: [0-1):29, [1-2):14, [2-3):22, [3-5):42, [5-10):76, [10-20):107, [20-40):15, [40-60):6, [60-100):3, [100-999):0
+  Direct pair-level verification of Medium-tier banks (n_med_banks=119, n_inst_banks=17):
+    (Instant, Instant) pairs (n=8): median(pair_med - d_u - d_v) = 17.23s, p10=16.64s, p90=19.13s
+    (Medium, Instant)  pairs (n=219): median(pair_med - d_inst - 8s) = 24.56s, p10=20.56s, p90=30.00s, pct>8s=100.00%
+
+2D. Same-Edge Cross-Path Identity Proof (direct u;v vs internal hop u;v;w or w;u;v) + U[0,600] KS + Temporal Stability:
+  Covered fast-fast direct edges (n=12,942): min=-5.1s, p05=-1.7s, med=1.5s, mean=131.3s, p95=530.4s, max=606.9s, std=188.2s (U[0,600] theory: mean=300, std=173.2)
+  KS test vs Uniform[0, 600s]: D=0.55948, p=0.00000
+  Apr-Jun vs Jul temporal stability on 10,432 Covered edges: r=0.999906, MAE=1.93s
+  SAME-EDGE CROSS-PATH IDENTITY PROOF (n=10,545 Covered edges seen in BOTH direct k=2 and internal k=3):
+    Pearson r(direct, internal) = 0.999887 | MAE = 4.86s | Mean bias (internal - direct) = +4.82s
+
+2E. Duration of Masked Hop ('...') on A;...;B (both visible endpoints fast):
+cov_AB | n | q10 | med | q90 | mean_dur
+--------------------------------------------------------------
+False | 149169 | 10 | 24 | 43 | 25.8289
+True | 47697 | 15 | 50 | 508 | 178.62404
+
+3A. Within-Pair SD Check: Fixed (Slow, Fast) vs (Fast, Fast) Known-Indirect Direct Pairs (n>=20):
+pair_speed | n_pairs | med_within_pair_sd | mean_within_pair_sd | q90_within_pair_sd
+-----------------------------------------------------------------------------------------------------------
+Fast-Fast | 26086 | 6.8527 | 6.94758 | 8.60086
+Slow-Fast | 8101 | 6.9128 | 6.96593 | 8.46916
+Slow-Slow | 1220 | 6.85857 | 6.9183 | 8.26987
+
+3B. Exact Discrete PMF Check of Per-Payment Noise (fixed high-volume Fast-Fast Indirect pairs, n>=500):
+  n=228,315: mean=9.9723s, std=7.0982s, skew=1.4128, kurt=2.9935
+  Total Variation Distance (0..40+): vs round(Gamma(2,5)) = 0.00573 | vs floor(Gamma(2,5)) = 0.03377
+  First 10 integer bins [k: obs% vs round% vs floor%]: 0:0.56/0.47/1.75, 1:3.38/3.23/4.40, 2:5.37/5.33/6.03, 3:6.55/6.56/6.93, 4:7.19/7.17/7.30, 5:7.34/7.35/7.31, 6:7.21/7.22/7.08, 7:6.82/6.90/6.69, 8:6.51/6.46/6.21, 9:5.82/5.95/5.68
+
+3C. Slow-Bank Delay Distribution — Proper Left-Truncated MLE (X > 120s) to Test Weibull vs Gamma(2) Without Truncation Bias:
+  Slow banks with >=10 clean Indirect fast-partner tx: total=2,325, >120s=2,299
+  Summary (>120s): mean=1639.95s, std=1121.58s, med=1444.12s, min=124.6s, max=6978.6s
+Truncated_Model | KS_D | KS_p | LogLik | AIC | Params
+----------------------------------------------------------------------------
+Weibull(loc=0, trunc>120) | 0.02514 | 0.10747 | -19019.33994 | 38042.67988 | shape=1.4258, scale=1800.00s
+Gamma(free, loc=0, trunc>120) | 0.03781 | 0.00273 | -19037.85815 | 38079.71631 | shape=1.7917, scale=900.00s
+Gamma(k=2, loc=0, trunc>120) | 0.03758 | 0.00294 | -19044.88853 | 38091.77706 | shape=2.0 (fixed), scale=812.26s
+LogNormal(loc=0, trunc>120) | 0.08954 | 1.7346e-16 | -19169.57168 | 38343.14336 | shape=0.8259, scale=1200.00s
+[V2 & V3 finished in 33.7s]
+
+================================================================================
+V4: INDEPENDENT VALIDATION OF R1-05 (ROUNDING & NON-USD DISCREPANCY)
+================================================================================
+
+4A. USD mag=4 disjoint divisor-density verification + Apr-Jun vs Jul stability:
+bucket | n | pct_all% | pct_AprJun% | pct_Jul%
+---------------------------------------------------------------------
+cents | 315399 | 61.95969 | 61.90745 | 62.08618
+w_not5 | 87479 | 17.18513 | 17.25206 | 17.02308
+10000_only(ex50k) | 50191 | 9.85995 | 9.85785 | 9.86505
+50000 | 13110 | 2.57544 | 2.57411 | 2.57866
+1000_only | 10658 | 2.09375 | 2.09443 | 2.0921
+10_only | 8877 | 1.74387 | 1.75327 | 1.72113
+5_only | 8631 | 1.69555 | 1.68387 | 1.72381
+100_only | 5292 | 1.03961 | 1.02737 | 1.06923
+25000_only(25k/75k) | 4410 | 0.86634 | 0.86192 | 0.87703
+25_only | 2155 | 0.42335 | 0.42638 | 0.416
+5000_only(ex25k) | 1001 | 0.19665 | 0.19765 | 0.19422
+50_only | 919 | 0.18054 | 0.18127 | 0.17877
+500_only | 562 | 0.1104 | 0.11076 | 0.10954
+250_only | 214 | 0.04204 | 0.04192 | 0.04234
+2500_only | 141 | 0.0277 | 0.0297 | 0.02285
+
+4B. Resolving Non-USD Rounding Discrepancy (Analyst JSON 38.30% vs txt 35.69%):
+  EUR (days=93, n=3,197,037): all(tol .015)=35.70%, all(tol .05)=42.71% | >=$100(tol .015)=35.24%, >=$100(tol .03)=39.01% | >=$1k(tol .03)=37.91%, div10(>=$1k)=18.43%
+  GBP (days=93, n=873,422): all(tol .015)=36.86%, all(tol .05)=43.16% | >=$100(tol .015)=36.40%, >=$100(tol .03)=39.74% | >=$1k(tol .03)=38.73%, div10(>=$1k)=18.56%
+  CHF (days=93, n=803,526): all(tol .015)=35.41%, all(tol .05)=42.62% | >=$100(tol .015)=35.03%, >=$100(tol .03)=39.00% | >=$1k(tol .03)=37.97%, div10(>=$1k)=18.35%
+[V4 finished in 5.2s]
+
+================================================================================
+V5: INDEPENDENT VALIDATION OF R1-06 (SPLIT-SAMPLE TIER, USD-UNROUNDED SIGMA, ICC)
+================================================================================
+Train-only (Apr-Jun) bank tier classified: 4,595 banks across 87 countries (high-tier frac = 49.99%)
+
+5A. STRICTLY OUT-OF-SAMPLE Fixed-Effects OLS (bank tiers from Apr-Jun ONLY -> evaluated on Jul Holdout ONLY):
+  Apr-Jun Train  (n=6,480,399): beta_tier=1.00161±0.00168 | beta_Bo=1.99743±0.00197 | beta_Bb=2.00109±0.00176 | resid_sd=2.02600
+  Jul Holdout    (n=2,645,685): beta_tier=0.99679±0.00263 | beta_Bo=1.99997±0.00308 | beta_Bb=1.99811±0.00275 | resid_sd=2.02587
+
+5B. ADVERSARIAL CHECK: Residual SD Decomposition (USD-Unrounded vs USD-Rounded vs Non-USD) on Jul Holdout:
+segment | n | mean_eps | sd_eps | skew_eps | excess_kurt
+-------------------------------------------------------------------------------
+1_USD_unrounded | 295664 | 0.0717 | 2.00578 | -0.00636 | 0.02677
+2_USD_rounded_whole | 186236 | -0.11152 | 2.05657 | -0.00303 | -0.01889
+3_NonUSD_all | 2163785 | -1.9890e-04 | 2.02546 | -0.01397 | 0.02723
+
+5C. Within-Bank Variance Component (is there any residual per-bank SD beyond 1.0*tier?) & Account ICC on Jul Holdout:
+  USD-unrounded Jul holdout bank RE check (n_banks=963, n_tx=283,534): within-bank SD=2.00526, between-bank residual RE SD=0.00000
+  Account ANOVA (min_tx>=5, k=136,578, N=8,755,246): MSW=4.10416 (within SD=2.02587), MSB=4.09292, n0=64.10 -> true_RE_SD=0.00000, ICC=0.000000
+  Account ANOVA (min_tx>=50, k=27,519, N=7,207,468): MSW=4.10387 (within SD=2.02580), MSB=4.10827, n0=261.86 -> true_RE_SD=0.00410, ICC=0.000004
+  Receiver bank tier (Jul holdout, n=2,422,556): diff=-0.00023 ln (SE=0.00260, t=-0.09)
+[V5 finished in 29.0s]
+
+================================================================================
+V6: INDEPENDENT VALIDATION OF R1-07 (ALL 227 COUNTRIES NON-IBAN, MIRROR EXCEPTIONS, SEEDING)
+================================================================================
+
+6A. Universal 0..999,999 Decoding Across ALL 2.79M Accounts (ALL Countries):
+is_iban | n_accts | n_cc | n_valid_cid | pct_valid% | min_cid | max_cid
+----------------------------------------------------------------------------------------------
+False | 1421562 | 153 | 1421562 | 100 | 0 | 999998
+True | 1380259 | 76 | 1380259 | 100 | 0 | 999994
+  Global country-block check: 229 (cc, is_iban) blocks | overlaps=226 | alphabetical inversions=118
+
+6B. Inspecting non-IBAN banks with >1 template (930 rows):
+bic | template | n_accts | example
+---------------------------------------------------------
+0000BDD0 | _FAKE_DDDDDBDT | 80 | _FAKE_12673BDT
+0000BDD0 | _FAKE_DDDDDDBDT | 21 | _FAKE_109010BDT
+0000BQB0 | _FAKE_DDADDDD | 246 | _FAKE_10A1546
+0000BQB0 | _FAKE_DADDDD | 42 | _FAKE_0A0114
+0000CFC0 | _FAKE_DDDDDDH | 191 | _FAKE_07D203H
+0000CFC0 | _FAKE_DDDDDDDH | 72 | _FAKE_160D249H
+0000GYG0 | _FAKE_TDDDDDD/ | 22 | _FAKE_T284690/
+0000GYG0 | _FAKE_TDDDDD/ | 2 | _FAKE_T36972/
+0000HTP0 | _FAKE_DDD DDDHTG | 42 | _FAKE_359 995HTG
+0000HTP0 | _FAKE_DD DDDHTG | 2 | _FAKE_01 446HTG
+0000KHP0 | _FAKE_-DDDDDDD | 150 | _FAKE_-D110700
+0000KHP0 | _FAKE_-DDDDDD | 19 | _FAKE_-D00498
+0000MNU0 | _FAKE_DDDDDDH | 82 | _FAKE_139802H
+0000MNU0 | _FAKE_DDDDDH | 19 | _FAKE_06389H
+0000MOM0 | _FAKE_DDDDDDNMOP | 9 | _FAKE_379535NMOP
+0000MOM0 | _FAKE_DDDDDNMOP | 1 | _FAKE_73593NMOP
+0000MVM0 | _FAKE_MVRDDDDDD | 82 | _FAKE_MVR133957
+0000MVM0 | _FAKE_MVRDDDDD | 12 | _FAKE_MVR46493
+0000NPK0 | _FAKE_DDDDNPRDD | 162 | _FAKE_1611NPR23
+0000NPK0 | _FAKE_DDDNPRDD | 6 | _FAKE_006NPR92
+
+6C. Mirror-Rule Verification + Forensic Inspection of Non-Matches:
+is_iban | n_tot | n_in_blk | mir_match% | n_mismatch
+---------------------------------------------------------------------------
+False | 264960236 | 264960205 | 0.45312 | 263759612
+True | 273837087 | 273837056 | 0.4531 | 272596308
