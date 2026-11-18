@@ -97,7 +97,7 @@
         <tr><td>The working day starts at 08:00</td><td>Each country’s morning jump vs its real UTC offset</td><td><span class="verdict-replaced">Replaced:</span> 07:00 on the 1 January clock, no daylight saving (26 of 26 countries)</td></tr>
         <tr><td>“…” in a route hides real banks</td><td>Duration and conversions with vs without “…”</td><td><span class="verdict-rejected">Rejected:</span> same medians; conversions 100% explained by visible banks</td></tr>
         <tr><td>Route constants are 40% per bank and 1-in-8 masks</td><td>Likelihood of all 783 route shapes under both models</td><td><span class="verdict-replaced">Replaced:</span> 1/e + 5% + 5% (Δ log-likelihood +15.9)</td></tr>
-        <tr><td>Duration noise is added per bank</td><td>Does the spread grow with route length?</td><td><span class="verdict-replaced">Replaced:</span> one noise term per payment (6.9 s with 2 banks vs 7.5 s with 3)</td></tr>
+        <tr><td>Duration noise is added per bank</td><td>Triangle test: 2·d(AXB) − d(AB) − d(AX) − d(XB) predicts −10 s, 0 or +10 s</td><td><span class="verdict-replaced">Replaced:</span> one noise term per payment (−10.6 s observed on 113 routes)</td></tr>
       </tbody>
     </table>
   </div>
@@ -294,7 +294,7 @@
       <div class="kpis">
         <div class="kpi"><div class="kpi-v">91%</div><div class="kpi-c">of unseen 3–5-bank routes within 10% of the predicted sum</div></div>
         <div class="kpi"><div class="kpi-v">333 <small>vs 24 s</small></div><div class="kpi-c">Covered-type vs other fast-fast Direct links</div></div>
-        <div class="kpi"><div class="kpi-v">6.9 <small>vs 7.5 s</small></div><div class="kpi-c">noise spread, 2 vs 3 banks (per-bank noise ≈ 8.5 s)</div></div>
+        <div class="kpi"><div class="kpi-v">−10.6 s</div><div class="kpi-c">triangle test, 113 fast A–X–B routes: one noise per payment predicts −10, per bank 0</div></div>
       </div>
     </div>
     <div class="band">

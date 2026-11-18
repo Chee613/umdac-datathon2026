@@ -58,7 +58,7 @@ DD.rules = [
     when: "Every payment.",
     changes: "TOTAL_DURATION = Σ fixed delay of each visible bank + a fixed U(0, 10 min) extra on a Covered-type link + one noise term per payment (≈ Gamma(2, 5 s), ~10 s).",
     size: "Delays learned on 2-bank payments predict 3–5-bank routes: median error 0.1–2.1%, 91% of 706,334 within 10%. The bank pair explains 98.5% of log-duration variance (country 5.1%).",
-    notWhen: "Hour, weekday, conversions and “…” add nothing; the anomaly label adds nothing (D11). Noise does not grow with route length (6.9 s vs 7.5 s).",
+    notWhen: "Hour, weekday, conversions and “…” add nothing; the anomaly label adds nothing (D11). One noise term per payment: triangle test −10.6 s on 113 fast routes (one per payment predicts −10, per bank 0, per link +10).",
     recipe: "dur = sum(delay[b] for b in visible) + cover_extra[pair] + gamma(2, 5)",
     evidence: "Charts on this page · delays learned on 2-bank payments, tested on 706,334 longer routes", fields: ["TOTAL_DURATION", "BIC8_PATH", "ORDERING_BIC8"], chart: "c-D3-1 c-D3-2" },
   { id: "DUR-2", page: "D3", name: "Two bank speed classes", confidence: "partial", realism: "Realistic",
