@@ -224,7 +224,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D4"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D4-1"><img class="chart-img" tabindex="0" src="../analysis/charts/04_hidden_fx_rate.png" alt="The hidden USD per EUR rate for each day from 30 April to 30 July 2023, between 1.101 and 1.218."><figcaption>Data: EUR payments; one rate per UTC day read off the 100,000 EUR spike; 31 Jul (partial day) excluded</figcaption></figure>
+    <figure class="chart" id="c-D4-1"><img class="chart-img" tabindex="0" src="../analysis/charts/34_fx_whole_share.png" alt="Bar chart: dividing each payment by its currency’s recovered daily rate makes 39.4% to 45.3% of normal payments of 10 to 20,000 units whole numbers in their own currency (EUR 39.8%, GBP 39.4%, CHF 39.8%), the same as USD payments in whole dollars (39.74%), against 1.5% to 9.1% expected by chance."><figcaption>Data: normal payments of 10–20,000 units in 9 currencies; one recovered rate per currency per UTC day (EUR: 1.101–1.218, read off the 100,000 EUR spike)</figcaption></figure>
     <div class="side">
       <div class="card-line">
         <h3 class="k">Currency of the payment, measured from the route’s first bank</h3>
@@ -238,7 +238,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
       </div>
       <div class="kpis" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">
         <div class="kpi"><div class="kpi-v">100%</div><div class="kpi-c">of 9.2M paths: conversions = currency borders</div></div>
-        <div class="kpi"><div class="kpi-v">38.8% <small>vs 38.6%</small></div><div class="kpi-c">whole euros at the day’s rate vs whole dollars</div></div>
+        <div class="kpi"><div class="kpi-v">39.75% <small>vs 39.74%</small></div><div class="kpi-c">whole euros at the day’s rate vs whole dollars (chance: 1.7%)</div></div>
         <div class="kpi"><div class="kpi-v">±1.5%</div><div class="kpi-c">uniform daily steps (CHF kurtosis 1.76; uniform 1.8)</div></div>
         <div class="kpi"><div class="kpi-v">13–14%</div><div class="kpi-c">drift of HKD and AED, pegged in reality</div></div>
       </div>
@@ -246,7 +246,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </div>
   <footer class="band">
     <div><h3>How we found it</h3><p>Read each day’s rate off the spike of exactly 100,000 EUR; validated by back-substitution (the whole-number share is restored).</p></div>
-    <div><h3>Alternative tested</h3><p>Conversions follow the payment currency: rejected (borders explain 100%). Amounts rounded in USD: rejected (38.7–38.8% whole in own currency ≈ USD 38.6%).</p></div>
+    <div><h3>Alternative tested</h3><p>Conversions follow the payment currency: rejected (borders explain 100%). Amounts rounded in USD: rejected (39.4–39.8% of EUR, GBP, CHF amounts whole in own currency ≈ USD 39.74%; chance 1.5–1.7%).</p></div>
     <div><h3>Interpretation</h3><p>Payers invoice in their bank’s currency; USD and EUR are vehicle currencies; each hop into a new zone books an FX leg on a nostro account. <b>Departs from reality:</b> ±1.5% daily moves, drifting pegs, USD routes skipping US banks.</p></div>
     <div><h3>Limits</h3><p>Rates are recovered only for currencies with enough round payments.</p></div>
   </footer>
