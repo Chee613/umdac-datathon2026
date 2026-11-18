@@ -149,7 +149,7 @@ DD.rules = [
   { id: "PTY-1", page: "D7", rank: 4, name: "One alphabetical customer list", confidence: "high", realism: "Artificial",
     when: "All IBAN-style accounts (1,380,259; country and bank match the BIC in 100%).",
     changes: "Customer numbers come in alphabetical country blocks (AE 16–1,595 … PK 782,349–813,612); check digits = number mod 97.",
-    size: "Check digits 100% of 111,194 accounts (292,310 mod 97 = 49).",
+    size: "Check digits = number mod 97 in 100% of 1,355,669 IBANs (292,310 mod 97 = 49); the real ISO checksum passes only 1.03% (= 1/97).",
     notWhen: "Non-IBAN countries (US, CN, JP, SG, HK, AU…) use plain numbers, all-or-nothing by country.",
     recipe: "check = n % 97",
     evidence: "Account anatomy on this page · the arithmetic tested on every IBAN", fields: ["ORDERING_ACCOUNT", "BENEFICIARY_ACCOUNT"] },

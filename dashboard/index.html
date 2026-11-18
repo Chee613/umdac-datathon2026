@@ -316,7 +316,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
   <header class="pg-head">
     <p class="eyebrow">D7 · Parties &amp; accounts · Fields: ORDERING_ACCOUNT, BENEFICIARY_ACCOUNT, ORDERING_TYPE, BENEFICIARY_TYPE</p>
     <div class="chips" data-chips></div>
-    <h2 id="t-D7">Account numbers decode to one alphabetical customer list: check digits = customer number mod 97 (100% of 111,194 accounts)</h2>
+    <h2 id="t-D7">Account numbers decode to one alphabetical customer list: check digits = customer number mod 97 (100% of 1,355,669 IBANs)</h2>
     <p class="hypo">We expected: account IDs are random tokens and payee addresses are random → <b>We found:</b> a structured customer census, with arithmetic rules linking accounts, countries and names.</p>
   </header>
   <div class="rules" data-rules="D7"></div>
@@ -345,7 +345,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
   <footer class="band">
     <div><h3>How we found it</h3><p>Decoded the identifiers by position; tested each arithmetic rule on every account; found block edges per country.</p></div>
     <div><h3>Alternative tested</h3><p>“Payee address is random” (only 0.6% match the bank’s country): replaced by the mirror rule (99.97%).</p></div>
-    <div><h3>Interpretation</h3><p>Real IBANs use mod-97 check digits (ISO 13616), here simplified; people do hold several accounts. <b>Departs from reality:</b> 8 banks in 5 countries for one person, and the mirror address rule.</p></div>
+    <div><h3>Interpretation</h3><p>Real IBANs carry an ISO 13616 mod-97 checksum; here the digits are the customer number mod 97, so the real checksum passes only 1.03% (= 1/97). People do hold several accounts. <b>Departs from reality:</b> 8 banks in 5 countries for one person, and the mirror address rule.</p></div>
     <div><h3>Limits &amp; privacy</h3><p>Block sizes resemble real populations, but that comparison needs outside data (calibration only, not used). All identities are synthetic; examples are masked.</p></div>
   </footer>
   <nav class="pg-foot"></nav>
@@ -580,7 +580,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
           <tr><td>1</td><td>Duration sum</td><td>D3</td><td>Out-of-sample prediction</td><td class="num">706,334 routes</td></tr>
           <tr><td>2</td><td>Order of steps</td><td>D1</td><td>Natural experiment (5% swap)</td><td class="num">498,399</td></tr>
           <tr><td>3</td><td>Scam-speed illusion</td><td>D11</td><td>Same exact bank path</td><td class="num">4,070 scams</td></tr>
-          <tr><td>4</td><td>Account identities</td><td>D7</td><td>Arithmetic on every account</td><td class="num">111,194 / 36,296</td></tr>
+          <tr><td>4</td><td>Account identities</td><td>D7</td><td>Arithmetic on every account</td><td class="num">1,355,669 / 36,296</td></tr>
           <tr><td>5</td><td>Hidden FX rate</td><td>D4</td><td>Re-rounding at the day’s rate</td><td class="num">90 days</td></tr>
           <tr><td>6</td><td>Calendar</td><td>D6</td><td>Whole 50,000 units per week</td><td class="num">10,000,000</td></tr>
           <tr><td>7</td><td>Amount formula</td><td>D5</td><td>Within-country log gaps</td><td class="num">10,000,000</td></tr>

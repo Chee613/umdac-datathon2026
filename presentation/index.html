@@ -432,7 +432,7 @@
 <div class="slot"><section class="slide t4" id="s13" data-act="II · The recipe" data-title="Parties and accounts" role="group" aria-roledescription="slide" aria-label="13 of 19: Parties and accounts">
   <div class="head">
     <p class="eyebrow">II · The recipe — Parties &amp; accounts</p>
-    <h1 class="title">Account numbers decode to one alphabetical customer list: check digits = customer number mod 97 in 100% of 111,194 accounts</h1>
+    <h1 class="title">Account numbers decode to one alphabetical customer list: check digits = customer number mod 97 in 100% of 1,355,669 IBANs</h1>
   </div>
   <div class="body">
     <div class="left">
@@ -459,7 +459,7 @@
         </div>
       </div>
       <div class="kpis" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">
-        <div class="kpi"><div class="kpi-v">100%</div><div class="kpi-c">check digits = number mod 97 (111,194 accounts)</div></div>
+        <div class="kpi"><div class="kpi-v">100%</div><div class="kpi-c">check digits = number mod 97 (1,355,669 IBANs)</div></div>
         <div class="kpi"><div class="kpi-v">99.97%</div><div class="kpi-c">payee address = block of 999,999 − number (36,296)</div></div>
         <div class="kpi"><div class="kpi-v">73.6% <small>vs 0.8%</small></div><div class="kpi-c">Chinese surnames: CN address vs only a CN bank</div></div>
         <div class="kpi"><div class="kpi-v">30.4% <small>vs 17.7%</small></div><div class="kpi-c">repeat payments counted by person vs by account</div></div>
@@ -468,7 +468,7 @@
     <div class="band">
       <div><h3 class="k">How we found it</h3><p>Decoded each identifier by position and tested every arithmetic rule on every account. No outside data is needed for any of these rules.</p></div>
       <div><h3 class="k">Text fields (dashboard D8)</h3><p><code>TOKENS</code> is the generator’s fill-in template: token country = address country in 100% of 532,514 texts; senders type once, payees are retyped.</p></div>
-      <div><h3 class="k">Interpretation</h3><p>Real IBANs use mod-97 check digits (ISO 13616), here simplified. People do bank in several places; 8 banks in 5 countries and the mirror rule are artificial.</p>
+      <div><h3 class="k">Interpretation</h3><p>Real IBANs carry an ISO 13616 mod-97 checksum; here the digits are the customer number mod 97, so the real checksum passes only 1.03% (= 1/97). People do bank in several places; 8 banks in 5 countries and the mirror rule are artificial.</p>
         <div class="chips"><span class="chip chip--label">Artificial settings</span></div></div>
     </div>
   </div>
@@ -514,9 +514,9 @@
 </section></div>
 
 <!-- ============================================================ 15 · Cause vs correlation -->
-<div class="slot"><section class="slide t5" id="s15" data-act="II · The recipe" data-title="Cause vs correlation" role="group" aria-roledescription="slide" aria-label="15 of 19: Cause vs correlation">
+<div class="slot"><section class="slide t5" id="s15" data-act="II · The recipe" data-title="Method showcase: cause vs correlation" role="group" aria-roledescription="slide" aria-label="15 of 19: Method showcase: cause vs correlation">
   <div class="head">
-    <p class="eyebrow">II · The recipe — Cause vs correlation</p>
+    <p class="eyebrow">II · The recipe — Method showcase (cross-feature: duration × anomalies) — Cause vs correlation</p>
     <h1 class="title">“Scams are 17× slower” is an illusion: compare scams with normal payments on the same banks and the gap disappears</h1>
   </div>
   <div class="body">
