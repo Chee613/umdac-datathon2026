@@ -4,13 +4,13 @@ Deadline: **19 Nov 2026, 12:00**. Deliverables are PDFs: slide deck (10–20 sli
 
 ## 1. Final submission set
 
-| Deliverable | Source (HTML) | PDF (local only, not in git) | Pages |
+| Deliverable | Source (HTML) | PDF (committed) | Pages |
 |---|---|---|---|
 | Slide deck | `v5/deck.html` | `submission/final/DDoS2.0_SlideDeck.pdf` | 20 (17 main + 3 appendix) |
 | Dashboard | `v6/dashboard.html` | `submission/final/DDoS2.0_Dashboard.pdf` | 15 |
 | Technical appendix to the dashboard | `v6/appendix.html` | `submission/final/DDoS2.0_Technical_Appendix.pdf` | 15 |
 
-PDFs are not committed (team rule J6 in `CHANGES_zoey-fixes.md`). Re-export them with the commands in section 4.
+The three final PDFs are committed in `submission/final/` (an exception to team rule J6). Older PDFs stay out of git. Re-export with the commands in section 4.
 
 ## 2. What was updated
 
