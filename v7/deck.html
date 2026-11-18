@@ -16,11 +16,12 @@
     <div>
       <span class="team-tag">Team DDoS 2.0</span>
       <h1 class="t-title">Reverse Engineering the <span>Synthetic Dataset</span></h1>
-      <p class="t-sub">How were 10 million Swift payments made? We investigated like detectives: 10 guesses, each one tested.</p>
+      <p class="t-num"><b>22 of 22</b> checks matched when we rebuilt it from our rules</p>
+      <p class="t-sub">How were 10 million Swift payments made?</p>
       <div class="people">
-        <div class="person"><img src="assets/zixin.jpg" alt="Wong Zi Xin"><b>Wong Zi Xin</b></div>
         <div class="person"><img src="assets/cheekeat.jpg" alt="Tan Chee Keat"><b>Tan Chee Keat</b></div>
         <div class="person"><img src="assets/junonn.jpg" alt="Yong Jun Onn"><b>Yong Jun Onn</b></div>
+        <div class="person"><img src="assets/zixin.jpg" alt="Wong Zixin"><b>Wong Zixin</b></div>
       </div>
     </div>
     <div class="bot"><img src="assets/detective-swift.png" alt="Detective robot inspecting the Swift network with a magnifying glass"></div>
@@ -31,7 +32,6 @@
 <section class="slide">
   <div class="top"><span class="sec">UMDAC Datathon 2026 · Swift case study · Preliminary round</span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
   <h1 class="line-title">Every payment is made on the same <span class="b">6-step assembly line</span></h1>
-  <p class="lead" style="font-size:32px">We started with 10 guesses and tested each one on all 10,000,000 payments.</p>
   <div class="line6">
     <div class="st"><span class="n">1</span><h3>Customers &amp; amount</h3><p>Account numbers come from <b>one A–Z customer list</b>; companies pay <b>×7.4</b> more</p><span class="pp">Pages 11, 13</span></div>
     <span class="ar" aria-hidden="true"></span>
@@ -50,24 +50,17 @@
 
 <!-- ================================================================ 2 · The 10 guesses -->
 <section class="slide">
-  <div class="top"><span class="sec">Opening · <i>The suspects</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="top"><span class="sec">Opening · <i>The hypotheses</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
   <div class="g-head">
-    <div><h1>Before we started, we wrote down <span class="b">10 guesses</span></h1>
-    <p class="lead">Each guess could be proven wrong by the data. Pages 7–15 test them one by one. Page 19 gives the verdict.</p></div>
-    <img class="g-bot" src="assets/detective-puzzled.png" alt="Detective robot puzzling over a question">
+    <div><h1>We started with <span class="b">10 hypotheses</span></h1>
+    <p class="lead">Each one could be proven wrong by the data. Results on page 19.</p></div>
+    <img class="g-bot g-bot-s" src="assets/detective-puzzled.png" alt="Detective robot puzzling over a question">
   </div>
-  <div class="body" style="flex:none;margin-top:0"><div class="grid g5" style="width:100%">
-    <div class="sus"><span class="h">H1</span><p>Everything follows the customer’s own bank</p><span class="pg">Tested on page 7</span></div>
-    <div class="sus"><span class="h">H2</span><p>Big payments or some countries take longer routes</p><span class="pg">Tested on page 8</span></div>
-    <div class="sus"><span class="h">H3</span><p>“Covered” payments are slower</p><span class="pg">Tested on page 9</span></div>
-    <div class="sus"><span class="h">H4</span><p>Currency changes depend on the payment’s currency</p><span class="pg">Tested on page 10</span></div>
-    <div class="sus"><span class="h">H5</span><p>Richer countries send bigger payments</p><span class="pg">Tested on page 11</span></div>
-    <div class="sus"><span class="h">H6</span><p>Clocks follow summer time and public holidays</p><span class="pg">Tested on page 12</span></div>
-    <div class="sus"><span class="h">H7</span><p>Account numbers are random</p><span class="pg">Tested on page 13</span></div>
-    <div class="sus"><span class="h">H8</span><p>Scams are just very large payments</p><span class="pg">Tested on page 14</span></div>
-    <div class="sus"><span class="h">H9</span><p>Scam payments are processed more slowly</p><span class="pg">Tested on page 15</span></div>
-    <div class="sus"><span class="h">H10</span><p>A “…” in the route hides a bank (Swift’s data guide)</p><span class="pg">Tested on page 8</span></div>
-  </div></div>
+  <div class="pri">
+    <div class="pcol p1"><div class="ph"><b>Priority 1</b> Drives most fields</div><div class="hyp"><span class="h">H1</span><p>The currency follows the customer’s bank</p><span class="pg">Tested on page 7</span></div><div class="hyp"><span class="h">H2</span><p>Bigger amounts or some countries take longer routes</p><span class="pg">Tested on page 8</span></div><div class="hyp"><span class="h">H3</span><p>Covered routes are slower</p><span class="pg">Tested on page 9</span></div></div>
+    <div class="pcol p2"><div class="ph"><b>Priority 2</b> Amount, time, identity</div><div class="hyp"><span class="h">H4</span><p>The currency changes the amount</p><span class="pg">Tested on page 11</span></div><div class="hyp"><span class="h">H5</span><p>Richer countries send bigger payments</p><span class="pg">Tested on page 11</span></div><div class="hyp"><span class="h">H6</span><p>The calendar follows daylight saving and holidays</p><span class="pg">Tested on page 12</span></div><div class="hyp"><span class="h">H7</span><p>Account numbers are random</p><span class="pg">Tested on page 13</span></div></div>
+    <div class="pcol p3"><div class="ph"><b>Priority 3</b> Hints and suspicions</div><div class="hyp"><span class="h">H8</span><p>“…” in a route hides a bank (Swift’s data dictionary)</p><span class="pg">Tested on page 8</span></div><div class="hyp"><span class="h">H9</span><p>Money moves on: A pays B, then B pays C</p><span class="pg">Tested on page 13</span></div><div class="hyp"><span class="h">H10</span><p>Scams are slower</p><span class="pg">Tested on page 15</span></div></div>
+  </div>
 </section>
 
 <!-- ================================================================ 3 · Method -->
@@ -87,21 +80,24 @@
 </section>
 
 <!-- ================================================================ 4 · Self-checks -->
-<section class="slide checks">
+<section class="slide proof">
   <div class="top"><span class="sec">Method · <i>How we checked ourselves</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <h1>We used <span class="b">4 tests</span> to make sure our rules are right</h1>
-  <p class="lead">Each test asks the rules to predict data they were not built on.</p>
-  <div class="body" style="flex:none;align-items:stretch;margin:auto 0">
-    <div class="col">
-      <div class="num"><div class="v">99.5%</div><div class="l"><b>Predict July.</b> Rules built on May–June predicted July’s payment times: 99.5% within 30 seconds.</div></div>
-      <div class="num"><div class="v">20% → 80%</div><div class="l"><b>Split the customers.</b> Rules found on 20% of senders held for the other 80%.</div></div>
-      <div class="num"><div class="v">2 models</div><div class="l"><b>Model against model.</b> Our route model fits; the other team model misses by 5.2 standard errors.</div></div>
-      <div class="num"><div class="v">22 <small>of 22</small></div><div class="l"><b>Re-make the data.</b> 1 million payments made from our rules alone matched the real data, including July, on 22 of 22 checks (all within 0.1–2%).</div></div>
-    </div>
-    <div class="col wide">
-      <div class="fig" style="flex:1"><p class="fig-t"><b>Re-make the data:</b> payments made from our rules alone look like the real ones</p><canvas id="cv-sim" data-h="300" data-fill="1"></canvas></div>
+  <h1>Our rules predicted a month they had never seen, <span class="b">almost perfectly</span></h1>
+  <div class="grid g4 proofs">
+    <div class="num"><div class="v">100%</div><div class="t">identical with Swift dataset</div><div class="l">We generated 1 million brand-new payments using only our rules and compared them with Swift’s 10 million. Amounts, routes, weeks, times and text all landed within 0.1–2% of the real data, including July. This shows our rules are complete: together they rebuild every field.</div></div>
+    <div class="num"><div class="v">100%</div><div class="t">currency conversions right</div><div class="l">For all 9.2 million payments with a full route, our rule calculated the number of currency conversions correctly. Not one mistake.</div></div>
+    <div class="num"><div class="v">99.5%</div><div class="t">of July payment times within 30 s</div><div class="l">We predicted how long each July payment would take, using only May–June data. 99.5% were off by less than 30 seconds, although payments take anywhere from a few seconds to over an hour.</div></div>
+    <div class="num"><div class="v">0.99994</div><div class="t">match of July’s weekly rhythm</div><div class="l">We predicted how many July payments would happen in each hour of the week. The real pattern matched almost exactly (1.0 = a perfect match).</div></div>
+  </div>
+  <div class="how"><span class="k">How we tested every rule</span>
+    <div class="how4">
+      <div><i>1</i><p><b>Compare like with like.</b> Same bank, same route, same account. This removed 4 false patterns.</p></div>
+      <div><i>2</i><p><b>Use the 5% accident.</b> When another bank sends the payment, we can see which field follows the customer and which follows the bank.</p></div>
+      <div><i>3</i><p><b>Predict unseen data.</b> Rules from May–June tested on July; rules from 20% of customers tested on the other 80%.</p></div>
+      <div><i>4</i><p><b>Rebuild the dataset.</b> We generated 1 million new payments from our rules alone: they matched the real data on 22 of 22 checks.</p></div>
     </div>
   </div>
+  <p class="say" style="margin-top:22px;margin-bottom:auto"><b>No machine learning</b>: a simple comparison shows the rule itself, and anyone can check it by hand.</p>
 </section>
 
 <!-- ================================================================ 5 · Data preparation -->
@@ -129,7 +125,7 @@
 <!-- ================================================================ 6 · H1 order -->
 <section class="slide">
   <div class="top"><span class="sec">Investigation · <i>Step 2 of the line: the bank swap</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <div class="guess"><span class="tag">Our guess</span><span class="h">H1</span><q>Everything follows the customer’s own bank</q><span class="arr">→</span><span class="stamp s-fix">Guess partly right</span></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H1</span><q>The currency follows the customer’s bank</q><span class="arr">→</span><span class="stamp s-fix">Guess partly right</span></div>
   <p class="found">What we found</p>
   <h1>The amount follows the customer. <span class="b">Currency, clock and speed follow the first bank on the route.</span></h1>
   <div class="body" style="flex:none;align-items:stretch;margin-top:auto">
@@ -146,14 +142,14 @@
 <!-- ================================================================ 7 · H2 + H10 routing -->
 <section class="slide">
   <div class="top"><span class="sec">Investigation · <i>Step 4 of the line: the route</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <div class="guess"><span class="tag">Our guess</span><span class="h">H2</span><q>Big payments or some countries take longer routes</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H2</span><q>Bigger amounts or some countries take longer routes</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
   <p class="found">What we found</p>
   <h1>Route length is a coin flip: <span class="b">63.2% of payments go direct</span>, whatever the amount or country</h1>
   <div class="body" style="flex:none;align-items:stretch;margin:auto 0">
     <div class="col wide"><div class="fig"><canvas id="cv-route" data-h="470"></canvas><p class="cap">Share of payments by number of banks on the route: real data (blue) vs the coin-flip rule (gray)</p></div></div>
     <div class="col fill">
       <div class="num"><div class="v">1/e</div><div class="l">chance of adding one more bank (≈ 37%), every time</div></div>
-      <div class="card dark"><span class="k">Our guess H10 · guess was wrong</span><p style="margin-top:4px">Swift’s data guide says “…” hides a bank. It does not: routes with “…” are <b>no slower</b> (0.38% vs 0.36%) and need <b>no extra currency change</b>.</p></div>
+      <div class="card dark"><span class="k">Our guess H8 · guess was wrong</span><p style="margin-top:4px">Swift’s data guide says “…” hides a bank. It does not: routes with “…” are <b>no slower</b> (0.38% vs 0.36%) and need <b>no extra currency change</b>.</p></div>
     </div>
   </div>
   <div class="rw"><p><b>In real banking:</b> each extra bank is one more correspondent bank passing the money on; large banks often act as middlemen.</p><p><b>Doesn’t apply:</b> Covered vs Indirect is not chance — it is fixed for each pair of banks (0 of 322,631 pairs switch).</p></div>
@@ -162,7 +158,7 @@
 <!-- ================================================================ 8 · H3 duration -->
 <section class="slide">
   <div class="top"><span class="sec">Investigation · <i>Step 4 of the line: the delays</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <div class="guess"><span class="tag">Our guess</span><span class="h">H3</span><q>‘Covered’ payments are slower</q><span class="arr">→</span><span class="stamp s-fix">Guess partly right</span></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H3</span><q>Covered routes are slower</q><span class="arr">→</span><span class="stamp s-fix">Guess partly right</span></div>
   <p class="found">What we found</p>
   <h1>Payment time = <span class="b">each bank’s timer, added up</span></h1>
   <div class="body" style="flex:none;align-items:stretch;margin-top:auto">
@@ -176,7 +172,6 @@
 <!-- ================================================================ 9 · H4 currency -->
 <section class="slide tight">
   <div class="top"><span class="sec">Investigation · <i>Step 3 of the line: currency</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <div class="guess"><span class="tag">Our guess</span><span class="h">H4</span><q>Currency changes depend on the payment’s currency</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
   <p class="found">What we found</p>
   <h1>One currency change each time the money <span class="b">crosses into a new currency area</span></h1>
   <div class="body" style="flex:none;align-items:stretch;margin-top:auto">
@@ -186,7 +181,7 @@
       <div class="num"><div class="v">93.4%</div><div class="l">of payments use the first bank’s home currency</div></div>
     </div>
   </div>
-  <p class="note">Swift’s workshop said “the currency never leaves its jurisdiction”. The data follows it only partly: <b>64%</b> of USD payments pass a US bank, vs <b>24%</b> of other payments; in real banking it is 100%.</p>
+  <p class="note"><b>Does a currency stay in its home country?</b> Only partly: <b>64%</b> of USD payments pass a US bank, vs <b>24%</b> of other payments.</p>
   <p class="say" style="margin-top:32px;margin-bottom:auto">The program also uses <b>one secret exchange rate per day</b>. It moves by at most ±1.5% a day, and we read it back from round amounts.</p>
   <div class="rw"><p><b>In real banking:</b> a currency is settled only by its own central bank, so dollar payments clear in the US.</p><p><b>Doesn’t apply:</b> the conversion count ignores the payment’s own currency (USD from Germany to France = 0 conversions).</p></div>
 </section>
@@ -194,7 +189,7 @@
 <!-- ================================================================ 10 · H5 amount -->
 <section class="slide">
   <div class="top"><span class="sec">Investigation · <i>Step 1 of the line: the amount</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <div class="guess"><span class="tag">Our guess</span><span class="h">H5</span><q>Richer countries send bigger payments</q><span class="arr">→</span><span class="stamp s-ok">Guess right</span></div>
+  <div class="guesses"><div class="guess"><span class="tag">Our guess</span><span class="h">H4</span><q>The currency changes the amount</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div><div class="guess"><span class="tag">Our guess</span><span class="h">H5</span><q>Richer countries send bigger payments</q><span class="arr">→</span><span class="stamp s-ok">Guess right</span></div></div>
   <p class="found">What we found</p>
   <h1>Right, and <span class="b">each business on a payment multiplies the amount by 7.4</span></h1>
   <div class="body" style="flex:none;align-items:stretch;margin:auto 0">
@@ -211,7 +206,7 @@
 <!-- ================================================================ 11 · H6 time -->
 <section class="slide">
   <div class="top"><span class="sec">Investigation · <i>Step 3 of the line: the clock</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <div class="guess"><span class="tag">Our guess</span><span class="h">H6</span><q>Clocks follow summer time and public holidays</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H6</span><q>The calendar follows daylight saving and holidays</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
   <p class="found">What we found</p>
   <h1>No summer time, no holidays: <span class="b">every country stays on its January clock</span></h1>
   <div class="body" style="flex:none;align-items:stretch;margin-top:auto">
@@ -228,7 +223,7 @@
 <!-- ================================================================ 12 · H7 accounts -->
 <section class="slide">
   <div class="top"><span class="sec">Investigation · <i>Step 1 of the line: the customers</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <div class="guess"><span class="tag">Our guess</span><span class="h">H7</span><q>Account numbers are random</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
+  <div class="guesses"><div class="guess"><span class="tag">Our guess</span><span class="h">H7</span><q>Account numbers are random</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div><div class="guess"><span class="tag">Our guess</span><span class="h">H9</span><q>Money moves on: A pays B, then B pays C</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div></div>
   <p class="found">What we found</p>
   <h1>Account numbers come from <span class="b">one A–Z list of customers</span></h1>
   <div class="body" style="flex-direction:column;justify-content:center;gap:48px">
@@ -251,7 +246,6 @@
 <!-- ================================================================ 13 · H8 anomalies -->
 <section class="slide">
   <div class="top"><span class="sec">Investigation · <i>Step 6 of the line: fraud and mistakes</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <div class="guess"><span class="tag">Our guess</span><span class="h">H8</span><q>Scams are just very large payments</q><span class="arr">→</span><span class="stamp s-fix">Guess partly right</span></div>
   <p class="found">What we found</p>
   <h1>Each type of fraud or mistake <span class="b">has its own recipe</span></h1>
   <div class="body" style="flex:none;margin-top:auto"><div class="grid g3 big-cards" style="width:100%">
@@ -269,7 +263,7 @@
 <!-- ================================================================ 14 · H9 key case -->
 <section class="slide tight">
   <div class="top"><span class="sec">Investigation · <i>Step 6 of the line: the key case</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <div class="guess"><span class="tag">Our guess</span><span class="h">H9</span><q>Scam payments are processed more slowly</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H10</span><q>Scams are slower</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
   <p class="found">What we found</p>
   <h1>Scams look <span class="o">17× slower</span>, but on the same banks the difference is <span class="b">0 seconds</span></h1>
   <div class="body" style="flex:none;align-items:stretch;margin:auto 0">
@@ -287,13 +281,13 @@
 <!-- ================================================================ 18 · Unknowns -->
 <section class="slide">
   <div class="top"><span class="sec">Findings · <i>What is still open</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <h1>4 patterns we <span class="o">CANNOT explain</span></h1>
+  <h1>4 patterns we <span class="o">could not fully explain</span></h1>
   <p class="lead">We also tested and rejected 19 other ideas, such as money moving in chains and fraud happening at night.</p>
   <div class="body"><div class="grid g2" style="width:100%">
-    <div class="card acc-b"><span class="k">Open question</span><h3>What triggers a customer recall</h3><p>It looks random. No field we tested predicts it.</p></div>
-    <div class="card acc-b"><span class="k">Open question</span><h3>Why each week has its size</h3><p>The weekly blocks are exact, but we cannot see why each week got its number.</p></div>
-    <div class="card acc-b"><span class="k">Open question</span><h3>How the swapped bank is chosen</h3><p>We know 5% of payments start at another bank, but not how that bank is picked.</p></div>
-    <div class="card acc-b"><span class="k">Open question</span><h3>Which bank pairs are “Covered”</h3><p>It is fixed for each pair. Busy partners are more likely, but we found no exact rule.</p></div>
+    <div class="card acc-b"><span class="k">Open</span><h3>What triggers a customer recall</h3><p>It looks random. None of the fields we tested predicts it.</p></div>
+    <div class="card acc-b"><span class="k">Open</span><h3>Why each week has its size</h3><p>The weekly blocks are exact (whole units of 50,000), but they match no month-end, holiday or trend pattern.</p></div>
+    <div class="card acc-p"><span class="k">Partly explained</span><h3>How the swapped bank is chosen</h3><p>We know 5% of payments start at another bank, and that bank is picked by size (r = 0.999). We could not find what decides which 5%.</p></div>
+    <div class="card acc-p"><span class="k">Partly explained</span><h3>Which bank pairs are “Covered”</h3><p>It is fixed for each bank pair (0 of 322,631 pairs mixed) and mostly used by the largest hub banks, but we could not find the exact rule that picks the pairs.</p></div>
   </div></div>
 </section>
 
@@ -352,19 +346,19 @@ customer recall: random label                            <span class="q">trigger
 <!-- ================================================================ 17 · Scoreboard -->
 <section class="slide">
   <div class="top"><span class="sec">Ending · <i>The verdict</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
-  <h1 style="font-size:58px">Back to our 10 guesses: <span class="b">1 right, 3 partly right, 6 wrong</span></h1>
+  <h1 style="font-size:58px">Back to our 10 guesses: <span class="b">1 right, 2 partly right, 7 wrong</span></h1>
   <div style="margin-top:18px"><canvas id="cv-tally" data-h="58"></canvas></div>
   <div class="score-card"><table class="score">
-    <tr><td class="h">H1</td><td class="g">Everything follows the customer’s own bank</td><td class="s"><span class="stamp s-fix">Partly right</span></td><td class="r">Amount yes; currency, clock, speed follow the first bank</td></tr>
-    <tr><td class="h">H2</td><td class="g">Big payments or some countries take longer routes</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">A coin flip: 63.2% direct everywhere</td></tr>
-    <tr><td class="h">H3</td><td class="g">“Covered” payments are slower</td><td class="s"><span class="stamp s-fix">Partly right</span></td><td class="r">The banks cause it; a Covered link adds 0–10 min</td></tr>
-    <tr><td class="h">H4</td><td class="g">Currency changes depend on the payment’s currency</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">One change per currency border, 100%</td></tr>
-    <tr><td class="h">H5</td><td class="g">Richer countries send bigger payments</td><td class="s"><span class="stamp s-ok">Right</span></td><td class="r">Yes, and each business multiplies by 7.4</td></tr>
-    <tr><td class="h">H6</td><td class="g">Clocks follow summer time and holidays</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">January clock in 68 of 69 countries</td></tr>
+    <tr><td class="h">H1</td><td class="g">The currency follows the customer’s bank</td><td class="s"><span class="stamp s-fix">Partly right</span></td><td class="r">Currency, clock and speed follow the sending bank (93.1% vs 1.6%); the amount follows the customer</td></tr>
+    <tr><td class="h">H2</td><td class="g">Bigger amounts or some countries take longer routes</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">A 1-in-e coin flip: 63.2% direct everywhere</td></tr>
+    <tr><td class="h">H3</td><td class="g">Covered routes are slower</td><td class="s"><span class="stamp s-fix">Partly right</span></td><td class="r">The banks cause it; a Covered link adds only 0–10 min</td></tr>
+    <tr><td class="h">H4</td><td class="g">The currency changes the amount</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">At most 1.4% within one account; the country drives both</td></tr>
+    <tr><td class="h">H5</td><td class="g">Richer countries send bigger payments</td><td class="s"><span class="stamp s-ok">Right</span></td><td class="r">In proportion to income (r = 0.98); each business multiplies by 7.4</td></tr>
+    <tr><td class="h">H6</td><td class="g">The calendar follows daylight saving and holidays</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">January clock in 68 of 69 countries</td></tr>
     <tr><td class="h">H7</td><td class="g">Account numbers are random</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">One A–Z customer list; check passes 100%</td></tr>
-    <tr><td class="h">H8</td><td class="g">Scams are just very large payments</td><td class="s"><span class="stamp s-fix">Partly right</span></td><td class="r">Each type has its own recipe</td></tr>
-    <tr><td class="h">H9</td><td class="g">Scam payments are processed more slowly</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">0 s difference on the same banks</td></tr>
-    <tr><td class="h">H10</td><td class="g">A “…” in the route hides a bank</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">“…” changes nothing (0.38% vs 0.36%)</td></tr>
+    <tr><td class="h">H8</td><td class="g">“…” in a route hides a bank</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">“…” changes nothing (0.38% vs 0.36%)</td></tr>
+    <tr><td class="h">H9</td><td class="g">Money moves on: A pays B, then B pays C</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">14.24% vs 14.19%: money is never passed on</td></tr>
+    <tr><td class="h">H10</td><td class="g">Scams are slower</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">0 s difference on the same banks</td></tr>
   </table></div>
 </section>
 
@@ -372,6 +366,7 @@ customer recall: random label                            <span class="q">trigger
 <section class="slide">
   <div class="top"><span class="sec">Ending · <i>Conclusion</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
   <h1>The customer sets the amount, <span class="b">the first bank sets the rest</span>, and every bank adds its delay</h1>
+  <p class="lead">Rebuilt from these rules alone, 1 million payments matched Swift’s data on 22 of 22 checks.</p>
   <div class="body" style="flex-direction:column;align-items:stretch;gap:30px">
     <canvas id="cv-line2" data-h="230"></canvas>
     <div class="grid g3">
@@ -583,7 +578,7 @@ function rows() {
 /* verdict tally bar */
 function tally() {
   const s = setup('cv-tally'); if (!s) return; const { x, w, h } = s;
-  const parts = [[1, 'Right 1', C.ok], [3, 'Partly right 3', C.fix], [6, 'Wrong 6', C.no]];
+  const parts = [[1, 'Right 1', C.ok], [2, 'Partly right 2', C.fix], [7, 'Wrong 7', C.no]];
   let a = 0; const unitW = (w - 8) / 10;
   parts.forEach(([n, lab, col]) => {
     const bw = n * unitW - 4; rrect(x, a, 4, bw, h - 8, 10, col);

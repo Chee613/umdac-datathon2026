@@ -263,3 +263,45 @@ canvas { display: block; width: 100%; }
 .tight .rw { margin-top: 14px; }
 .tight .note { font-size: 23px; padding: 12px 24px; }
 .tight .say { font-size: 25px; padding: 14px 26px; }
+
+
+/* ---------- final pass: cover number, hypotheses by priority, proof page ---------- */
+.title-slide .t-num { margin-top: 22px; font-family: var(--font); font-size: 40px; line-height: 1.2; font-weight: 650; color: var(--ink-2); }
+.title-slide .t-num b { color: var(--orange); font-weight: 750; }
+
+.g-bot.g-bot-s { height: 250px; margin-right: 120px; }
+.pri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 14px; align-items: start; }
+.pcol { display: flex; flex-direction: column; gap: 14px; }
+.pcol.p1 { --c: #1450a8; } .pcol.p2 { --c: #1690b8; } .pcol.p3 { --c: #eb6834; }
+.pcol .ph { font-size: 21px; font-weight: 650; color: var(--ink-2); padding: 0 4px 2px; }
+.pcol .ph b { display: inline-block; margin-right: 10px; color: #fff; background: var(--c); border-radius: 999px; padding: 4px 14px; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; }
+.hyp { background: var(--card); border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 20px; padding: 14px 20px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "h p" "h g"; column-gap: 16px; row-gap: 6px; align-items: center; box-shadow: var(--shadow); }
+.hyp .h { grid-area: h; align-self: start; background: var(--c); color: #fff; font-weight: 700; font-size: 21px; border-radius: 999px; padding: 5px 13px; min-width: 58px; text-align: center; }
+.hyp p { grid-area: p; font-size: 24px; line-height: 1.25; font-weight: 650; color: var(--ink); }
+.hyp .pg { grid-area: g; justify-self: start; font-size: 17px; font-weight: 650; color: var(--c); background: var(--tint); border-radius: 999px; padding: 3px 11px; }
+@media print { .hyp { box-shadow: none; } }
+
+.proof h1 { max-width: 1700px; }
+.proofs { grid-template-columns: repeat(4, 1fr); margin-top: 30px; }
+.proofs > .num { padding: 24px 26px; display: flex; flex-direction: column; }
+.proofs > .num:first-child { background: var(--grad); border: 0; }
+.proofs > .num:first-child .v, .proofs > .num:first-child .t, .proofs > .num:first-child .l { color: #fff; }
+.proofs .num .v { font-size: 66px; }
+.proofs .num .t { font-family: var(--font); font-size: 25px; line-height: 1.2; font-weight: 700; color: var(--ink); margin-top: 6px; }
+.proofs .num .l { font-size: 20px; line-height: 1.38; margin-top: 10px; }
+.how { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 16px 24px 18px; }
+.how .k { display: block; font-size: 17px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+.how4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.how4 div { display: flex; gap: 12px; align-items: flex-start; }
+.how4 i { flex: none; font-style: normal; width: 32px; height: 32px; border-radius: 50%; background: var(--grad); color: #fff; font-size: 17px; font-weight: 700; display: grid; place-items: center; }
+.how4 p { font-size: 19px; line-height: 1.35; color: var(--ink-2); }
+.how4 b { color: var(--ink); }
+.proof .say { font-size: 25px; padding: 14px 26px; }
+
+/* two hypothesis pills on one page */
+.guesses { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
+.guesses .guess { margin-top: 0; }
+
+/* page 16: partly explained cards */
+.card.acc-p { border-top: 7px solid var(--fix); }
+.card.acc-p .k { color: var(--fix); }
