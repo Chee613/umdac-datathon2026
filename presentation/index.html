@@ -61,10 +61,10 @@
 </section></div>
 
 <!-- ============================================================ 3 · Hypotheses -->
-<div class="slot"><section class="slide t6" id="s3" data-act="I · Answer &amp; approach" data-title="Task, hypotheses and what changed" role="group" aria-roledescription="slide" aria-label="3 of 20: Hypotheses">
+<div class="slot"><section class="slide t6" id="s3" data-act="I · Answer &amp; approach" data-title="Wrong 6 times, and so was the data dictionary" role="group" aria-roledescription="slide" aria-label="3 of 20: Hypotheses">
   <div class="head">
     <p class="eyebrow">I · Answer &amp; approach — Task and hypotheses</p>
-    <h1 class="title">We turned “find the recipe” into testable hypotheses, and 6 early results replaced our first guesses</h1>
+    <h1 class="title">We were wrong 6 times — and so was the data dictionary: every failed guess made a rule sharper</h1>
   </div>
   <div class="body" style="grid-template-columns: 4fr 8fr;">
     <div class="side">
@@ -81,22 +81,25 @@
           <li>Anomalies</li>
         </ol>
       </div>
-      <p class="small muted">Each overturned guess made a rule sharper. The tests behind each row are on slides 5, 8, 9, 12 and 15.</p>
+      <div class="card-line"><h3 class="k">How to read the verdicts</h3><p class="small"><span class="stamp stamp--rejected">REJECTED</span>the idea is false<br><span class="stamp stamp--replaced">REPLACED</span>a different mechanism<br><span class="stamp stamp--sharpened">SHARPENED</span>right idea, exact number</p></div>
+      <p class="small muted">The tests behind each row are on slides 8, 9, 11, 12, 15 and 17.</p>
     </div>
-    <table class="data">
-      <thead><tr><th style="width:27%">We expected</th><th style="width:33%">Test that could prove us wrong</th><th>What changed</th></tr></thead>
+    <table class="data hyp">
+      <thead><tr><th style="width:29%">Source · what was expected</th><th style="width:30%">Test that could prove it wrong</th><th>Verdict · by how much</th></tr></thead>
       <tbody>
-        <tr><td>Scam payments take longer to process</td><td>Scam vs normal on the same receiving country, route length, then the same route</td><td><span class="verdict-rejected">Rejected:</span> bank size is the cause (slide 15)</td></tr>
-        <tr><td>The cover method is chosen by the sender’s country</td><td>Purity of “Covered” by country, by bank, by bank pair</td><td><span class="verdict-replaced">Replaced:</span> fixed per bank pair, 0 mixed of 322,631</td></tr>
-        <tr><td>The working day starts at 08:00</td><td>Each country’s morning jump vs its real UTC offset</td><td><span class="verdict-replaced">Replaced:</span> 07:00 on the 1 January clock, no daylight saving (26 of 26 countries)</td></tr>
-        <tr><td>“…” in a route hides real banks</td><td>Duration and conversions with vs without “…”</td><td><span class="verdict-rejected">Rejected:</span> same medians; conversions 100% explained by visible banks</td></tr>
-        <tr><td>Route constants are 40% per bank and 1-in-8 masks</td><td>Likelihood of all 783 route shapes under both models</td><td><span class="verdict-replaced">Replaced:</span> 1/e + 5% + 5% (Δ log-likelihood +15.9)</td></tr>
-        <tr><td>Duration noise is added per bank</td><td>Triangle test: 2·d(AXB) − d(AB) − d(AX) − d(XB) predicts −10 s, 0 or +10 s</td><td><span class="verdict-replaced">Replaced:</span> one noise term per payment (−10.6 s observed on 113 routes)</td></tr>
+        <tr><td><span class="src">Data dictionary (case study)</span>“…” in a path “appears to indicate an incomplete, hidden, or discontinuous path”</td><td>315,266 A;…;B payments vs direct A;B on the same bank pair</td><td><span class="stamp stamp--rejected">REJECTED</span>the data shows “…” hides nothing: 0.38% vs 0.36% run 30 s+ slower; 0% need an extra conversion (A;X;B: 74.6%)</td></tr>
+        <tr><td><span class="src">Briefing hint</span>“A pays B, B pays C”: money moves on in chains</td><td>Similar payment out in the 24 h after vs before a receipt</td><td><span class="stamp stamp--rejected">REJECTED</span>14.24% vs 14.19%: payments are drawn independently</td></tr>
+        <tr><td><span class="src">Our guess</span>Scam payments take longer to process</td><td>Scam vs normal: same sending bank → same country and length → same exact bank path</td><td><span class="stamp stamp--rejected">REJECTED</span>banks cause it: 17× → 0 s on the same path (99.8% within 30 s)</td></tr>
+        <tr><td><span class="src">Our guess</span>The cover method is chosen by the sender’s country</td><td>Purity of “Covered” by country, bank and bank pair; July holdout</td><td><span class="stamp stamp--replaced">REPLACED</span>fixed per bank pair: 0 of 322,631 mixed; pair explains 69% vs country 7.8%</td></tr>
+        <tr><td><span class="src">Our guess</span>Duration noise is added per bank</td><td>Triangle test: 2·d(AXB) − d(AB) − d(AX) − d(XB) predicts −10, 0 or +10 s</td><td><span class="stamp stamp--replaced">REPLACED</span>one noise term per payment: −10.6 s on 113 routes</td></tr>
+        <tr><td><span class="src">Our guess</span>Each business party multiplies the amount by 7</td><td>Business vs consumer inside the same ordering bank</td><td><span class="stamp stamp--sharpened">SHARPENED</span>×7 → ×e² = 7.39, 25+ SE away from 7</td></tr>
+        <tr><td><span class="src">Our guess</span>Route constants: 40% per extra bank, 1-in-8 masks</td><td>Likelihood of all 783 route shapes, each model with its round constants</td><td><span class="stamp stamp--sharpened">SHARPENED</span>40% → 1/e: the 40% misses by 5.2 SE (1/e: 1.9 SE)</td></tr>
+        <tr><td><span class="src">Our guess</span>The working day starts at 08:00</td><td>Each country’s morning jump vs its real UTC offset</td><td><span class="stamp stamp--sharpened">SHARPENED</span>08:00 → 07:00 on the 1 January clock (26 of 26 countries)</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="foot"><p class="ev">Evidence: the tests behind each row → slides 5, 8, 9, 12, 15 and Dashboard D2, D3, D6, D11</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>03 / 20</b></p></div>
-  <aside class="notes">We did not mine for patterns. We wrote hypotheses in the order of how many fields they could explain, and tried to break each one. Six of our first guesses did not survive; each failure made a rule sharper.</aside>
+  <div class="foot"><p class="ev">Evidence: the tests behind each row → slides 8, 9, 11, 12, 15, 17 and Dashboard D2, D3, D5, D6, D11</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>03 / 20</b></p></div>
+  <aside class="notes">Our favourite slide. Two hints from the brief and six of our own first guesses did not survive a test that could have failed; each failure left a sharper rule. We did not mine for patterns. We wrote hypotheses in the order of how many fields they could explain, and tried to break each one. Six of our first guesses did not survive; each failure made a rule sharper.</aside>
 </section></div>
 
 <!-- ============================================================ 4 · Method I -->
