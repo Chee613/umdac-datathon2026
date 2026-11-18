@@ -59,6 +59,7 @@ h3.k { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.02em; c
 .t2 .card .num { font: 700 18px/1 var(--font); color: var(--finding); letter-spacing: 0.02em; }
 .t2 .card h3 { font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; }
 .t2 .card p { font-size: 22px; line-height: 1.45; flex: 1; }
+.t2 .card p.big { flex: 0 0 auto; font: 700 var(--fs-kpi)/1.05 var(--font); letter-spacing: -0.02em; color: var(--ink-1); margin: 4px 0 0; }
 .t2 .tally { margin-top: 30px; }
 .t2 .tally h3 { font-size: var(--fs-small); color: var(--ink-2); font-weight: 600; margin-bottom: 10px; }
 .t2 .plain { margin-top: 26px; font-size: 24px; line-height: 1.4; font-weight: 600; }
