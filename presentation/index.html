@@ -438,10 +438,10 @@
       <article class="rule-card" data-confidence="high">
         <header><span class="rule-id">PTY-1 · PTY-2 · PTY-3</span><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span><h2 class="rule-name">Accounts, addresses and payees</h2></header>
         <dl class="rule-fields">
-          <dt>When</dt><dd>All IBAN-style accounts (1,380,259; country and bank match the BIC in 100%).</dd>
+          <dt>When</dt><dd>Every account: its last six digits are the customer number (IBAN-style accounts: 1,380,259; country and bank match the BIC in 100%).</dd>
           <dt>What changes</dt><dd>Customer numbers come in alphabetical country blocks (AE 16–1,595 … DE 286,304–297,023 … PK 782,349–813,612). A payee’s address country is the block containing 999,999 − number; the name follows that country’s language.</dd>
           <dt>By how much</dt><dd>All 2.66M payee accounts belong to 452,314 customer numbers (195,355 paid at 2+ accounts, with one type and one address country at every account); two-thirds are home customers; 20.2% of payments every week go to a one-off payee (20.17–20.30%).</dd>
-          <dt>Does not apply</dt><dd>Non-IBAN countries (US, CN, JP, SG, HK, AU…) carry no check digits or block. Sender and payee records are unrelated (type match 49.6% vs 45.2% by chance).</dd>
+          <dt>Does not apply</dt><dd>Non-IBAN countries (US, CN, JP, SG, HK, AU…) carry no check digits, but use the same A–Z customer blocks (152 countries, 0 overlaps). Sender and payee records are unrelated (type match 49.6% vs 45.2% by chance).</dd>
           <dt>Recipe</dt><dd><code>check = n % 97; address = block_country(999_999 - n)</code></dd>
         </dl>
       </article>
