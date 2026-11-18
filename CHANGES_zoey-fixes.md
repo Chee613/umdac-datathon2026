@@ -72,3 +72,17 @@ From the repo root (Windows):
 ```
 
 Check after export: the deck has 20 pages, the dashboard 14.
+
+## 5. Judgment calls for the team to finalise
+
+Each item below is a choice we made that a teammate may reasonably reverse. Our recommendation comes first.
+
+| # | Decision | Our call | Why | How to undo |
+|---|---|---|---|---|
+| J1 | Slide 18 "the whole generator in 23 lines" (deck at the 20-slide limit) | **Keep** | Only slide where the full recipe is reproducible (rule quality 12%, correctness 9%). Cost: overlaps slide 7 and dashboard D1, adds no new evidence, dense monospace text, and no free slot is left | `git revert a248e92`, then re-export the PDFs |
+| J2 | Slide 5 "detectors" strip replaced by the July holdout | Keep | The detector numbers already sit on slide 14 and D10 | Re-add the strip from onn-v1 |
+| J3 | FX rate-line chart (04) replaced by the chance-baseline chart (34) on slide 10 and D4 | Keep | A chart needs a baseline. The recovered EUR rate range (1.101–1.218) stays in the text | Swap `34_fx_whole_share.png` back to `04_hidden_fx_rate.png` |
+| J4 | Noise evidence: triangle test instead of the "6.9 vs 7.5 s" spread | Keep | Three models give three different predictions; the old numbers disagreed between files | — |
+| J5 | Slide 12 keeps "26 of 26 countries" (not 68 of 69) | Keep for now | Chart 05 shows 26 countries; switching only the text would mismatch the chart | Redraw chart 05 with 69 countries |
+| J6 | PDFs in `submission/` | **Do not commit PDFs from now on** (new team rule). The copies committed in `698e99f` are now out of date | The team rule says no PDFs or data in git | `git rm --cached submission/*.pdf` if the team agrees |
+| J7 | `analysis/out/33_round_amounts_in_own_currency.csv` (10 aggregate rows) was force-added past the `*.csv` ignore | Fine to keep (no raw rows) | Needed to redraw chart 34 | `git rm --cached` it if "no CSV at all" is preferred |
