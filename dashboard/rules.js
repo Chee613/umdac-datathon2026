@@ -162,7 +162,7 @@ DD.rules = [
     evidence: "out/22 (M5) · TEAM_DOC_CROSSCHECK §3", fields: ["BENEFICIARY_ACCOUNT", "BENEFICIARY_DETAILS"] },
   { id: "PTY-3", page: "D7", rank: 13, name: "Payees are people with several accounts", confidence: "high", realism: "Realistic in part",
     when: "All payees.",
-    changes: "1,269,065 receive-only accounts are 219,319 people (≈ 5.8 each); two-thirds are home customers.",
+    changes: "All 2.66M payee accounts belong to 452,314 customer numbers; 195,355 are paid at 2+ accounts (typically 3) with one type and one address country at every account (100%); two-thirds are home customers.",
     size: "Repeats 30.4% by person vs 17.7% by account; 20.2% of payments every week go to a one-off payee (20.17–20.30%).",
     notWhen: "Sender and payee records are unrelated (type match 49.6% vs 45.2% chance).",
     recipe: "payee = person; account = person.account_at(bank)",
