@@ -123,3 +123,12 @@ table.data tr:last-child td { border-bottom: 0; }
   .zoom-layer { display: none !important; }
   .is-zoom-source { visibility: visible !important; }
 }
+
+/* verdict stamps (slide 3) */
+.stamp { display: inline-block; font: 700 14px/1 var(--font); letter-spacing: 0.06em; padding: 5px 8px 4px; border-radius: 6px; margin-right: 8px; vertical-align: 2px; }
+.stamp--rejected { background: var(--conf-rejected); color: #fff; }
+.stamp--replaced { background: var(--conf-partial); color: var(--ink-1); }
+.stamp--sharpened { background: var(--finding); color: #fff; }
+table.hyp .src { display: block; font: 600 14px/1.2 var(--font); color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+table.hyp td { font-size: 18px; line-height: 1.35; }
+.card-line .stamp { margin-bottom: 6px; }
