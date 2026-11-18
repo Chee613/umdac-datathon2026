@@ -1,6 +1,7 @@
 """Shared DuckDB view + pretty-printer used by every analysis script."""
 import duckdb, sys, os
-PARQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'payments.parquet').replace(chr(92), '/')
+PARQ = os.environ.get('PAYMENTS_PARQUET') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'payments.parquet')
+PARQ = PARQ.replace(chr(92), '/')
 con = duckdb.connect()
 con.execute("SET threads TO 8; SET memory_limit='10GB';")
 con.execute(f"""

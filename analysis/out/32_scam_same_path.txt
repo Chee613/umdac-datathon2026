@@ -1,0 +1,24 @@
+
+### Scam payments whose exact bank path is also used by normal payments
+label | scam_rows | on_shared_path | pct_shared
+ACCOUNT_REPLACEMENT_SCAM | 649 | 137 | 21.1
+CEO_SCAM | 945 | 187 | 19.8
+ROMANCE_SCAM | 2476 | 296 | 12
+
+### Same exact path: median scam duration vs median of the path's normal median (seconds)
+label | n | scam_median_s | normal_median_s | median_diff_s | pct_within_30s
+ACCOUNT_REPLACEMENT_SCAM | 137 | 38 | 36.5 | 0 | 99.3
+CEO_SCAM | 187 | 44 | 42 | 0 | 100
+ROMANCE_SCAM | 296 | 197 | 190 | -0.5 | 100
+
+### Same exact path: all three scam types pooled
+n | scam_median_s | normal_median_s | median_diff_s | pct_within_30s
+620 | 44 | 40 | 0 | 99.8
+
+### Same exact path, multi-bank paths only (3+ visible banks)
+n | median_diff_s | pct_within_30s
+18 | -2.5 | 100
+
+### Direct label vs 2-bank paths without '...' (slide 8)
+direct_label | direct_no_gap | direct_with_gap | n
+6323280 | 6008014 | 315266 | 10000000

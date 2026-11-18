@@ -448,11 +448,11 @@ shuffle the remaining rows                            <span class="c"># V7</span
   <header class="pg-head">
     <p class="eyebrow">D11 · Cause vs correlation &amp; rejected hypotheses · Fields: TOTAL_DURATION × ANOMALY_TYPE, all</p>
     <div class="chips" data-chips></div>
-    <h2 id="t-D11">“Scams are 17× slower” is an illusion: on the same banks the gap disappears; plus 12 more hypotheses we tested and rejected</h2>
+    <h2 id="t-D11">“Scams are 17× slower” is an illusion: on the same exact bank path the gap is 0 s; plus 12 more hypotheses we tested and rejected</h2>
     <p class="hypo">We expected: fraud payments are processed more slowly (held for review) → <b>We found:</b> scam money lands at small, slow banks, and the scam label itself adds nothing.</p>
   </header>
   <div class="cols" style="grid-template-columns: 0.95fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr); align-content: stretch;">
-    <figure class="chart" id="c-D11-1"><img class="chart-img" tabindex="0" src="../analysis/charts/30_scam_speed_controls.png" alt="Median duration of scam vs normal payments under three comparisons: 10 to 20 times slower against all normal payments, 5 to 17 times against the same sending bank, 0.8 to 2.8 times with the same receiving country and route length."><figcaption>Evidence: <b>30_scam_speed_controls.png</b> · out/05 (raw) · out/06 (same bank; matched)</figcaption></figure>
+    <figure class="chart" id="c-D11-1"><img class="chart-img" tabindex="0" src="../analysis/charts/30_scam_speed_controls.png" alt="Median duration of scam vs normal payments under four comparisons: 10 to 20 times slower against all normal payments, 5 to 17 times against the same sending bank, 0.8 to 2.8 times with the same receiving country and route length, and 1.0 times on the same exact bank path (620 scam payments, paired difference 0 seconds, 99.8% within 30 seconds)."><figcaption>Evidence: <b>30_scam_speed_controls.png</b> · out/05 (raw) · out/06 (same bank; matched)</figcaption></figure>
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="card-line">
         <h3 class="k">The causal chain (07_scam_small_slow_banks.png)</h3>
@@ -465,7 +465,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
       </div>
       <div class="card">
         <h3 class="k">How we found it · alternative tested · prediction check</h3>
-        <p class="small">Matched comparisons of increasing strictness (same sending bank → same receiving country and route length → same banks). <i>Alternative: AML review holds slow scams down.</i> If true, scams would be slow even on fast routes. Observed: romance takes 20 s vs 30 s on routes with no slow bank; matched on receiving country and route length, CEO 741 vs 674 s (slow share 61.3% vs 61.4%). <b>Rejected.</b> Prediction ✓: scams are Covered in 0.84% of non-direct payments vs 11.3% (76.6% use pairs normal traffic never uses).</p>
+        <p class="small">Matched comparisons of increasing strictness (same sending bank → same receiving country and route length → same exact bank path). <i>Alternative: AML review holds scams.</i> If true, a scam would be slower than a normal payment on the very same banks. Observed: on the same exact bank path the paired difference is <b>0 s</b> (median; 99.8% within 30 s; 620 scam payments: CEO 187, account replacement 137, romance 296). <b>Rejected.</b> Prediction ✓: scams are Covered in 0.84% of non-direct payments vs 11.3% (76.6% use pairs normal traffic never uses).</p>
       </div>
       <p class="small"><b>No scam routing rule.</b> Covered is fixed per bank pair (0 of 322,631 pairs mixed). On the 368 scam payments whose pair also carries normal traffic, Covered is 2.45% for scams and 2.45% for normal payments (0 disagreements); the low overall rate comes from the 76.6% on pairs normal traffic never uses.</p>
     </div>

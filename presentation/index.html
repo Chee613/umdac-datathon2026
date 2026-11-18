@@ -48,7 +48,7 @@
     <div class="cards">
       <article class="card"><span class="num">01 · DURATION</span><h3>Duration is arithmetic</h3><p>Add each bank’s fixed delay and you predict a 3–5-bank payment’s time to within <b>0.1–2.1%</b> (median error, on routes the model never saw).</p><div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span></div></article>
       <article class="card"><span class="num">02 · ORDER OF STEPS</span><h3>The order of steps is visible</h3><p>When a payment is launched from another bank (5%), its currency follows that bank <b>93.1%</b> of the time vs <b>1.6%</b> the customer’s bank, but the amount still follows the customer (<b>$4,856 vs $326</b>).</p><div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span></div></article>
-      <article class="card"><span class="num">03 · SCAMS</span><h3>Scams are not slow</h3><p>CEO scams take <b>740 s vs 43 s</b> for normal payments from the same sending bank (17×), only because <b>43%</b> of scam money lands at small banks (vs 8%). Compare like with like and the gap disappears.</p><div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span></div></article>
+      <article class="card"><span class="num">03 · SCAMS</span><h3>Scams are not slow</h3><p>CEO scams take <b>740 s vs 43 s</b> for normal payments from the same sending bank (17×), only because <b>43%</b> of scam money lands at small banks (vs 8%). On the same exact bank path the gap is <b>0 s</b> (99.8% within 30 s).</p><div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span></div></article>
     </div>
     <div class="tally">
       <h3>81 team claims re-tested on all 10,000,000 rows</h3>
@@ -522,7 +522,7 @@
   <div class="body">
     <div class="left">
       <figure class="chart">
-        <img class="chart-img" tabindex="0" src="../analysis/charts/30_scam_speed_controls.png" alt="Median duration of scam vs normal payments under three comparisons: 10 to 20 times slower against all normal payments, 5 to 17 times against the same sending bank, 0.8 to 2.8 times with the same receiving country and route length.">
+        <img class="chart-img" tabindex="0" src="../analysis/charts/30_scam_speed_controls.png" alt="Median duration of scam vs normal payments under four comparisons: 10 to 20 times slower against all normal payments, 5 to 17 times against the same sending bank, 0.8 to 2.8 times with the same receiving country and route length, and 1.0 times on the same exact bank path (620 scam payments, paired difference 0 seconds, 99.8% within 30 seconds).">
       </figure>
     </div>
     <div class="right">
@@ -535,7 +535,7 @@
       </ol>
       <div class="card" style="padding:16px 20px">
         <h3 class="k">Alternative tested</h3>
-        <p class="small"><i>Banks hold suspicious payments for review.</i> If true, scams would be slow even on fast routes. Observed: on routes with no slow bank, romance takes 20 s vs 30 s normal; matched on receiving country and route length, CEO scams take 741 s vs 674 s (slow share 61.3% vs 61.4%). <b>Rejected: bank size explains it.</b></p>
+        <p class="small"><i>Banks hold suspicious payments for review.</i> If true, a scam would be slower than a normal payment on the very same banks. Observed: on the same exact bank path, the paired difference is <b>0 s</b> (median; <b>99.8%</b> within 30 s, 620 scam payments of all three types). <b>Rejected: the banks on the route explain it.</b></p>
       </div>
     </div>
     <div class="wide" style="display:grid;grid-template-columns:1fr 1fr;gap:28px">

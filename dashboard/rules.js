@@ -262,7 +262,7 @@ DD.rules = [
   { id: "ANO-5", page: "D11", rank: 3, name: "The scam-speed illusion", confidence: "high", realism: "Causal test",
     when: "All scam payments (4,070).",
     changes: "Raw: CEO 741 s, account replacement 571 s, romance 1,148 s vs 56 s normal; same sending bank: CEO 740 vs 43 s (17×).",
-    size: "Same receiving country and route length: CEO 741 vs 674 s, account replacement 571 vs 709 s; slow shares 61.3% vs 61.4%.",
+    size: "Same receiving country and route length: CEO 741 vs 674 s, account replacement 571 vs 709 s. Same exact bank path: paired difference 0 s, 99.8% within 30 s (620 scam payments).",
     notWhen: "No scam routing rule: on bank pairs shared with normal traffic, Covered is 2.45% for scams and 2.45% for normal payments (368 payments, 0 disagreements).",
     recipe: "(no scam delay: duration = Σ bank delays, as for any payment)",
     evidence: "30_scam_speed_controls.png · out/05 · out/06 · DEEP_DIVE D2", fields: ["TOTAL_DURATION", "ANOMALY_TYPE", "BENEFICIARY_BIC8"], chart: "c-D11-1" },
