@@ -117,13 +117,14 @@
       <li><b class="name">Hypothesise</b><span class="what">Per feature group, write the rule as when / what / how much / scope.</span><span class="ex">“Each extra bank adds a fixed delay”</span></li>
       <li><b class="name">Isolate</b><span class="what">Compare like with like: same bank pair, same route, same account; payment-weighted baselines.</span><span class="ex">Scam vs normal on identical routes</span></li>
       <li><b class="name">Recover settings</b><span class="what">Read hidden parameters straight off sharp features in the data.</span><span class="ex">Daily FX rate from the 100,000 EUR spike; clocks from the 07:00 jump</span></li>
-      <li><b class="name">Test</b><span class="what">Out-of-sample, model vs model, distribution fit, invariance, negative controls.</span><span class="ex">Delays from 2-bank payments predict 5-bank routes</span></li>
+      <li><b class="name">Test</b><span class="what">July holdout, out-of-sample, model vs model, distribution fit, invariance, negative controls.</span><span class="ex">Rules from April–June predict July</span></li>
       <li><b class="name">Cross-check</b><span class="what">Four analysts’ 81 claims re-run on all rows; verdict, confidence and a realistic / artificial label.</span><span class="ex">61 confirmed · 14 partly · 4 not reproduced · 2 outside data</span></li>
     </ol>
     <div class="why">
       <div class="card"><h3 class="k">Why simple methods</h3><p>The generator is a program of simple random draws. Counts, medians and like-for-like comparisons recover those draws exactly, and a judge can verify them by hand. A machine-learning model would fit the data without revealing the rule, so we deliberately used none.</p></div>
       <div class="card-line"><h3 class="k">Tools</h3><p class="tools">Python 3 · DuckDB (all 10M rows) · matplotlib · pytz<br>Team scripts (available on request) compute every number from all 10M rows<br>Generative AI for code drafting (disclosed on slide 19)</p></div>
     </div>
+    <div class="strip" style="margin-top:26px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;column-gap:28px;align-items:start"><div><b>Final check: re-simulate.</b> We generate new payments from the reconstructed rule alone and compare them with the real file. A wrong rule would produce a different distribution.</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin:6px 0 4px">$658 vs $655</b>amount, 25th percentile: 100,000 simulated vs real</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin:6px 0 4px">$3,677 vs $3,764</b>amount, median: simulated vs real (99th: $1.15M vs $1.23M)</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin:6px 0 4px">−0.498 vs −0.494</b>romance: step-to-step correlation, 20,000 simulated chains vs real</div></div>
   </div>
   <div class="foot"><p class="ev">Evidence: method ladder and issues log → Dashboard D12 · every number comes from a team script run on all 10,000,000 payments</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>04 / 19</b></p></div>
   <aside class="notes">Six steps, repeated per feature. The key move is step 3: we never compare a scam with an average payment; we compare it with a normal payment on the same banks. And step 4: when the generator has a hidden setting, we read it off directly.</aside>
@@ -133,7 +134,7 @@
 <div class="slot"><section class="slide t5" id="s5" data-act="I · Answer &amp; approach" data-title="Tests a rule could fail" role="group" aria-roledescription="slide" aria-label="5 of 19: Tests">
   <div class="head">
     <p class="eyebrow">I · Answer &amp; approach — Methodology</p>
-    <h1 class="title">Each rule faced one of 4 tests it could fail: out-of-sample prediction, model vs model, distribution fit, negative control</h1>
+    <h1 class="title">Every rule faced a test it could fail: a July holdout, out-of-sample prediction, model vs model, distribution fit, negative control</h1>
   </div>
   <div class="body">
     <div class="left">
@@ -147,10 +148,10 @@
       <div class="test"><h3 class="k">Distribution fit · slow-bank delays</h3><span class="big">KS 0.040</span><p>Gamma (shape 2, scale 13.5 min) beats log-normal 0.080, exponential 0.115, uniform 0.461. Best of four, not exact (5% critical value 0.028).</p><p class="evidence-line">Dashboard D3 · <span class="chip chip--partial chip--est" style="padding:3px 8px"><span class="chip-dot" style="width:14px;height:14px"><svg class="i" style="width:10px;height:10px"><use href="#i-half"/></svg></span>size estimated</span></p></div>
       <div class="test"><h3 class="k">Negative control · money chains</h3><span class="big">14.24% vs 14.19%</span><p>A similar outgoing payment within 24 h after a receipt is no more likely than in the 24 h before it: no forwarding.</p><p class="evidence-line">Dashboard D11</p></div>
     </div>
-    <p class="wide strip"><b>Rules as detectors:</b> duplicates 100% recall / 96.0% precision; romance 99.7% / 96.1%, scored against Swift’s own labels (slide 14).</p>
+    <div class="wide strip" style="display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;column-gap:28px;align-items:start"><div><b>July holdout.</b> Rules were fitted on April–June only, then tested on July, payments they never saw.</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin-bottom:4px">R² 0.9999</b>duration: 99.55% within 30 s (1,693,923 July payments)</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin-bottom:4px">r = 0.99994</b>time of week: 168 hour cells (2,630,798 July payments)</div><div><b style="display:block;font-size:30px;font-weight:700;line-height:1.15;margin-bottom:4px">0.001 · 2.026</b>amount: July residual mean · sd, rule says 0 · 2 (2,757,529 payments)</div></div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D3 (delay prediction), D2 (route model test), D10 (detector scorecard), D11 (negative controls)</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>05 / 19</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
-  <aside class="notes">Each rule had to make a prediction that could fail. The duration rule predicts routes it never saw. The route rule beats a rival model by 15.9 log-likelihood units. And when a rule says nothing happens, we show a control where something could have.</aside>
+  <div class="foot"><p class="ev">Evidence: Dashboard D3 (delay prediction), D2 (route model test), D11 (negative controls); July holdout re-runs the D3, D5 and D6 rules on July only</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>05 / 19</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
+  <aside class="notes">Each rule had to make a prediction that could fail. First, time: everything was fitted on April to June and then checked on July, which the rules never saw. The duration rule predicts routes it never saw. The route rule beats a rival model by 15.9 log-likelihood units. And when a rule says nothing happens, we show a control where something could have.</aside>
 </section></div>
 
 <!-- ============================================================ 6 · Data preparation -->
