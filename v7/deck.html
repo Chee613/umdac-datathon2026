@@ -16,7 +16,7 @@
     <div>
       <span class="team-tag">Team DDoS 2.0</span>
       <h1 class="t-title">Reverse Engineering the <span>Synthetic Dataset</span></h1>
-      <p class="t-num"><b>22 of 22</b> checks matched when we rebuilt it from our rules</p>
+      <p class="t-num">with <b>99.5% accuracy</b></p>
       <p class="t-sub">How were 10 million Swift payments made?</p>
       <div class="people">
         <div class="person"><img src="assets/cheekeat.jpg" alt="Tan Chee Keat"><b>Tan Chee Keat</b></div>
@@ -490,7 +490,7 @@ function border() {
     { a: (SX[1] + SX[2]) / 2, b: (SX[2] + SX[3]) / 2, sym: '$', name: 'Dollar area', fill: '#e2f4ec', ink: '#0f7a4a' },
     { a: (SX[2] + SX[3]) / 2, b: w, sym: '¥', name: 'Yen area', fill: '#fdebe1', ink: '#b8461b' }];
   const gates = [{ x: zones[1].a, from: '€', to: '$' }, { x: zones[2].a, from: '$', to: '¥' }];
-  const RY = h * 0.5, R = 46;
+  const RY = h * 0.5, R = 46, ZB = RY + R + 76;   // ZB: bottom of the coloured areas (below the currency codes)
   const imgs = {};
   const load = (c) => new Promise((ok) => { const im = new Image(); im.onload = () => ok((imgs[c] = im)); im.onerror = () => ok(null); im.src = 'assets/flag-' + c + '.png'; });
 
@@ -509,8 +509,7 @@ function border() {
     const coinX = SX[0] + (SX[3] - SX[0]) * p;
     // currency areas with a big faint symbol
     zones.forEach((z, i) => {
-      rrect(x, z.a + 6, 8, z.b - z.a - 12, h - 92, 24, z.fill);
-      x.save(); x.globalAlpha = 0.13; font(x, 210, 800); x.fillStyle = z.ink; x.textAlign = 'center'; x.fillText(z.sym, (z.a + z.b) / 2, RY - 6); x.restore();
+      rrect(x, z.a + 6, 8, z.b - z.a - 12, ZB - 8, 24, z.fill);
       font(x, 18, 700); x.fillStyle = z.ink; x.textAlign = 'left'; x.fillText(z.name.toUpperCase() + '  ·  ' + z.sym, z.a + 26, 40);
     });
     // the road, with the travelled part in blue
@@ -524,12 +523,12 @@ function border() {
     gates.forEach((gt) => {
       const on = coinX >= gt.x - 1; if (on) changes++;
       x.strokeStyle = on ? '#eb6834' : '#b8c4d4'; x.lineWidth = 3; x.setLineDash([8, 8]);
-      x.beginPath(); x.moveTo(gt.x, 8); x.lineTo(gt.x, h - 84); x.stroke(); x.setLineDash([]);
-      const bw = 150, bh = 74, by = RY - 132;
+      x.beginPath(); x.moveTo(gt.x, 8); x.lineTo(gt.x, ZB); x.stroke(); x.setLineDash([]);
+      const bw = 150, bh = 66, by = RY - R - 16 - bh;
       x.save(); if (on) { x.shadowColor = 'rgba(235,104,52,.35)'; x.shadowBlur = 20; x.shadowOffsetY = 6; }
       rrect(x, gt.x - bw / 2, by, bw, bh, 18, on ? '#eb6834' : '#fff', on ? null : '#c9d6e6'); x.restore();
-      font(x, 26, 800); x.fillStyle = on ? '#fff' : '#7a879b'; x.textAlign = 'center'; x.fillText(gt.from + '  →  ' + gt.to, gt.x, by + 28);
-      font(x, 17, 700); x.fillText(on ? '+1 change' : 'exchange', gt.x, by + 54);
+      font(x, 26, 800); x.fillStyle = on ? '#fff' : '#7a879b'; x.textAlign = 'center'; x.fillText(gt.from + '  →  ' + gt.to, gt.x, by + 24);
+      font(x, 17, 700); x.fillText(on ? '+1 change' : 'exchange', gt.x, by + 48);
     });
     // no change between Germany and France
     font(x, 18, 650); x.fillStyle = '#1450a8'; x.textAlign = 'center';
