@@ -485,10 +485,10 @@
       <table class="data" style="font-size:17px">
         <thead><tr><th>Label</th><th class="num">n</th><th>Stamped on</th><th style="width:38%">Recipe</th><th>Fingerprint</th></tr></thead>
         <tbody>
-          <tr><td>Romance scam</td><td class="num">2,476</td><td>customer (500 victims)</td><td>2–8 payments, ×1.5 line, ~18 min, unrounded, consecutive rows</td><td>copied route &amp; duration</td></tr>
+          <tr><td>Romance scam</td><td class="num">2,476</td><td>customer (500 victims)</td><td>2–8 payments, ×1.5 line, ~18 min, unrounded, consecutive rows. <b>27% go to business payees</b>: departs from the definition (consumer → consumer)</td><td>copied route &amp; duration</td></tr>
           <tr><td>CEO scam</td><td class="num">945</td><td>payment (business senders)</td><td>amount drawn separately (median $26,650); 10% in a $3M–$11M cluster</td><td>new payee 99.8%</td></tr>
           <tr><td>Account replacement</td><td class="num">649</td><td>payment</td><td>normal invoice (1.1× usual) paid to a never-seen account</td><td>new account (0% seen)</td></tr>
-          <tr><td>Duplicate</td><td class="num">679</td><td>payment</td><td>2–5 identical copies within 2 h, adjacent rows, all labelled</td><td>identical route &amp; duration</td></tr>
+          <tr><td>Duplicate</td><td class="num">679</td><td>payment</td><td>2–5 identical copies within 2 h, adjacent rows, all labelled. The “two partners both pay” variant never occurs (0 of 185 groups)</td><td>identical route &amp; duration</td></tr>
           <tr><td>Fat finger</td><td class="num">1,940</td><td>payment</td><td>amount shifted by powers of ten in place (3 in 4 up)</td><td>none: hides in normal spread</td></tr>
           <tr><td>Customer recall*</td><td class="num">317</td><td>payment</td><td>random label, flat 3.2–3.5 per 100k</td><td>none in 14 tests</td></tr>
         </tbody>
@@ -579,7 +579,7 @@
 <div class="slot"><section class="slide t6" id="s17" data-act="III · What it means" data-title="Negative results and limits" role="group" aria-roledescription="slide" aria-label="17 of 20: Negative results">
   <div class="head">
     <p class="eyebrow">III · What it means — Negative results &amp; limitations</p>
-    <h1 class="title">What the generator does not do: 11 hypotheses rejected with numbers, and 6 behaviours we could not fully explain</h1>
+    <h1 class="title">What the generator does not do: 12 hypotheses rejected with numbers, and 6 behaviours we could not fully explain</h1>
   </div>
   <div class="body" style="grid-template-columns: 7.4fr 4.6fr;">
     <table class="data" style="font-size:17px">
@@ -595,6 +595,7 @@
         <tr><td>Text tokens reveal fraud</td><td>7 token types and text length by label</td><td>Within noise: none</td></tr>
         <tr><td>Fraud happens at night or weekends</td><td>Business-hours share by label</td><td>0.53–0.57 vs 0.56: none</td></tr>
         <tr><td>Scam rate is a wealth effect (120×)</td><td>Scams per head by wealth third (in-data)</td><td>88 / 108 / 97 per 10,000: flat</td></tr>
+        <tr><td>The case study’s example rule (stated as fictitious): richer countries, more business payees at 15:00–17:00</td><td>Business-payee share by local hour, and the 15–17 h lift vs country amount level</td><td>28.8% in every hour (28.4–29.3%); lift r = −0.25: none</td></tr>
         <tr><td>Scams have their own routing (Covered 0.84% vs 11.3%)</td><td>Covered on bank pairs shared with normal traffic</td><td>2.45% vs 2.45%: none</td></tr>
       </tbody>
     </table>
