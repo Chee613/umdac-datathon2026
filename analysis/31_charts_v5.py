@@ -223,13 +223,15 @@ ax.text(6, 22.2, "20.17–20.30% in every week", ha="center", fontsize=10.5, col
 ax.set_xticks(range(13)); ax.set_xticklabels(WEEKS, fontsize=9); ax.set_ylim(0, 25); ax.set_ylabel("Payments to a one-off payee (%)")
 save(f, "29_one_off_payees_weekly")
 
-# 30 scam speed under three comparisons. out/05_followups.txt (raw medians), out/06_confounders.txt (same bank, matched)
+# 30 scam speed under four comparisons. out/05_followups.txt (raw medians), out/06_confounders.txt (same bank, matched),
+#    out/32_scam_same_path.txt (same exact bank path: 620 scam payments, paired median difference 0 s, 99.8% within 30 s)
 f, ax = fig("Compare like with like and the scam 'slowness' disappears",
-            "Median duration (log scale): scam (orange) vs normal (gray), under three comparisons of increasing strictness.", left=0.27)
+            "Median duration (log scale): scam (orange) vs normal (gray), under four comparisons of increasing strictness.", h=5.9, left=0.27)
 ax.set_xscale("log"); ax.grid(axis="y", visible=False); ax.grid(axis="x", color=LINE, linewidth=0.7)
 groups = [("vs all normal payments", [("CEO", 741, 56), ("Account replacement", 571, 56), ("Romance", 1148, 56)]),
           ("vs normal from the same sending bank", [("CEO", 740, 43), ("Account replacement", 571, 42), ("Romance", 1148, 224)]),
-          ("vs same receiving country & route length", [("CEO", 741, 674), ("Account replacement", 571, 709), ("Romance", 1148, 415)])]
+          ("vs same receiving country & route length", [("CEO", 741, 674), ("Account replacement", 571, 709), ("Romance", 1148, 415)]),
+          ("vs normal on the same exact bank path (620 scams)", [("CEO", 44, 42), ("Account replacement", 38, 36.5), ("Romance", 197, 190)])]
 y, ticks, ticklabels = 0, [], []
 for gname, rows3 in groups:
     ax.text(12, y - 0.55, gname, fontsize=10, color=INK, fontweight="bold")
@@ -242,10 +244,11 @@ for gname, rows3 in groups:
         ticks.append(y); ticklabels.append(name); y += 0.75
     y += 0.7
 ax.text(2350, -0.55, "ratio", fontsize=9.5, color=INK2)
-ax.text(395, ticks[-1], "closes on identical routes →", fontsize=9.5, color=INK2, va="center", ha="right")
+ax.text(330, ticks[-2], "paired difference 0 s;\n99.8% within 30 s", fontsize=9.5, color=INK2, va="center", ha="left")
 ax.set_yticks(ticks); ax.set_yticklabels(ticklabels, fontsize=10); ax.invert_yaxis()
 ax.set_xlim(10, 4500); ax.set_xticks([10, 30, 100, 300, 1000, 3000]); ax.set_xticklabels(["10 s", "30 s", "100 s", "300 s", "1,000 s", "3,000 s"])
 ax.xaxis.set_minor_formatter(NullFormatter())
+f.subplots_adjust(top=0.79, bottom=0.09)
 save(f, "30_scam_speed_controls")
 
 # 31 sender vs payee text. out/20_validate_members.txt T35, T35b
