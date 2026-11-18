@@ -198,25 +198,25 @@
   <div class="body">
     <div class="left">
       <div class="card-line" style="padding:18px 22px">
-        <h3 class="k">The generator’s order of steps</h3>
-        <ol class="flow vflow">
-          <li><span>Pick the customer and the payee; <b>set the amount</b> from the customer’s country, bank tier and party types</span></li>
-          <li class="hl"><span><b>Roll 5%: start at another bank</b> · roll 5%: end at another bank (independent: 0.247% both vs 0.249% expected)</span></li>
-          <li><span>Take <b>currency and local clock</b> from the route’s first bank</span></li>
-          <li><span>Draw route length and middle banks; <b>add bank delays</b>; count currency borders</span></li>
-          <li><span>Mask links with “…” (display only)</span></li>
-          <li><span>Overlay anomalies (per payment; romance per customer, separate path)</span></li>
+        <h3 class="k">The generator’s order of steps (the step tag on slides 8–14 points here)</h3>
+        <ol class="fchart">
+          <li class="fstep"><span class="fnum">1</span><div><b class="fname">Step 1 · Parties &amp; amount</b><span class="fwhat">Pick customer and payee; <b>set the amount</b> (country, bank tier, party types)</span></div><span class="fref">slides 11, 13</span></li>
+          <li class="fstep hl"><span class="fnum">2</span><div><b class="fname">Step 2 · Bank swap</b><span class="fwhat"><b>5%: start at another bank</b> · 5%: end at another bank</span></div><span class="fref">this slide</span></li>
+          <li class="fstep"><span class="fnum">3</span><div><b class="fname">Step 3 · Currency &amp; clock</b><span class="fwhat">Read <b>currency and local clock</b> from the route’s first bank</span></div><span class="fref">slides 10, 12</span></li>
+          <li class="fstep"><span class="fnum">4</span><div><b class="fname">Step 4 · Route</b><span class="fwhat">Length and middle banks; <b>add bank delays</b>; count borders</span></div><span class="fref">slides 8–10</span></li>
+          <li class="fstep"><span class="fnum">5</span><div><b class="fname">Step 5 · Display</b><span class="fwhat">Mask links with “…” (hides nothing)</span></div><span class="fref">slide 8</span></li>
+          <li class="fstep"><span class="fnum">6</span><div><b class="fname">Step 6 · Anomalies</b><span class="fwhat">Per payment; romance per customer, on its own code path</span></div><span class="fref">slide 14</span></li>
         </ol>
       </div>
-      <p class="small"><b>How we found it.</b> A natural experiment: the 5% swap separates the customer’s bank from the route’s first bank, so each field can be assigned to one of the two.</p>
     </div>
     <div class="right">
       <figure class="chart">
         <img class="chart-img" tabindex="0" src="../analysis/charts/13_who_decides.png" alt="In the 5% of payments that start at another bank, the amount follows the customer ($4,856 vs $326), currency follows the route bank (93.1% vs 1.6%) and speed follows the route bank (97.5% vs 8.9% slow).">
       </figure>
+      <p class="small"><b>How we found it.</b> A natural experiment: the 5% swap separates the customer’s bank from the route’s first bank, so each field can be assigned to one of the two.</p>
     </div>
     <div class="band">
-      <div><h3 class="k">When · what changes</h3><p>4.985% of payments start at a bank other than the customer’s; independently 4.995% end elsewhere. Then currency (93.1% route bank vs 1.6% customer bank), clock, speed (97.5% vs 8.9% slow) and conversions (100%) follow the route.</p></div>
+      <div><h3 class="k">When · what changes</h3><p>4.985% of payments start at a bank other than the customer’s; independently 4.995% end elsewhere (both: 0.247% vs 0.249% expected). Then currency (93.1% route bank vs 1.6% customer bank), clock, speed (97.5% vs 8.9% slow) and conversions (100%) follow the route.</p></div>
       <div><h3 class="k">Unchanged · does not apply</h3><p>The amount follows the customer ($4,856 vs $326); account and name text follow the customer in 100%. Never in romance scams (0 of 2,476); scams never end at a swapped bank (0 of 4,070).</p></div>
       <div><h3 class="k">Interpretation</h3><p class="interp" style="border:0;padding:0">A company paying through a foreign subsidiary or treasury centre: the payment runs in that bank’s currency and hours while the amount reflects the company. Realistic idea; the random substitute bank is artificial.</p>
         <div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span><span class="chip chip--label">Realistic mechanism · artificial parameters</span></div></div>
@@ -229,7 +229,7 @@
 <!-- ============================================================ 8 · Routing -->
 <div class="slot"><section class="slide t4" id="s8" data-act="II · The recipe" data-title="Routing behaviour" role="group" aria-roledescription="slide" aria-label="8 of 20: Routing behaviour">
   <div class="head">
-    <p class="eyebrow">II · The recipe — Routing behaviour</p>
+    <p class="eyebrow">II · The recipe — Routing behaviour<span class="steptag">Step 4 · Route</span></p>
     <h1 class="title">Route length is one coin flip per extra bank: 63.2% of payments go Direct (= 1 − 1/e) in every segment</h1>
   </div>
   <div class="body">
@@ -269,7 +269,7 @@
 <!-- ============================================================ 9 · Duration -->
 <div class="slot"><section class="slide t4" id="s9" data-act="II · The recipe" data-title="Processing duration" role="group" aria-roledescription="slide" aria-label="9 of 20: Processing duration">
   <div class="head">
-    <p class="eyebrow">II · The recipe — Processing duration</p>
+    <p class="eyebrow">II · The recipe — Processing duration<span class="steptag">Step 4 · Route (delays)</span></p>
     <h1 class="title">Duration is a sum: each bank’s fixed delay + 0–10 min on Covered links + one ~10 s noise; each slow bank adds ~25 min</h1>
   </div>
   <div class="body">
@@ -309,7 +309,7 @@
 <!-- ============================================================ 10 · Currency & FX -->
 <div class="slot"><section class="slide t4" id="s10" data-act="II · The recipe" data-title="Currencies and FX" role="group" aria-roledescription="slide" aria-label="10 of 20: Currencies and FX">
   <div class="head">
-    <p class="eyebrow">II · The recipe — Currencies &amp; FX</p>
+    <p class="eyebrow">II · The recipe — Currencies &amp; FX<span class="steptag">Step 3 · Currency &amp; clock</span></p>
     <h1 class="title">Currency follows the route’s first bank (93.4%), each currency border adds one conversion (100%), and a hidden daily rate converts to USD</h1>
   </div>
   <div class="body">
@@ -349,7 +349,7 @@
 <!-- ============================================================ 11 · Payment values -->
 <div class="slot"><section class="slide t4" id="s11" data-act="II · The recipe" data-title="Payment values" role="group" aria-roledescription="slide" aria-label="11 of 20: Payment values">
   <div class="head">
-    <p class="eyebrow">II · The recipe — Payment values</p>
+    <p class="eyebrow">II · The recipe — Payment values<span class="steptag">Step 1 · Parties &amp; amount</span></p>
     <h1 class="title">Each business party multiplies the amount by e² (7.4×), a high-tier bank by e (2.7×); 38.5% are rounded, one-digit ones to a 1 or 5 (72%)</h1>
   </div>
   <div class="body">
@@ -389,7 +389,7 @@
 <!-- ============================================================ 12 · Time & calendar -->
 <div class="slot"><section class="slide t4" id="s12" data-act="II · The recipe" data-title="Time and calendar" role="group" aria-roledescription="slide" aria-label="12 of 20: Time and calendar">
   <div class="head">
-    <p class="eyebrow">II · The recipe — Time &amp; calendar</p>
+    <p class="eyebrow">II · The recipe — Time &amp; calendar<span class="steptag">Step 3 · Currency &amp; clock</span></p>
     <h1 class="title">The calendar is hand-typed: 13 weekly quotas in whole units of 50,000 payments, fixed weekday weights and January clocks</h1>
   </div>
   <div class="body">
@@ -429,7 +429,7 @@
 <!-- ============================================================ 13 · Parties & accounts -->
 <div class="slot"><section class="slide t4" id="s13" data-act="II · The recipe" data-title="Parties and accounts" role="group" aria-roledescription="slide" aria-label="13 of 20: Parties and accounts">
   <div class="head">
-    <p class="eyebrow">II · The recipe — Parties &amp; accounts</p>
+    <p class="eyebrow">II · The recipe — Parties &amp; accounts<span class="steptag">Step 1 · Parties &amp; amount</span></p>
     <h1 class="title">Account numbers decode to one alphabetical customer list: check digits = customer number mod 97 in 100% of 1,355,669 IBANs</h1>
   </div>
   <div class="body">
@@ -477,7 +477,7 @@
 <!-- ============================================================ 14 · Anomaly types -->
 <div class="slot"><section class="slide t4" id="s14" data-act="II · The recipe" data-title="Anomaly types" role="group" aria-roledescription="slide" aria-label="14 of 20: Anomaly types">
   <div class="head">
-    <p class="eyebrow">II · The recipe — Anomaly types</p>
+    <p class="eyebrow">II · The recipe — Anomaly types<span class="steptag">Step 6 · Anomalies</span></p>
     <h1 class="title">Six anomaly labels, six recipes: two are caught from the row alone with ≥ 96% precision, two are invisible</h1>
   </div>
   <div class="body" style="grid-template-columns: 0.95fr 1.05fr;">
