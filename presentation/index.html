@@ -31,7 +31,7 @@
   <div class="hero">
     <p class="eyebrow">UMDAC Datathon 2026 · Swift case study · Preliminary round</p>
     <h1 class="display">We rebuilt the recipe behind 10 million synthetic Swift payments</h1>
-    <p class="sub">81 team claims re-tested on all 10,000,000 payments: 61 confirmed, 14 partly right, 4 not reproduced, 2 need outside data.</p>
+    <p class="sub">A handful of simple rules, applied in a fixed order, rebuild all 20 fields. Each rule was tested on all 10,000,000 payments and checked on July data it never saw.</p>
   </div>
   <p class="team"><b>Team DDoS 2.0</b> · Chee Keat · Zixin · Junonn · Shawn<br><span class="muted">19 November 2026</span></p>
   <p class="partner"><span>Case partner</span><img src="../shared/assets/swift-logo.png" alt="Swift"></p>
@@ -51,14 +51,8 @@
       <article class="card"><span class="num">03 · SCAMS</span><h3>Scams are not slow</h3><p>CEO scams take <b>740 s vs 43 s</b> for normal payments from the same sending bank (17×), only because <b>43%</b> of scam money lands at small banks (vs 8%). On the same exact bank path the gap is <b>0 s</b> (99.8% within 30 s).</p><div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span></div></article>
     </div>
     <div class="tally">
-      <h3>81 team claims re-tested on all 10,000,000 rows</h3>
-      <div class="segbar" role="img" aria-label="61 confirmed, 14 partly right, 4 not reproduced, 2 need outside data">
-        <span style="flex:61;background:var(--conf-high)">61 confirmed</span>
-        <span class="dark" style="flex:14;background:var(--conf-partial)">14 partly right</span>
-        <span style="flex:4;background:var(--conf-rejected)">4</span>
-        <span class="dark" style="flex:2;background:var(--baseline)"></span>
-      </div>
-      <p class="seg-legend"><span><i style="background:var(--conf-high)"></i>Confirmed (61)</span><span><i style="background:var(--conf-partial)"></i>Partly right: mechanism holds, size differs (14)</span><span><i style="background:var(--conf-rejected)"></i>Not reproduced (4)</span><span><i style="background:var(--baseline)"></i>Need outside data (2)</span></p>
+      <h3>How we know</h3>
+      <p class="strip">Three checks a wrong rule would fail: a <b>July holdout</b> (rules fitted on April–June predict July: duration R² <b>0.9999</b>, time of week r = <b>0.99994</b>), a <b>re-simulation</b> from the rules alone, and a re-run of all 81 team claims on all 10,000,000 rows (61 confirmed, 14 partly right, 4 not reproduced, 2 need outside data).</p>
     </div>
     <p class="plain">In plain words: the fake payments come off an assembly line. Find the line, and the data explains itself.</p>
   </div>
