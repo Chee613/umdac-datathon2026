@@ -1,0 +1,49 @@
+/* Screen view: a left sidebar with one pill per page; clicking a pill shows that page.
+   The dashboard's fluid pages fill the space beside the sidebar; the appendix's fixed
+   1920 × 1440 pages are scaled to fit it. Print / PDF export still shows every page. */
+(function () {
+  const LABELS = {
+    D0: 'Overview', D1: 'Rule 1', D2: 'Rule 2', D3: 'Rule 3', D4: 'Rule 4', D5: 'Rule 5',
+    D6: 'Rule 6', D7: 'Rule 7', D7b: 'Rule 8', D8: 'Rule 9', D9: 'Rule 10', D10: 'Rule 11',
+    D11: 'Rule 12', D12: 'Method', D13: 'Coverage'
+  };
+  const root = document.documentElement;
+  const pages = [...document.querySelectorAll('.page')];
+  if (!pages.length) return;
+  const fixed = !document.getElementById('viewport');                 // appendix: fixed-size pages
+  const idOf = (p) => (p.querySelector('.d-tag, .kicker .n') || {}).textContent || '';
+  const topicOf = (p) => { const k = p.querySelector('.d-kicker, .kicker'); return k ? k.textContent.replace(idOf(p), '').trim() : ''; };
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+  const nav = document.createElement('nav');
+  nav.className = 'side-nav';
+  nav.setAttribute('aria-label', 'Pages');
+  nav.innerHTML = `<div class="sn-head"><img src="../../shared/assets/swift-logo.png" alt="Swift"><div class="sn-title">DDoS 2.0</div>`
+    + `<div class="sn-sub">${fixed ? 'Technical appendix' : 'Dashboard'}</div></div><div class="sn-list">`
+    + pages.map((p, i) => { const id = idOf(p); return `<button type="button" class="sn-pill" data-i="${i}" title="${esc(id + ' · ' + topicOf(p))}">`
+      + `<span class="sn-id">${esc(id)}</span><span class="sn-lab">${esc(LABELS[id] || id)}</span></button>`; }).join('') + '</div>';
+  document.body.prepend(nav);
+  const pills = [...nav.querySelectorAll('.sn-pill')];
+  root.classList.add('side-on');
+  if (fixed) root.classList.add('fixed-pages');
+
+  function fit() {                                                   // appendix only: scale the page into the free area
+    if (!fixed) return;
+    const w = root.clientWidth - nav.getBoundingClientRect().width, h = window.innerHeight;
+    const s = Math.min(w / 1920, h / 1440);
+    root.style.setProperty('--s', s);
+    root.style.setProperty('--ox', ((w - 1920 * s) / 2) + 'px');
+    root.style.setProperty('--oy', ((h - 1440 * s) / 2) + 'px');
+  }
+  function show(i) {
+    i = Math.max(0, Math.min(pages.length - 1, i));
+    pages.forEach((p, j) => p.classList.toggle('active', j === i));
+    pills.forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+    history.replaceState(null, '', '#' + idOf(pages[i]));
+    fit();
+  }
+  nav.addEventListener('click', (e) => { const b = e.target.closest('.sn-pill'); if (b) show(+b.dataset.i); });
+  window.addEventListener('resize', fit);
+  const start = pages.findIndex((p) => '#' + idOf(p) === location.hash);
+  show(start < 0 ? 0 : start);
+})();
