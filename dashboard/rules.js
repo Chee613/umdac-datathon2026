@@ -35,7 +35,7 @@ DD.rules = [
     when: "Every link between two visible banks.",
     changes: "Each link shows “…” with 5%; a mask grows by one more “…” with 5%. QFLAG = N ⇔ “…” present (100%).",
     size: "Routes with “…” = 1 − 0.95^links: 4.99 / 9.74 / 14.2 / 18.5% observed vs 5.00 / 9.75 / 14.3 / 18.5%.",
-    notWhen: "Never first or last; adds no time, conversion or amount change.",
+    notWhen: "Never first or last; hides no bank. The case study says “…” “appears to indicate an incomplete, hidden, or discontinuous path”, but the 315,266 A;…;B payments behave like A;B: 0.38% vs 0.36% run 30 s+ slower than the pair’s direct median (A;X;B: 25.8%); 0% need an extra conversion (A;X;B: 74.6%).",
     recipe: "if rand() < 0.05: mask(link); if rand() < 0.05: extend(mask)",
     evidence: "Chart on this page · duration and conversions with vs without “…” on the same bank pair", fields: ["CONTINUITY_QFLAG", "BIC8_PATH", "PARTICIPANT_COUNT"], chart: "c-D2-2" },
   { id: "RTE-3", page: "D2", rank: 15, name: "Covered is fixed per bank pair", confidence: "high", confNote: "partial", realism: "Realistic tendency",
