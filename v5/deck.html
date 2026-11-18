@@ -33,7 +33,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 22px; line-height: 
 table.t th { text-align: left; font-size: 15px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); padding: 0 16px 10px 0; font-weight: 700; }
 table.t td { border-top: 2px solid var(--line); padding: 12px 16px 12px 0; vertical-align: top; }
 table.t.sm { font-size: 17px; } table.t.sm td { padding: 7px 12px 7px 0; } table.t.xs { font-size: 15px; line-height: 1.25; } table.t.xs td { padding: 5px 10px 5px 0; }
-.stamp { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .06em; border-radius: 6px; padding: 2px 8px; margin-right: 8px; color: #fff; }
+.stamp { display: inline-block; font-size: 15px; font-weight: 800; letter-spacing: .06em; border-radius: 6px; padding: 2px 8px; margin-right: 8px; color: #fff; }
 .st-rej { background: var(--no); } .st-rep { background: #d08a00; } .st-sh { background: var(--blue); }
 .flow { display: flex; gap: 12px; align-items: stretch; }
 .flow > div { flex: 1; background: var(--card); border-radius: 16px; padding: 18px 18px; position: relative; }
@@ -41,6 +41,20 @@ table.t.sm { font-size: 17px; } table.t.sm td { padding: 7px 12px 7px 0; } table
 .flow h3 { font-size: 30px; } .flow p { font-size: 21px; color: var(--ink-2); margin-top: 8px; line-height: 1.35; } .flow > div { padding: 24px 22px; }
 .code { font-family: var(--mono); font-size: 17.5px; line-height: 1.5; background: var(--card); border-radius: 16px; padding: 18px 24px; white-space: pre; }
 .code .c { color: var(--ink-3); } .code .ok { color: var(--ok); font-weight: 700; } .code .est { color: var(--est); font-weight: 700; } .code .q { color: var(--open); font-weight: 700; }
+.aline { position: absolute; top: 14px; left: 84px; display: flex; align-items: center; gap: 4px; font-size: 15px; color: var(--ink-3); }
+.aline span { padding: 3px 11px; border-radius: 999px; background: var(--card); white-space: nowrap; }
+.aline span.on { background: var(--blue); color: #fff; font-weight: 700; }
+.aline i { font-style: normal; color: var(--line); }
+.foot .next { color: var(--blue); font-weight: 700; margin-right: 18px; }
+.aflow { display: flex; align-items: stretch; gap: 0; margin-top: 16px; }
+.aflow > div { flex: 1; background: var(--card); border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; }
+.aflow > div.on { background: var(--blue); color: #fff; }
+.aflow > div.on .t, .aflow > div.on .s { color: #fff; }
+.aflow > b { flex: none; width: 26px; display: grid; place-items: center; color: var(--ink-3); font-size: 22px; }
+.aflow .k { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 16px; display: grid; place-items: center; }
+.aflow > div.on .k { background: #fff; color: var(--blue); }
+.aflow .t { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.aflow .s { font-size: 15px; color: var(--ink-2); line-height: 1.3; margin-top: 3px; }
 .appx { background: var(--ink); color: #fff; border-radius: 8px; padding: 3px 12px; font-size: 16px; font-weight: 700; letter-spacing: .05em; }
 </style>
 </head>
@@ -103,9 +117,10 @@ S.push(`<section class="slide">${kick('I · Approach · <b>Data preparation & re
 S.push(`<section class="slide">${kick('II · Reconstructed rules · <b>How the generator works</b>', badge('ok'))}
   <div class="hd">Payments initiated at a different bank (5%) reveal the <span class="hl">order of the six generation steps</span></div>
   <div class="pw">The amount is determined <b>before</b> the bank substitution and therefore follows the customer; currency, local time and processing speed are determined <b>after</b> it and follow the substituted bank.</div>
+  <div class="aflow"><div class=""><span class="k">1</span><div><div class="t">Parties & amount</div><div class="s">customer, payee, amount · slides 9, 11</div></div></div><b>→</b><div class="on"><span class="k">2</span><div><div class="t">Bank swap</div><div class="s">5% start / 5% end elsewhere · this slide</div></div></div><b>→</b><div class=""><span class="k">3</span><div><div class="t">Currency & clock</div><div class="s">from the route’s first bank · slides 8, 10</div></div></div><b>→</b><div class=""><span class="k">4</span><div><div class="t">Route & delays</div><div class="s">1/e per bank; fixed delays · slides 6, 7</div></div></div><b>→</b><div class=""><span class="k">5</span><div><div class="t">Display</div><div class="s">“…” mask, 5% per link · slide 6</div></div></div><b>→</b><div class=""><span class="k">6</span><div><div class="t">Anomalies</div><div class="s">six labels injected · slides 12, 13</div></div></div></div>
   <div class="main">${chart('13_who_decides', 'Blue: determined by the route’s first bank · Gray: the customer’s own bank (baseline) · 498,399 affected payments')}
     ${nums([['4.985%', 'of payments start at a bank that is not the customer’s'], ['93.1% <small>vs 1.6%</small>', 'use the initiating bank’s currency vs the customer bank’s'], ['$4,856 <small>vs $326</small>', 'median amount follows the customer (wealthy customer via a low-income-country bank vs the reverse)']])}</div>
-  ${foot('Generation order: 1 parties and amount → 2 bank substitution → 3 currency and local time → 4 route and delays → 5 path masking (“…”) → 6 anomaly injection', 'Dashboard D1')}</section>`);
+  ${foot('The assembly line: the strip at the top of slides 6–13 shows which step each rule belongs to', 'Dashboard D1')}</section>`);
 
 /* 6 · Routing */
 const RT = [['2 banks (direct)', 63.2, 63.2], ['3 banks', 23.2, 23.3], ['4 banks', 8.6, 8.6], ['5 or more', 5.0, 5.0]];
@@ -239,7 +254,7 @@ const H = [['Data dictionary (case study)', '“…” in a path “appears to i
   ['Team hypothesis', 'Slow-bank delays follow Gamma(2)', 'KS test on 2,412 slow banks: Gamma vs Weibull', 'rep', 'Weibull fits (p = 0.14); Gamma(2) rejected (p = 0.001)']];
 const ST = { rej: ['st-rej', 'REJECTED'], rep: ['st-rep', 'REPLACED'], sh: ['st-sh', 'SHARPENED'] };
 S.push(`<section class="slide">${kick('<span class="appx">APPENDIX A1</span> &nbsp; Hypothesis log and validation tests')}
-  <div class="hd" style="font-size:40px">Hypothesis log: ten initial assumptions, each revised or rejected by a test</div>
+  <div class="hd" style="font-size:40px">We were wrong 8 times — and so was the data dictionary: every failed guess made a rule sharper</div>
   <div style="display:flex;gap:28px;margin-top:16px;flex:1">
     <div style="flex:2.1"><table class="t xs"><thead><tr><th style="width:33%">Source · what was expected</th><th style="width:29%">Test that could prove it wrong</th><th>Verdict · by how much</th></tr></thead><tbody>${H.map(([src, exp, test, v, res]) => `<tr><td><span style="font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)">${src}</span><br>${exp}</td><td style="color:var(--ink-2)">${test}</td><td><span class="stamp ${ST[v][0]}">${ST[v][1]}</span>${res}</td></tr>`).join('')}</tbody></table></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:12px;font-size:15.5px;line-height:1.35;color:var(--ink-2)">
@@ -302,6 +317,18 @@ recall    random relabel; no field changes                      <span class="q">
   ${foot('Pipeline → Dashboard D1 · confidence ladder → Dashboard D13')}</section>`);
 
 document.getElementById('deck').innerHTML = S.join('');
+const STN = ['Parties & amount', 'Bank swap', 'Currency & clock', 'Route & delays', 'Display “…”', 'Anomalies'];
+const ON = { 4: [2], 5: [4, 5], 6: [4], 7: [3], 8: [1], 9: [3], 10: [1], 11: [6], 12: [4, 6] };
+const NEXT = ['What did we find?', 'How did we test each rule?', 'What did we fix in the data first?', 'How is one payment assembled?',
+  'Step 4: how is the route built?', 'Now we know the route. How long does the trip take?', 'Which currency travels on that route?',
+  'How large is the amount?', 'When is the payment sent?', 'Who are the customers behind the accounts?', 'What happens when something goes wrong?',
+  'Are scams really slower?', 'Does this match real banking?', 'What does the generator not do?', 'So what does it all mean?', 'Sources, tools and disclosures'];
+document.querySelectorAll('.slide').forEach((sl, i) => {
+  if (ON[i]) sl.insertAdjacentHTML('afterbegin', '<div class="aline">' + STN.map((t, k) => `<span class="${ON[i].includes(k + 1) ? 'on' : ''}">${k + 1} ${t}</span>`).join('<i>›</i>') + '</div>');
+  const pg = sl.querySelector('.pg');
+  if (NEXT[i] && pg) pg.insertAdjacentHTML('afterbegin', `<span class="next">Next: ${NEXT[i]} →</span>`);
+  if (NEXT[i] && !pg) sl.insertAdjacentHTML('beforeend', `<div style="position:absolute;right:130px;bottom:52px;font-size:22px;font-weight:700;color:var(--blue)">Next: ${NEXT[i]} →</div>`);
+});
 document.querySelectorAll('.slide').forEach((sl, i) => {
   const pg = sl.querySelector('.pg');
   const lbl = i >= 17 ? 'A' + (i - 16) : String(i + 1).padStart(2, '0') + ' / 17';
