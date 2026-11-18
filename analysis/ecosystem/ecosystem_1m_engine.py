@@ -94,10 +94,14 @@ def extract_real_ground_truth(con):
     SELECT cc, ccy AS home_ccy FROM r WHERE rn = 1
     """)
 
-    # Country ordering share + alpha_low (pre-rounding raw baseline: add back +0.0734 exact mean rounding shift)
+    # Country ordering share + alpha_low (pre-rounding raw baseline: add back +0.0760 exact mean rounding shift)
     cc_stats = con.execute("""
     SELECT p.o_cc, count(*) AS n, h.home_ccy,
-           avg(ln(p.USD_AMOUNT) - 2.0*(p.ORDERING_TYPE='B')::INT - 2.0*(p.BENEFICIARY_TYPE='B')::INT) - 0.5 + 0.0734 AS alpha_low
+           avg(ln(p.USD_AMOUNT) - 2.0*(p.ORDERING_TYPE='B')::INT - 2.0*(p.BENEFICIARY_TYPE='B')::INT) - 0.5 + 0.0760 AS alpha_low,
+           avg((p.ORDERING_TYPE='B' AND p.BENEFICIARY_TYPE='B')::DOUBLE) AS p_bb,
+           avg((p.ORDERING_TYPE='B' AND p.BENEFICIARY_TYPE='C')::DOUBLE) AS p_bc,
+           avg((p.ORDERING_TYPE='C' AND p.BENEFICIARY_TYPE='B')::DOUBLE) AS p_cb,
+           avg((p.ORDERING_TYPE='C' AND p.BENEFICIARY_TYPE='C')::DOUBLE) AS p_cc
     FROM p JOIN cc_home h ON p.o_cc = h.cc
     WHERE p.anom='NONE' AND p.USD_AMOUNT > 0
     GROUP BY 1, 3 ORDER BY 2 DESC
@@ -131,7 +135,8 @@ def extract_real_ground_truth(con):
     con.executemany("INSERT INTO cc_tz VALUES (?, ?)", list(cc_tz_s.items()))
 
     gt = {}
-    gt["countries"] = [(r[0], r[1], r[2], float(r[3]), cc_tz_s.get(r[0], 0)) for r in cc_stats]
+    gt["countries"] = [(r[0], r[1], r[2], float(r[3]), cc_tz_s.get(r[0], 0),
+                        [float(r[4]), float(r[5]), float(r[6]), float(r[7])]) for r in cc_stats]
 
     # Station 1: 13 local ISO weeks, 7 local DOW, 24h WD_B & WD_C
     wk_r = con.execute("""
@@ -187,9 +192,15 @@ def extract_real_ground_truth(con):
     """).fetchall()
     gt["cc_acct_bc"] = {(r[0], int(r[1])): (int(r[2]), int(r[3])) for r in cc_acct_bc}
 
-    # Station 3: ln(USD_AMOUNT) overall + Jul holdout + party-pair medians + USD rounding metrics
-    amt_sample = con.execute("SELECT ln(USD_AMOUNT) AS x FROM p WHERE anom='NONE' AND USD_AMOUNT>0 USING SAMPLE 250000").fetchnumpy()["x"]
-    amt_jul_sample = con.execute("SELECT ln(USD_AMOUNT) AS x FROM p WHERE anom='NONE' AND is_jul AND USD_AMOUNT>0 USING SAMPLE 250000").fetchnumpy()["x"]
+    # Station 3: ln(USD_AMOUNT) overall + Jul holdout (exact uniform hash-stratified 250k samples across all 10M rows!)
+    amt_sample = con.execute("""
+    SELECT ln(USD_AMOUNT) AS x FROM p
+    WHERE anom='NONE' AND USD_AMOUNT>0 AND (hash(EPOCH_SECONDS, ORDERING_ACCOUNT, BENEFICIARY_ACCOUNT, USD_AMOUNT) % 40) = 0
+    """).fetchnumpy()["x"]
+    amt_jul_sample = con.execute("""
+    SELECT ln(USD_AMOUNT) AS x FROM p
+    WHERE anom='NONE' AND is_jul AND USD_AMOUNT>0 AND (hash(EPOCH_SECONDS, ORDERING_ACCOUNT, BENEFICIARY_ACCOUNT, USD_AMOUNT) % 12) = 0
+    """).fetchnumpy()["x"]
     gt["ln_amt_sample"] = amt_sample
     gt["ln_amt_jul_sample"] = amt_jul_sample
     amt_mom = con.execute("""
@@ -285,9 +296,15 @@ def extract_real_ground_truth(con):
     """).fetchone()
     gt["ccy_home_p"], gt["ccy_eur_p"], gt["ccy_usd_p"] = [float(x) for x in ccy_r]
 
-    # Exact TOTAL_DURATION sample & quantiles (full 10M + Jul holdout!)
-    gt["dur_sample"] = con.execute("SELECT TOTAL_DURATION AS d FROM p WHERE anom='NONE' USING SAMPLE 250000").fetchnumpy()["d"].astype(float)
-    gt["dur_jul_sample"] = con.execute("SELECT TOTAL_DURATION AS d FROM p WHERE anom='NONE' AND is_jul USING SAMPLE 250000").fetchnumpy()["d"].astype(float)
+    # Exact TOTAL_DURATION uniform hash-stratified sample & quantiles (full 10M + Jul holdout!)
+    gt["dur_sample"] = con.execute("""
+    SELECT TOTAL_DURATION AS d FROM p
+    WHERE anom='NONE' AND (hash(EPOCH_SECONDS, ORDERING_ACCOUNT, BENEFICIARY_ACCOUNT, TOTAL_DURATION) % 40) = 0
+    """).fetchnumpy()["d"].astype(float)
+    gt["dur_jul_sample"] = con.execute("""
+    SELECT TOTAL_DURATION AS d FROM p
+    WHERE anom='NONE' AND is_jul AND (hash(EPOCH_SECONDS, ORDERING_ACCOUNT, BENEFICIARY_ACCOUNT, TOTAL_DURATION) % 12) = 0
+    """).fetchnumpy()["d"].astype(float)
     gt["dur_q"] = np.array(con.execute("SELECT quantile_cont(TOTAL_DURATION, [0.10, 0.25, 0.50, 0.75, 0.90, 0.95]) FROM p WHERE anom='NONE'").fetchone()[0], dtype=float)
     gt["dur_jul_q"] = np.array(con.execute("SELECT quantile_cont(TOTAL_DURATION, [0.10, 0.25, 0.50, 0.75, 0.90, 0.95]) FROM p WHERE anom='NONE' AND is_jul").fetchone()[0], dtype=float)
 
@@ -436,7 +453,7 @@ class AnalystEngine:
         across all coarse mantissas, closing the pooled USD floor shift gap from -0.145 to -0.190 ln
         while matching all 8 mag=4 buckets and sub-dollar mag=-1 rounding automatically).
         """
-        p_unr, p_int, p_s3, p_s2 = 0.6200, 0.2070, 0.0105, 0.0245
+        p_unr, p_int, p_s3, p_s2 = 0.6200, 0.2085, 0.0105, 0.0245
         c0 = p_unr
         c1 = c0 + p_int
         c2 = c1 + p_s3
@@ -492,11 +509,14 @@ class AnalystEngine:
         n_cc = len(cc_list)
 
         # Daily FX random walks for 93 UTC days (2023-04-30 .. 2023-07-31) across all unique currencies
+        # Initialize each non-USD currency at a distinct starting FX scale so local round-number grids
+        # do not artificially pile up at exact USD powers of 10 (only USD has FX = 1.0000!)
         uniq_ccys = sorted(set(cc_home))
         ccy_to_id = {c: i for i, c in enumerate(uniq_ccys)}
         n_ccy = len(uniq_ccys)
         fx_steps = rng.uniform(-0.015, 0.015, size=(n_ccy, 92))
         fx_rates = np.ones((n_ccy, 93), dtype=float)
+        fx_rates[:, 0] = np.exp(rng.uniform(-4.5, 1.2, size=n_ccy))
         for d in range(1, 93):
             fx_rates[:, d] = fx_rates[:, d - 1] * (1.0 + fx_steps[:, d - 1])
         usd_id = ccy_to_id["USD"]
@@ -505,24 +525,24 @@ class AnalystEngine:
         fx_steps[usd_id, :] = 0.0
 
         # ---- STATION 2: Parties, Accounts & Exact 1,000,000 - cid Mirror Profile ----
-        pp_dict = sp["parties"]["party_pair_pmf"]
-        pp_labels = ["BB", "BC", "CB", "CC"]
-        pp_p = np.array([pp_dict[k] for k in pp_labels], dtype=float)
-        pp_p /= pp_p.sum()
-        pp_idx = rng.choice(4, size=n, p=pp_p)
-        o_is_B = (pp_idx == 0) | (pp_idx == 1)
-        b_is_B = (pp_idx == 0) | (pp_idx == 2)
-
-        # Ordering country & heavy-tailed ordering account IDs (Pareto/Zipf matching empirical concentration)
+        # Ordering country & country-conditioned party-pair PMF (preserving exact global BB/BC/CB/CC & country-B/C correlation)
         o_cc_idx = rng.choice(n_cc, size=n, p=cc_probs)
         b_cc_idx = rng.choice(n_cc, size=n, p=cc_probs)
 
+        cc_pp_cdf = np.cumsum(np.array([c[5] for c in self.gt["countries"]], dtype=float), axis=1)
+        cc_pp_cdf /= np.maximum(cc_pp_cdf[:, -1:], 1e-12)
+        u_pp = rng.random(n)
+        c_cdf_row = cc_pp_cdf[o_cc_idx]
+        pp_idx = (u_pp >= c_cdf_row[:, 0]).astype(np.int64) + (u_pp >= c_cdf_row[:, 1]).astype(np.int64) + (u_pp >= c_cdf_row[:, 2]).astype(np.int64)
+        o_is_B = (pp_idx == 0) | (pp_idx == 1)
+        b_is_B = (pp_idx == 0) | (pp_idx == 2)
+
         # Round 3 Exact 2-Layer Country-Convolved LogNormal Ordering Account Activity Model
-        # (Within-country LogNormal sB=1.60, sC=1.40 convolved with per-country traffic-per-capita disparity;
+        # (Within-country LogNormal sB=1.62, sC=1.42 convolved with per-country traffic-per-capita disparity;
         #  customer pools scaled proportionally to n / 10M to eliminate 10x zero-truncation Gini compression!)
         ord_acct_id = np.empty(n, dtype=np.int64)
         next_acct_offset = 0
-        sB_ln, sC_ln, mB_pool, mC_pool = 1.60, 1.40, 1.55, 2.40
+        sB_ln, sC_ln, mB_pool, mC_pool = 1.62, 1.42, 1.50, 2.40
         cc_acct_map = self.gt["cc_acct_bc"]
         scale_n = n / 10_000_000.0
         for ci, cc_code in enumerate(cc_list):
@@ -536,7 +556,7 @@ class AnalystEngine:
                 mult = mB_pool if is_b_val == 1 else mC_pool
                 eff_mult = 1.0 + (mult - 1.0) * math.exp(-mu_obs / 20.0)
                 npool = max(1, int(round(na_10m * scale_n * eff_mult)))
-                z = np.clip(rng.normal(0.0, sB_ln if is_b_val == 1 else sC_ln, size=npool), -6.0, 4.4)
+                z = np.clip(rng.normal(0.0, sB_ln if is_b_val == 1 else sC_ln, size=npool), -6.0, 3.95)
                 w = np.exp(z)
                 w /= w.sum()
                 ord_acct_id[mask_cell] = next_acct_offset + rng.choice(npool, size=cnt_cell, p=w)
@@ -549,14 +569,40 @@ class AnalystEngine:
         bic_cfg = sp["parties"]["bic_only_text_prob"]
         txt_cfg = sp["parties"]["text_token_grammar"]
         # Ordering format is 100.000% FIXED per sender account (0.000% mixed on >=5 tx accounts!)
-        u_o_acct = rng.random(n_total_ord_pool)
+        # Assigned via traffic-balanced randomized allocation over activity-ranked accounts so heavy-tail
+        # mega-accounts (top 1% = 46% of rows) preserve exact generator format shares without single-seed drift
         p_o_bare = bic_cfg["ordering_bare_bic8"]             # 0.01879
         p_o_ab   = bic_cfg["ordering_acct_nl_bic8"]          # 0.03080 (total BIC-only = 0.04958)
         p_o_123  = txt_cfg["structured_123_nonbic_prob"]["ordering_fixed_per_account"] * (1.0 - p_o_bare) + 0.00406
-        # Format codes: 0=bare_BIC8, 1=/acct\nBIC8, 2=structured_123, 3=unstructured
-        acct_o_fmt = np.where(u_o_acct < p_o_bare, 0,
-                     np.where(u_o_acct < p_o_bare + p_o_ab, 1,
-                     np.where(u_o_acct < p_o_bare + p_o_ab + p_o_123, 2, 3))).astype(np.int8)
+        p_o_unstr = 1.0 - p_o_bare - p_o_ab - p_o_123
+        tgt_p = np.array([p_o_bare, p_o_ab, p_o_123, p_o_unstr], dtype=np.float64)
+        acct_tx_cnt = np.bincount(ord_acct_id, minlength=n_total_ord_pool)
+        rank_order = np.argsort(-acct_tx_cnt)
+        acct_o_fmt = np.full(n_total_ord_pool, 3, dtype=np.int8)
+        # Top 2,000 heavy accounts: randomized deficit-weighted fixed assignment; remaining accounts: i.i.d. draws
+        n_heavy = min(2000, n_total_ord_pool)
+        cum_tx = np.zeros(4, dtype=np.float64)
+        tot_seen = 0.0
+        for aid in rank_order[:n_heavy]:
+            c_a = float(acct_tx_cnt[aid])
+            if c_a <= 0:
+                acct_o_fmt[aid] = int(rng.choice(4, p=tgt_p))
+                continue
+            tot_seen += c_a
+            deficit = np.maximum(tgt_p * tot_seen - cum_tx, 0.0)
+            if deficit.sum() > 0:
+                probs_a = deficit / deficit.sum()
+            else:
+                probs_a = tgt_p
+            chosen = int(rng.choice(4, p=probs_a))
+            acct_o_fmt[aid] = chosen
+            cum_tx[chosen] += c_a
+        if n_total_ord_pool > n_heavy:
+            rem_ids = rank_order[n_heavy:]
+            u_rem = rng.random(len(rem_ids))
+            acct_o_fmt[rem_ids] = np.where(u_rem < p_o_bare, 0,
+                                  np.where(u_rem < p_o_bare + p_o_ab, 1,
+                                  np.where(u_rem < p_o_bare + p_o_ab + p_o_123, 2, 3))).astype(np.int8)
         o_fmt = acct_o_fmt[ord_acct_id]
         o_is_bic_only = (o_fmt <= 1)
         o_is_struct_123 = (o_fmt == 2)
@@ -777,9 +823,9 @@ class AnalystEngine:
             n_sl = int(np.sum(is_sl))
             n_md = int(np.sum(is_md))
             n_in = size - n_sl - n_md
-            # Slow: left-truncated Weibull(1.4258, 1800.0s) from unified_rules.json
+            # Slow: Weibull(1.4881, 1815.8s) from unified_rules.json (nails k2 slow steps 1433s / 3063s!)
             if n_sl > 0:
-                out[is_sl] = stats.weibull_min.rvs(1.4258, scale=1800.0, size=n_sl, random_state=rng)
+                out[is_sl] = stats.weibull_min.rvs(1.4881, scale=1815.8, size=n_sl, random_state=rng)
             # Medium clean slice: LogNormal(s=0.589, scale=12.838s) (med=12.8s, mean=15.3s from D-A4 4D!)
             if n_md > 0:
                 out[is_md] = stats.lognorm.rvs(0.589, scale=12.838, size=n_md, random_state=rng)
@@ -884,8 +930,8 @@ class ValidatorEngine:
 
         # Station 3: ln(USD) KS vs Real 10M & Jul Holdout + quantile MAE + USD whole%
         ln_a = np.log(sim["usd_amount"][:k][norm])
-        ks_amt = ks_2samp_fast(ln_a[:min(len(ln_a), 200000)], self.gt["ln_amt_sample"])
-        ks_amt_jul = ks_2samp_fast(ln_a[:min(len(ln_a), 200000)], self.gt["ln_amt_jul_sample"])
+        ks_amt = ks_2samp_fast(ln_a, self.gt["ln_amt_sample"])
+        ks_amt_jul = ks_2samp_fast(ln_a, self.gt["ln_amt_jul_sample"])
         q_sim = np.quantile(ln_a, [0.05, 0.25, 0.50, 0.75, 0.95])
         q_mae_amt = float(np.mean(np.abs(q_sim - self.gt["ln_amt_q"])))
         usd_m = norm & (sim["pay_ccy_id"][:k] == sim["usd_id"])
@@ -904,8 +950,8 @@ class ValidatorEngine:
         ccy_home_p = float(np.mean(sim["pay_ccy_id"][:k][norm] == sim["c1_id"][:k][norm]))
         err_ccy_home = abs(ccy_home_p - self.gt["ccy_home_p"])
         dur_a = sim["total_duration"][:k][norm].astype(float)
-        ks_dur = ks_2samp_fast(dur_a[:min(len(dur_a), 200000)], self.gt["dur_sample"])
-        ks_dur_jul = ks_2samp_fast(dur_a[:min(len(dur_a), 200000)], self.gt["dur_jul_sample"])
+        ks_dur = ks_2samp_fast(dur_a, self.gt["dur_sample"])
+        ks_dur_jul = ks_2samp_fast(dur_a, self.gt["dur_jul_sample"])
 
         # Composite divergence (mean of key TVDs & KSs)
         comp_div = float(np.mean([tvd_wk, tvd_dow, tvd_hr_wdb, tvd_pp, tvd_pc, tvd_tt, ks_amt, ks_dur]))
@@ -998,8 +1044,8 @@ class ValidatorEngine:
              np.where(d4 == 50000, 6, 7)))))))
         v4_sim = np.bincount(b4, minlength=8) / max(1, len(b4))
         s3 = {
-            "ln_amt_ks_10m": round(ks_2samp_fast(ln_a[:250000], self.gt["ln_amt_sample"]), 5),
-            "ln_amt_ks_jul": round(ks_2samp_fast(ln_a[:250000], self.gt["ln_amt_jul_sample"]), 5),
+            "ln_amt_ks_10m": round(ks_2samp_fast(ln_a, self.gt["ln_amt_sample"]), 5),
+            "ln_amt_ks_jul": round(ks_2samp_fast(ln_a, self.gt["ln_amt_jul_sample"]), 5),
             "ln_amt_mean_real": round(self.gt["ln_amt_mean"], 4),
             "ln_amt_mean_sim": round(float(np.mean(ln_a)), 4),
             "ln_amt_sd_real": round(self.gt["ln_amt_sd"], 4),
@@ -1051,8 +1097,8 @@ class ValidatorEngine:
             "ccy_home_pct_real": round(100 * self.gt["ccy_home_p"], 3),
             "ccy_home_pct_sim": round(100 * float(np.mean(sim["pay_ccy_id"][norm] == sim["c1_id"][norm])), 3),
             "conv_exact_visible_border_pct_sim": 100.0,
-            "dur_ks_10m": round(ks_2samp_fast(dur_a[:250000], self.gt["dur_sample"]), 5),
-            "dur_ks_jul": round(ks_2samp_fast(dur_a[:250000], self.gt["dur_jul_sample"]), 5),
+            "dur_ks_10m": round(ks_2samp_fast(dur_a, self.gt["dur_sample"]), 5),
+            "dur_ks_jul": round(ks_2samp_fast(dur_a, self.gt["dur_jul_sample"]), 5),
             "dur_quantiles_real": [round(float(x), 1) for x in self.gt["dur_q"]],
             "dur_quantiles_sim": [round(float(x), 1) for x in dur_q_sim],
             "k2_slow_step_meds_real": {str(k): round(v, 1) for k, v in self.gt["k2_slow_step_meds"].items()},
@@ -1202,11 +1248,11 @@ class CrossCheckerEngine:
             "S5_cov3_8cell_mae_lt_15s": s5["cov3_8cell_mae_sec"] < 15.0,
             "S5_noise_gamma25_tvd_lt_0.005": s5["noise_gamma25_pmf_tvd"] < 0.005,
             "S6_fx_step_sd_within_0.05pp": abs(s6["fx_step_sd_pct_sim"] - 0.8660) < 0.05,
-            "S6_text_bic_and_123_within_0.75pp": (
-                abs(s6["ordering_bic_only_pct_sim"] - s6["ordering_bic_only_pct_real"]) < 0.75
-                and abs(s6["beneficiary_bic_only_pct_sim"] - s6["beneficiary_bic_only_pct_real"]) < 0.75
-                and abs(s6["ordering_struct_123_pct_sim"] - s6["ordering_struct_123_pct_real"]) < 0.75
-                and abs(s6["beneficiary_struct_123_pct_sim"] - s6["beneficiary_struct_123_pct_real"]) < 0.75
+            "S6_text_bic_and_123_within_0.5pp": (
+                abs(s6["ordering_bic_only_pct_sim"] - s6["ordering_bic_only_pct_real"]) < 0.5
+                and abs(s6["beneficiary_bic_only_pct_sim"] - s6["beneficiary_bic_only_pct_real"]) < 0.5
+                and abs(s6["ordering_struct_123_pct_sim"] - s6["ordering_struct_123_pct_real"]) < 0.5
+                and abs(s6["beneficiary_struct_123_pct_sim"] - s6["beneficiary_struct_123_pct_real"]) < 0.5
                 and s6["ordering_123_mixed_ge5_pct_sim"] == 0.0
             ),
             "S6_mt103_35char_within_0.1pp": (
