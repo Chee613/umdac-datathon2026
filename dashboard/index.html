@@ -277,7 +277,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
     <div><h3>How we found it</h3><p>Log gaps between party pairs inside each country; within-account contrasts; rounding shares band by band against plain rounding of unrounded amounts.</p></div>
     <div><h3>Alternative tested</h3><p>“Some currencies carry bigger payments”: rejected (≤ 1.4% within an account; a country-mix illusion). “Amount follows the route bank”: rejected (it follows the customer, D1).</p></div>
     <div><h3>Interpretation</h3><p>Corporates move working-capital sums; private and wholesale banks carry bigger tickets; people pay round sums while invoices keep cents. <b>Departs from reality:</b> exact e and e² steps, a fixed 38.5% rounding rate.</p></div>
-    <div><h3>Limits</h3><p>Why one-digit amounts snap to 1 and 5 (a list of “nice” amounts?) is open. GDP is not used (outside data).</p></div>
+    <div><h3>Limits</h3><p>Why one-digit amounts snap to 1 and 5 (a list of “nice” amounts?) is open. The country level’s link to GDP per capita (r = 0.98, elasticity 0.99, 57 countries) uses World Bank data: calibration only.</p></div>
   </footer>
   <nav class="pg-foot"></nav>
 </section></div>
@@ -346,7 +346,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
     <div><h3>How we found it</h3><p>Decoded the identifiers by position; tested each arithmetic rule on every account; found block edges per country.</p></div>
     <div><h3>Alternative tested</h3><p>“Payee address is random” (only 0.6% match the bank’s country): replaced by the mirror rule (99.97%).</p></div>
     <div><h3>Interpretation</h3><p>Real IBANs carry an ISO 13616 mod-97 checksum; here the digits are the customer number mod 97, so the real checksum passes only 1.03% (= 1/97). People do hold several accounts. <b>Departs from reality:</b> 8 banks in 5 countries for one person, and the mirror address rule.</p></div>
-    <div><h3>Limits &amp; privacy</h3><p>Block sizes resemble real populations, but that comparison needs outside data (calibration only, not used). All identities are synthetic; examples are masked.</p></div>
+    <div><h3>Limits &amp; privacy</h3><p>Block size ∝ real population (≈131 customers per million, r = 0.994, 58 countries; UN data, calibration only). All identities are synthetic; examples are masked.</p></div>
   </footer>
   <nav class="pg-foot"></nav>
 </section></div>

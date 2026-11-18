@@ -360,6 +360,7 @@
           <dt>When</dt><dd>Every normal payment.</dd>
           <dt>What changes</dt><dd>ln(USD amount) = sender-country level + 1 if the customer’s bank is high-tier + 2 × (business parties) + noise. Then 38.5% are rounded in their own currency.</dd>
           <dt>By how much</dt><dd>ln gap per business party 2.00 (15 countries, 1.86–2.13); tiers 2.70× apart (47 countries). Rounded: 55% whole units, 34% one digit, 8% two, 3% three; one-digit amounts lead with 1 (45.9%) or 5 (26.2%) vs 18% / 9% under plain rounding.</dd>
+          <dt>Country level</dt><dd>Tracks GDP per capita: r = 0.98, elasticity 0.99 across 57 countries, so a country twice as rich sends payments twice as large. <span class="calib">calibration only · outside data</span></dd>
           <dt>Does not apply</dt><dd>Currency (≤ 1.4% within an account); bank size and speed (slow 47.8% vs 48.1%). Romance payments are never rounded (2.2% whole vs 38.6%).</dd>
           <dt>Recipe</dt><dd><code>ln_amt = level[country] + 1*high_tier + 2*n_business + noise</code></dd>
         </dl>
@@ -457,20 +458,19 @@
         </div>
       </div>
       <div class="kpis" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">
-        <div class="kpi"><div class="kpi-v">100%</div><div class="kpi-c">check digits = number mod 97 (1,355,669 IBANs)</div></div>
         <div class="kpi"><div class="kpi-v">99.97%</div><div class="kpi-c">payee address = block of 999,999 − number (36,296)</div></div>
         <div class="kpi"><div class="kpi-v">73.6% <small>vs 0.8%</small></div><div class="kpi-c">Chinese surnames: CN address vs only a CN bank</div></div>
-        <div class="kpi"><div class="kpi-v">30.4% <small>vs 17.7%</small></div><div class="kpi-c">repeat payments counted by person vs by account</div></div>
       </div>
+      <p class="strip country"><b>Country layer</b> <span class="calib">calibration only · outside data</span><br>Customers per country ∝ population (≈131 per million, r = 0.994, 58 countries). Business share of sender accounts falls with GDP per capita (r = −0.69: India ≈73%, US 29%). Small financial centres are 1–2 giant accounts: 2 accounts send 70% of the Isle of Man’s payments (Monaco 56%, Jersey 51%), which is why “islands beat their neighbours” on volume per customer.</p>
     </div>
     <div class="band">
-      <div><h3 class="k">How we found it</h3><p>Decoded each identifier by position and tested every arithmetic rule on every account. No outside data is needed for any of these rules.</p></div>
+      <div><h3 class="k">How we found it</h3><p>Decoded each identifier by position and tested every arithmetic rule on every account. These rules need no outside data; the country layer uses population and GDP only to calibrate.</p></div>
       <div><h3 class="k">Text fields (dashboard D8)</h3><p><code>TOKENS</code> is the generator’s fill-in template: token country = address country in 100% of 532,514 texts; senders type once, payees are retyped.</p></div>
       <div><h3 class="k">Interpretation</h3><p>Real IBANs carry an ISO 13616 mod-97 checksum; here the digits are the customer number mod 97, so the real checksum passes only 1.03% (= 1/97). People do bank in several places; 8 banks in 5 countries and the mirror rule are artificial.</p>
         <div class="chips"><span class="chip chip--label">Artificial settings</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: Dashboard D7 (accounts) and D8 (text) · no outside data used</p><p class="where"><span class="act-name">II · The recipe</span><b>13 / 20</b><span class="dash">Full evidence → Dashboard D7, D8</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D7 (accounts) and D8 (text) · outside data (population, GDP) for the country layer only, as calibration</p><p class="where"><span class="act-name">II · The recipe</span><b>13 / 20</b><span class="dash">Full evidence → Dashboard D7, D8</span></p></div>
   <aside class="notes">The account numbers are not random. They are one customer list, numbered country by country in alphabetical order, with check digits we can recompute. Even the payee's address country is arithmetic.</aside>
 </section></div>
 
@@ -683,7 +683,7 @@ recall    random relabel; no field changes                                  <spa
 <div class="slot"><section class="slide t6 t19" id="s20" data-act="III · What it means" data-title="References and disclosures" role="group" aria-roledescription="slide" aria-label="20 of 20: References">
   <div class="head">
     <p class="eyebrow">III · What it means — References, tools &amp; disclosures</p>
-    <h1 class="title">References, tools and disclosures: 1 dataset as evidence, 9 sources for general knowledge only</h1>
+    <h1 class="title">References, tools and disclosures: 1 dataset as evidence, 10 sources for general knowledge and calibration only</h1>
   </div>
   <div class="body" style="grid-template-columns: 7fr 5fr;">
     <div>
@@ -697,6 +697,7 @@ recall    random relabel; no field changes                                  <spa
         <li>Federal Bureau of Investigation, Internet Crime Complaint Center. (2024). <i>Internet crime report 2023</i>. https://www.ic3.gov/Media/PDF/AnnualReport/2023_IC3Report.pdf</li>
         <li>UK Finance. (2024, May 22). <i>Annual fraud report 2024</i> [Press release]. https://www.ukfinance.org.uk/news-and-insight/press-release/fraud-remains-major-problem-over-ps1-billion-stolen-criminals-in</li>
         <li>Lynn, M., Flynn, S. M., &amp; Helion, C. (2013). Do consumers prefer round prices? <i>Journal of Economic Psychology, 36</i>, 96–102. https://doi.org/10.1016/j.joep.2013.01.010</li>
+        <li>World Bank. (n.d.). <i>GDP per capita (current US$)</i> [Data set]. World Development Indicators. https://data.worldbank.org/indicator/NY.GDP.PCAP.CD</li>
         <li>United Nations, Department of Economic and Social Affairs, Population Division. (2022). <i>World population prospects 2022</i>. https://population.un.org/wpp/</li>
         <li>Swift. (2026). <i>UMDAC Datathon 2026 – Swift payments</i> [Case study]. Universiti Malaya Data Analytics Club.</li>
       </ul>
