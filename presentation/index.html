@@ -324,17 +324,17 @@
     </div>
     <div class="right">
       <figure class="chart">
-        <img class="chart-img" tabindex="0" src="../analysis/charts/04_hidden_fx_rate.png" alt="The hidden USD per EUR rate recovered for each day from 30 April to 30 July 2023, moving between 1.101 and 1.218.">
+        <img class="chart-img" tabindex="0" src="../analysis/charts/34_fx_whole_share.png" alt="Bar chart: dividing each payment by its currency’s recovered daily rate makes 39.4% to 45.3% of normal payments of 10 to 20,000 units whole numbers in their own currency (EUR 39.8%, GBP 39.4%, CHF 39.8%), the same as USD payments in whole dollars (39.74%), against 1.5% to 9.1% expected by chance.">
       </figure>
       <div class="kpis">
         <div class="kpi"><div class="kpi-v">93.4%</div><div class="kpi-c">home currency of the route’s first bank (receiver’s 3.8%, third 2.8%)</div></div>
         <div class="kpi"><div class="kpi-v">100%</div><div class="kpi-c">of 9.2M paths: conversions = currency borders</div></div>
-        <div class="kpi"><div class="kpi-v">38.8% <small>vs 38.6%</small></div><div class="kpi-c">whole euros at the day’s rate vs whole dollars</div></div>
+        <div class="kpi"><div class="kpi-v">39.75% <small>vs 39.74%</small></div><div class="kpi-c">whole euros at the day’s rate vs whole dollars (chance: 1.7%)</div></div>
       </div>
     </div>
     <div class="band">
       <div><h3 class="k">How we found it</h3><p>Read each day’s rate off the spike of exactly 100,000 EUR; validated by re-rounding: the whole-number share in each currency matches USD’s.</p></div>
-      <div><h3 class="k">Alternative tested</h3><p>Conversions follow the payment currency: rejected (borders explain 100%). Rounding happens in USD: rejected (38.7–38.8% whole in own currency).</p></div>
+      <div><h3 class="k">Alternative tested</h3><p>Conversions follow the payment currency: rejected (borders explain 100%). Rounding happens in USD: rejected (39.4–39.8% of EUR, GBP, CHF amounts are whole in their own currency; chance 1.5–1.7%).</p></div>
       <div><h3 class="k">Interpretation</h3><p>Payers invoice in their bank’s currency; USD and EUR are vehicle currencies; each hop into a new zone books an FX leg. <b>Departs from reality:</b> ±1.5% daily moves, drifting pegs.</p>
         <div class="chips"><span class="chip chip--label">Realistic mechanism · artificial parameters</span></div></div>
     </div>
@@ -563,9 +563,9 @@
       </tbody>
     </table>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px">
-      <div class="card" style="padding:16px 20px"><h3 class="k">Alternative 1 · scam slowness</h3><p class="small"><i>AML review holds</i> vs <b>small slow banks</b>. We prefer banks: the gap vanishes on matched routes (slide 15).</p></div>
+      <div class="card" style="padding:16px 20px"><h3 class="k">Alternative 1 · scam slowness</h3><p class="small"><i>AML review holds</i> vs <b>small slow banks</b>. We prefer banks: on the same exact bank path the gap is 0 s (99.8% within 30 s; slide 15).</p></div>
       <div class="card" style="padding:16px 20px"><h3 class="k">Alternative 2 · cover method</h3><p class="small"><i>The sender country’s rules</i> vs <b>hub banks’ relationships</b>. We prefer hubs: purity is 100% by bank pair vs 8% by sending bank.</p></div>
-      <div class="card" style="padding:16px 20px"><h3 class="k">Alternative 3 · round amounts</h3><p class="small"><i>Rounded in USD</i> vs <b>rounded in their own currency</b>. We prefer own currency: 38.7–38.8% of EUR/GBP/CHF amounts are whole at the day’s rate, as USD’s 38.6%.</p></div>
+      <div class="card" style="padding:16px 20px"><h3 class="k">Alternative 3 · round amounts</h3><p class="small"><i>Rounded in USD</i> vs <b>rounded in their own currency</b>. We prefer own currency: 39.4–39.8% of EUR/GBP/CHF amounts are whole at the day’s rate, as USD’s 39.74% (chance 1.5–1.7%).</p></div>
     </div>
   </div>
   <div class="foot"><p class="ev">General industry knowledge only; no outside data is used as evidence (rubric 2.1) · Evidence: slides 7–15 → Dashboard D1–D10</p><p class="where"><span class="act-name">III · What it means</span><b>16 / 19</b><span class="dash">Interpretation panels → Dashboard D1–D10</span></p></div>

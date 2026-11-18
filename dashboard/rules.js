@@ -87,7 +87,7 @@ DD.rules = [
   { id: "FX-3", page: "D4", rank: 5, name: "A hidden daily rate; rounding in local currency", confidence: "high", realism: "Realistic idea · artificial parameters",
     when: "Every non-USD payment.",
     changes: "USD_AMOUNT = local amount × that day's rate: one rate per currency per day (EUR: 90 rates, 1.101–1.218).",
-    size: "Whole in own currency at the day's rate: EUR 38.8%, GBP 38.7%, CHF 38.8% vs USD 38.6%. Steps uniform within ±1.5% (CHF kurtosis 1.76).",
+    size: "Whole in own currency at the day's rate (10–20,000 units): EUR 39.75%, GBP 39.39%, CHF 39.82% vs USD 39.74%; chance 1.5–1.7%. Steps uniform within ±1.5% (CHF kurtosis 1.76).",
     notWhen: "31 Jul (partial day, −7.7%) excluded. Pegged HKD and AED drift 13.0% and 14.1%.",
     recipe: "rate[c][d] = rate[c][d-1] * (1 + U(-0.015, 0.015))",
     evidence: "Chart on this page · whole-number share in the own currency at the recovered daily rate", fields: ["USD_AMOUNT", "CURRENCY_CODE"], chart: "c-D4-1" },
