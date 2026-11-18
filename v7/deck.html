@@ -85,7 +85,7 @@
       <div class="num"><div class="v">2 models</div><div class="l"><b>Model against model.</b> Our route model fits; the other team model misses by 5.2 standard errors.</div></div>
     </div>
     <div class="col wide">
-      <div class="fig" style="flex:1"><canvas id="cv-sim" data-h="300" data-fill="1"></canvas><p class="cap">Test 4 · Re-make the data: payments made from our rules alone look like the real ones.</p></div>
+      <div class="fig" style="flex:1"><p class="fig-t"><b>Re-make the data:</b> payments made from our rules alone look like the real ones</p><canvas id="cv-sim" data-h="300" data-fill="1"></canvas></div>
     </div>
   </div>
 </section>
@@ -136,7 +136,7 @@
   <div class="body" style="flex:none;align-items:stretch;margin:auto 0">
     <div class="col wide"><div class="fig"><canvas id="cv-route" data-h="470"></canvas><p class="cap">Share of payments by number of banks on the route: real data (blue) vs the coin-flip rule (gray)</p></div></div>
     <div class="col fill">
-      <div class="num"><div class="v">1 in 2.7</div><div class="l">chance of adding one more bank (1/e ≈ 37%), every time</div></div>
+      <div class="num"><div class="v">1/e</div><div class="l">chance of adding one more bank (≈ 37%), every time</div></div>
       <div class="card dark"><span class="k">Our guess H10 · guess was wrong</span><p style="margin-top:4px">Swift’s data guide says “…” hides a bank. It does not: routes with “…” are <b>no slower</b> (0.38% vs 0.36%) and need <b>no extra currency change</b>.</p></div>
     </div>
   </div>
@@ -367,8 +367,9 @@ function setup(id) {
   const w = cv.parentElement.clientWidth - (cv.parentElement.classList.contains('fig') ? 32 : 0);
   let h = +cv.dataset.h;
   if (cv.dataset.fill) {                       // grow to fill the card (card height is set by its row)
-    const fig = cv.parentElement, cap = fig.querySelector('.cap');
-    h = Math.max(h, fig.clientHeight - 36 - (cap ? cap.offsetHeight : 0));
+    const fig = cv.parentElement;
+    const others = [...fig.children].filter((el) => el !== cv).reduce((t, el) => t + el.offsetHeight, 0);
+    h = Math.max(h, fig.clientHeight - 36 - others);
   }
   cv.width = w * 2; cv.height = h * 2; cv.style.height = h + 'px';
   const x = cv.getContext('2d'); x.scale(2, 2); x.textBaseline = 'middle';
@@ -622,10 +623,6 @@ document.fonts.ready.then(draw);
   const track = document.createElement('div'); track.className = 'track'; stage.appendChild(track);
   const slots = slides.map((s) => { const d = document.createElement('div'); d.className = 'slot'; d.appendChild(s); track.appendChild(d); return d; });
   document.body.prepend(stage);
-  const hud = document.createElement('nav'); hud.className = 'hud';
-  hud.innerHTML = '<button type="button" aria-label="Previous slide">‹</button><span class="count"></span><button type="button" aria-label="Next slide">›</button>';
-  document.body.appendChild(hud);
-  const [prevB, nextB] = hud.querySelectorAll('button'), count = hud.querySelector('.count');
   let i = 0;
   const spring = M.createSpring({ onUpdate: (x) => (track.style.transform = `translate3d(${x}px,0,0)`) });
   function fit() { root.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); spring.jump(-i * innerWidth); }
@@ -633,8 +630,6 @@ document.fonts.ready.then(draw);
     i = Math.max(0, Math.min(n - 1, k));
     spring.to(-i * innerWidth, Object.assign({ dampingRatio: 1, response: 0.38 }, opts));
     slots.forEach((s, j) => { s.classList.toggle('on', j === i); s.toggleAttribute('inert', j !== i); });
-    count.textContent = String(i + 1).padStart(2, '0') + ' / ' + n;
-    prevB.disabled = i === 0; nextB.disabled = i === n - 1;
     history.replaceState(null, '', '#' + (i + 1));
   }
   addEventListener('keydown', (e) => {
@@ -644,9 +639,7 @@ document.fonts.ready.then(draw);
     else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(i - 1); }
     else if (k === 'Home') go(0); else if (k === 'End') go(n - 1);
     else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
-    wake();
   });
-  prevB.onclick = () => go(i - 1); nextB.onclick = () => go(i + 1);
   /* click halves, or drag / flick with velocity hand-off and rubber-band at the ends */
   let d = null;
   stage.addEventListener('pointerdown', (e) => { if (e.button === 0) d = { id: e.pointerId, x0: e.clientX, y0: e.clientY, start: spring.value, si: i, s: [{ x: e.clientX, t: e.timeStamp }], on: false }; });
@@ -665,11 +658,9 @@ document.fonts.ready.then(draw);
     go(Math.max(q.si - 1, Math.min(q.si + 1, proj)), { velocity: v, dampingRatio: Math.abs(v) >= 600 ? 0.86 : 1 });
   };
   stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-  let t = 0; function wake() { hud.classList.remove('idle'); clearTimeout(t); t = setTimeout(() => hud.classList.add('idle'), 2500); }
-  addEventListener('pointermove', wake, { passive: true });
   addEventListener('resize', fit);
   i = Math.max(0, Math.min(n - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-  fit(); go(i); wake();
+  fit(); go(i);
 })();
 </script>
 </body>
