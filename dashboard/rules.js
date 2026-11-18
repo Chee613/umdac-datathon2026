@@ -64,7 +64,7 @@ DD.rules = [
   { id: "DUR-2", page: "D3", name: "Two bank speed classes", confidence: "partial", realism: "Realistic",
     when: "Every bank, the same class as sender and receiver (2,825 of 2,885).",
     changes: "49.3% of 4,988 banks are slow, carrying 18.4% of volume; slow shares by size fifth 57 / 56 / 53 / 53 / 32%.",
-    size: "Fast middle bank +7 s (4–10 s). Slow delays: median 23.6 min, mean 27 min; best of four laws Gamma(2, 13.5 min), KS 0.040.",
+    size: "Fast bank ≈ 1–3 s at the route ends; a fast middle bank (usually a large bank) adds ≈ 6–7 s. Slow delays: median 23.6 min, mean 27 min; best of four laws Gamma(2, 13.5 min), KS 0.040.",
     notWhen: "The Gamma fit is above the exact-fit threshold (0.028): most likely law, not proven.",
     recipe: "delay[b] = 7 s if fast else Gamma(2, 13.5 min)  # once per bank",
     evidence: "out/29 (L1–L6): KS 0.040 vs 0.080 / 0.115 / 0.461", fields: ["TOTAL_DURATION"] },
@@ -276,7 +276,7 @@ DD.rules = [
 /* Partly-right and open items for the D13 ladder (not rule cards). */
 DD.partial = [
   "DUR-2 · slow-bank delay law (Gamma, best of four)", "RTE-3 · exactly which pairs are Covered", "VAL-2 · why one-digit amounts snap to 1 and 5",
-  "ANO-2 · CEO $3M–$11M cluster", "ANO-4 · mule pool size ≈ 1,700–1,800", "ERR-2 · fat-finger factor", "Fast bank adds ~7 s (not 2 s)",
+  "ANO-2 · CEO $3M–$11M cluster", "ANO-4 · mule pool size ≈ 1,700–1,800", "ERR-2 · fat-finger factor", "Fast bank: ≈ 1–3 s at the route ends, ≈ 6–7 s as a middle bank",
   "Route bank imposes its currency 7.3–8.1× (not 8.5–9×)", "Businesses send 2.1× per account pooled (3.6× in the median country)"
 ];
 DD.open = [

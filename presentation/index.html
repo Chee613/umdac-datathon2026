@@ -281,7 +281,7 @@
         <dl class="rule-fields">
           <dt>When</dt><dd>Every payment.</dd>
           <dt>What changes</dt><dd><code>TOTAL_DURATION</code> = Σ fixed delay of each visible bank + U(0, 10 min) on a Covered-type link + one noise term per payment (≈ Gamma(2, 5 s), ~10 s).</dd>
-          <dt>By how much</dt><dd>Fast bank +7 s (median; middle half 4–10 s). Slow bank (49% of banks, 18% of volume): median 23.6 min, best fit Gamma(2, 13.5 min).</dd>
+          <dt>By how much</dt><dd>Fast bank ≈ 1–3 s at the route ends; a fast middle bank (usually a large bank) adds ≈ 6–7 s. Slow bank (49% of banks, 18% of volume): median 23.6 min, best fit Gamma(2, 13.5 min).</dd>
           <dt>Does not apply</dt><dd>Hour, weekday, conversions and “…” add nothing; the scam label adds nothing (slide 15).</dd>
           <dt>Recipe</dt><dd><code>dur = sum(delay[b] for b in visible) + cover_extra + gamma(2, 5)</code></dd>
         </dl>
@@ -602,7 +602,7 @@
     <div class="side">
       <div class="card" style="padding:16px 20px">
         <h3 class="k"><span class="chip chip--partial" style="padding:3px 10px 3px 4px"><span class="chip-dot" style="width:16px;height:16px"><svg class="i" style="width:11px;height:11px"><use href="#i-half"/></svg></span>Partly right</span> mechanism confirmed, size estimated</h3>
-        <ul style="margin-top:8px"><li>A fast bank adds ~7 s (not 2 s)</li><li>A route bank imposes its currency 7.3–8.1× (not 8.5–9×)</li><li>Mule pool ≈ 1,700–1,800 accounts (not 1,360)</li><li>Fat finger “×10<sup>k</sup>, five equal options”: consistent, not provable per payment</li><li>CEO $5.7M group: a tight cluster, not one fixed amount</li></ul>
+        <ul style="margin-top:8px"><li>Fast bank: ≈ 1–3 s at the route ends, ≈ 6–7 s as a middle bank (not one 2 s constant)</li><li>A route bank imposes its currency 7.3–8.1× (not 8.5–9×)</li><li>Mule pool ≈ 1,700–1,800 accounts (not 1,360)</li><li>Fat finger “×10<sup>k</sup>, five equal options”: consistent, not provable per payment</li><li>CEO $5.7M group: a tight cluster, not one fixed amount</li></ul>
       </div>
       <div class="card-line" style="padding:16px 20px">
         <h3 class="k"><span class="chip chip--open" style="padding:3px 10px 3px 4px"><span class="chip-dot" style="width:16px;height:16px"><svg class="i" style="width:11px;height:11px"><use href="#i-question"/></svg></span>Open</span> could not fully explain</h3>
