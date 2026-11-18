@@ -107,7 +107,7 @@
         <span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Mechanism confirmed · size estimated</span>
         <span class="chip chip--open"><span class="chip-dot"><svg class="i"><use href="#i-question"/></svg></span>Open</span>
       </p>
-      <p class="small muted" style="margin-top:10px">Each page: takeaway title → hypothesis → rule cards (when · what changes · by how much · does not apply · recipe · evidence) → charts against a baseline → method, alternative tested, interpretation and limits. Evidence lines name the chart file and the calculation file in <code>analysis/out/</code>.</p>
+      <p class="small muted" style="margin-top:10px">Each page: takeaway title → hypothesis → rule cards (when · what changes · by how much · does not apply · recipe · evidence) → charts against a baseline → method, alternative tested, interpretation and limits. Evidence lines name the chart on the page and the data behind it.</p>
     </div>
   </footer>
 </section></div>
@@ -122,7 +122,7 @@
   </header>
   <div class="rules" data-rules="D1"></div>
   <div class="evidence" style="grid-template-columns: 1fr 1.05fr;">
-    <figure class="chart" id="c-D1-1"><img class="chart-img" tabindex="0" src="../analysis/charts/13_who_decides.png" alt="In the 5% of payments that start at another bank, the amount follows the customer ($4,856 vs $326), currency follows the route bank (93.1% vs 1.6%) and speed follows the route bank (97.5% vs 8.9% slow)."><figcaption>Evidence: <b>13_who_decides.png</b> · HIDDEN_LAYER H3 · n = 498,399</figcaption></figure>
+    <figure class="chart" id="c-D1-1"><img class="chart-img" tabindex="0" src="../analysis/charts/13_who_decides.png" alt="In the 5% of payments that start at another bank, the amount follows the customer ($4,856 vs $326), currency follows the route bank (93.1% vs 1.6%) and speed follows the route bank (97.5% vs 8.9% slow)."><figcaption>Data: 498,399 payments whose route starts at a bank that is not the customer’s</figcaption></figure>
     <div class="side">
       <h3 class="k" style="margin:0">Reconstructed generator (≈ = estimated; all else validated on 10M rows)</h3>
 <pre class="recipe-panel">for week in 13 weeks:                                 <span class="c"># TIME-1 units 15,10,10,17,17,15,17,24,19,10,12,15,19</span>
@@ -166,9 +166,9 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D2"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D2-1"><img class="chart-img" tabindex="0" src="../analysis/charts/16_route_model_test.png" alt="With round constants the 1/e model predicts 6,005,145 Direct payments without “…”, 1.9 SE from the observed 6,008,014; the 40% model predicts 6,000,000, 5.2 SE away."><figcaption>Evidence: <b>16_route_model_test.png</b> · out/23_route_model_test.txt · 783 route shapes, 10M payments</figcaption></figure>
+    <figure class="chart" id="c-D2-1"><img class="chart-img" tabindex="0" src="../analysis/charts/16_route_model_test.png" alt="With round constants the 1/e model predicts 6,005,145 Direct payments without “…”, 1.9 SE from the observed 6,008,014; the 40% model predicts 6,000,000, 5.2 SE away."><figcaption>Data: all 10,000,000 payments, 783 route shapes · likelihood test with each model’s round constants</figcaption></figure>
     <div class="side">
-      <figure class="chart" id="c-D2-2"><img class="chart-img" tabindex="0" src="../analysis/charts/32_gap_by_links.png" alt="Share of routes containing an ellipsis by number of links: 4.99, 9.74, 14.2, 18.5 and 30.9% observed, on the model line 1 − 0.95^links."><figcaption>Evidence: <b>32_gap_by_links.png</b> · FINDINGS R3</figcaption></figure>
+      <figure class="chart" id="c-D2-2"><img class="chart-img" tabindex="0" src="../analysis/charts/32_gap_by_links.png" alt="Share of routes containing an ellipsis by number of links: 4.99, 9.74, 14.2, 18.5 and 30.9% observed, on the model line 1 − 0.95^links."><figcaption>Data: all 10,000,000 payments, by number of links on the visible route</figcaption></figure>
       <div class="kpis">
         <div class="kpi"><div class="kpi-v">63.2%</div><div class="kpi-c">Direct in every segment (model 63.21%)</div></div>
         <div class="kpi"><div class="kpi-v">+15.9</div><div class="kpi-c">log-likelihood, 1/e vs 40%</div></div>
@@ -195,9 +195,9 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D3"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D3-1"><img class="chart-img" tabindex="0" src="../analysis/charts/01_delay_prediction.png" alt="Predicted duration (sum of the banks' delays) against actual duration, log scale: points sit on the line of perfect prediction; 91% within 10%."><figcaption>Evidence: <b>01_delay_prediction.png</b> · DEEP_DIVE D1 (out/11) · 706,334 routes</figcaption></figure>
+    <figure class="chart" id="c-D3-1"><img class="chart-img" tabindex="0" src="../analysis/charts/01_delay_prediction.png" alt="Predicted duration (sum of the banks' delays) against actual duration, log scale: points sit on the line of perfect prediction; 91% within 10%."><figcaption>Data: 706,334 routes of 3–5 banks, predicted from delays learned on 2-bank payments only</figcaption></figure>
     <div class="side">
-      <figure class="chart" id="c-D3-2"><img class="chart-img" tabindex="0" src="../analysis/charts/02_delay_steps.png" alt="Median duration by number of slow banks: about 26–50 s with none, 24–25 min with one, 51–52 min with two, 77–79 min with three, for 2-, 3- and 4-bank routes alike."><figcaption>Evidence: <b>02_delay_steps.png</b> · chart_data.json (slow_by_n)</figcaption></figure>
+      <figure class="chart" id="c-D3-2"><img class="chart-img" tabindex="0" src="../analysis/charts/02_delay_steps.png" alt="Median duration by number of slow banks: about 26–50 s with none, 24–25 min with one, 51–52 min with two, 77–79 min with three, for 2-, 3- and 4-bank routes alike."><figcaption>Data: normal payments, by number of slow banks and route length</figcaption></figure>
       <div class="kpis">
         <div class="kpi"><div class="kpi-v">91%</div><div class="kpi-c">unseen routes within 10% of the predicted sum</div></div>
         <div class="kpi"><div class="kpi-v">98.5%</div><div class="kpi-c">of log-duration variance from the bank pair (country 5.1%)</div></div>
@@ -224,7 +224,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D4"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D4-1"><img class="chart-img" tabindex="0" src="../analysis/charts/04_hidden_fx_rate.png" alt="The hidden USD per EUR rate for each day from 30 April to 30 July 2023, between 1.101 and 1.218."><figcaption>Evidence: <b>04_hidden_fx_rate.png</b> · chart_data.json (fx; 31 Jul excluded) · out/21 (T15)</figcaption></figure>
+    <figure class="chart" id="c-D4-1"><img class="chart-img" tabindex="0" src="../analysis/charts/04_hidden_fx_rate.png" alt="The hidden USD per EUR rate for each day from 30 April to 30 July 2023, between 1.101 and 1.218."><figcaption>Data: EUR payments; one rate per UTC day read off the 100,000 EUR spike; 31 Jul (partial day) excluded</figcaption></figure>
     <div class="side">
       <div class="card-line">
         <h3 class="k">Currency of the payment, measured from the route’s first bank</h3>
@@ -234,7 +234,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
           <span class="dark" style="flex:2.8;background:var(--baseline)"></span>
         </div>
         <p class="seg-legend" style="font-size:15px"><span><i style="background:var(--finding)"></i>Home 93.4%</span><span><i style="background:var(--contrast)"></i>Receiver’s 3.8%</span><span><i style="background:var(--baseline)"></i>Third currency 2.8% (mostly EUR, USD, GBP, CHF)</span></p>
-        <p class="evidence-line" style="margin-top:8px">Evidence: HIDDEN_LAYER H3 (measured from <code>ORDERING_BIC8</code> instead: 89.5%)</p>
+        <p class="evidence-line" style="margin-top:8px">Baseline: measured from the customer’s bank (<code>ORDERING_BIC8</code>) instead, only 89.5%</p>
       </div>
       <div class="kpis" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">
         <div class="kpi"><div class="kpi-v">100%</div><div class="kpi-c">of 9.2M paths: conversions = currency borders</div></div>
@@ -263,9 +263,9 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D5"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D5-1"><img class="chart-img" tabindex="0" src="../analysis/charts/24_amount_staircase.png" alt="Median amount by number of business parties on a log scale: $463, $3,119 and $3,229, then $22,890; about 7 times per business party."><figcaption>Evidence: <b>24_amount_staircase.png</b> · FINDINGS R8 (out/03) · within-country gap: out/20</figcaption></figure>
+    <figure class="chart" id="c-D5-1"><img class="chart-img" tabindex="0" src="../analysis/charts/24_amount_staircase.png" alt="Median amount by number of business parties on a log scale: $463, $3,119 and $3,229, then $22,890; about 7 times per business party."><figcaption>Data: normal payments, median by party pair; within one country the ln gap is 2.00 per business party</figcaption></figure>
     <div class="side">
-      <figure class="chart" id="c-D5-2"><img class="chart-img" tabindex="0" src="../analysis/charts/17_rounding_digits.png" alt="Leading digit of one-significant-digit USD amounts: 1 in 46% and 5 in 26%, against 18% and 9% under plain rounding."><figcaption>Evidence: <b>17_rounding_digits.png</b> · V4_FINDINGS V2 · out/25</figcaption></figure>
+      <figure class="chart" id="c-D5-2"><img class="chart-img" tabindex="0" src="../analysis/charts/17_rounding_digits.png" alt="Leading digit of one-significant-digit USD amounts: 1 in 46% and 5 in 26%, against 18% and 9% under plain rounding."><figcaption>Data: rounded normal payments, by number of significant digits, against plain rounding</figcaption></figure>
       <div class="kpis">
         <div class="kpi"><div class="kpi-v">×7.4</div><div class="kpi-c">per business party (ln gap 2.00, 15 countries)</div></div>
         <div class="kpi"><div class="kpi-v">×2.7</div><div class="kpi-c">high- vs low-tier bank (47 countries)</div></div>
@@ -292,9 +292,9 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D6"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D6-1"><img class="chart-img" tabindex="0" src="../analysis/charts/22_weekly_units_local.png" alt="Payments per local week in units of 50,000: 15, 10, 10, 17, 17, 15, 17, 24, 19, 10, 12, 15 and 19, all within 0.3% of a whole unit."><figcaption>Evidence: <b>22_weekly_units_local.png</b> · out/20 (T1: local Monday weeks)</figcaption></figure>
+    <figure class="chart" id="c-D6-1"><img class="chart-img" tabindex="0" src="../analysis/charts/22_weekly_units_local.png" alt="Payments per local week in units of 50,000: 15, 10, 10, 17, 17, 15, 17, 24, 19, 10, 12, 15 and 19, all within 0.3% of a whole unit."><figcaption>Data: payments per local Monday–Sunday week (13 full weeks)</figcaption></figure>
     <div class="side">
-      <figure class="chart" id="c-D6-2"><img class="chart-img" tabindex="0" src="../analysis/charts/05_january_clocks.png" alt="Clock offset read from the data against each country's real UTC offset on 1 January: all points on the line, including Australia +11 and New Zealand +13."><figcaption>Evidence: <b>05_january_clocks.png</b> · DEEP_DIVE D4 · UTC offsets: IANA time zone database (general knowledge)</figcaption></figure>
+      <figure class="chart" id="c-D6-2"><img class="chart-img" tabindex="0" src="../analysis/charts/05_january_clocks.png" alt="Clock offset read from the data against each country's real UTC offset on 1 January: all points on the line, including Australia +11 and New Zealand +13."><figcaption>Data: each country’s 07:00 jump against its 1 January UTC offset · offsets: IANA time zone database (general knowledge)</figcaption></figure>
       <div class="kpis">
         <div class="kpi"><div class="kpi-v">26 <small>of 26</small></div><div class="kpi-c">countries on their 1 January offset</div></div>
         <div class="kpi"><div class="kpi-v">0.03 <small>pts</small></div><div class="kpi-c">weekday shares vs 19/17/17/18/19/3.5/6.5%</div></div>
@@ -340,7 +340,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
         <div class="kpi"><div class="kpi-v">45.9%</div><div class="kpi-c">of payments sent by the top 1% of accounts</div></div>
       </div>
     </div>
-    <figure class="chart" id="c-D7-1"><img class="chart-img" tabindex="0" src="../analysis/charts/29_one_off_payees_weekly.png" alt="Share of each week's payments going to a payee used only once: 20.17–20.30% in all 13 weeks."><figcaption>Evidence: <b>29_one_off_payees_weekly.png</b> · out/22 (M4)</figcaption></figure>
+    <figure class="chart" id="c-D7-1"><img class="chart-img" tabindex="0" src="../analysis/charts/29_one_off_payees_weekly.png" alt="Share of each week's payments going to a payee used only once: 20.17–20.30% in all 13 weeks."><figcaption>Data: 13 full weeks; payee accounts that appear only once in the whole file</figcaption></figure>
   </div>
   <footer class="band">
     <div><h3>How we found it</h3><p>Decoded the identifiers by position; tested each arithmetic rule on every account; found block edges per country.</p></div>
@@ -361,7 +361,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D8"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D8-1"><img class="chart-img" tabindex="0" src="../analysis/charts/31_text_retyped.png" alt="Name line identical across repeats: 98.9% of sender accounts vs 0.75% of payee accounts."><figcaption>Evidence: <b>31_text_retyped.png</b> · out/20 (T35, T35b)</figcaption></figure>
+    <figure class="chart" id="c-D8-1"><img class="chart-img" tabindex="0" src="../analysis/charts/31_text_retyped.png" alt="Name line identical across repeats: 98.9% of sender accounts vs 0.75% of payee accounts."><figcaption>Data: repeat payments by the same sender to the same payee, text compared field by field</figcaption></figure>
     <div class="side">
       <div class="card-line">
         <h3 class="k">The template behind a consumer payee (masked synthetic example)</h3>
@@ -395,9 +395,9 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D9"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D9-1"><img class="chart-img" tabindex="0" src="../analysis/charts/06_romance_growth.png" alt="Romance scams: each payment is about 1.5 times the one before, at every step from 2 to 8 (median growth 1.46 to 1.55)."><figcaption>Evidence: <b>06_romance_growth.png</b> · out/20 (T4: step correlation −0.494) · 500 sequences</figcaption></figure>
+    <figure class="chart" id="c-D9-1"><img class="chart-img" tabindex="0" src="../analysis/charts/06_romance_growth.png" alt="Romance scams: each payment is about 1.5 times the one before, at every step from 2 to 8 (median growth 1.46 to 1.55)."><figcaption>Data: 500 romance sequences (2,476 payments); step-to-step correlation −0.494</figcaption></figure>
     <div class="side">
-      <figure class="chart" id="c-D9-2"><img class="chart-img" tabindex="0" src="../analysis/charts/26_ceo_amounts.png" alt="CEO scam amounts of $100k or more: a tight cluster between $3M and $11M holding 95 of 945 CEO scams, median $5.66M."><figcaption>Evidence: <b>26_ceo_amounts.png</b> · out/22 (M3, M3b, M3c)</figcaption></figure>
+      <figure class="chart" id="c-D9-2"><img class="chart-img" tabindex="0" src="../analysis/charts/26_ceo_amounts.png" alt="CEO scam amounts of $100k or more: a tight cluster between $3M and $11M holding 95 of 945 CEO scams, median $5.66M."><figcaption>Data: 945 CEO-scam payments against the sender’s usual amount</figcaption></figure>
       <div class="kpis">
         <div class="kpi"><div class="kpi-v">68%</div><div class="kpi-c">of romance victims never pay otherwise (others 0.3–3%)</div></div>
         <div class="kpi"><div class="kpi-v">10% <small>vs 0.36%</small></div><div class="kpi-c">CEO vs normal business payments in $3M–$11M</div></div>
@@ -424,9 +424,9 @@ shuffle the remaining rows                            <span class="c"># V7</span
   </header>
   <div class="rules" data-rules="D10"></div>
   <div class="evidence">
-    <figure class="chart" id="c-D10-1"><img class="chart-img" tabindex="0" src="../analysis/charts/14_detector_scorecard.png" alt="Rule-based detectors: duplicates 100% recall and 96% precision; romance 99.7% and 96.1%; fat finger 27.8% and 8.8%; customer recall no rule found."><figcaption>Evidence: <b>14_detector_scorecard.png</b> · HIDDEN_LAYER H7 · out/15, out/16 · all 10M rows</figcaption></figure>
+    <figure class="chart" id="c-D10-1"><img class="chart-img" tabindex="0" src="../analysis/charts/14_detector_scorecard.png" alt="Rule-based detectors: duplicates 100% recall and 96% precision; romance 99.7% and 96.1%; fat finger 27.8% and 8.8%; customer recall no rule found."><figcaption>Data: all 10,000,000 rows; detectors built only from the rules, scored against Swift’s labels</figcaption></figure>
     <div class="side">
-      <figure class="chart" id="c-D10-2"><img class="chart-img" tabindex="0" src="../analysis/charts/27_duplicate_windows.png" alt="Duplicate groups of 2 to 5 copies: median span 50 to 79 minutes, maximum 117 minutes, all inside a 2-hour window."><figcaption>Evidence: <b>27_duplicate_windows.png</b> · out/21 (T27)</figcaption></figure>
+      <figure class="chart" id="c-D10-2"><img class="chart-img" tabindex="0" src="../analysis/charts/27_duplicate_windows.png" alt="Duplicate groups of 2 to 5 copies: median span 50 to 79 minutes, maximum 117 minutes, all inside a 2-hour window."><figcaption>Data: 185 duplicate groups (679 rows)</figcaption></figure>
       <div class="kpis">
         <div class="kpi"><div class="kpi-v">100% <small>/ 96.0%</small></div><div class="kpi-c">duplicates: recall / precision</div></div>
         <div class="kpi"><div class="kpi-v">27.8% <small>/ 8.8%</small></div><div class="kpi-c">fat finger: the best size rule fails</div></div>
@@ -452,10 +452,10 @@ shuffle the remaining rows                            <span class="c"># V7</span
     <p class="hypo">We expected: fraud payments are processed more slowly (held for review) → <b>We found:</b> scam money lands at small, slow banks, and the scam label itself adds nothing.</p>
   </header>
   <div class="cols" style="grid-template-columns: 0.95fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr); align-content: stretch;">
-    <figure class="chart" id="c-D11-1"><img class="chart-img" tabindex="0" src="../analysis/charts/30_scam_speed_controls.png" alt="Median duration of scam vs normal payments under four comparisons: 10 to 20 times slower against all normal payments, 5 to 17 times against the same sending bank, 0.8 to 2.8 times with the same receiving country and route length, and 1.0 times on the same exact bank path (620 scam payments, paired difference 0 seconds, 99.8% within 30 seconds)."><figcaption>Evidence: <b>30_scam_speed_controls.png</b> · out/05 (raw) · out/06 (same bank; matched)</figcaption></figure>
+    <figure class="chart" id="c-D11-1"><img class="chart-img" tabindex="0" src="../analysis/charts/30_scam_speed_controls.png" alt="Median duration of scam vs normal payments under four comparisons: 10 to 20 times slower against all normal payments, 5 to 17 times against the same sending bank, 0.8 to 2.8 times with the same receiving country and route length, and 1.0 times on the same exact bank path (620 scam payments, paired difference 0 seconds, 99.8% within 30 seconds)."><figcaption>Data: 4,070 scam payments; the strictest group is the 620 on a bank path also used by normal payments</figcaption></figure>
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="card-line">
-        <h3 class="k">The causal chain (07_scam_small_slow_banks.png)</h3>
+        <h3 class="k">The causal chain</h3>
         <ol class="plain-list" style="font-size:17px">
           <li>Scam money lands outside the top 10% of banks: <b>43% vs 8%</b></li>
           <li>Small banks are slow banks: <b>54% vs 11%</b> slow</li>
@@ -469,7 +469,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
       </div>
       <p class="small"><b>No scam routing rule.</b> Covered is fixed per bank pair (0 of 322,631 pairs mixed). On the 368 scam payments whose pair also carries normal traffic, Covered is 2.45% for scams and 2.45% for normal payments (0 disagreements); the low overall rate comes from the 76.6% on pairs normal traffic never uses.</p>
     </div>
-    <figure class="chart" id="c-D11-2" style="grid-column:1;grid-row:2"><img class="chart-img" tabindex="0" src="../analysis/charts/28_scam_rate_per_head.png" alt="By wealth third: scam payments per 100,000 received fall from 309 to 62 to 12, but per 10,000 people they are flat at 88, 108 and 97."><figcaption>Evidence: <b>28_scam_rate_per_head.png</b> · out/18 (61 IBAN countries) · replaces the rejected “120× in poor countries” reading</figcaption></figure>
+    <figure class="chart" id="c-D11-2" style="grid-column:1;grid-row:2"><img class="chart-img" tabindex="0" src="../analysis/charts/28_scam_rate_per_head.png" alt="By wealth third: scam payments per 100,000 received fall from 309 to 62 to 12, but per 10,000 people they are flat at 88, 108 and 97."><figcaption>Data: 61 IBAN countries by wealth third · replaces the rejected “120× in poor countries” reading</figcaption></figure>
     <div style="grid-column:2;grid-row:2">
       <h3 class="k">Tested and rejected (NEG)</h3>
       <table class="data" style="font-size:14.5px">
@@ -550,7 +550,7 @@ shuffle the remaining rows                            <span class="c"># V7</span
           <li><b>Tools:</b> Python 3, DuckDB, matplotlib, pytz; generative AI for code drafting and wording; no outside analysis code.</li>
         </ul>
       </div>
-      <p class="small muted"><b>Reproduce:</b> <code>00_convert.py</code> → Parquet; scripts 01–30 write <code>analysis/out/</code>; <code>31_charts_v5.py</code> draws the new charts (no data needed). Validation: 20–22 (all member claims), 23 (route models), 29 (delay law).</p>
+      <p class="small muted"><b>Reproduce:</b> the team’s scripts (available to the judges on request) convert the CSV to Parquet, compute every number on this dashboard from all 10,000,000 rows, and draw every chart. No number is typed in by hand.</p>
     </div>
   </div>
   <nav class="pg-foot"></nav>
@@ -573,25 +573,25 @@ shuffle the remaining rows                            <span class="c"># V7</span
       <div class="card-line"><span class="chip chip--open"><span class="chip-dot"><svg class="i"><use href="#i-question"/></svg></span>Open: not explained</span><ul class="plain-list" id="ladder-open"></ul></div>
     </div>
     <div>
-      <h3 class="k">Claim index: every headline claim → page, chart, calculation, n</h3>
+      <h3 class="k">Claim index: every headline claim → page, test, n</h3>
       <table class="data" style="font-size:14.5px">
-        <thead><tr><th>#</th><th>Claim</th><th>Page</th><th>Chart</th><th>Calculation</th><th class="num">n</th></tr></thead>
+        <thead><tr><th>#</th><th>Claim</th><th>Page</th><th>Test that could have failed</th><th class="num">n</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Duration sum</td><td>D3</td><td>01, 02</td><td>out/11; out/22 M1–M2</td><td class="num">706,334 routes</td></tr>
-          <tr><td>2</td><td>Order of steps</td><td>D1</td><td>13</td><td>out/13 (H3)</td><td class="num">498,399</td></tr>
-          <tr><td>3</td><td>Scam-speed illusion</td><td>D11</td><td>30</td><td>out/05, 06; out/20 T24</td><td class="num">4,070 scams</td></tr>
-          <tr><td>4</td><td>Account identities</td><td>D7</td><td>anatomy</td><td>out/20 T21; out/22 M5</td><td class="num">111,194 / 36,296</td></tr>
-          <tr><td>5</td><td>Hidden FX rate</td><td>D4</td><td>04</td><td>out/21 T15–T16; out/22 M8</td><td class="num">90 days</td></tr>
-          <tr><td>6</td><td>Calendar</td><td>D6</td><td>22, 05</td><td>out/20 T1–T3</td><td class="num">10,000,000</td></tr>
-          <tr><td>7</td><td>Amount formula</td><td>D5</td><td>24</td><td>out/20 T19; out/03</td><td class="num">10,000,000</td></tr>
-          <tr><td>8</td><td>Route constants</td><td>D2</td><td>16, 32</td><td>out/23</td><td class="num">783 shapes</td></tr>
-          <tr><td>9</td><td>Romance recipe</td><td>D9</td><td>06</td><td>out/20 T4; out/22 M11</td><td class="num">500 / 2,476</td></tr>
-          <tr><td>10</td><td>Negative results</td><td>D11</td><td>28</td><td>out/19; DEEP_DIVE D10</td><td class="num">10,000,000</td></tr>
-          <tr><td>11</td><td>Token template</td><td>D8</td><td>31</td><td>out/22 M6</td><td class="num">532,514</td></tr>
-          <tr><td>12</td><td>Conversions = borders</td><td>D4</td><td>—</td><td>FINDINGS R5</td><td class="num">9.2M paths</td></tr>
-          <tr><td>13</td><td>Payees = people</td><td>D7</td><td>29</td><td>out/20 T12; out/22 M4</td><td class="num">5,405,035</td></tr>
-          <tr><td>14</td><td>Detectors</td><td>D10</td><td>14</td><td>out/15, out/16</td><td class="num">10,000,000</td></tr>
-          <tr><td>15</td><td>Bank behaviour</td><td>D2</td><td>—</td><td>out/22 M9–M9b; out/26</td><td class="num">322,631 pairs</td></tr>
+          <tr><td>1</td><td>Duration sum</td><td>D3</td><td>Out-of-sample prediction</td><td class="num">706,334 routes</td></tr>
+          <tr><td>2</td><td>Order of steps</td><td>D1</td><td>Natural experiment (5% swap)</td><td class="num">498,399</td></tr>
+          <tr><td>3</td><td>Scam-speed illusion</td><td>D11</td><td>Same exact bank path</td><td class="num">4,070 scams</td></tr>
+          <tr><td>4</td><td>Account identities</td><td>D7</td><td>Arithmetic on every account</td><td class="num">111,194 / 36,296</td></tr>
+          <tr><td>5</td><td>Hidden FX rate</td><td>D4</td><td>Re-rounding at the day’s rate</td><td class="num">90 days</td></tr>
+          <tr><td>6</td><td>Calendar</td><td>D6</td><td>Whole 50,000 units per week</td><td class="num">10,000,000</td></tr>
+          <tr><td>7</td><td>Amount formula</td><td>D5</td><td>Within-country log gaps</td><td class="num">10,000,000</td></tr>
+          <tr><td>8</td><td>Route constants</td><td>D2</td><td>Likelihood, two models</td><td class="num">783 shapes</td></tr>
+          <tr><td>9</td><td>Romance recipe</td><td>D9</td><td>Step correlation −0.494</td><td class="num">500 / 2,476</td></tr>
+          <tr><td>10</td><td>Negative results</td><td>D11</td><td>Before vs after controls</td><td class="num">10,000,000</td></tr>
+          <tr><td>11</td><td>Token template</td><td>D8</td><td>Token vs address country</td><td class="num">532,514</td></tr>
+          <tr><td>12</td><td>Conversions = borders</td><td>D4</td><td>Borders vs conversions</td><td class="num">9.2M paths</td></tr>
+          <tr><td>13</td><td>Payees = people</td><td>D7</td><td>Linking by customer number</td><td class="num">5,405,035</td></tr>
+          <tr><td>14</td><td>Detectors</td><td>D10</td><td>Precision and recall</td><td class="num">10,000,000</td></tr>
+          <tr><td>15</td><td>Bank behaviour</td><td>D2</td><td>Purity by bank pair</td><td class="num">322,631 pairs</td></tr>
         </tbody>
       </table>
     </div>

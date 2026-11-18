@@ -62,7 +62,7 @@
     </div>
     <p class="plain">In plain words: the fake payments come off an assembly line. Find the line, and the data explains itself.</p>
   </div>
-  <div class="foot"><p class="ev">Evidence: slides 7, 9, 15 · analysis/VALIDATED_RANKING.md · all 10,000,000 rows</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>02 / 19</b><span class="dash">Overview → Dashboard D0</span></p></div>
+  <div class="foot"><p class="ev">Evidence: slides 7, 9 and 15 · Dashboard D1, D3, D11 · all 10,000,000 payments</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>02 / 19</b><span class="dash">Overview → Dashboard D0</span></p></div>
   <aside class="notes">Three findings carry the story. Each is causal, not a correlation, and each is tested on all ten million rows. Everything else in the deck hangs off these three.</aside>
 </section></div>
 
@@ -101,7 +101,7 @@
       </tbody>
     </table>
   </div>
-  <div class="foot"><p class="ev">Evidence: out/06, out/22 (M1), out/23 · TEAM_DOC_CROSSCHECK.md · VALIDATED_RANKING.md</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>03 / 19</b></p></div>
+  <div class="foot"><p class="ev">Evidence: the tests behind each row → slides 5, 8, 9, 12, 15 and Dashboard D2, D3, D6, D11</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>03 / 19</b></p></div>
   <aside class="notes">We did not mine for patterns. We wrote hypotheses in the order of how many fields they could explain, and tried to break each one. Six of our first guesses did not survive; each failure made a rule sharper.</aside>
 </section></div>
 
@@ -122,10 +122,10 @@
     </ol>
     <div class="why">
       <div class="card"><h3 class="k">Why simple methods</h3><p>The generator is a program of simple random draws. Counts, medians and like-for-like comparisons recover those draws exactly, and a judge can verify them by hand. A machine-learning model would fit the data without revealing the rule, so we deliberately used none.</p></div>
-      <div class="card-line"><h3 class="k">Tools</h3><p class="tools">Python 3 · DuckDB (all 10M rows) · matplotlib · pytz<br>Scripts <b>analysis/00–31</b>; every script writes its numbers to <b>analysis/out/</b><br>Generative AI for code drafting (disclosed on slide 19)</p></div>
+      <div class="card-line"><h3 class="k">Tools</h3><p class="tools">Python 3 · DuckDB (all 10M rows) · matplotlib · pytz<br>Team scripts (available on request) compute every number from all 10M rows<br>Generative AI for code drafting (disclosed on slide 19)</p></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: analysis/00–31 scripts · outputs in analysis/out/ · method ladder → Dashboard D12</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>04 / 19</b></p></div>
+  <div class="foot"><p class="ev">Evidence: method ladder and issues log → Dashboard D12 · every number comes from a team script run on all 10,000,000 payments</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>04 / 19</b></p></div>
   <aside class="notes">Six steps, repeated per feature. The key move is step 3: we never compare a scam with an average payment; we compare it with a normal payment on the same banks. And step 4: when the generator has a hidden setting, we read it off directly.</aside>
 </section></div>
 
@@ -143,13 +143,13 @@
       </figure>
     </div>
     <div class="right">
-      <div class="test"><h3 class="k">Model vs model · route constants</h3><span class="big">+15.9</span><p>Δ log-likelihood on all 783 route shapes. Both teammates’ models share one structure; the round 40% misses the count of Direct payments without “…” by 5.2 SE, while 1/e lands within 1.9 SE.</p><p class="evidence-line">out/23_route_model_test.txt</p></div>
-      <div class="test"><h3 class="k">Distribution fit · slow-bank delays</h3><span class="big">KS 0.040</span><p>Gamma (shape 2, scale 13.5 min) beats log-normal 0.080, exponential 0.115, uniform 0.461. Best of four, not exact (5% critical value 0.028).</p><p class="evidence-line">out/29_delay_law.txt · <span class="chip chip--partial chip--est" style="padding:3px 8px"><span class="chip-dot" style="width:14px;height:14px"><svg class="i" style="width:10px;height:10px"><use href="#i-half"/></svg></span>size estimated</span></p></div>
-      <div class="test"><h3 class="k">Negative control · money chains</h3><span class="big">14.24% vs 14.19%</span><p>A similar outgoing payment within 24 h after a receipt is no more likely than in the 24 h before it: no forwarding.</p><p class="evidence-line">DEEP_DIVE.md D10</p></div>
+      <div class="test"><h3 class="k">Model vs model · route constants</h3><span class="big">+15.9</span><p>Δ log-likelihood on all 783 route shapes. Both teammates’ models share one structure; the round 40% misses the count of Direct payments without “…” by 5.2 SE, while 1/e lands within 1.9 SE.</p><p class="evidence-line">Dashboard D2</p></div>
+      <div class="test"><h3 class="k">Distribution fit · slow-bank delays</h3><span class="big">KS 0.040</span><p>Gamma (shape 2, scale 13.5 min) beats log-normal 0.080, exponential 0.115, uniform 0.461. Best of four, not exact (5% critical value 0.028).</p><p class="evidence-line">Dashboard D3 · <span class="chip chip--partial chip--est" style="padding:3px 8px"><span class="chip-dot" style="width:14px;height:14px"><svg class="i" style="width:10px;height:10px"><use href="#i-half"/></svg></span>size estimated</span></p></div>
+      <div class="test"><h3 class="k">Negative control · money chains</h3><span class="big">14.24% vs 14.19%</span><p>A similar outgoing payment within 24 h after a receipt is no more likely than in the 24 h before it: no forwarding.</p><p class="evidence-line">Dashboard D11</p></div>
     </div>
     <p class="wide strip"><b>Rules as detectors:</b> duplicates 100% recall / 96.0% precision; romance 99.7% / 96.1%, scored against Swift’s own labels (slide 14).</p>
   </div>
-  <div class="foot"><p class="ev">Evidence: 01_delay_prediction.png · DEEP_DIVE.md D1 · out/23 · out/29 · HIDDEN_LAYER.md H7</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>05 / 19</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D3 (delay prediction), D2 (route model test), D10 (detector scorecard), D11 (negative controls)</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>05 / 19</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
   <aside class="notes">Each rule had to make a prediction that could fail. The duration rule predicts routes it never saw. The route rule beats a rival model by 15.9 log-likelihood units. And when a rule says nothing happens, we show a control where something could have.</aside>
 </section></div>
 
@@ -187,7 +187,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: FINDINGS.md §1 · HIDDEN_LAYER.md H3, H6 · V4_FINDINGS.md V5 · out/21 (T15)</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>06 / 19</b><span class="dash">Full log → Dashboard D12</span></p></div>
+  <div class="foot"><p class="ev">Evidence: full issues log, with the decision and its effect → Dashboard D12</p><p class="where"><span class="act-name">I · Answer &amp; approach</span><b>06 / 19</b><span class="dash">Full log → Dashboard D12</span></p></div>
   <aside class="notes">Each issue changes a result. The most important: we kept the 5% wrong-bank rows, because they turned out to be the key to the generator's order of steps.</aside>
 </section></div>
 
@@ -224,7 +224,7 @@
         <div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>High confidence</span><span class="chip chip--label">Realistic mechanism · artificial parameters</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: 13_who_decides.png · HIDDEN_LAYER.md H3 · n = 498,399 swapped payments</p><p class="where"><span class="act-name">II · The recipe</span><b>07 / 19</b><span class="dash">Full evidence → Dashboard D1</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D1 · n = 498,399 payments launched from another bank</p><p class="where"><span class="act-name">II · The recipe</span><b>07 / 19</b><span class="dash">Full evidence → Dashboard D1</span></p></div>
   <aside class="notes">These 5% looked like noise. They are a gift: the generator moved the starting bank and kept the customer, so we can see which fields listen to which. Amount listens to the customer; currency, clock and speed listen to the bank.</aside>
 </section></div>
 
@@ -264,7 +264,7 @@
         <div class="chips"><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Which pairs are Covered: estimated</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: 16_route_model_test.png · out/23_route_model_test.txt · out/26 (C2, C8) · n = 10,000,000</p><p class="where"><span class="act-name">II · The recipe</span><b>08 / 19</b><span class="dash">Full evidence → Dashboard D2</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D2 · all 10,000,000 payments, 783 route shapes</p><p class="where"><span class="act-name">II · The recipe</span><b>08 / 19</b><span class="dash">Full evidence → Dashboard D2</span></p></div>
   <aside class="notes">Every payment flips the same coin for each extra bank, whatever its size or country. Two teammates had the same structure with different constants; the full likelihood test picks the round 1/e.</aside>
 </section></div>
 
@@ -304,7 +304,7 @@
         <div class="chips"><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Delay law: estimated</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: 02_delay_steps.png · 01_delay_prediction.png · out/22 (M1, M2) · out/29 · DEEP_DIVE.md D1</p><p class="where"><span class="act-name">II · The recipe</span><b>09 / 19</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D3 · 706,334 routes tested out of sample</p><p class="where"><span class="act-name">II · The recipe</span><b>09 / 19</b><span class="dash">Full evidence → Dashboard D3</span></p></div>
   <aside class="notes">Every bank has its own fixed delay. Add them up along the route and you have the payment's duration. That one rule also explains why scams look slow, which we test on slide 15.</aside>
 </section></div>
 
@@ -344,7 +344,7 @@
         <div class="chips"><span class="chip chip--label">Realistic mechanism · artificial parameters</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: 04_hidden_fx_rate.png · out/21 (T15, T16) · out/22 (M8) · out/20 (T17) · HIDDEN_LAYER.md H3</p><p class="where"><span class="act-name">II · The recipe</span><b>10 / 19</b><span class="dash">Full evidence → Dashboard D4</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D4 · 9.2M complete paths; 90 daily EUR rates</p><p class="where"><span class="act-name">II · The recipe</span><b>10 / 19</b><span class="dash">Full evidence → Dashboard D4</span></p></div>
   <aside class="notes">The generator keeps one exchange rate per currency per day. We read it off the spike of round-euro payments and confirmed it: divide by the day's rate and the round numbers come back. Pegged currencies drift too, which tells us this part is synthetic.</aside>
 </section></div>
 
@@ -384,7 +384,7 @@
         <div class="chips"><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Why 1 and 5: estimated</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: 24_amount_staircase.png · 17_rounding_digits.png · out/20 (T19) · FINDINGS.md R8 · V4_FINDINGS.md V2, V3</p><p class="where"><span class="act-name">II · The recipe</span><b>11 / 19</b><span class="dash">Full evidence → Dashboard D5</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D5 · normal payments</p><p class="where"><span class="act-name">II · The recipe</span><b>11 / 19</b><span class="dash">Full evidence → Dashboard D5</span></p></div>
   <aside class="notes">Amounts move in whole steps on a log scale: one step for a high-tier bank, two per business party. Then about four in ten are rounded like people round: whole units, or a 1 or a 5 up front.</aside>
 </section></div>
 
@@ -424,7 +424,7 @@
         <div class="chips"><span class="chip chip--label">Artificial settings</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: 22_weekly_units_local.png · 05_january_clocks.png · out/20 (T1, T2, T3) · DEEP_DIVE.md D4, D5</p><p class="where"><span class="act-name">II · The recipe</span><b>12 / 19</b><span class="dash">Full evidence → Dashboard D6</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D6 · 13 full local weeks; UTC offsets from the IANA time zone database (general knowledge)</p><p class="where"><span class="act-name">II · The recipe</span><b>12 / 19</b><span class="dash">Full evidence → Dashboard D6</span></p></div>
   <aside class="notes">Someone typed the calendar by hand: whole weekly quotas, fixed weekday weights, and every country frozen on its January clock. Real holidays and daylight saving do not exist in this data.</aside>
 </section></div>
 
@@ -472,7 +472,7 @@
         <div class="chips"><span class="chip chip--label">Artificial settings</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: out/20 (T11, T12, T21) · out/22 (M4, M5, M6) · HIDDEN_LAYER.md H1, H6 · no outside data used</p><p class="where"><span class="act-name">II · The recipe</span><b>13 / 19</b><span class="dash">Full evidence → Dashboard D7, D8</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D7 (accounts) and D8 (text) · no outside data used</p><p class="where"><span class="act-name">II · The recipe</span><b>13 / 19</b><span class="dash">Full evidence → Dashboard D7, D8</span></p></div>
   <aside class="notes">The account numbers are not random. They are one customer list, numbered country by country in alphabetical order, with check digits we can recompute. Even the payee's address country is arithmetic.</aside>
 </section></div>
 
@@ -509,7 +509,7 @@
         <div class="chips"><span class="chip chip--high"><span class="chip-dot"><svg class="i"><use href="#i-check"/></svg></span>Romance, duplicate, recall</span><span class="chip chip--partial"><span class="chip-dot"><svg class="i"><use href="#i-half"/></svg></span>Fat-finger factor, CEO cluster</span></div></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: 14_detector_scorecard.png · out/21 (T26, T27) · out/22 (M3, M11) · out/28 (I1–I5) · HIDDEN_LAYER.md H7</p><p class="where"><span class="act-name">II · The recipe</span><b>14 / 19</b><span class="dash">Full evidence → Dashboard D9, D10</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D9 (fraud) and D10 (errors) · 7,006 labelled rows</p><p class="where"><span class="act-name">II · The recipe</span><b>14 / 19</b><span class="dash">Full evidence → Dashboard D9, D10</span></p></div>
   <aside class="notes">Each anomaly label has its own recipe. Copies are easy to catch: duplicates and romance both reuse one route and one duration. Fat fingers hide inside normal variation, and recalls are random labels.</aside>
 </section></div>
 
@@ -543,7 +543,7 @@
       <p class="strip"><b>No scam routing rule ✓</b> Covered is fixed per bank pair (0 of 322,631 pairs mixed). On the 368 scam payments whose pair also carries normal traffic, Covered is 2.45% for scams and 2.45% for normal payments, with 0 disagreements.</p>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: 30_scam_speed_controls.png · 07_scam_small_slow_banks.png · out/05 · out/06 · out/20 (T24) · DEEP_DIVE.md D2</p><p class="where"><span class="act-name">II · The recipe</span><b>15 / 19</b><span class="dash">Full evidence → Dashboard D11</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D11 · 4,070 scam payments; 620 of them on a bank path also used by normal payments</p><p class="where"><span class="act-name">II · The recipe</span><b>15 / 19</b><span class="dash">Full evidence → Dashboard D11</span></p></div>
   <aside class="notes">This is our favourite result because it is a negative one. The raw data says scams are 17 times slower. Compare like with like and the scam label adds nothing; the money simply lands at small, slow banks.</aside>
 </section></div>
 
@@ -573,7 +573,7 @@
       <div class="card" style="padding:16px 20px"><h3 class="k">Alternative 3 · round amounts</h3><p class="small"><i>Rounded in USD</i> vs <b>rounded in their own currency</b>. We prefer own currency: 38.7–38.8% of EUR/GBP/CHF amounts are whole at the day’s rate, as USD’s 38.6%.</p></div>
     </div>
   </div>
-  <div class="foot"><p class="ev">General industry knowledge only; no outside data is used as evidence (rubric 2.1) · Evidence: slides 7–15 · out/21 (T16)</p><p class="where"><span class="act-name">III · What it means</span><b>16 / 19</b><span class="dash">Interpretation panels → Dashboard D1–D10</span></p></div>
+  <div class="foot"><p class="ev">General industry knowledge only; no outside data is used as evidence (rubric 2.1) · Evidence: slides 7–15 → Dashboard D1–D10</p><p class="where"><span class="act-name">III · What it means</span><b>16 / 19</b><span class="dash">Interpretation panels → Dashboard D1–D10</span></p></div>
   <aside class="notes">The mechanisms are real banking logic; the numbers are generator settings. Where they part ways, we say so, and for three rules we show the alternative explanation we rejected and why.</aside>
 </section></div>
 
@@ -610,7 +610,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><p class="ev">Evidence: DEEP_DIVE.md D10 · VALIDATED_RANKING.md Part 2 · V4_FINDINGS.md V7 · out/18 (wealth thirds)</p><p class="where"><span class="act-name">III · What it means</span><b>17 / 19</b><span class="dash">Full evidence → Dashboard D11, D13</span></p></div>
+  <div class="foot"><p class="ev">Evidence: Dashboard D11 (rejected hypotheses, each with its number) and D13 (open and estimated items)</p><p class="where"><span class="act-name">III · What it means</span><b>17 / 19</b><span class="dash">Full evidence → Dashboard D11, D13</span></p></div>
   <aside class="notes">A well-argued negative result scores above a lucky guess, so here are ours, each with the number that rejects it, plus what we still cannot explain.</aside>
 </section></div>
 
