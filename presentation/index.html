@@ -242,7 +242,7 @@
           <dt>When</dt><dd>Every payment. The Direct share is 63.2–63.4% in every amount band, party pair, sender and receiver country.</dd>
           <dt>What changes</dt><dd>Each extra visible bank is added with probability 1/e (0.368). Each link shows “…” with 5%; a mask grows by one more “…” with 5%.</dd>
           <dt>By how much</dt><dd>Direct 6,323,280 of 10M (63.23%; 1 − 1/e = 63.21%); 6,008,014 of them have no “…” (model 6,005,145). Routes with “…” = 1 − 0.95<sup>links</sup>: 5.0 / 9.7 / 14.2 / 18.5% for 1–4 links.</dd>
-          <dt>Does not apply</dt><dd>“…” never changes duration, conversions or amount (display only). Covered vs Indirect is fixed per bank pair (0 mixed of 322,631), set by fast hub banks with their busiest partners (35.7% vs 10.3%).</dd>
+          <dt>Does not apply</dt><dd>“…” hides no bank. The case study says it “appears to indicate an incomplete, hidden, or discontinuous path”, yet the 315,266 A;…;B payments behave like A;B: 0.38% vs 0.36% run 30 s+ slower than the pair’s direct median (A;X;B: 25.8%), and 0% need an extra conversion (A;X;B: 74.6%). Covered vs Indirect is fixed per bank pair (0 mixed of 322,631), set by fast hub banks with their busiest partners (35.7% vs 10.3%).</dd>
           <dt>Recipe</dt><dd><code>k = 0; while rand() &lt; 1/e: k += 1</code></dd>
         </dl>
       </article>
