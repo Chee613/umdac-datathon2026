@@ -138,19 +138,18 @@ save(f, "23_weekend_hours")
 f, ax = fig("Each business party multiplies the typical amount by about e² (7.4×)",
             "Median USD amount by number of business parties. Within one country the ln gap is 2.00 per business party.")
 ax.set_yscale("log")
-pts = [(0, 463, "C→C  $463"), (0.92, 3119, "B→C  $3,119"), (1.08, 3229, "C→B  $3,229"), (2, 22890, "B→B  $22,890")]
+pts = [(0, 463, "C→C  $463"), (0.93, 3119, "B→C  $3,119"), (1.07, 3229, "C→B  $3,229"), (2, 22890, "B→B  $22,890")]
 ax.plot([0, 1, 2], [463, math.sqrt(3119 * 3229), 22890], color=BLUE, linewidth=2, zorder=2)
 ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=150, color=BLUE, edgecolors=SURF, linewidths=2, zorder=3)
-for x, y, lab in pts:
-    dx, ha = (-0.08, "right") if x < 1 or x == 0.92 else (0.08, "left")
-    if x == 2:
-        dx, ha = -0.08, "right"
-    ax.text(x + dx, y * 1.08, esc(lab), ha=ha, fontsize=10.5, color=INK)
-ax.text(0.5, 1250, "×6.7", ha="center", fontsize=12, color=INK, fontweight="bold")
-ax.text(1.5, 8600, "×7.3", ha="center", fontsize=12, color=INK, fontweight="bold")
-ax.text(2.02, 160, "e² = 7.39", ha="right", fontsize=10, color=INK2)
+ax.text(0.08, 340, esc("C→C  $463"), ha="left", va="top", fontsize=10.5, color=INK)
+ax.text(0.84, 3450, esc("B→C  $3,119"), ha="right", va="bottom", fontsize=10.5, color=INK)
+ax.text(1.16, 2850, esc("C→B  $3,229"), ha="left", va="top", fontsize=10.5, color=INK)
+ax.text(1.92, 26500, esc("B→B  $22,890"), ha="right", va="bottom", fontsize=10.5, color=INK)
+ax.text(0.45, 1950, "×6.7", ha="center", fontsize=11.5, color=BLUE, fontweight="bold")
+ax.text(1.45, 13800, "×7.3", ha="center", fontsize=11.5, color=BLUE, fontweight="bold")
+ax.text(2.22, 175, "e² = 7.39", ha="right", fontsize=10, color=INK2)
 ax.set_xticks([0, 1, 2]); ax.set_xticklabels(["0 business parties", "1 business party", "2 business parties"])
-ax.set_xlim(-0.35, 2.35); ax.set_ylim(100, 100000)
+ax.set_xlim(-0.25, 2.35); ax.set_ylim(100, 100000)
 ax.yaxis.set_major_locator(FixedLocator([100, 1000, 10000, 100000]))
 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: esc({100: "$100", 1000: "$1k", 10000: "$10k", 100000: "$100k"}.get(v, ""))))
 ax.yaxis.set_minor_formatter(NullFormatter())

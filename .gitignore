@@ -3,3 +3,6 @@ data/
 *.csv
 __pycache__/
 .tmp/
+submission/*.pdf
+!submission/final/*.pdf
+

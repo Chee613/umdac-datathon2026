@@ -1,0 +1,29 @@
+=== 36. INDEPENDENT 10M-ROW VERIFICATION FOR V6 DASHBOARD ===
+
+[1] IBAN reconciliation: total_distinct_accts=2,728,889, IBAN(22-char)=1,380,259, mod97_exact=1,380,259 (100.0000%)
+    ordering_IBAN=111,194, beneficiary_IBAN=1,355,669, beneficiary_IBAN_normal=1,355,210
+
+[2] Mule overlap: total=1068, B=304 (28.46%), in_norm_recv=441, in_norm_send=557, in_norm_either=615
+
+[3] Fat-Finger USD (n=316): obs counts tz0..5+ = [36, 35, 84, 59, 59, 43], whole% = 77.53% (normal 38.65%)
+    Obs %       : [11.39, 11.08, 26.58, 18.67, 18.67, 13.61]
+    Model A (raw->10^k->round): [11.1, 12.3, 23.48, 19.11, 21.02, 12.99] | chi2=2.65, p=0.7534
+    Model B (round->10^k)     : [14.81, 13.14, 13.25, 17.9, 17.68, 23.22] | chi2=58.73, p=2.22e-11
+
+[4] DETAILS/TOKENS 10M Grammar:
+    Ordering: bare_BIC=1.880%, /acct_BIC=3.122% (tot 5.002%), 1/2/3/=16.007%, MT103<=35=99.9695% (non-3/ >35: 96)
+    Benefic : bare_BIC=2.001%, /acct_BIC=3.025% (tot 5.026%), 1/2/3/=15.011%, MT103<=35=99.9268% (non-3/ >35: 92)
+
+[5] Universal 2-Decimal Unit Space (ISO 3-decimal currencies BHD & KWD on 2023-06-19):
+    BHD (fx=2.656480, n=90): int%=43.33%, fractional 2-dec exact=21.57% (3-dec random ~35-42%)
+    KWD (fx=3.471180, n=67): int%=44.78%, fractional 2-dec exact=48.65% (3-dec random ~35-42%)
+
+[6] Sender Concentration Curve (all ordering accounts, normal + all):
+    Top  0.1% (    391 accts): 18.09% of all payments
+    Top  1.0% (  3,911 accts): 45.85% of all payments
+    Top  5.0% ( 19,557 accts): 72.69% of all payments
+    Top 10.0% ( 39,113 accts): 82.72% of all payments
+    Top 20.0% ( 78,226 accts): 90.41% of all payments
+    Top 50.0% (195,566 accts): 97.28% of all payments
+    Total ordering accounts=391,132, Gini=0.8667, median=3, max=75,803
+DONE -> C:\Users\Chee\Documents\umdac-datathon2026\analysis\out\36_verify_r3_for_deck.txt
