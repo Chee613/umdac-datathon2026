@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swift Datathon Deck v7</title>
+<meta name="description" content="DDoS 2.0 · The investigation: 10 guesses, tested one by one, about how 10 million synthetic Swift payments were made.">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/motion.js"></script>
+</head>
+<body>
+
+<!-- ================================================================ 0 · Title -->
+<section class="slide title-slide">
+  <div class="top"><span class="sec">UMDAC Datathon 2026 · Swift case study · Preliminary round</span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="t-wrap">
+    <div>
+      <span class="team-tag">Team DDoS 2.0</span>
+      <h1 class="t-title">Reverse Engineering the <span>Synthetic Dataset</span></h1>
+      <p class="t-sub">How were 10 million Swift payments made? We investigated like detectives: 10 guesses, each one tested.</p>
+      <div class="people">
+        <div class="person"><img src="assets/zixin.jpg" alt="Wong Zi Xin"><b>Wong Zi Xin</b></div>
+        <div class="person"><img src="assets/cheekeat.jpg" alt="Tan Chee Keat"><b>Tan Chee Keat</b></div>
+        <div class="person"><img src="assets/junonn.jpg" alt="Yong Jun Onn"><b>Yong Jun Onn</b></div>
+      </div>
+    </div>
+    <div class="bot"><img src="assets/detective-swift.png" alt="Detective robot inspecting the Swift network with a magnifying glass"></div>
+  </div>
+</section>
+
+<!-- ================================================================ 1 · Cover -->
+<section class="slide">
+  <div class="top"><span class="sec">UMDAC Datathon 2026 · Swift case study · Preliminary round</span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <h1 style="font-size:84px;margin-top:70px;max-width:1500px">Every payment is made on the same assembly line. <span class="b">We found the blueprint.</span></h1>
+  <p class="lead" style="font-size:34px">We started with 10 guesses, tested each one on all 10,000,000 payments, and rebuilt the 6 steps that make every payment.</p>
+  <div class="body" style="margin-top:36px"><canvas id="cv-line" data-h="470"></canvas></div>
+</section>
+
+<!-- ================================================================ 2 · The 10 guesses -->
+<section class="slide">
+  <div class="top"><span class="sec">Opening · <i>The suspects</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="g-head">
+    <div><h1>Before we started, we wrote down <span class="b">10 guesses</span></h1>
+    <p class="lead">Each guess could be proven wrong by the data. Pages 7–15 test them one by one. Page 19 gives the verdict.</p></div>
+    <img class="g-bot" src="assets/detective-puzzled.png" alt="Detective robot puzzling over a question">
+  </div>
+  <div class="body" style="flex:none;margin-top:0"><div class="grid g5" style="width:100%">
+    <div class="sus"><span class="h">H1</span><p>Everything follows the customer’s own bank</p><span class="pg">Tested on page 7</span></div>
+    <div class="sus"><span class="h">H2</span><p>Big payments or some countries take longer routes</p><span class="pg">Tested on page 8</span></div>
+    <div class="sus"><span class="h">H3</span><p>“Covered” payments are slower</p><span class="pg">Tested on page 9</span></div>
+    <div class="sus"><span class="h">H4</span><p>Currency changes depend on the payment’s currency</p><span class="pg">Tested on page 10</span></div>
+    <div class="sus"><span class="h">H5</span><p>Richer countries send bigger payments</p><span class="pg">Tested on page 11</span></div>
+    <div class="sus"><span class="h">H6</span><p>Clocks follow summer time and public holidays</p><span class="pg">Tested on page 12</span></div>
+    <div class="sus"><span class="h">H7</span><p>Account numbers are random</p><span class="pg">Tested on page 13</span></div>
+    <div class="sus"><span class="h">H8</span><p>Scams are just very large payments</p><span class="pg">Tested on page 14</span></div>
+    <div class="sus"><span class="h">H9</span><p>Scam payments are processed more slowly</p><span class="pg">Tested on page 15</span></div>
+    <div class="sus"><span class="h">H10</span><p>A “…” in the route hides a bank (Swift’s data guide)</p><span class="pg">Tested on page 8</span></div>
+  </div></div>
+</section>
+
+<!-- ================================================================ 3 · Method -->
+<section class="slide">
+  <div class="top"><span class="sec">Method · <i>How we investigated</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <h1>We followed <span class="b">6 steps</span> for every guess</h1>
+  <p class="lead">A rule stayed only if it passed a test that could have proven it wrong.</p>
+  <div class="body" style="flex:none;margin-top:auto"><div class="steps">
+    <div class="step"><span class="n">1</span><div><h3>Load all the data</h3><p>Read all 10,000,000 payments and list every data problem.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>Make a guess</h3><p>Write it as a rule: when it happens, what changes, by how much.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>Compare fairly</h3><p>Compare payments with the same banks, the same route, the same account.</p></div></div>
+    <div class="step"><span class="n">4</span><div><h3>Find hidden settings</h3><p>Read numbers the program uses but never shows, like the daily exchange rate.</p></div></div>
+    <div class="step"><span class="n">5</span><div><h3>Test the rule</h3><p>Check it on payments the rule has never seen.</p></div></div>
+    <div class="step"><span class="n">6</span><div><h3>Check again</h3><p>Re-run all 81 team claims on the full data.</p></div></div>
+  </div></div>
+  <p class="say" style="margin-top:32px;margin-bottom:auto">We used <b>counts, medians and fair comparisons</b>, not black-box models, so every number can be checked by hand.</p>
+</section>
+
+<!-- ================================================================ 4 · Self-checks -->
+<section class="slide">
+  <div class="top"><span class="sec">Method · <i>How we checked ourselves</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <h1>We used <span class="b">4 tests</span> to make sure our rules are right</h1>
+  <p class="lead">Each test asks the rules to predict data they were not built on.</p>
+  <div class="body" style="flex:none;align-items:stretch;margin:auto 0">
+    <div class="col">
+      <div class="num"><div class="v">0.9999 <small>out of 1</small></div><div class="l"><b>Predict July.</b> Rules built on April–June predicted July’s payment times (99.55% within 30 seconds).</div></div>
+      <div class="num"><div class="v">20% → 80%</div><div class="l"><b>Split the customers.</b> Rules found on 20% of senders held for the other 80%.</div></div>
+      <div class="num"><div class="v">2 models</div><div class="l"><b>Model against model.</b> Our route model fits; the other team model misses by 5.2 standard errors.</div></div>
+    </div>
+    <div class="col wide">
+      <div class="fig" style="flex:1"><p class="fig-t"><b>Re-make the data:</b> payments made from our rules alone look like the real ones</p><canvas id="cv-sim" data-h="300" data-fill="1"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 5 · Data preparation -->
+<section class="slide">
+  <div class="top"><span class="sec">Method · <i>Data preparation</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <h1>Before the analysis, we fixed <span class="b">5 problems</span> in the data</h1>
+  <div class="body" style="flex:none;margin-top:auto;align-items:stretch">
+    <div class="col card"><span class="k">What we found → what we did</span>
+      <div class="list">
+        <div><i>1</i><span><b>Line breaks inside text</b> → used a reader that handles them</span></div>
+        <div><i>2</i><span><b>Excel shows only 1 in 10 rows</b> → never used Excel</span></div>
+        <div><i>3</i><span><b>Empty fraud label</b> → treated as a normal payment</span></div>
+        <div><i>4</i><span><b>Unknown label “Customer recall”</b> → kept as its own group</span></div>
+        <div><i>5</i><span><b>5% start at another bank</b> → kept: it became a key clue (page 7)</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="fig" style="flex:1;justify-content:center"><canvas id="cv-rows" data-h="330"></canvas><p class="cap">Rows you can see: Excel vs the full file</p></div>
+    </div>
+  </div>
+  <p class="say" style="margin-top:32px;margin-bottom:auto">We used <b>only Swift’s data</b> as evidence. Outside facts (time zones, GDP) only help explain, and are cited in the dashboard (D12).</p>
+</section>
+
+<!-- ================================================================ 6 · H1 order -->
+<section class="slide">
+  <div class="top"><span class="sec">Investigation · <i>Step 2 of the line: the bank swap</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H1</span><q>Everything follows the customer’s own bank</q><span class="arr">→</span><span class="stamp s-fix">Guess partly right</span></div>
+  <p class="found">What we found</p>
+  <h1>The amount follows the customer. <span class="b">Currency, clock and speed follow the first bank on the route.</span></h1>
+  <div class="body" style="flex:none;align-items:stretch;margin-top:auto">
+    <div class="col wide"><div class="fig"><img src="../analysis/charts/13_who_decides.png" alt="Payments started at another bank: amount follows the customer, currency and speed follow the route bank."></div></div>
+    <div class="col fill">
+      <div class="num"><div class="v">5%</div><div class="l">of payments start at a bank that is not the customer’s</div></div>
+      <div class="num"><div class="v">93.1% <small>vs 1.6%</small></div><div class="l">use the first bank’s currency, not the customer bank’s</div></div>
+    </div>
+  </div>
+  <p class="say" style="margin-top:32px;margin-bottom:auto">So the program <b>sets the amount first</b>, then picks the bank, and everything after that follows the bank.</p>
+</section>
+
+<!-- ================================================================ 7 · H2 + H10 routing -->
+<section class="slide">
+  <div class="top"><span class="sec">Investigation · <i>Step 4: the route</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H2</span><q>Big payments or some countries take longer routes</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
+  <p class="found">What we found</p>
+  <h1>Route length is a coin flip: <span class="b">63.2% of payments go direct</span>, whatever the amount or country</h1>
+  <div class="body" style="flex:none;align-items:stretch;margin:auto 0">
+    <div class="col wide"><div class="fig"><canvas id="cv-route" data-h="470"></canvas><p class="cap">Share of payments by number of banks on the route: real data (blue) vs the coin-flip rule (gray)</p></div></div>
+    <div class="col fill">
+      <div class="num"><div class="v">1/e</div><div class="l">chance of adding one more bank (≈ 37%), every time</div></div>
+      <div class="card dark"><span class="k">Our guess H10 · guess was wrong</span><p style="margin-top:4px">Swift’s data guide says “…” hides a bank. It does not: routes with “…” are <b>no slower</b> (0.38% vs 0.36%) and need <b>no extra currency change</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 8 · H3 duration -->
+<section class="slide">
+  <div class="top"><span class="sec">Investigation · <i>Step 4: the delays</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H3</span><q>‘Covered’ payments are slower</q><span class="arr">→</span><span class="stamp s-fix">Guess partly right</span></div>
+  <p class="found">What we found</p>
+  <h1>Payment time = <span class="b">each bank’s timer, added up</span></h1>
+  <div class="body" style="flex:none;align-items:stretch;margin-top:auto">
+    <div class="col"><div class="fig" style="flex:1;justify-content:center"><canvas id="cv-timer" data-h="520"></canvas></div></div>
+    <div class="col wide"><div class="fig" style="flex:1;justify-content:center"><img src="../analysis/charts/02_delay_steps.png" alt="Median time by number of slow banks: each slow bank adds about 25 minutes."></div></div>
+  </div>
+  <p class="say" style="margin-top:32px;margin-bottom:auto">Covered payments looked slower only because of <b>their banks</b>. With fast banks only: 34 s vs 35 s. The rule predicts <b>91%</b> of new routes within 10%.</p>
+</section>
+
+<!-- ================================================================ 9 · H4 currency -->
+<section class="slide">
+  <div class="top"><span class="sec">Investigation · <i>Step 3: currency</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H4</span><q>Currency changes depend on the payment’s currency</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
+  <p class="found">What we found</p>
+  <h1>One currency change each time the money <span class="b">crosses into a new currency area</span></h1>
+  <div class="body" style="flex:none;align-items:stretch;margin-top:auto">
+    <div class="col wide"><div class="fig"><canvas id="cv-border" data-h="440"></canvas></div></div>
+    <div class="col fill">
+      <div class="num"><div class="v">100%</div><div class="l">of 9.2 million routes follow this rule</div></div>
+      <div class="num"><div class="v">93.4%</div><div class="l">of payments use the first bank’s home currency</div></div>
+    </div>
+  </div>
+  <p class="say" style="margin-top:32px;margin-bottom:auto">The program also uses <b>one secret exchange rate per day</b>. It moves by at most ±1.5% a day, and we read it back from round amounts.</p>
+</section>
+
+<!-- ================================================================ 10 · H5 amount -->
+<section class="slide">
+  <div class="top"><span class="sec">Investigation · <i>Step 1: the amount</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H5</span><q>Richer countries send bigger payments</q><span class="arr">→</span><span class="stamp s-ok">Guess right</span></div>
+  <p class="found">What we found</p>
+  <h1>Right, and <span class="b">each business on a payment multiplies the amount by 7.4</span></h1>
+  <div class="body" style="flex:none;align-items:stretch;margin:auto 0">
+    <div class="col wide"><div class="fig" style="flex:1;justify-content:center"><img src="../analysis/charts/24_amount_staircase.png" alt="Median amount by number of business parties: $463, about $3,100, $22,890."></div></div>
+    <div class="col fill">
+      <div class="num"><div class="v">×7.4</div><div class="l">per business (person → company)</div></div>
+      <div class="num"><div class="v">×2.7</div><div class="l">at a bigger bank tier</div></div>
+      <div class="num"><div class="v">38.5%</div><div class="l">of amounts are rounded, mostly to a 1 or a 5</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 11 · H6 time -->
+<section class="slide">
+  <div class="top"><span class="sec">Investigation · <i>Step 3: the clock</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H6</span><q>Clocks follow summer time and public holidays</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
+  <p class="found">What we found</p>
+  <h1>No summer time, no holidays: <span class="b">every country stays on its January clock</span></h1>
+  <div class="body" style="flex:none;align-items:stretch;margin-top:auto">
+    <div class="col wide"><div class="fig" style="flex:1;justify-content:center"><img src="../analysis/charts/05_january_clocks.png" alt="Time-zone offset read from the data vs each country's 1 January offset: all on the line."></div></div>
+    <div class="col fill">
+      <div class="num"><div class="v">26 <small>of 26</small></div><div class="l">countries use their January time zone all summer</div></div>
+      <div class="num"><div class="v">13 <small>of 13</small></div><div class="l">weeks hold a whole number of 50,000-payment blocks</div></div>
+    </div>
+  </div>
+  <p class="say" style="margin-top:32px;margin-bottom:auto">The calendar is <b>typed in by hand</b>: 4 July and other holidays look like normal days.</p>
+</section>
+
+<!-- ================================================================ 12 · H7 accounts -->
+<section class="slide">
+  <div class="top"><span class="sec">Investigation · <i>Step 1: the customers</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H7</span><q>Account numbers are random</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
+  <p class="found">What we found</p>
+  <h1>Account numbers come from <span class="b">one A–Z list of customers</span></h1>
+  <div class="body" style="flex-direction:column;justify-content:center;gap:48px">
+    <div class="acct">
+      <div class="seg"><code>_FAKE_</code><b>Marker</b><small>fake data</small></div>
+      <div class="seg"><code>DE</code><b>Country</b><small>Germany</small></div>
+      <div class="seg key"><code>49</code><b>Check</b><small>292,310 ÷ 97<br>leaves 49 ✓</small></div>
+      <div class="seg"><code>0037</code><b>Bank</b><small>bank number</small></div>
+      <div class="seg key"><code>00000000292310</code><b>Customer number</b><small>in Germany’s block of the A–Z list</small></div>
+    </div>
+    <div class="grid g3" style="width:100%">
+      <div class="num card"><div class="v">100%</div><div class="l">of 1,355,669 accounts pass this check</div></div>
+      <div class="num card"><div class="v">100%</div><div class="l">of payees are customer 1,000,000 − n</div></div>
+      <div class="num card"><div class="v">98.9% <small>vs 0.75%</small></div><div class="l">same name text each time: senders vs payees</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 13 · H8 anomalies -->
+<section class="slide">
+  <div class="top"><span class="sec">Investigation · <i>Step 6: fraud and mistakes</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H8</span><q>Scams are just very large payments</q><span class="arr">→</span><span class="stamp s-fix">Guess partly right</span></div>
+  <p class="found">What we found</p>
+  <h1>Each type of fraud or mistake <span class="b">has its own recipe</span></h1>
+  <div class="body" style="flex:none;margin-top:auto"><div class="grid g3 big-cards" style="width:100%">
+    <div class="card acc-o"><span class="k" style="color:var(--orange)">Fraud</span><h3>Romance scam</h3><p>2 to 8 payments, each <b>1.5×</b> the last, in about 18 minutes</p></div>
+    <div class="card acc-o"><span class="k" style="color:var(--orange)">Fraud</span><h3>CEO scam</h3><p>A company pays a <b>new</b> payee; 1 in 10 is $3M–$11M</p></div>
+    <div class="card acc-o"><span class="k" style="color:var(--orange)">Fraud</span><h3>Swapped account</h3><p>A <b>normal</b> invoice amount, paid to a never-seen account</p></div>
+    <div class="card acc-b"><span class="k">Mistake</span><h3>Duplicate</h3><p>2 to 5 <b>identical copies</b> within 2 hours</p></div>
+    <div class="card acc-b"><span class="k">Mistake</span><h3>Typing mistake</h3><p>The amount is moved by a <b>power of ten</b></p></div>
+    <div class="card acc-b"><span class="k">Label only</span><h3>Customer recall</h3><p>A <b>random</b> label: no pattern found in 14 tests</p></div>
+  </div></div>
+  <p class="say" style="margin-top:32px;margin-bottom:auto">Duplicates and romance scams can be caught from <b>one payment record alone</b>, with 96% precision.</p>
+</section>
+
+<!-- ================================================================ 14 · H9 key case -->
+<section class="slide">
+  <div class="top"><span class="sec">Investigation · <i>The key case</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <div class="guess"><span class="tag">Our guess</span><span class="h">H9</span><q>Scam payments are processed more slowly</q><span class="arr">→</span><span class="stamp s-no">Guess was wrong</span></div>
+  <p class="found">What we found</p>
+  <h1>Scams look <span class="o">17× slower</span>, but on the same banks the difference is <span class="b">0 seconds</span></h1>
+  <div class="body" style="flex:none;align-items:stretch;margin:auto 0">
+    <div class="col wide"><div class="fig" style="flex:1;justify-content:center"><img style="max-height:600px" src="../analysis/charts/30_scam_speed_controls.png" alt="Scam vs normal payment time under stricter and stricter comparisons: the gap shrinks to nothing."></div></div>
+    <div class="col fill">
+      <div class="card" style="padding:28px 32px"><p style="margin:0;font-size:31px;line-height:1.35">Scam money lands at <b>small banks</b><br><span style="color:var(--ink-3)">43% vs 8%</span></p></div>
+      <div class="card" style="padding:28px 32px"><p style="margin:0;font-size:31px;line-height:1.35">Small banks are often <b>slow banks</b><br><span style="color:var(--ink-3)">54% vs 11%</span></p></div>
+      <div class="card hero" style="padding:28px 32px"><p style="margin:0;font-size:31px;line-height:1.35">So scams look slow. <b>The bank is the cause, not the scam.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 18 · Unknowns -->
+<section class="slide">
+  <div class="top"><span class="sec">Findings · <i>What is still open</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <h1>4 things we <span class="o">still cannot explain</span></h1>
+  <p class="lead">We also tested and rejected 19 other ideas, such as money moving in chains and fraud happening at night.</p>
+  <div class="body"><div class="grid g2" style="width:100%">
+    <div class="card acc-b"><span class="k">Open question</span><h3>What triggers a customer recall</h3><p>It looks random. No field we tested predicts it.</p></div>
+    <div class="card acc-b"><span class="k">Open question</span><h3>Why each week has its size</h3><p>The weekly blocks are exact, but we cannot see why each week got its number.</p></div>
+    <div class="card acc-b"><span class="k">Open question</span><h3>How the swapped bank is chosen</h3><p>We know 5% of payments start at another bank, but not how that bank is picked.</p></div>
+    <div class="card acc-b"><span class="k">Open question</span><h3>Which bank pairs are “Covered”</h3><p>It is fixed for each pair. Busy partners are more likely, but we found no exact rule.</p></div>
+  </div></div>
+</section>
+
+<!-- ================================================================ 15 · Recipe -->
+<section class="slide">
+  <div class="top"><span class="sec">Findings · <i>The whole recipe</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <h1 style="font-size:56px">Reconstructed rules: <span class="b">the whole generator in 23 lines</span></h1>
+  <div class="body" style="gap:40px;margin-top:22px;align-items:stretch">
+<pre class="code" style="flex:1"><span class="c"># set once: the world</span>
+bank.speed = instant | medium | slow                    <span class="ok">✓</span>
+bank.tier  = low | high                                 <span class="ok">✓</span>
+customers  = one A–Z list by country; check = n mod 97  <span class="ok">✓</span>
+pair_type  = Covered | Indirect, fixed per bank pair    <span class="ok">✓</span> <span class="q">which pairs ?</span>
+<span class="c"># every payment (weekly quota × 50,000)</span>
+sender, payee = customer n, customer 1,000,000 − n      <span class="ok">✓</span>
+amount = country level × 2.7 (big bank) × 7.4 per business  <span class="ok">✓</span>
+start  = another bank 5% of the time, else sender's bank    <span class="ok">✓</span>
+end    = another bank 5% of the time, else payee's bank     <span class="ok">✓</span>
+currency, clock = start bank's (January time zone)      <span class="ok">✓</span>
+round 38.5% of amounts (1 or 5 first) × today's rate    <span class="ok">✓</span> <span class="fx">≈ 1/5</span>
+rate changes by at most ±1.5% a day                      <span class="ok">✓</span>
+add a middle bank with chance 1/e, again and again       <span class="ok">✓</span>
+type = Direct, or the pair's Covered / Indirect          <span class="ok">✓</span>
+currency changes = currency borders crossed              <span class="ok">✓</span>
+time = Σ bank delays + 0–10 min per Covered link + ~10 s <span class="ok">✓</span>
+show “…” on 5% of links (display only)                   <span class="ok">✓</span>
+sender text fixed; payee text retyped each time          <span class="ok">✓</span>
+<span class="c"># fraud and mistakes: 7,006 rows (0.07%)</span>
+romance ×1.5 per step · CEO own amount · swapped account <span class="ok">✓</span> <span class="fx">≈ CEO size</span>
+duplicate 2–5 copies · typing mistake ×10^k              <span class="ok">✓</span> <span class="fx">≈ k</span>
+customer recall: random label                            <span class="q">trigger ?</span></pre>
+    <div class="col" style="flex:0 0 430px;justify-content:center">
+      <div class="card"><h3><span style="color:var(--ok)">✓</span> Tested on all 10M payments</h3></div>
+      <div class="card"><h3><span style="color:var(--fix)">≈</span> Idea confirmed, size estimated</h3></div>
+      <div class="card"><h3><span style="color:var(--no)">?</span> Still open</h3></div>
+      <p class="lead" style="margin:0;font-size:25px">The lines run top to bottom: the amount is set <b>before</b> the bank swap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 16 · Economic reading -->
+<section class="slide econ">
+  <div class="top"><span class="sec">Findings · <i>What it means</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <h1>Which parts look like <span class="b">real banking</span>, and which are just <span class="o">program settings</span></h1>
+  <div class="pairs">
+    <div></div><div class="ph real">✓ Like real banking</div><div></div><div class="ph prog">⚙ Just a program setting</div>
+    <div class="topic"><img src="assets/icon-speed.png" alt="Speed"></div><div class="real-c"><span><b>Big banks are fast</b>, small banks are slow</span></div><div class="to">→</div><div class="prog-c"><span>Every bank has <b>1 fixed delay</b></span><div class="gl"><canvas id="gl-speed" data-h="72"></canvas></div></div>
+    <div class="topic"><img src="assets/icon-route.png" alt="Route"></div><div class="real-c"><span><b>Companies pay via a bank abroad</b></span></div><div class="to">→</div><div class="prog-c"><span>That bank is <b>picked at random</b></span><div class="gl"><canvas id="gl-route" data-h="72"></canvas></div></div>
+    <div class="topic"><img src="assets/icon-currency.png" alt="Currency"></div><div class="real-c"><span><b>New currency area</b> = 1 exchange</span></div><div class="to">→</div><div class="prog-c"><span>Even <b>“fixed” currencies drift</b></span><div class="gl"><canvas id="gl-fx" data-h="72"></canvas></div></div>
+    <div class="topic"><img src="assets/icon-size.png" alt="Size"></div><div class="real-c"><span><b>Companies send bigger sums</b> than people</span></div><div class="to">→</div><div class="prog-c"><span>Always <b>exactly ×7.4 and ×2.7</b></span><div class="gl"><canvas id="gl-size" data-h="72"></canvas></div></div>
+    <div class="topic"><img src="assets/icon-rounding.png" alt="Rounding"></div><div class="real-c"><span><b>People like round numbers</b>; invoices keep cents</span></div><div class="to">→</div><div class="prog-c"><span><b>38.5%</b> rounded, mostly to a <b>1 or 5</b></span><div class="gl"><canvas id="gl-round" data-h="72"></canvas></div></div>
+  </div>
+  <div class="nomatch"><span class="k">No real-world match</span><span>Weekly totals come in <b>exact blocks of 50,000</b> · <b>no summer time, no holidays</b></span><div class="gl"><canvas id="gl-blocks" data-h="72"></canvas></div></div>
+</section>
+
+<!-- ================================================================ 17 · Scoreboard -->
+<section class="slide">
+  <div class="top"><span class="sec">Ending · <i>The verdict</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <h1 style="font-size:58px">Back to our 10 guesses: <span class="b">1 right, 3 partly right, 6 wrong</span></h1>
+  <div style="margin-top:18px"><canvas id="cv-tally" data-h="58"></canvas></div>
+  <div class="score-card"><table class="score">
+    <tr><td class="h">H1</td><td class="g">Everything follows the customer’s own bank</td><td class="s"><span class="stamp s-fix">Partly right</span></td><td class="r">Amount yes; currency, clock, speed follow the first bank</td></tr>
+    <tr><td class="h">H2</td><td class="g">Big payments or some countries take longer routes</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">A coin flip: 63.2% direct everywhere</td></tr>
+    <tr><td class="h">H3</td><td class="g">“Covered” payments are slower</td><td class="s"><span class="stamp s-fix">Partly right</span></td><td class="r">The banks cause it; a Covered link adds 0–10 min</td></tr>
+    <tr><td class="h">H4</td><td class="g">Currency changes depend on the payment’s currency</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">One change per currency border, 100%</td></tr>
+    <tr><td class="h">H5</td><td class="g">Richer countries send bigger payments</td><td class="s"><span class="stamp s-ok">Right</span></td><td class="r">Yes, and each business multiplies by 7.4</td></tr>
+    <tr><td class="h">H6</td><td class="g">Clocks follow summer time and holidays</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">January clock in 26 of 26 countries</td></tr>
+    <tr><td class="h">H7</td><td class="g">Account numbers are random</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">One A–Z customer list; check passes 100%</td></tr>
+    <tr><td class="h">H8</td><td class="g">Scams are just very large payments</td><td class="s"><span class="stamp s-fix">Partly right</span></td><td class="r">Each type has its own recipe</td></tr>
+    <tr><td class="h">H9</td><td class="g">Scam payments are processed more slowly</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">0 s difference on the same banks</td></tr>
+    <tr><td class="h">H10</td><td class="g">A “…” in the route hides a bank</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">“…” changes nothing (0.38% vs 0.36%)</td></tr>
+  </table></div>
+</section>
+
+<!-- ================================================================ 19 · Conclusion -->
+<section class="slide">
+  <div class="top"><span class="sec">Ending · <i>Conclusion</i></span><img class="logo" src="../shared/assets/swift-logo.png" alt="Swift"></div>
+  <h1>The customer sets the amount, <span class="b">the first bank sets the rest</span>, and every bank adds its delay</h1>
+  <div class="body" style="flex-direction:column;align-items:stretch;gap:30px">
+    <canvas id="cv-line2" data-h="230"></canvas>
+    <div class="grid g3">
+      <div class="card hero"><span class="k">Use 1</span><h3>For Swift’s data team</h3><p>Our rules can test the generator and flag settings that are not realistic, like drifting fixed currencies.</p></div>
+      <div class="card"><span class="k">Use 2</span><h3>For fraud teams</h3><p>Duplicates and romance scams can be caught from the payment alone. Typing mistakes need the customer’s history.</p></div>
+      <div class="card dark"><span class="k">Use 3</span><h3>For anyone using this data</h3><p>Always compare payments with the same banks, or bank effects will look like fraud effects.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+/* ------------------------------------------------------------------ canvas drawings
+   Each canvas is drawn at 2× for sharp print. Colours match the charts. */
+const C = { blue: '#2a78d6', blue2: '#cfe1f7', gray: '#b9b8b2', orange: '#eb6834', ink: '#0b1b33', ink2: '#405068', ink3: '#85847e', card: '#eef4fd', line: '#dce5f0', ok: '#0f8a3c', fix: '#d49500', no: '#c0392b' };
+const FONT = '"Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif';
+function setup(id) {
+  const cv = document.getElementById(id); if (!cv) return null;
+  const w = cv.parentElement.clientWidth - (cv.parentElement.classList.contains('fig') ? 32 : 0);
+  let h = +cv.dataset.h;
+  if (cv.dataset.fill) {                       // grow to fill the card (card height is set by its row)
+    const fig = cv.parentElement;
+    const others = [...fig.children].filter((el) => el !== cv).reduce((t, el) => t + el.offsetHeight, 0);
+    h = Math.max(h, fig.clientHeight - 36 - others);
+  }
+  cv.width = w * 2; cv.height = h * 2; cv.style.height = h + 'px';
+  const x = cv.getContext('2d'); x.scale(2, 2); x.textBaseline = 'middle';
+  return { x, w, h };
+}
+const font = (x, size, weight = 400) => (x.font = `${weight} ${size}px ${FONT}`);
+function rrect(x, a, b, w, h, r, fill, stroke) {
+  x.beginPath(); x.roundRect(a, b, w, h, r);
+  if (fill) { x.fillStyle = fill; x.fill(); }
+  if (stroke) { x.strokeStyle = stroke; x.lineWidth = 2; x.stroke(); }
+}
+function arrow(x, x1, y, x2, color = C.ink3) {
+  x.strokeStyle = color; x.fillStyle = color; x.lineWidth = 3;
+  x.beginPath(); x.moveTo(x1, y); x.lineTo(x2 - 12, y); x.stroke();
+  x.beginPath(); x.moveTo(x2, y); x.lineTo(x2 - 14, y - 8); x.lineTo(x2 - 14, y + 8); x.closePath(); x.fill();
+}
+
+/* the assembly line: 6 stations */
+function line(id, compact) {
+  const s = setup(id); if (!s) return; const { x, w, h } = s;
+  const st = [['1', 'Customer & amount', 'who pays, how much'], ['2', 'Bank swap', '5% start elsewhere'], ['3', 'Currency & clock', 'from the first bank'],
+              ['4', 'Route & delays', 'coin flip, timers'], ['5', '“…” mask', 'display only'], ['6', 'Fraud & mistakes', '7,006 rows added']];
+  const k = compact ? 1 : 1.3;                 // the cover version is drawn bigger
+  const gap = compact ? 46 : 36, bw = (w - gap * 5) / 6, bh = compact ? h - 40 : h - 50, top = 20;
+  st.forEach(([n, t, sub], i) => {
+    const bx = i * (bw + gap);
+    const hot = i === 1;
+    if (hot) { const g = x.createLinearGradient(bx, top, bx + bw, top + bh); g.addColorStop(0, '#1450a8'); g.addColorStop(1, '#3aa8ee'); x.shadowColor = 'rgba(20,80,168,.28)'; x.shadowBlur = 24; x.shadowOffsetY = 10; rrect(x, bx, top, bw, bh, 24, g); x.shadowColor = 'transparent'; }
+    else { x.shadowColor = 'rgba(12,29,54,.08)'; x.shadowBlur = 22; x.shadowOffsetY = 8; rrect(x, bx, top, bw, bh, 24, '#fff'); x.shadowColor = 'transparent'; rrect(x, bx, top, bw, bh, 24, null, C.line); }
+    const pad = 24 * k, r = 26 * k;
+    x.fillStyle = hot ? '#fff' : C.blue; x.beginPath(); x.arc(bx + pad + r - 6, top + pad + r - 4, r, 0, Math.PI * 2); x.fill();
+    font(x, 26 * k, 700); x.fillStyle = hot ? C.blue : '#fff'; x.textAlign = 'center'; x.fillText(n, bx + pad + r - 6, top + pad + r - 3);
+    x.textAlign = 'left'; font(x, compact ? 26 : 36, 700); x.fillStyle = hot ? '#fff' : C.ink;
+    wrap(x, t, bx + pad, top + (compact ? 112 : 170), bw - pad * 2, compact ? 32 : 44);
+    if (!compact) {                            // subtitle sits at the bottom of the card, wrapped if needed
+      font(x, 25); x.fillStyle = hot ? '#dbe9ff' : C.ink2;
+      const ls = []; let cur = '';
+      sub.split(' ').forEach((wd) => { const tt = cur ? cur + ' ' + wd : wd; if (x.measureText(tt).width > bw - pad * 2 && cur) { ls.push(cur); cur = wd; } else cur = tt; });
+      ls.push(cur);
+      ls.forEach((l, j) => x.fillText(l, bx + pad, top + bh - pad - 14 - (ls.length - 1 - j) * 32));
+    }
+    if (i < 5) arrow(x, bx + bw + 6, top + bh / 2, bx + bw + gap - 6);
+  });
+}
+function wrap(x, text, a, b, maxW, lh) {
+  const words = text.split(' '); let lineTxt = '', yy = b;
+  words.forEach((wd) => { const t = lineTxt ? lineTxt + ' ' + wd : wd; if (x.measureText(t).width > maxW && lineTxt) { x.fillText(lineTxt, a, yy); lineTxt = wd; yy += lh; } else lineTxt = t; });
+  x.fillText(lineTxt, a, yy);
+}
+
+/* vertical bar pairs */
+function pairs(id, groups, unit, legend) {
+  const s = setup(id); if (!s) return; const { x, w, h } = s;
+  const padL = 20, padB = 70, padT = legend ? 64 : 30, plotH = h - padB - padT;
+  const max = Math.max(...groups.flatMap((g) => [g[1], g[2]])) * 1.15;
+  const gw = (w - padL * 2) / groups.length, bw = Math.min(90, gw * 0.3);
+  if (legend) { legend.forEach(([t, c], i) => { rrect(x, padL + i * 300, 16, 26, 26, 6, c); font(x, 22); x.fillStyle = C.ink2; x.textAlign = 'left'; x.fillText(t, padL + i * 300 + 38, 30); }); }
+  x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(padL, h - padB); x.lineTo(w - padL, h - padB); x.stroke();
+  groups.forEach(([lab, a, b], i) => {
+    const cx = padL + gw * i + gw / 2;
+    [[a, C.blue, -bw / 2 - 6], [b, C.gray, bw / 2 + 6]].forEach(([v, col, off]) => {
+      const bh = (v / max) * plotH, bx = cx + off - bw / 2, by = h - padB - bh;
+      x.fillStyle = col; x.beginPath(); x.roundRect(bx, by, bw, bh, [6, 6, 0, 0]); x.fill();
+      font(x, 24, 700); x.fillStyle = C.ink; x.textAlign = 'center'; x.fillText(unit(v), cx + off, by - 20);
+    });
+    font(x, 24); x.fillStyle = C.ink2; x.textAlign = 'center'; x.fillText(lab, cx, h - padB + 34);
+  });
+}
+
+/* the delay receipt */
+function timer() {
+  const s = setup('cv-timer'); if (!s) return; const { x, w, h } = s;
+  const rows = [['Bank A (fast)', '+ 7 s', C.blue], ['Bank B (slow)', '+ 25 min', C.orange], ['Bank C (fast)', '+ 7 s', C.blue], ['Covered link?', '+ 0–10 min', C.gray], ['Small random bit', '+ ~10 s', C.gray]];
+  font(x, 26, 700); x.fillStyle = C.ink; x.textAlign = 'left'; x.fillText('One payment, three banks', 24, 34);
+  rows.forEach(([a, b, col], i) => {
+    const y = 96 + i * 66;
+    x.fillStyle = col; x.beginPath(); x.arc(38, y, 12, 0, Math.PI * 2); x.fill();
+    font(x, 26); x.fillStyle = C.ink2; x.fillText(a, 64, y);
+    font(x, 28, 700); x.fillStyle = C.ink; x.textAlign = 'right'; x.fillText(b, w - 24, y); x.textAlign = 'left';
+  });
+  const ty = 96 + rows.length * 66 + 6;
+  x.setLineDash([10, 8]); x.strokeStyle = C.ink3; x.lineWidth = 2; x.beginPath(); x.moveTo(24, ty); x.lineTo(w - 24, ty); x.stroke(); x.setLineDash([]);
+  font(x, 30, 700); x.fillStyle = C.ink; x.fillText('Total time', 24, ty + 46);
+  x.fillStyle = C.blue; x.textAlign = 'right'; x.fillText('≈ 25 minutes', w - 24, ty + 46); x.textAlign = 'left';
+}
+
+/* currency borders on a route: a payment's journey.
+   A road through four flag stops; each time it enters a new currency area,
+   an exchange gate marks one change and the counter adds it up. Static drawing. */
+function border() {
+  const cv = document.getElementById('cv-border'); if (!cv) return;
+  const s = setup('cv-border'); const { x, w, h } = s;
+  const stops = [['Germany', 'EUR', 'de'], ['France', 'EUR', 'fr'], ['USA', 'USD', 'us'], ['Japan', 'JPY', 'jp']];
+  const SX = [0.11, 0.37, 0.63, 0.89].map((f) => f * w);
+  const zones = [
+    { a: 0, b: (SX[1] + SX[2]) / 2, sym: '€', name: 'Euro area', fill: '#e3eefc', ink: '#1450a8' },
+    { a: (SX[1] + SX[2]) / 2, b: (SX[2] + SX[3]) / 2, sym: '$', name: 'Dollar area', fill: '#e2f4ec', ink: '#0f7a4a' },
+    { a: (SX[2] + SX[3]) / 2, b: w, sym: '¥', name: 'Yen area', fill: '#fdebe1', ink: '#b8461b' }];
+  const gates = [{ x: zones[1].a, from: '€', to: '$' }, { x: zones[2].a, from: '$', to: '¥' }];
+  const RY = h * 0.5, R = 46;
+  const imgs = {};
+  const load = (c) => new Promise((ok) => { const im = new Image(); im.onload = () => ok((imgs[c] = im)); im.onerror = () => ok(null); im.src = 'assets/flag-' + c + '.png'; });
+
+  function flag(c, cx, cy, r) {
+    x.save(); x.shadowColor = 'rgba(12,29,54,.22)'; x.shadowBlur = 18; x.shadowOffsetY = 6;
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, cy, r + 7, 0, Math.PI * 2); x.fill(); x.restore();
+    const im = imgs[c];
+    x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.clip();
+    if (im) { const k = Math.max((2 * r) / im.width, (2 * r) / im.height), iw = im.width * k, ih = im.height * k; x.drawImage(im, cx - iw / 2, cy - ih / 2, iw, ih); }
+    x.restore();
+    x.strokeStyle = 'rgba(12,29,54,.12)'; x.lineWidth = 1.5; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+  }
+
+  function frame(p) {                       // p: 0 → 1, position of the coin along the route
+    x.clearRect(0, 0, w, h);
+    const coinX = SX[0] + (SX[3] - SX[0]) * p;
+    // currency areas with a big faint symbol
+    zones.forEach((z, i) => {
+      rrect(x, z.a + 6, 8, z.b - z.a - 12, h - 92, 24, z.fill);
+      x.save(); x.globalAlpha = 0.13; font(x, 210, 800); x.fillStyle = z.ink; x.textAlign = 'center'; x.fillText(z.sym, (z.a + z.b) / 2, RY - 6); x.restore();
+      font(x, 18, 700); x.fillStyle = z.ink; x.textAlign = 'left'; x.fillText(z.name.toUpperCase() + '  ·  ' + z.sym, z.a + 26, 40);
+    });
+    // the road, with the travelled part in blue
+    x.lineCap = 'round';
+    x.strokeStyle = '#c9d6e6'; x.lineWidth = 20; x.beginPath(); x.moveTo(SX[0], RY); x.lineTo(SX[3], RY); x.stroke();
+    const g = x.createLinearGradient(SX[0], 0, SX[3], 0); g.addColorStop(0, '#1450a8'); g.addColorStop(1, '#3aa8ee');
+    x.strokeStyle = g; x.beginPath(); x.moveTo(SX[0], RY); x.lineTo(Math.max(SX[0], coinX), RY); x.stroke();
+    x.setLineDash([14, 14]); x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 3; x.beginPath(); x.moveTo(SX[0], RY); x.lineTo(SX[3], RY); x.stroke(); x.setLineDash([]);
+    // gates: exchange booths at each currency border
+    let changes = 0;
+    gates.forEach((gt) => {
+      const on = coinX >= gt.x - 1; if (on) changes++;
+      x.strokeStyle = on ? '#eb6834' : '#b8c4d4'; x.lineWidth = 3; x.setLineDash([8, 8]);
+      x.beginPath(); x.moveTo(gt.x, 8); x.lineTo(gt.x, h - 84); x.stroke(); x.setLineDash([]);
+      const bw = 150, bh = 74, by = RY - 132;
+      x.save(); if (on) { x.shadowColor = 'rgba(235,104,52,.35)'; x.shadowBlur = 20; x.shadowOffsetY = 6; }
+      rrect(x, gt.x - bw / 2, by, bw, bh, 18, on ? '#eb6834' : '#fff', on ? null : '#c9d6e6'); x.restore();
+      font(x, 26, 800); x.fillStyle = on ? '#fff' : '#7a879b'; x.textAlign = 'center'; x.fillText(gt.from + '  →  ' + gt.to, gt.x, by + 28);
+      font(x, 17, 700); x.fillText(on ? '+1 change' : 'exchange', gt.x, by + 54);
+    });
+    // no change between Germany and France
+    font(x, 18, 650); x.fillStyle = '#1450a8'; x.textAlign = 'center';
+    x.fillText('same currency', (SX[0] + SX[1]) / 2, RY - 64); x.fillText('no change', (SX[0] + SX[1]) / 2, RY - 40);
+    // stops
+    stops.forEach(([name, cur, c], i) => {
+      flag(c, SX[i], RY, R);
+      font(x, 24, 750); x.fillStyle = C.ink; x.textAlign = 'center'; x.fillText(name, SX[i], RY + R + 34);
+      font(x, 19, 600); x.fillStyle = C.ink2; x.fillText(cur, SX[i], RY + R + 60);
+    });
+    // the coin (the payment), showing the currency of the area it is in
+    if (p < 1) {
+      const z = zones.find((zz) => coinX >= zz.a && coinX < zz.b) || zones[2];
+      const cy = RY - 2;
+      x.save(); x.shadowColor = 'rgba(12,29,54,.3)'; x.shadowBlur = 16; x.shadowOffsetY = 6;
+      const cg = x.createRadialGradient(coinX - 8, cy - 10, 4, coinX, cy, 30); cg.addColorStop(0, '#ffe08a'); cg.addColorStop(1, '#e0a810');
+      x.fillStyle = cg; x.beginPath(); x.arc(coinX, cy, 28, 0, Math.PI * 2); x.fill(); x.restore();
+      x.strokeStyle = '#b98500'; x.lineWidth = 2.5; x.beginPath(); x.arc(coinX, cy, 22, 0, Math.PI * 2); x.stroke();
+      font(x, 28, 800); x.fillStyle = '#7a5600'; x.textAlign = 'center'; x.fillText(z.sym, coinX, cy + 1);
+    }
+    // the counter
+    const cy2 = h - 38;
+    // one plain sentence: "2 borders crossed = 2 currency changes"
+    const parts = [['2 borders crossed', C.ink, 30, 800], ['  =  ', C.ink3, 30, 700], ['2 currency changes', '#eb6834', 30, 800]];
+    let tw = 0; parts.forEach(([t, , sz, wt]) => { font(x, sz, wt); tw += x.measureText(t).width; });
+    let px = w / 2 - tw / 2; x.textAlign = 'left';
+    parts.forEach(([t, col, sz, wt]) => { font(x, sz, wt); x.fillStyle = col; x.fillText(t, px, cy2); px += x.measureText(t).width; });
+  }
+
+  Promise.all(stops.map((st) => load(st[2]))).then(() => frame(1));
+}
+
+/* horizontal bars: rows visible */
+function rows() {
+  const s = setup('cv-rows'); if (!s) return; const { x, w, h } = s;
+  const data = [['Full file', 10000000, C.blue], ['Excel', 1048576, C.gray]];
+  data.forEach(([lab, v, col], i) => {
+    const y = 40 + i * 140, bw = (v / 10000000) * (w - 40);
+    font(x, 26, 650); x.fillStyle = C.ink; x.textAlign = 'left'; x.fillText(lab, 20, y);
+    rrect(x, 20, y + 24, Math.max(bw, 8), 56, 8, col);
+    font(x, 28, 700); x.fillStyle = i ? C.ink : '#fff';
+    if (i) x.fillText(v.toLocaleString('en-US') + ' rows', 20 + bw + 16, y + 52); else x.fillText(v.toLocaleString('en-US') + ' rows', 40, y + 52);
+  });
+}
+
+/* verdict tally bar */
+function tally() {
+  const s = setup('cv-tally'); if (!s) return; const { x, w, h } = s;
+  const parts = [[1, 'Right 1', C.ok], [3, 'Partly right 3', C.fix], [6, 'Wrong 6', C.no]];
+  let a = 0; const unitW = (w - 8) / 10;
+  parts.forEach(([n, lab, col]) => {
+    const bw = n * unitW - 4; rrect(x, a, 4, bw, h - 8, 10, col);
+    font(x, 24, 700); x.fillStyle = col === C.fix ? C.ink : '#fff'; x.textAlign = 'left'; x.fillText(lab, a + 18, h / 2);
+    a += n * unitW;
+  });
+}
+
+/* slide 17: small "too perfect" pictures beside each program setting (drawn on navy) */
+function glyphs() {
+  const G = { dim: 'rgba(159,211,255,.32)', hi: '#ff9a6b', lt: '#9fd3ff', cap: '#9fb3cf' };
+  const g = (id, fn) => { const s = setup(id); if (s) fn(s.x, s.w, s.h); };
+  const cap = (x, w, h, t) => { font(x, 17, 600); x.fillStyle = G.cap; x.textAlign = 'center'; x.fillText(t, w / 2, h - 9); };
+  g('gl-speed', (x, w, h) => {            // every payment at one bank: the same delay
+    const y = 24; x.strokeStyle = G.dim; x.lineWidth = 2; x.setLineDash([4, 5]); x.beginPath(); x.moveTo(4, y); x.lineTo(w - 4, y); x.stroke(); x.setLineDash([]);
+    for (let i = 0; i < 7; i++) { x.fillStyle = G.hi; x.beginPath(); x.arc(16 + i * (w - 32) / 6, y, 7, 0, Math.PI * 2); x.fill(); }
+    cap(x, w, h, 'one set timer per bank');
+  });
+  g('gl-route', (x, w, h) => {            // a die: the bank is a random pick
+    const d = 44, a = w / 2 - d / 2, b = 2; rrect(x, a, b, d, d, 10, '#fff');
+    x.fillStyle = '#0c1d36'; [[.27, .27], [.73, .27], [.5, .5], [.27, .73], [.73, .73]].forEach(([u, v]) => { x.beginPath(); x.arc(a + u * d, b + v * d, 4.5, 0, Math.PI * 2); x.fill(); });
+    cap(x, w, h, 'a random pick');
+  });
+  g('gl-fx', (x, w, h) => {               // a pegged rate should be flat, but it moves
+    const y = 24; x.strokeStyle = G.dim; x.lineWidth = 2; x.setLineDash([4, 5]); x.beginPath(); x.moveTo(4, y); x.lineTo(w - 4, y); x.stroke(); x.setLineDash([]);
+    x.strokeStyle = G.hi; x.lineWidth = 3; x.lineJoin = 'round'; x.beginPath();
+    for (let i = 0; i <= 60; i++) { const t = i / 60, xx = 4 + t * (w - 8), yy = y + 9 * Math.sin(t * 11) * Math.cos(t * 4.3) + 4 * Math.sin(t * 29); if (i) x.lineTo(xx, yy); else x.moveTo(xx, yy); }
+    x.stroke(); cap(x, w, h, 'should be flat, but moves');
+  });
+  g('gl-size', (x, w, h) => {             // a perfect staircase: the same jump every step
+    const base = 46, stepW = (w - 20) / 3, rise = 13; x.strokeStyle = G.hi; x.lineWidth = 3.5; x.lineJoin = 'round'; x.beginPath(); x.moveTo(10, base);
+    for (let i = 0; i < 3; i++) { x.lineTo(10 + stepW * i + stepW * 0.15, base - rise * i); x.lineTo(10 + stepW * i + stepW * 0.15, base - rise * (i + 1)); }
+    x.lineTo(w - 10, base - rise * 3); x.stroke(); cap(x, w, h, 'the same jump every step');
+  });
+  g('gl-round', (x, w, h) => {            // the share that is rounded: always the same 38.5%
+    const y = 14, bh = 20; rrect(x, 4, y, w - 8, bh, 10, G.dim); rrect(x, 4, y, (w - 8) * 0.385, bh, 10, G.hi);
+    cap(x, w, h, '38.5% of amounts');
+  });
+  g('gl-blocks', (x, w, h) => {           // weekly totals stacked from identical blocks
+    const sq = 10, gap = 2, cols = [3, 5, 4, 6, 5, 4]; const cw = (w - 8) / cols.length;
+    cols.forEach((n, i) => { for (let k = 0; k < n; k++) rrect(x, 4 + i * cw + (cw - 26) / 2, h - 2 - (k + 1) * (sq + gap), 26, sq, 3, k === n - 1 ? G.hi : G.lt); });
+  });
+}
+
+function draw() {
+  line('cv-line'); line('cv-line2', true);
+  pairs('cv-sim', [['Median amount', 3677, 3764], ['Lower quarter', 658, 655]], (v) => '$' + v.toLocaleString('en-US'), [['Made from our rules', C.blue], ['Real data', C.gray]]);
+  pairs('cv-route', [['2 banks (direct)', 63.2, 63.2], ['3 banks', 23.2, 23.3], ['4 banks', 8.6, 8.6], ['5 or more', 5.0, 5.0]], (v) => v.toFixed(1) + '%', [['Real data', C.blue], ['Coin-flip rule', C.gray]]);
+  timer(); border(); rows(); tally(); glyphs();
+}
+document.fonts.ready.then(draw);
+
+/* ------------------------------------------------------------------ slide-show mode
+   One slide at a time, scaled to the window. Arrow keys / PageUp-PageDown / Space / click / swipe
+   move along a horizontal track driven by a critically damped spring (interruptible: pressing
+   again retargets from where the track is now). ?print=1 shows the stacked pages instead. */
+(function () {
+  if (new URLSearchParams(location.search).has('print') || !window.DD || !DD.motion) return;
+  const root = document.documentElement, M = DD.motion;
+  root.classList.add('present'); if (M.prefersReduced()) root.classList.add('reduce');
+  const slides = [...document.querySelectorAll('.slide')], n = slides.length;
+  const stage = document.createElement('main'); stage.className = 'stage';
+  const track = document.createElement('div'); track.className = 'track'; stage.appendChild(track);
+  const slots = slides.map((s) => { const d = document.createElement('div'); d.className = 'slot'; d.appendChild(s); track.appendChild(d); return d; });
+  document.body.prepend(stage);
+  let i = 0;
+  const spring = M.createSpring({ onUpdate: (x) => (track.style.transform = `translate3d(${x}px,0,0)`) });
+  function fit() { root.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); spring.jump(-i * innerWidth); }
+  function go(k, opts) {
+    i = Math.max(0, Math.min(n - 1, k));
+    spring.to(-i * innerWidth, Object.assign({ dampingRatio: 1, response: 0.38 }, opts));
+    slots.forEach((s, j) => { s.classList.toggle('on', j === i); s.toggleAttribute('inert', j !== i); });
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(n - 1);
+    else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
+  });
+  /* click halves, or drag / flick with velocity hand-off and rubber-band at the ends */
+  let d = null;
+  stage.addEventListener('pointerdown', (e) => { if (e.button === 0) d = { id: e.pointerId, x0: e.clientX, y0: e.clientY, start: spring.value, si: i, s: [{ x: e.clientX, t: e.timeStamp }], on: false }; });
+  stage.addEventListener('pointermove', (e) => {
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x0;
+    if (!d.on) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - d.y0)) return; d.on = true; stage.setPointerCapture(e.pointerId); spring.stop(); d.start = spring.value; d.x0 = e.clientX; }
+    let x = d.start + (e.clientX - d.x0); const min = -(n - 1) * innerWidth;
+    if (x > 0) x = M.rubberband(x, innerWidth); if (x < min) x = min - M.rubberband(min - x, innerWidth);
+    spring.jump(x); d.s.push({ x: e.clientX, t: e.timeStamp }); if (d.s.length > 10) d.s.shift();
+  });
+  const end = (e) => {
+    if (!d || e.pointerId !== d.id) return; const q = d; d = null;
+    if (!q.on) { if (e.type === 'pointerup' && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < 10 && !String(getSelection())) go(e.clientX > innerWidth / 2 ? i + 1 : i - 1); return; }
+    const v = M.releaseVelocity(q.s), proj = Math.round(-(spring.value + M.project(v)) / innerWidth);
+    go(Math.max(q.si - 1, Math.min(q.si + 1, proj)), { velocity: v, dampingRatio: Math.abs(v) >= 600 ? 0.86 : 1 });
+  };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  addEventListener('resize', fit);
+  i = Math.max(0, Math.min(n - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  fit(); go(i);
+})();
+</script>
+</body>
+</html>
