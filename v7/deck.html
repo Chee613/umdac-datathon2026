@@ -131,7 +131,7 @@
     <div class="col wide"><div class="fig"><img src="../analysis/charts/13_who_decides.png" alt="Payments started at another bank: amount follows the customer, currency and speed follow the route bank."></div></div>
     <div class="col fill">
       <div class="num"><div class="v">5%</div><div class="l">of payments start at a bank that is not the customer’s</div></div>
-      <div class="num"><div class="v">93.1% <small>vs 1.6%</small></div><div class="l">use the first bank’s currency, not the customer bank’s</div></div>
+      <div class="num"><div class="v">93.1% <small>vs 1.6%</small></div><div class="l">of swapped payments use the route bank’s vs customer bank’s currency</div></div>
     </div>
   </div>
   <p class="say" style="margin-top:32px;margin-bottom:auto">So the program <b>sets the amount first</b>, then picks the bank, and everything after that follows the bank.</p>
@@ -168,7 +168,7 @@
     <div class="col"><div class="fig" style="flex:1;justify-content:center"><canvas id="cv-timer" data-h="520"></canvas></div></div>
     <div class="col wide"><div class="fig" style="flex:1;justify-content:center"><img src="../analysis/charts/02_delay_steps.png" alt="Median time by number of slow banks: each slow bank adds about 25 minutes."></div></div>
   </div>
-  <p class="say" style="margin-top:32px;margin-bottom:auto">Covered payments looked slower only because of <b>their banks</b>. With fast banks only: 34 s vs 35 s. The rule predicts <b>91%</b> of new routes within 10%.</p>
+  <p class="say" style="margin-top:32px;margin-bottom:auto">Bank delays dominate; Covered links add 0–10 min (about 5 min on average). With fast banks only: 34 s vs 35 s. The rule predicts <b>91%</b> of new routes within 10%.</p>
 </section>
 
 <!-- ================================================================ 9 · H4 currency -->
@@ -220,7 +220,7 @@
     <div class="col wide"><div class="fig" style="flex:1;justify-content:center"><img src="../analysis/charts/05_january_clocks.png" alt="Time-zone offset read from the data vs each country's 1 January offset: all on the line."></div></div>
     <div class="col fill">
       <div class="num"><div class="v">68 <small>of 69</small></div><div class="l">countries use their January time zone all summer</div></div>
-      <div class="num"><div class="v">13 <small>of 13</small></div><div class="l">weeks hold a whole number of 50,000-payment blocks</div></div>
+      <div class="num"><div class="v">13 <small>of 13</small></div><div class="l">weeks within 0.3% of 50,000-payment block targets</div></div>
     </div>
   </div>
   <p class="say" style="margin-top:32px;margin-bottom:auto">The calendar is <b>typed in by hand</b>: 4 July and other holidays look like normal days.</p>
@@ -241,8 +241,8 @@
       <div class="seg key"><code>00000000292310</code><b>Customer number</b><small>in Germany’s block of the A–Z list</small></div>
     </div>
     <div class="grid g3" style="width:100%">
-      <div class="num card"><div class="v">100%</div><div class="l">of 1,355,669 accounts pass this check</div></div>
-      <div class="num card"><div class="v">99.8%</div><div class="l">of payees get their address country from the flipped number (999,999 − n)</div></div>
+      <div class="num card"><div class="v">100%</div><div class="l">of 1,380,259 distinct IBAN accounts pass this check</div></div>
+      <div class="num card"><div class="v">100%</div><div class="l">of tested payee pairs match the mirrored customer ID (1,000,000 − n)</div></div>
       <div class="num card"><div class="v">98.9% <small>vs 0.75%</small></div><div class="l">same name text each time: senders vs payees</div></div>
     </div>
   </div>
@@ -259,9 +259,9 @@
     <div class="card acc-o"><span class="k" style="color:var(--orange)">Fraud</span><h3>Swapped account</h3><p>A <b>normal</b> invoice amount, paid to a never-seen account</p></div>
     <div class="card acc-b"><span class="k">Mistake</span><h3>Duplicate</h3><p>2 to 5 <b>identical copies</b> within 2 hours</p></div>
     <div class="card acc-b"><span class="k">Mistake</span><h3>Typing mistake</h3><p>The amount is moved by a <b>power of ten</b></p></div>
-    <div class="card acc-b"><span class="k">Label only</span><h3>Customer recall</h3><p>A <b>random</b> label: no pattern found in 14 tests</p></div>
+    <div class="card acc-b"><span class="k">Label only</span><h3>Customer recall</h3><p>An <b>apparently random</b> label: no pattern found in 24 tested features</p></div>
   </div></div>
-  <p class="say" style="margin-top:32px;margin-bottom:auto">Duplicates and romance scams can be caught from <b>one payment record alone</b>, with 96% precision.</p>
+  <p class="say" style="margin-top:32px;margin-bottom:auto">Duplicates and romance scams can be caught from <b>transaction records alone</b>, with 96% precision.</p>
 </section>
 
 <!-- ================================================================ 14 · H9 key case -->
@@ -291,9 +291,9 @@
   <p class="lead">We also tested and rejected 19 other ideas, such as money moving in chains and fraud happening at night.</p>
   <div class="body"><div class="grid g2" style="width:100%">
     <div class="card acc-b"><span class="k">Open</span><h3>What triggers a customer recall</h3><p>It looks random. None of the fields we tested predicts it.</p></div>
-    <div class="card acc-b"><span class="k">Open</span><h3>Why each week has its size</h3><p>The weekly blocks are exact (whole units of 50,000), but they match no month-end, holiday or trend pattern.</p></div>
+    <div class="card acc-b"><span class="k">Open</span><h3>Why each week has its size</h3><p>Weekly totals closely match targets in units of 50,000, but they match no month-end, holiday or trend pattern.</p></div>
     <div class="card acc-p"><span class="k">Partly explained</span><h3>How the swapped bank is chosen</h3><p>We know 5% of payments start at another bank, and that bank is picked by size (r = 0.999). We could not find what decides which 5%.</p></div>
-    <div class="card acc-p"><span class="k">Partly explained</span><h3>Which bank pairs are “Covered”</h3><p>It is fixed for each bank pair (0 of 322,631 pairs mixed) and mostly used by the largest hub banks, but we could not find the exact rule that picks the pairs.</p></div>
+    <div class="card acc-p"><span class="k">Partly explained</span><h3>Which bank pairs are “Covered”</h3><p>It is fixed for each bank pair (0 of 618,342 normal Covered/Indirect route-endpoint pairs mixed) and mostly used by the largest hub banks, but we could not find the exact rule that picks the pairs.</p></div>
   </div></div>
 </section>
 
@@ -303,12 +303,12 @@
   <h1 style="font-size:56px">Reconstructed rules: <span class="b">the whole generator in 23 lines</span></h1>
   <div class="body" style="gap:40px;margin-top:22px;align-items:stretch">
 <pre class="code" style="flex:1"><span class="c"># set once: the world</span>
-bank.speed = fast | slow (exact classes estimated)      <span class="fx">≈</span>
+bank.speed = instant | medium | slow (exact classes estimated)      <span class="fx">≈</span>
 bank.tier  = low | high                                 <span class="ok">✓</span>
 customers  = one A–Z list by country; check = n mod 97  <span class="ok">✓</span>
 pair_type  = Covered | Indirect, fixed per bank pair    <span class="ok">✓</span> <span class="q">which pairs ?</span>
 <span class="c"># every payment (weekly quota × 50,000)</span>
-sender, payee = two customers; payee's address country = block of 999,999 − n <span class="ok">✓</span>
+sender, payee = two customers; payee's address country = block of 1,000,000 − n <span class="ok">✓</span>
 amount = country level × 2.7 (big bank) × 7.4 per business  <span class="ok">✓</span>
 start  = another bank 5% of the time, else sender's bank    <span class="ok">✓</span>
 end    = another bank 5% of the time, else payee's bank     <span class="ok">✓</span>
@@ -346,7 +346,7 @@ customer recall: random label                            <span class="q">trigger
     <div class="topic"><img src="assets/icon-size.png" alt="Size"></div><div class="real-c"><span><b>Companies send bigger sums</b> than people</span></div><div class="to">→</div><div class="prog-c"><span>Always <b>exactly ×7.4 and ×2.7</b></span><div class="gl"><canvas id="gl-size" data-h="72"></canvas></div></div>
     <div class="topic"><img src="assets/icon-rounding.png" alt="Rounding"></div><div class="real-c"><span><b>People like round numbers</b>; invoices keep cents</span></div><div class="to">→</div><div class="prog-c"><span><b>38.5%</b> rounded, mostly to a <b>1 or 5</b></span><div class="gl"><canvas id="gl-round" data-h="72"></canvas></div></div>
   </div>
-  <div class="nomatch"><span class="k">No real-world match</span><span>Weekly totals come in <b>exact blocks of 50,000</b> · <b>no summer time, no holidays</b></span><div class="gl"><canvas id="gl-blocks" data-h="72"></canvas></div></div>
+  <div class="nomatch"><span class="k">No real-world match</span><span>Weekly totals come in <b>near-exact blocks of 50,000</b> · <b>no summer time, no holidays</b></span><div class="gl"><canvas id="gl-blocks" data-h="72"></canvas></div></div>
 </section>
 
 <!-- ================================================================ 17 · Scoreboard -->
@@ -363,7 +363,7 @@ customer recall: random label                            <span class="q">trigger
     <tr><td class="h">H6</td><td class="g">The calendar follows daylight saving and holidays</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">January clock in 68 of 69 countries</td></tr>
     <tr><td class="h">H7</td><td class="g">Account numbers are random</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">One A–Z customer list; check passes 100%</td></tr>
     <tr><td class="h">H8</td><td class="g">“…” in a route hides a bank</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">“…” changes nothing (0.38% vs 0.36%)</td></tr>
-    <tr><td class="h">H9</td><td class="g">Money moves on: A pays B, then B pays C</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">14.24% vs 14.19%: money is never passed on</td></tr>
+    <tr><td class="h">H9</td><td class="g">Money moves on: A pays B, then B pays C</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">14.24% vs 14.19%: no excess forwarding detected</td></tr>
     <tr><td class="h">H10</td><td class="g">Scams are slower</td><td class="s"><span class="stamp s-no">Wrong</span></td><td class="r">0 s difference on the same banks</td></tr>
   </table></div>
 </section>
@@ -377,7 +377,7 @@ customer recall: random label                            <span class="q">trigger
     <canvas id="cv-line2" data-h="230"></canvas>
     <div class="grid g3">
       <div class="card hero"><span class="k">Use 1</span><h3>For Swift’s data team</h3><p>Our rules can test the generator and flag settings that are not realistic, like drifting fixed currencies.</p></div>
-      <div class="card"><span class="k">Use 2</span><h3>For fraud teams</h3><p>Duplicates and romance scams can be caught from the payment alone. Typing mistakes need the customer’s history.</p></div>
+      <div class="card"><span class="k">Use 2</span><h3>For fraud teams</h3><p>Duplicates and romance scams can be caught from transaction records alone. Typing mistakes need the customer’s history.</p></div>
       <div class="card dark"><span class="k">Use 3</span><h3>For anyone using this data</h3><p>Always compare payments with the same banks, or bank effects will look like fraud effects.</p></div>
     </div>
     <img class="r-bot" src="assets/detective-rest.png" alt="Detective robot lying down to rest, case closed">
