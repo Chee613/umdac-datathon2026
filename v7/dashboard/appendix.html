@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>DDoS 2.0 · Technical appendix to the dashboard</title>
+<title>DDoS · Technical appendix to the dashboard</title>
 <link rel="stylesheet" href="style.css">
 <style>
 @page { size: 1920px 1440px; margin: 0; }
@@ -90,7 +90,7 @@ const head = (p) => {
   return `<div class="top"><div class="kicker"><span class="n">${p.id}</span><span>${p.group}</span></div><div style="display:flex;gap:10px">${['high', 'partial', 'open'].filter(k => kinds.has(k)).map(k => badge(k)).join('')}</div></div>
   <div class="fields">${p.fields}</div>`;
 };
-const foot = (n, prev, next) => `<div class="pfoot"><span>${prev ? '◂ ' + prev : ''}</span><span>DDoS 2.0 · Technical appendix · section ${n} of 15</span><span>${next ? next + ' ▸' : ''}</span></div>`;
+const foot = (n, prev, next) => `<div class="pfoot"><span>${prev ? '◂ ' + prev : ''}</span><span>DDoS · Technical appendix · section ${n} of 15</span><span>${next ? next + ' ▸' : ''}</span></div>`;
 const frame = (o, h) => `<div class="frame" style="height:${h}px${o.w ? ';flex:' + o.w : ''}">${o.img ? `<img src="${IMG(o.img)}" alt="">` : o.html}${o.cap ? `<div class="cap">${o.cap}</div>` : ''}</div>`;
 const kpiCol = ks => `<div class="kpis"${ks.length > 3 ? ' style="width:520px;display:grid;grid-template-columns:1fr 1fr"' : ''}>${ks.map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}</div>`;
 const band = b => `<div class="band">${[['How we found it', b[0]], ['Alternative tested', b[1]], ['Interpretation', b[2]], [b[4] || 'Limits', b[3]]].map(([k, v]) => `<div><div class="label">${k}</div>${v}</div>`).join('')}</div>`;

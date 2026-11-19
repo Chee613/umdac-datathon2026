@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DDoS 2.0 · Swift Payment Generation Rules Dashboard</title>
+<title>DDoS · Swift Payment Generation Rules Dashboard</title>
 <link rel="stylesheet" href="style.css">
 <style>
 @page { size: 1920px 1080px; margin: 0; }
@@ -578,16 +578,20 @@ table.t td {
   .page,
   .slide-mode .page,
   .scroll-mode .page {
+    position: relative !important;
     display: flex !important;
     width: 1920px !important;
     height: 1080px !important;
     min-height: 1080px !important;
+    max-height: 1080px !important;
     padding: 26px 48px 20px !important;
     margin: 0 !important;
     border: none !important;
     box-shadow: none !important;
     break-after: page !important;
     page-break-after: always !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -616,7 +620,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const CONF = { high: ['b-ok', 'High confidence'], partial: ['b-est', 'Mechanism confirmed · size estimated'], open: ['b-open', 'Open'] };
 const badge = (k, label, sm = true) => `<span class="badge ${CONF[k][0]}${sm ? ' sm' : ''}">${label || CONF[k][1]}</span>`;
 
-const foot = (n, prev, next) => `<div class="pfoot"><span>${prev ? '◂ ' + prev : ''}</span><span>DDoS 2.0 · Swift Payment Generation Rules Dashboard · Page ${n} of 15</span><span>${next ? next + ' ▸' : ''}</span></div>`;
+const foot = (n, prev, next) => `<div class="pfoot"><span>${prev ? '◂ ' + prev : ''}</span><span>DDoS · Swift Payment Generation Rules Dashboard · Page ${n} of 15</span><span>${next ? next + ' ▸' : ''}</span></div>`;
 const NAMES = {
   D0: 'D0 Overview & Top 15 Rules',
   D1: 'D1 6-Step Generation Order',

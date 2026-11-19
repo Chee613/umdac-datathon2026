@@ -18,7 +18,7 @@
   const nav = document.createElement('nav');
   nav.className = 'side-nav';
   nav.setAttribute('aria-label', 'Pages');
-  nav.innerHTML = `<div class="sn-head"><img src="../../shared/assets/swift-logo.png" alt="Swift"><div class="sn-title">DDoS 2.0</div>`
+  nav.innerHTML = `<div class="sn-head"><img src="../../shared/assets/swift-logo.png" alt="Swift"><div class="sn-title">DDoS</div>`
     + `<div class="sn-sub">${fixed ? 'Technical appendix' : 'Dashboard'}</div></div><div class="sn-list">`
     + pages.map((p, i) => { const id = idOf(p); return `<button type="button" class="sn-pill" data-i="${i}" title="${esc(id + ' · ' + topicOf(p))}">`
       + `<span class="sn-id">${esc(id)}</span><span class="sn-lab">${esc(LABELS[id] || id)}</span></button>`; }).join('') + '</div>';
@@ -26,6 +26,17 @@
   const pills = [...nav.querySelectorAll('.sn-pill')];
   root.classList.add('side-on');
   if (fixed) root.classList.add('fixed-pages');
+
+  if (!fixed) {
+    pages.forEach((p, i) => {
+      p.classList.add('has-nav');
+      const pNav = nav.cloneNode(true);
+      pNav.classList.add('page-side-nav');
+      const curPill = pNav.querySelectorAll('.sn-pill')[i];
+      if (curPill) curPill.setAttribute('aria-current', 'page');
+      p.prepend(pNav);
+    });
+  }
 
   function fit() {                                                   // appendix only: scale the page into the free area
     if (!fixed) return;
@@ -69,7 +80,7 @@
     history.replaceState(null, '', '#' + idOf(pages[i]));
     fit(); fitHero();
   }
-  nav.addEventListener('click', (e) => { const b = e.target.closest('.sn-pill'); if (b) show(+b.dataset.i); });
+  document.body.addEventListener('click', (e) => { const b = e.target.closest('.sn-pill'); if (b) show(+b.dataset.i); });
   window.addEventListener('resize', () => { fit(); fitHero(); });
   document.querySelectorAll('.d-frame > img').forEach((im) => im.addEventListener('load', fitHero));
   const start = pages.findIndex((p) => '#' + idOf(p) === location.hash);
