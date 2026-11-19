@@ -1,0 +1,138 @@
+/* shared/components.css: rule card, chips, KPI tile, chart frame, tables, segmented bar,
+   flow diagram, account anatomy, interpretation block, chart zoom layer. */
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.eyebrow { font-size: var(--fs-eyebrow); line-height: 1.3; font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); margin: 0; }
+
+/* ---------- icons (inline SVG sprite, see <svg> at the top of each page) */
+.i { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; flex: none; }
+
+/* ---------- chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  font-size: calc(var(--fs-eyebrow) - 1px); line-height: 1; font-weight: 600; color: var(--ink-1);
+  padding: 7px 12px 7px 7px; border-radius: var(--r-chip);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--border);
+}
+.chip-dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; }
+.chip-dot .i { width: 14px; height: 14px; }
+.chip--high .chip-dot { background: var(--conf-high); }
+.chip--partial .chip-dot { background: var(--conf-partial); color: var(--ink-1); }
+.chip--open .chip-dot { background: var(--conf-open); }
+.chip--rejected .chip-dot { background: var(--conf-rejected); }
+.chip--label { padding-left: 12px; font-weight: 500; color: var(--ink-2); }
+.chip--label .i { color: var(--ink-2); }
+.chip--est, .chip--calib { padding: 4px 9px; font-size: calc(var(--fs-caption) - 2px); font-weight: 600; color: var(--ink-2); vertical-align: 0.1em; }
+
+/* ---------- rule card */
+.rule-card {
+  background: var(--surface); border-radius: var(--r-card);
+  box-shadow: inset 0 0 0 1px var(--border);
+  padding: 22px 26px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 0;
+  transition: opacity var(--fade-ms) ease, box-shadow var(--fade-ms) ease;
+}
+.rule-card header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.rule-id { font: 700 var(--fs-small)/1 var(--font-mono); color: var(--ink-2); letter-spacing: 0; }
+.rule-name { font-size: calc(var(--fs-body) + 2px); line-height: 1.22; font-weight: 700; letter-spacing: -0.01em; margin: 0; flex-basis: 100%; }
+.rule-fields { display: grid; grid-template-columns: max-content 1fr; gap: 7px 16px; margin: 0; font-size: var(--fs-small); line-height: 1.4; }
+.rule-fields dt { font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.rule-fields dd { margin: 0; color: var(--ink-1); }
+.rule-fields code, .recipe, .rule-card code {
+  font-family: var(--font-mono); font-size: calc(var(--fs-small) - 2px); line-height: 1.4;
+  background: var(--plane); border-radius: 6px; padding: 1px 6px; color: var(--ink-1);
+  overflow-wrap: anywhere;
+}
+.rule-card .evidence-line { margin: 0; }
+
+/* ---------- observation vs interpretation */
+.interp { border-left: 2px solid var(--axis); padding-left: 16px; margin: 0; }
+.interp-label { display: block; font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); margin-bottom: 4px; }
+.departs { font-weight: 600; }
+
+/* ---------- KPI tiles */
+.kpis { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; }
+.kpi { background: var(--plane); border-radius: var(--r-tile); padding: 14px 18px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.kpi-v { font-family: var(--font-display); font-size: var(--fs-kpi); line-height: 1; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-1); }
+.kpi-v small { font-size: 0.5em; font-weight: 600; letter-spacing: 0; color: var(--ink-2); }
+.kpi-c { font-size: var(--fs-small); line-height: 1.3; color: var(--ink-1); }
+.kpi-n { font-size: var(--fs-caption); line-height: 1.3; color: var(--ink-2); }
+
+/* ---------- chart frame */
+figure.chart { margin: 0; display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; }
+figure.chart .chart-img {
+  display: block; width: 100%; height: auto; flex: 1 1 auto; min-height: 0;
+  object-fit: contain; object-position: left top; cursor: zoom-in; border-radius: 6px;
+  transition: box-shadow var(--fade-ms) ease;
+}
+figure.chart .chart-img:hover, figure.chart .chart-img:focus-visible { box-shadow: 0 0 0 1px var(--border); outline: none; }
+figure.chart.is-linked .chart-img { box-shadow: 0 0 0 2px var(--finding); }
+figcaption, .evidence-line { font-size: var(--fs-caption); line-height: 1.35; color: var(--ink-2); }
+.evidence-line b, figcaption b { color: var(--ink-1); font-weight: 600; }
+
+/* ---------- tables */
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.35; }
+table.data th { text-align: left; font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); padding: 0 14px 10px 0; border-bottom: 1px solid var(--axis); vertical-align: bottom; }
+table.data td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+table.data td:first-child { font-weight: 600; }
+table.data .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.data tr:last-child td { border-bottom: 0; }
+.verdict-rejected, .verdict-replaced { font-weight: 700; }
+
+/* ---------- tall segmented bar (one whole, split into parts) */
+.segbar { display: flex; gap: 2px; height: 28px; border-radius: 4px; overflow: hidden; }
+.segbar > span { display: flex; align-items: center; padding-left: 10px; font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; min-width: 0; overflow: hidden; }
+.segbar > span.dark { color: var(--ink-1); }
+.seg-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; font-size: var(--fs-small); color: var(--ink-1); }
+.seg-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.seg-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* ---------- flow diagram */
+.flow { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.flow > li { counter-increment: step; position: relative; }
+.flow > li::before {
+  content: counter(step); width: 32px; height: 32px; border-radius: 50%;
+  background: var(--finding); color: #fff; font: 700 17px/32px var(--font); text-align: center; display: block;
+}
+.flow > li.hl { background: var(--plane); border-radius: var(--r-tile); }
+
+/* ---------- account anatomy */
+.anatomy { display: flex; gap: 14px; align-items: flex-start; }
+.anatomy .seg { display: flex; flex-direction: column; gap: 6px; }
+.anatomy .seg code { font: 600 38px/1.1 var(--font-mono); background: var(--plane); border-radius: 10px; padding: 10px 12px; color: var(--ink-1); letter-spacing: 0.02em; }
+.anatomy .seg.key code { box-shadow: inset 0 0 0 2px var(--finding); }
+.anatomy .seg b { font-size: var(--fs-small); }
+.anatomy .seg small { font-size: var(--fs-caption); color: var(--ink-2); line-height: 1.3; }
+
+/* ---------- chart zoom layer (shared/motion.js) */
+.zoom-layer { position: fixed; inset: 0; z-index: 100; display: none; cursor: zoom-out; }
+.zoom-layer.is-open { display: block; }
+.zoom-scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; }
+.zoom-img { position: absolute; transform-origin: 0 0; border-radius: 10px; background: var(--surface); box-shadow: 0 24px 64px rgba(0,0,0,0.32); will-change: transform; }
+.zoom-hint { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; font: 600 14px/1 var(--font); color: rgba(255,255,255,0.86); }
+.is-zoom-source { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .zoom-layer.is-open { animation: dd-fade var(--fade-ms) ease both; }
+  .zoom-img { transform: none !important; }
+  .zoom-scrim { opacity: 1 !important; }
+}
+@keyframes dd-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media print {
+  .zoom-layer { display: none !important; }
+  .is-zoom-source { visibility: visible !important; }
+}
+
+/* verdict stamps (slide 3) */
+.stamp { display: inline-block; font: 700 14px/1 var(--font); letter-spacing: 0.06em; padding: 5px 8px 4px; border-radius: 6px; margin-right: 8px; vertical-align: 2px; }
+.stamp--rejected { background: var(--conf-rejected); color: #fff; }
+.stamp--replaced { background: var(--conf-partial); color: var(--ink-1); }
+.stamp--sharpened { background: var(--finding); color: #fff; }
+table.hyp .src { display: block; font: 600 14px/1.2 var(--font); color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+table.hyp td { font-size: 18px; line-height: 1.35; }
+.card-line .stamp { margin-bottom: 6px; }
+
+/* outside data used only to calibrate */
+.calib { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font: 600 14px/1.5 var(--font); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--border, #b9b8b2); white-space: nowrap; vertical-align: 1px; }
+.strip.country { font-size: 17px; line-height: 1.4; padding: 12px 18px; }

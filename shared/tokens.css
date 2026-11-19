@@ -1,0 +1,69 @@
+/* shared/tokens.css: design tokens for the deck and the dashboard.
+   Light theme is canonical (PDF + projector). Values follow the dataviz reference palette,
+   validated for this project: blue/orange pass every check in light and dark; aqua (3rd slot)
+   needs direct labels on the light surface (2.74:1); baseline gray (1.94:1) always carries labels. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --surface:        #fcfcfb;   /* slide/page + chart surface: matches every PNG chart */
+  --plane:          #f4f4f1;   /* cards that separate from the surface (never behind a PNG) */
+  --plane-2:        #ecebe6;
+  --letterbox:      #1d1d1f;   /* screen only, around the scaled slide */
+  --scrim:          rgba(11, 11, 11, 0.42);
+
+  /* Ink: text never wears a series colour */
+  --ink-1:          #0b0b0b;   /* 19.2:1 */
+  --ink-2:          #52514e;   /* 7.7:1  captions, evidence lines */
+  --ink-3:          #898781;   /* 3.5:1  axis ticks and decoration only */
+  --hairline:       #e1e0d9;
+  --axis:           #c3c2b7;
+  --border:         rgba(11, 11, 11, 0.10);
+
+  /* Data roles: fixed meaning everywhere */
+  --finding:        #2a78d6;   /* the rule / finding / accepted model */
+  --contrast:       #eb6834;   /* anomaly / scam / rejected model */
+  --third:          #1baf7a;   /* third series, only with direct labels */
+  --baseline:       #b9b8b2;   /* comparison group / normal payments */
+
+  /* Confidence (status): always icon + label, never colour alone */
+  --conf-high:      #0ca30c;
+  --conf-partial:   #fab219;
+  --conf-open:      #898781;
+  --conf-rejected:  #d03b3b;
+
+  /* Type: system font first */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  /* Component type sizes (each deliverable may override) */
+  --fs-body: 22px;
+  --fs-small: 19px;
+  --fs-caption: 16px;
+  --fs-eyebrow: 18px;
+  --fs-kpi: 56px;
+
+  /* Spacing: 8-pt grid */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
+
+  /* Radii */
+  --r-chip: 999px; --r-card: 20px; --r-tile: 16px; --r-small: 10px;
+
+  /* Materials (live only; print falls back to solid) */
+  --material-hud: rgba(252, 252, 251, 0.72);
+  --material-hud-edge: rgba(255, 255, 255, 0.55);
+  --blur-hud: blur(20px) saturate(180%);
+
+  /* Motion: damping ratio + response, not durations */
+  --press-scale: 0.97;
+  --press-ms: 100ms;
+  --fade-ms: 180ms;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --material-hud: #fcfcfb; --blur-hud: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --ink-2: #2f2e2b; --border: rgba(11, 11, 11, 0.35); --hairline: #b9b8b2; }
+}

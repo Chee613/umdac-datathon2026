@@ -1,0 +1,208 @@
+
+### DETECTOR 1 duplicate: same sender, receiver and amount again within 2 hours
+flagged | true_hits | precision_pct | recall_pct | unlabelled_lookalikes
+1022 | 679 | 66.44 | 100 | 321
+
+### DETECTOR 2 romance: same sender and receiver again within 1 hour, different amount, identical duration
+flagged | true_hits | precision_pct | recall_pct | unlabelled_lookalikes
+4672 | 2468 | 52.83 | 99.68 | 2203
+
+### What the unlabelled romance look-alikes are (if any)
+anom | count_star()
+NONE | 2203
+FAT_FINGER_MISTAKE | 1
+
+### DETECTOR 3 fat finger: amount more than 2.0 decimal places from the sender's usual (senders with 10+ payments)
+flagged | true_hits | precision_pct | recall_pct | ceo_hits
+196293 | 1000 | 0.5 | 51.5 | 166
+
+### DETECTOR 3 fat finger: amount more than 2.5 decimal places from the sender's usual (senders with 10+ payments)
+flagged | true_hits | precision_pct | recall_pct | ceo_hits
+39027 | 751 | 1.9 | 38.7 | 125
+
+### DETECTOR 3 fat finger: amount more than 3.0 decimal places from the sender's usual (senders with 10+ payments)
+flagged | true_hits | precision_pct | recall_pct | ceo_hits
+6150 | 539 | 8.8 | 27.8 | 103
+
+### DETECTOR 4 scam destination: receiver in a lowest-wealth-fifth country AND at a bank outside the top 10% AND paid only once by this sender
+flagged | true_hits | precision_pct | recall_ceo_invoice_pct | lift_vs_base_rate
+66398 | 357 | 0.5 | 22.4 | 13
+
+### Scam rate by each condition alone (per 100k payments)
+k | per100k | n
+lowest-wealth-fifth receiver country | 816.6 | 152213
+receiver bank outside top 10% | 148.3 | 1784822
+all payments | 40.7 | 10000000
+
+### Per anomaly type: receiver is a one-receipt account / receiver also sends / sender's activity (median payments)
+anom | n | receiver_seen_once | receiver_is_customer | sender_median_payments | sender_under_10
+ACCOUNT_REPLACEMENT_SCAM | 649 | 0.18 | 0.641 | 241 | 0.077
+CEO_SCAM | 945 | 0.161 | 0.636 | 102 | 0.162
+CUSTOMER_RECALL | 317 | 0.183 | 0.669 | 298 | 0.066
+DUPLICATE_PAYMENT | 679 | 0 | 0.688 | 271 | 0.06
+FAT_FINGER_MISTAKE | 1940 | 0.206 | 0.642 | 334 | 0.076
+NONE | 299795 | 0.202 | 0.645 | 326 | 0.081
+ROMANCE_SCAM | 2476 | 0 | 0.487 | 7 | 0.874
+
+### Money sent back? a later payment from the receiver to the sender (any amount / same amount)
+anom | n | any_return | same_amount_return
+CUSTOMER_RECALL | 317 | 0.0347 | 0
+DUPLICATE_PAYMENT | 679 | 0.0236 | 0
+FAT_FINGER_MISTAKE | 1940 | 0.0253 | 0
+NONE | 99927 | 0.0297 | 0
+
+### Anomaly counts per week vs that week's share of all payments (index 100 = proportional)
+anom | w0508 | w0619 | w0703 | w0724
+ACCOUNT_REPLACEMENT_SCAM | 89 | 91 | 120 | 111
+CEO_SCAM | 110 | 101 | 119 | 85
+CUSTOMER_RECALL | 107 | 108 | 114 | 90
+DUPLICATE_PAYMENT | 85 | 116 | 74 | 117
+FAT_FINGER_MISTAKE | 111 | 105 | 118 | 106
+ROMANCE_SCAM | 89 | 109 | 105 | 96
+
+### Customer recall rate by sender type / route type / speed (per 100k)
+k | per100k
+B sender | 3.12
+C sender | 3.34
+Direct | 2.96
+Indirect | 3.53
+Covered | 3.61
+hidden link | 4.56
+no hidden link | 3.05
+
+### Covered payments: anomaly mix vs all payments (per 100k)
+tt | customer | fat | duplicate | ceo | account | romance
+Covered | 3.61 | 21.16 | 7.45 | 1.68 | 0.72 | 0.72
+Direct | 2.96 | 20.1 | 6.45 | 9.36 | 7.01 | 23.63
+Indirect | 3.53 | 17.82 | 7.36 | 10.61 | 6.23 | 30.02
+
+### Receive-only accounts: the serial falls in country X's customer block -> does the address text say country X?
+text_country_equals_block_country | bank_country_equals_block_country | accounts
+0 | 0.069 | 272170
+
+### Same serial at several banks: how many accounts per person-serial (receive-only)
+accounts_per_serial | serials
+1 | 117709
+2 | 33265
+3 | 16370
+4 | 10092
+5 | 6780
+6 | 4839
+7 | 3743
+8 | 26521
+
+### Same serial: is the party type always the same? (serials with >=4 accounts)
+one_type | serials | consumer_share
+1 | 51975 | 0.707
+
+### One person-serial, its accounts at different banks (example)
+acct | bank_cc | typ | n
+_FAKE_NL82018500000000010073 | NL | B | 1
+_FAKE_IQ82004000000000010073 | IQ | B | 1
+_FAKE_CH82018600000000010073 | CH | B | 1
+_FAKE_IE82006200000000010073 | IE | B | 1
+_FAKE_GB82050000000000010073 | GB | B | 1
+
+### Texts of that person across banks
+det
+/CH48031100000000213739 | QAHTAN + IDRIS JUNAGADH
+/BE48008500000000213739 | Q MAN-I LAEEQ 90/873 MANNAN 366643 | JUNAGADH PK
+/FI48002600000000213739 | Q MAN+I LAEEQ 90/873 MANNAN 366643 | PK | GARDEN MPB0GAF 784
+/NL48011800000000213739 | QAHTAN+IDRIS 90/873 MANNAN 366643 J | UNAGADH PK | IMAGE
+/UA48002600000000213739 | 1/M QAHTAN - L IDRIS | 2/90/873 MANNAN 366643 | 3/PK/JUNAGADH
+
+### Is the serial of a customer (sender) also used by receive-only accounts at other banks?
+share_of_customers_with_extra_accounts | customers
+0.298 | 111194
+
+### IBAN countries: customer block size ('population'), share ever sending, payments per head, typical B->C amount
+cc | pop | active_share | payments_per_head | bc_amount
+PK | 31264 | 0.06 | 0.1 | 140
+BR | 26137 | 0.26 | 0.8 | 688
+EG | 14532 | 0.24 | 0.7 | 200
+DE | 10720 | 0.98 | 47.5 | 4481
+TR | 10590 | 0.62 | 5.5 | 920
+GB | 9253 | 0.98 | 71.6 | 3257
+FR | 8950 | 0.99 | 60.2 | 3363
+IT | 7423 | 0.98 | 40.2 | 2645
+ES | 6285 | 0.94 | 24.1 | 2212
+IQ | 5809 | 0.41 | 2.1 | 388
+UA | 4823 | 0.86 | 15.1 | 368
+SA | 4641 | 0.93 | 22.2 | 2708
+PL | 4531 | 0.75 | 9.7 | 1730
+KZ | 2581 | 0.79 | 9.8 | 1342
+NL | 2422 | 0.98 | 86.9 | 4145
+RO | 2366 | 0.83 | 13.9 | 2046
+GT | 2304 | 0.69 | 7.9 | 288
+BE | 1618 | 0.98 | 182.8 | 5570
+AE | 1580 | 0.98 | 67.4 | 3501
+TN | 1537 | 0.52 | 4 | 301
+CH | 1459 | 0.98 | 538.7 | 5954
+DO | 1440 | 0.7 | 6.5 | 1090
+JO | 1429 | 0.62 | 5.3 | 313
+PT | 1383 | 0.82 | 12.2 | 1455
+CZ | 1374 | 0.97 | 31.2 | 2240
+SE | 1372 | 0.97 | 28.8 | 4141
+GR | 1301 | 0.68 | 6.2 | 2256
+AZ | 1273 | 0.56 | 3.7 | 610
+IL | 1266 | 0.98 | 39.8 | 3578
+AT | 1223 | 0.98 | 87.5 | 4997
+
+### Rank correlation: payments per head vs typical amount; active share vs typical amount
+per_head_vs_amount | active_share_vs_amount | countries
+0.79 | 0.72 | 57
+
+### Total serial span covered by IBAN-country blocks vs the full 0-999,999 range
+in_iban_blocks | share
+188305 | 0.188
+
+### Local-hour profile: business vs consumer senders (share %, clean rows)
+lh | B | C
+0 | 1.76 | 1.82
+1 | 0.94 | 0.99
+2 | 0.88 | 0.89
+3 | 0.88 | 0.91
+4 | 0.88 | 0.9
+5 | 1 | 1
+6 | 2.21 | 2.1
+7 | 7.61 | 7.75
+8 | 6.3 | 5.78
+9 | 5.24 | 4.83
+10 | 5.74 | 5.48
+11 | 4.58 | 4.41
+12 | 4.26 | 4.18
+13 | 5.45 | 5.27
+14 | 4.74 | 4.47
+15 | 5.56 | 5.3
+16 | 7.78 | 7.11
+17 | 7.5 | 7.53
+18 | 7.65 | 8.24
+19 | 6.4 | 7.05
+20 | 4.87 | 5.42
+21 | 3.41 | 3.78
+22 | 2.8 | 3.11
+23 | 1.55 | 1.68
+
+### Daily rate changes: correlation between currencies
+eur_gbp | eur_chf | gbp_chf | n_days
+0.08 | 0.07 | 0.01 | 92
+
+### Cover method purity when grouping by sender bank + receiver bank (groups >=30 non-direct payments)
+share_in_pure_groups | groups
+1 | 13918
+
+### Cover method purity when grouping by sender bank + receiver country (groups >=30 non-direct payments)
+share_in_pure_groups | groups
+0.5658 | 16625
+
+### Cover method purity when grouping by sender country + receiver bank (groups >=30 non-direct payments)
+share_in_pure_groups | groups
+0.4633 | 15590
+
+### Cover method purity when grouping by sender bank only (groups >=30 non-direct payments)
+share_in_pure_groups | groups
+0.0793 | 4105
+
+### Cover method purity when grouping by receiver bank only (groups >=30 non-direct payments)
+share_in_pure_groups | groups
+0.0062 | 3857

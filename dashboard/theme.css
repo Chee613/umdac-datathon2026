@@ -1,0 +1,290 @@
+/* v7 visual theme for the dashboard and its technical appendix.
+   Visual layer only: loaded after style.css and each page's own <style>. It re-maps the colour
+   tokens to the v7 slide deck (Swift blues on a pale blue page), turns blocks into bento cards,
+   hides the page footer and lays out the left sidebar (built by theme.js).
+   No text, number or chart is changed here. */
+:root {
+  --bg: #f2f6fb; --card: #eef4fd; --card-2: #dbeafc; --line: #dce5f0;
+  --ink: #0b1b33; --ink-2: #405068; --ink-3: #7a879b;
+  --blue: #2a78d6; --blue-2: #b9d6f6; --blue-dark: #1450a8;
+  --navy: #0c1d36; --white: #ffffff;
+  --grad: linear-gradient(118deg, #1450a8 0%, #2a78d6 48%, #3aa8ee 100%);
+  --grad-o: linear-gradient(118deg, #c2461a 0%, #eb6834 52%, #f59a5b 100%);
+  --shadow: 0 1px 2px rgba(12,29,54,.05), 0 10px 28px rgba(12,29,54,.07);
+  --hero-shadow: 0 12px 28px rgba(20,80,168,.25);
+  /* tokens used by the dashboard's own styles */
+  --bg-surface: #ffffff; --bg-subtle: #eef4fd; --border-clean: #dce5f0; --shadow-card: var(--shadow);
+  --nav-w: clamp(176px, 12.5vw, 236px);
+}
+
+/* ---------- no footer, on screen and in the PDF ---------- */
+.pfoot { display: none !important; }
+
+/* ---------- page ---------- */
+.page { background: var(--bg) !important; }
+
+/* =================================================================
+   DASHBOARD (fluid full-screen pages: .d-* classes)
+   ================================================================= */
+.d-kicker { color: var(--blue); letter-spacing: .12em; }
+.d-tag { background: var(--grad) border-box; color: #fff; border-radius: 999px; padding: 3px 12px; box-shadow: var(--hero-shadow); }
+.d-title { color: var(--ink); letter-spacing: -0.022em; }
+.d-title .hl { color: var(--blue); } .d-title .hx { color: var(--orange); }
+.d-sub { color: var(--ink-2); }
+.panel-head { color: var(--blue); letter-spacing: .1em; }
+
+.d-frame { background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.d-cap { color: var(--ink-3); border-top: 1px solid var(--line); }
+.d-cap b { color: var(--ink-2); }
+
+/* the takeaway cards: white bento tiles; the first one is the hero tile (orange on fraud pages) */
+.d-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.d-card-val { color: var(--blue); }
+.d-card-val.or { color: var(--orange); }
+.d-cards .d-card:first-child { background: var(--grad) border-box; border-color: transparent; box-shadow: var(--hero-shadow); }
+.d-cards .d-card:first-child:has(.d-card-val.or) { background: var(--grad-o) border-box; box-shadow: 0 12px 28px rgba(194,70,26,.25); }
+.d-cards .d-card:first-child .d-card-val, .d-cards .d-card:first-child .d-card-title { color: #fff; }
+.d-cards .d-card:first-child .d-card-val small, .d-cards .d-card:first-child .d-card-desc { color: #dbe9ff; }
+.d-cards .d-card:first-child:has(.d-card-val.or) .d-card-desc { color: #ffe6da; }
+.d-cards .d-card:first-child .badge { background: rgba(255,255,255,.2); color: #fff; }
+
+/* infographics */
+.step-item, .finding-row, .info-subcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.step-item.swap-box { background: #fff3ec; border-color: #f6b89c; }
+.step-num { background: var(--grad) border-box; }
+.step-num.swap { background: var(--grad-o) border-box; }
+.info-subcard .mini-tag { color: var(--blue); }
+.mt103-box { background: var(--navy); }
+.token-chip { background: var(--card); border-color: var(--blue-2); color: var(--blue-dark); }
+
+/* tables */
+table.t th { color: var(--blue); letter-spacing: .1em; }
+table.t td { border-top: 1px solid var(--line); }
+.dot { background: var(--blue); }
+.chip { background: var(--card); border-radius: 8px; }
+
+/* =================================================================
+   APPENDIX (fixed 1920 × 1440 pages: older classes)
+   ================================================================= */
+.top { color: var(--blue); }
+.kicker { font-size: 18px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.kicker .n { background: var(--grad) border-box; color: #fff; letter-spacing: .02em; font-size: 18px; padding: 5px 16px; box-shadow: var(--hero-shadow); }
+.fields { color: var(--ink-3); }
+.rule, .simple { color: var(--ink); font-weight: 750; letter-spacing: -0.022em; }
+.rule .hl, .simple .hl { color: var(--blue); }
+.rule .hx, .simple .hx { color: var(--orange); }
+.label, .sub .tag { color: var(--blue); letter-spacing: .12em; }
+.kpi { background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.kpi .v { color: var(--blue); font-weight: 750; }
+.kpi .v small { color: var(--ink-3); }
+.kpi .l { color: var(--ink-2); }
+.krow .kpi:first-child { background: var(--grad) border-box; border: 0; box-shadow: var(--hero-shadow); }
+.krow .kpi:first-child .v, .krow .kpi:first-child .l { color: #fff; }
+.krow .kpi:first-child .v small { color: #cfe5ff; }
+.frame { background: #fcfcfb; border: 1px solid var(--line); border-radius: 22px; padding: 12px 14px; box-shadow: var(--shadow); }
+.frame img { border-radius: 10px; }
+.cap { color: var(--ink-3); } .cap b { color: var(--ink-2); }
+.code { background: var(--navy); color: #e6eef9; border-radius: 18px; }
+.code .c { color: #7f97b8; }
+.rlist { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 2px 24px 4px; box-shadow: var(--shadow); }
+.rrow { border-bottom: 1px solid var(--line); } .rrow:last-child { border-bottom: 0; }
+.rrow .rid, .rcard .rid { background: var(--navy); }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.card[style*="--blue-2"] { background: var(--grad) border-box !important; border: 0; box-shadow: var(--hero-shadow); }
+.card[style*="--blue-2"], .card[style*="--blue-2"] b { color: #fff !important; }
+.rcard { background: var(--white); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+.rcard .rf .k, .rcard .nb { color: var(--blue); }
+.rsum { background: var(--card); }
+.band > div { background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.page.tight .band > div { padding: 9px 14px; }   /* dense pages: keep the added borders inside the sheet */
+.row > div:has(> table.t), .row > div > div:has(> table.t) { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 16px 20px 6px; box-shadow: var(--shadow); }
+
+/* =================================================================
+   SCREEN: left sidebar + one page at a time (print shows every page)
+   ================================================================= */
+.side-nav { display: none; }
+@media screen {
+  html, body { overflow: hidden !important; background: var(--bg) !important; }
+
+  .page-side-nav { display: none !important; }
+
+  .side-nav { display: flex; flex-direction: column; position: fixed; left: 0; top: 0; bottom: 0; width: var(--nav-w); z-index: 50;
+    background: var(--white); border-right: 1px solid var(--line); box-shadow: 4px 0 24px rgba(12,29,54,.05);
+    padding: clamp(12px, 2.2vh, 24px) clamp(10px, 0.9vw, 16px); gap: clamp(8px, 1.4vh, 16px); font-family: var(--font); }
+  .sn-head { display: flex; flex-direction: column; gap: 4px; padding: 0 6px clamp(8px, 1.4vh, 14px); border-bottom: 1px solid var(--line); }
+  .sn-head img { height: clamp(20px, 2.6vh, 30px); width: auto; align-self: flex-start; mix-blend-mode: multiply; }
+  .sn-title { font-size: clamp(15px, 1.1vw, 20px); font-weight: 800; color: var(--ink); letter-spacing: -0.01em; margin-top: 6px; }
+  .sn-sub { font-size: clamp(10px, 0.68vw, 12.5px); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+  .sn-list { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(2px, 0.5vh, 6px); }
+  .sn-pill { appearance: none; border: 1px solid transparent; background: transparent; font: inherit; cursor: pointer; text-align: left;
+    display: flex; align-items: center; gap: 10px; border-radius: 999px; padding: clamp(3px, 0.75vh, 9px) 12px clamp(3px, 0.75vh, 9px) 6px;
+    color: var(--ink-2); font-size: clamp(12px, 0.86vw, 15.5px); font-weight: 650; line-height: 1.1; transition: background .15s ease, color .15s ease; }
+  .sn-pill .sn-id { flex: none; width: clamp(36px, 2.6vw, 46px); box-sizing: border-box; text-align: center; border-radius: 999px; padding: 3px 7px;
+    background: var(--card); color: var(--blue-dark); font-size: clamp(10px, 0.66vw, 12px); font-weight: 800; letter-spacing: .02em; }
+  .sn-pill:hover { background: var(--card); color: var(--ink); }
+  .sn-pill:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .sn-pill[aria-current="page"] { background: var(--grad) border-box; color: #fff; box-shadow: var(--hero-shadow); }
+  .sn-pill[aria-current="page"] .sn-id { background: rgba(255,255,255,.22); color: #fff; }
+
+  /* dashboard: the fluid page fills the space right of the sidebar */
+  .side-on .viewport { left: var(--nav-w) !important; width: auto !important; right: 0; background: var(--bg) !important; }
+  .side-on .viewport .page { width: 100% !important; height: 100% !important; }
+
+  /* appendix: one fixed 1920 × 1440 page, scaled to fit beside the sidebar (values from theme.js) */
+  .side-on.fixed-pages #root { position: fixed; left: var(--nav-w); top: 0; right: 0; bottom: 0; overflow: hidden; }
+  .side-on.fixed-pages .page { display: none !important; }
+  .side-on.fixed-pages .page.active { display: flex !important; position: absolute; left: var(--ox, 0); top: var(--oy, 0); margin: 0;
+    transform: scale(var(--s, 1)); transform-origin: 0 0; }
+}
+
+/* short screens (e.g. 1280 × 720): tighten the D13 rule lists so they stay inside their cards */
+@media screen and (max-height: 760px) {
+  .d-frame ul { line-height: 1.22 !important; margin-top: 4px !important; }
+}
+
+/* print: flat cards (soft shadows bloat the PDF); the hairline border keeps the edges; display sidebar on every dashboard page */
+@media print {
+  .side-nav:not(.page-side-nav) { display: none !important; }
+  .page-side-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 240px !important;
+    height: 1080px !important;
+    background: #ffffff !important;
+    border-right: 1px solid var(--line) !important;
+    padding: 24px 16px 20px !important;
+    gap: 10px !important;
+    font-family: var(--font) !important;
+    box-sizing: border-box !important;
+    z-index: 50 !important;
+  }
+  .page-side-nav .sn-head {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding: 0 4px 14px !important;
+    border-bottom: 1px solid var(--line) !important;
+  }
+  .page-side-nav .sn-head img {
+    height: 26px !important;
+    width: auto !important;
+    align-self: flex-start !important;
+    mix-blend-mode: multiply !important;
+  }
+  .page-side-nav .sn-title {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: var(--ink) !important;
+    letter-spacing: -0.01em !important;
+    margin-top: 6px !important;
+  }
+  .page-side-nav .sn-sub {
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1em !important;
+    text-transform: uppercase !important;
+    color: var(--blue) !important;
+  }
+  .page-side-nav .sn-list {
+    flex: 1 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+  }
+  .page-side-nav .sn-pill {
+    appearance: none !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    font: inherit !important;
+    text-align: left !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    border-radius: 999px !important;
+    padding: 5px 12px 5px 6px !important;
+    color: var(--ink-2) !important;
+    font-size: 13.5px !important;
+    font-weight: 650 !important;
+    line-height: 1.1 !important;
+  }
+  .page-side-nav .sn-pill .sn-id {
+    flex: none !important;
+    width: 42px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    border-radius: 999px !important;
+    padding: 3px 6px !important;
+    background: var(--card) !important;
+    color: var(--blue-dark) !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: .02em !important;
+  }
+  .page-side-nav .sn-pill[aria-current="page"] {
+    background: var(--grad) border-box !important;
+    color: #ffffff !important;
+  }
+  .page-side-nav .sn-pill[aria-current="page"] .sn-id {
+    background: rgba(255,255,255,.25) !important;
+    color: #ffffff !important;
+  }
+  .page.has-nav,
+  .page:has(.page-side-nav) {
+    position: relative !important;
+    padding-left: 280px !important;
+    padding-right: 40px !important;
+    padding-top: 22px !important;
+    padding-bottom: 18px !important;
+    width: 1920px !important;
+    box-sizing: border-box !important;
+  }
+  .d-frame, .d-card, .d-tag, .kpi, .frame, .rlist, .card, .rcard, .band > div, .kicker .n,
+  .row > div:has(> table.t), .row > div > div:has(> table.t) { box-shadow: none !important; }
+}
+
+/* every gradient fill above is sized to the border box ("var(--grad) border-box"), so a card with
+   a transparent 1px border shows no strip of repeated gradient along its edge */
+
+/* rule pages: tighter chart cards, bigger takeaway cards along the bottom */
+.d-frame { padding: clamp(5px, 0.6vh, 8px) clamp(6px, 0.55vw, 10px) clamp(5px, 0.6vh, 8px); gap: clamp(3px, 0.45vh, 6px); }
+.mt103-wrap { padding: clamp(4px, 0.6vh, 8px) clamp(6px, 0.6vw, 10px); }
+.d-cards { margin-top: clamp(10px, 1.4vh, 18px); gap: clamp(12px, 1vw, 18px); }
+.d-card { padding: clamp(12px, 1.7vh, 22px) clamp(14px, 1.15vw, 22px); gap: clamp(3px, 0.5vh, 6px); }
+.d-card-val { font-size: clamp(24px, 2.05vw, 40px); }
+.d-card-val small { font-size: clamp(14px, 1.08vw, 20px); }
+.d-card-title { font-size: clamp(14px, 1.08vw, 20px); margin-top: clamp(2px, 0.4vh, 5px); }
+.d-card-desc { font-size: clamp(12.5px, 0.9vw, 17px); line-height: 1.35; }
+@media screen {
+  /* set by fitHero() in theme.js: the chart row shrinks to the charts, the cards take the rest */
+  .page.fit-hero > .d-hero { flex: 1 1 var(--hero-h); }
+  .page.fit-hero > .d-cards { flex: 0 1 auto; min-height: min(26vh, 295px); }
+  .page.fit-hero .d-card { justify-content: center; gap: clamp(4px, 0.8vh, 10px); }
+  .page.fit-hero .d-card-val { font-size: clamp(25px, 2.25vw, 43px); }
+  .page.fit-hero .d-card-val small { font-size: clamp(14px, 1.18vw, 22px); }
+  .page.fit-hero .d-card-title { font-size: clamp(14.5px, 1.18vw, 22px); }
+  .page.fit-hero .d-card-desc { font-size: clamp(12.5px, 0.97vw, 18px); line-height: 1.36; }
+}
+@media print {
+  /* PDF (1920 × 1080 pages): same balance as on screen. The chart row gives up the empty
+     bands around its wide charts and the takeaway cards below get that height and larger type */
+  .page:has(> .d-hero):has(> .d-cards) > .d-cards { min-height: 250px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card { justify-content: center; gap: 7px; padding: 18px 22px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card-val { font-size: 42px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card-val small { font-size: 21px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card-title { font-size: 21px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card-desc { font-size: 17.5px; line-height: 1.36; }
+}
+
+/* D12 Method: the 6 decisions table gets the height; the data-use card is sized to its text and colour coded */
+.prep-card table.t td { font-size: clamp(12px, 0.84vw, 15.5px); }
+.use-card { background: var(--grad) border-box !important; border-color: transparent !important; box-shadow: var(--hero-shadow) !important;
+  padding: clamp(10px, 1.3vh, 16px) clamp(14px, 1.1vw, 20px) !important; gap: clamp(4px, 0.7vh, 8px) !important; }
+.use-card .panel-head { color: #cfe5ff !important; }
+.use-body { font-size: clamp(12px, 0.82vw, 15px); line-height: 1.42; color: #e6f0ff; }
+.use-body b { color: #fff; }

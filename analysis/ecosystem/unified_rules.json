@@ -1,0 +1,1182 @@
+{
+  "schema_version": "3.0.0",
+  "project": "UMDAC Datathon 2026 - Swift Synthetic Cross-Border Payment Reverse-Engineering Challenge",
+  "dataset": {
+    "primary_file": "data/payments.parquet",
+    "ordered_file": "data/payments_ordered.parquet",
+    "total_rows": 10000000,
+    "raw_columns": 20,
+    "utc_min_epoch": 1682853746,
+    "utc_min_timestamp": "2023-04-30 11:22:26 UTC",
+    "utc_max_epoch": 1690797361,
+    "utc_max_timestamp": "2023-07-31 09:56:01 UTC",
+    "utc_span_days": 91.939988,
+    "local_calendar_window": "2023-05-01 00:00:00 to 2023-07-30 23:59:59 local January time (13 ISO Mon-Sun weeks, 10,000,000/10,000,000 rows inside)",
+    "validation_protocol": "Full 10,000,000 rows + Apr-Jun train (~7.10M) -> July holdout (~2.90M) + 1,000,000-row Synthetic Cake Engine convergence"
+  },
+  "causal_dag_order": [
+    "Station 0 (World): 228 countries, 152 home currencies, 1,000,000-customer alphabetical country-block table (exact CID range [0, 999,998]; 2,728,889 distinct accounts = 1,380,259 IBAN + 1,348,630 non-IBAN; 2,793,122 role-account pairs), 0-indexed banks per country (194 '0000XXXX' Bank #0 BICs), per-bank static traits: amount_tier ~ Bernoulli(0.5), speed_tier in {Instant, Medium, Slow}, non-IBAN format mask (1 fixed per bank on domestic accounts), directed Covered-edge graph with fixed edge delay U[0, 600s], shared 1,068-account mule pool sampled from normal customers (28.46% B / 71.54% C).",
+    "Station 1 (Calendar & Clock - Part A): Draw ISO week w in {1..13} from Multinomial(10M, q_w/200) with q=[15,10,10,17,17,15,17,24,19,10,12,15,19]; draw local day-of-week from exact PMF [19,17,17,18,19,3.5,6.5]%; draw local hour from discrete 24-bin PMF(day_type, ORDERING_TYPE) + Uniform{0..3599}s.",
+    "Station 2 (Parties & Accounts): Select ordering customer (100.00% domestic bank_cc == cid_home_cc; 390,725 active accounts / 383,761 unique CIDs driven by within-country LogNormal activity sd_C=1.00, sd_B=1.60 convolved with ~100x cross-country traffic-per-capita disparity; pooled ZT-PoisLogNormal Gini=0.8668) and beneficiary account (~2/3 row-weighted domestic home account, ~1/3 foreign-bank account; unique-account foreign share 79.2-91.6% because foreign accounts average 1.48 tx vs 11.4-31.2 domestic). Hydrate beneficiary profile via EXACT MIRROR INDEX: beneficiary_profile(cid) = customers[1,000,000 - cid] (100.0000% match on type & address country!).",
+    "Station 3 (Amount & Rounding): Draw ln(USD_raw) = alpha(o_cc) + 1.0*I(ordering_bank_high_tier) + 2.0*I(O='B') + 2.0*I(B='B') + N(0, 2.0^2) (zero account RE ICC=0, zero receiver effect). Convert to local currency -> apply scale-invariant FLOOR/truncation rounding identically in universal 2-decimal unit-space across ALL 152 currencies (incl. 0-dec JPY/KRW/CLP/IDR/VND/HUF and 3-dec KWD/BHD/OMR, 100.00% 2-dec fractional; ~62% unrounded, ~21.5% plain integer, ~1.1% 3-sig, ~2.5% 2-sig, ~4.6% 1-sig floor, ~2.1% {1,2.5,5,7.5}*10^m floor, ~5.8% {1,5}*10^m floor; operates even on mag=-1 $0.10-$0.99). Exception: FAT_FINGER multiplies raw 2-dec by 10^k BEFORE normal rounding; ROMANCE skips rounding entirely.",
+    "Station 4 (Route, Swaps & Masking): Apply independent 5.0% start-swap (first_hop != ORDERING_BIC8) and 5.0% end-swap (last_hop != BENEFICIARY_BIC8). Build visible route length via Geometric(1/e) extra visible hops (63.23% Direct), mask links with 5% '...' + 5% adjacent extension. Classify normal Covered/Indirect (hops[1], hops[-1]) pairs deterministically (618,342 pairs, 21,432 Covered = 3.466%, 0 mixed; path_len>2 adds 24,857 Direct A;...;B gap pairs -> 643,199); Covered pairs show +0.712 ln (2.04x) two-way FE volume uplift plus latent affinity and a 75.76% irreducible Bernoulli entropy floor inside Top 15 hubs.",
+    "Station 5 (Clock Attribution, Currency, Conversions & Duration): Convert local timestamp to UTC EPOCH_SECONDS using FIRST VISIBLE HOP (hops[1]) January offset (no DST; incl. AU UTC+11, IN/NP +5.5, IR +3.5). Choose payment currency AFTER route construction via corridor preference W(h1_cc, X) boosted ~100x on-route (and ~11x off-route for EUR/USD -> 8.67x vs 105.7x uplift; position-symmetric across hops 2..k; '...' imposes nothing). Set CURRENCY_CONVERSION_COUNT = visible home-currency borders crossed (99.99998%). Set TOTAL_DURATION = round(sum_{v in visible} d_bank(v) + sum_{(h_i,h_{i+1}) in Covered_edges} d_edge + Gamma(2, 5.0s)).",
+    "Station 6 (Daily FX Conversion & Free-Text Rendering): Look up daily FX rate r_c(UTC_date) evolving via independent multiplicative random walk U[-1.5%, +1.5%] rolling over at EXACT UTC 00:00:00 (breaking HKD/AED/SAR/QAR/XOF pegs) to compute USD_AMOUNT. Render ORDERING_DETAILS/TOKENS fixed per sender account (0.000% mixed on structured 1/2/3/ [15.90%] & BIC-only [1.88% bare + 3.08% /acct\\nBIC = 4.96%]) and BENEFICIARY_DETAILS/TOKENS re-rendered per payment from customers[1,000,000 - cid] (77.50% mixed structured 1/2/3/ [14.80%]; BIC-only 2.00% bare + 3.00% /acct\\nBIC = 5.00%; 99.93-99.97% <=35-char MT103 wrap compliance; invariant across all 6 anomalies).",
+    "Station 7 (Anomaly Injection & File Assembly): Inject 6 anomaly types (7,006 rows total): payment-level (FAT_FINGER 1,940, CEO_SCAM 945 [regular <$2.5M 50/50 by tier; Mega >=$2.5M suppressed above bank_base_ln>=6.5], DUPLICATE 679 in 185 contiguous blocks, ACCOUNT_REPLACEMENT 649, CUSTOMER_RECALL 317) and customer-level (ROMANCE 2,476 in 500 contiguous blocks inside first 23.7% of file). Shuffle remaining rows globally."
+  ],
+  "rules": [
+    {
+      "rule_id": "S0-01",
+      "station": "Station 0 (World & Customer Universe)",
+      "feature_group": "Accounts, Customer IDs & Mirror Bug",
+      "title": "Universal 1M Customer Table, 100% Non-IBAN Digit-Strip Decoding, and Exact 1,000,000 - cid Mirror Profile Bug",
+      "one_sentence_headline": "Stripping non-digits decodes 100.00% of all 2,728,889 distinct accounts (2,793,122 role-account pairs) into one [0, 999,998] alphabetical customer universe, where every beneficiary's type (100.0000%, 180,732/180,732) and address country (100.0000%, 173,415/173,415) hydrate from customers[1,000,000 - cid], and ordering-account inequality (Gini=0.8668 across 390,725 accounts) arises from within-country LogNormal activity (sd_C=1.00, sd_B=1.60) convolved with ~100x cross-country traffic-per-capita disparity.",
+      "condition": "All ordering and beneficiary accounts across all 228 countries: exact 2,728,889 distinct accounts across all 10M rows (1,380,259 IBAN accounts in 76 countries + 1,348,630 non-IBAN accounts in 151+ countries; 2,793,122 distinct role-account pairs); exact CID bounds [0, 999,998].",
+      "formula_or_rule": "cid = int(substr(acct, 15)) for IBAN (_FAKE_<CC><cid%97:02d><bank_num:04d><cid:014d>); cid = int(regexp_replace(acct, '[^0-9]', '')) for non-IBAN (99.95% of non-IBAN banks use 1 fixed punctuation/currency mask on domestic accounts; 89.63% overall due to 5-vs-6 digit foreign cids). Ordering profile = customers[cid] (100.00% domestic bank_cc == cid_home_cc). Beneficiary profile = customers[1,000,000 - cid] (exact 100.0000% match on type and address country, and 63.32% exact first-word / 67.53% substring name match vs 0.06% direct).",
+      "magnitude": "100.0000% type match (180,732/180,732) and 100.0000% address-country match (173,415/173,415) under 1,000,000 - cid (vs 48.92% direct type match and 53.27% under off-by-1 999,999 - cid). Row-weighted foreign-bank beneficiaries = 32.96% (non-IBAN) / 34.12% (IBAN) (~1/3), while unique-account foreign share = 79.19% / 91.58% (foreign accounts average 1.48 tx, 85% one-offs vs domestic 11.4-31.2 tx).",
+      "scope_and_exceptions": "Holds universally across all 228 countries and 10M rows. Exact CID range is [0, 999,998] (includes 0). IBAN check digits = cid mod 97 (100.00% exact). 194 '0000XXXX' BICs across 194 countries (243,071 rows; 69/69 IBAN use bank_num 0000) confirm 0-indexed Bank #0. Ordering-only IBAN constant bank seeding (cid - bank_num == const) holds in 66/76 IBAN countries including '0000' banks & <= min_cid + max_bn (72/76 under strict < filter). Active normal ordering accounts = 390,725 (383,761 unique decoded CIDs; B=175,563 [44.93% accts, 78.76% tx, Gini=0.8689, med=4, p99=689, max=75,773], C=215,162 [55.07% accts, 21.24% tx, Gini=0.7785, med=2, p99=126, max=14,549]). Within every major country, account counts follow clean LogNormal (sd_C=1.000-1.028 across US/FR/SG/GB/DE; sd_B=1.563-1.626), convolved with ~100x country traffic-per-capita disparity (CH/SG B med=285-329 vs CN med=3); best pooled MLE is Zero-Truncated Poisson-LogNormal (ALL: mu=-0.098, sd=2.449, KS=0.081, Gini=0.8576, top1%=0.4585 exact; B: mu=+0.313, sd=2.390, KS=0.0225; C: mu=-0.361, sd=2.127, KS=0.0933).",
+      "confidence": "High",
+      "reality_label": "artificial",
+      "economic_explanation": "Synthetic generator builds one alphabetical population-proportional customer master table (calibration-only reference: UN World Population Prospects, 2024) and allocates ~2/3 domestic / ~1/3 foreign-bank receive accounts to mimic expatriate/multi-banked payees, but contains an indexing bug reversing customer metadata lookup as customers[1,000,000 - cid].",
+      "alternative_explanation_rejected": "Rejected 'random mismatch / noise between payee bank country and address country' and rejected off-by-1 '999,999 - cid' (which gave 53.27% type match and 155-163 boundary country errors, vs 100.0000% zero-error exactness on 1,000,000 - cid).",
+      "evidence_10m": "analyst_r2_refine.txt D-A1 (1A-1D); validator_r1_micro.txt Micro-1; validator_r2.txt D-V4 (G3); analyst_r3_closure.txt Corner 5 (5A-5G).",
+      "evidence_jul_holdout": "Static customer/account master table invariant across Apr-Jun and Jul.",
+      "superseded_prior_claims": [
+        "google_doc.txt / R1-07 '999,999 - cid' (off by 1; exact formula is 1,000,000 - cid)",
+        "Cross-Checker R1 dual-role type independence 48.93% (explained 100% by 1,000,000 - cid indexing)",
+        "Tab 25 62.6-77.9% bank seeding (resolved: 72/76 IBAN countries exact constant offset on ordering-only accounts; missing slots are inactive customers)",
+        "CK pass-3 52.7% repeat payees (narrow receive-only subset; full dataset is ~30.4% by CID vs 17.7% by account)"
+      ],
+      "rubric_tags": [
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "2.2"
+      ]
+    },
+    {
+      "rule_id": "S1-01",
+      "station": "Station 1 (Calendar & Clock)",
+      "feature_group": "Timestamps, Weekly Quotas & Local Clocks",
+      "title": "Local January-Time Calendar (13 ISO Weeks Multinomial, Exact Weekday Split, 24h Piecewise-Constant Step Curves)",
+      "one_sentence_headline": "All 10,000,000 timestamps are generated strictly inside 13 local-time ISO weeks (2023-05-01 to 2023-07-30, 0 outside) via Multinomial(10M, q_w/200) (chi2=10.71, p=0.554), exact local weekday weights 19/17/17/18/19/3.5/6.5%, discrete 24-hour piecewise-constant PMFs (3.68x cliff at 07:00:00), and January standard/AEDT offsets attached to the first visible hop.",
+      "condition": "All 10,000,000 payments; clock offset determined by hops[1] country (January offset, no Northern DST; AU=UTC+11.0 AEDT, IN/NP=+5.5, IR=+3.5).",
+      "formula_or_rule": "(1) Week w ~ Multinomial(10M, q_w/200) with q=[15,10,10,17,17,15,17,24,19,10,12,15,19]; (2) Local ISO weekday d ~ [0.19, 0.17, 0.17, 0.18, 0.19, 0.035, 0.065]; (3) Local hour h ~ PMF_{day_type in {WD,SAT,SUN}, O_type in {B,C}}(h) + Uniform{0..3599}s; (4) EPOCH_SECONDS = local_epoch - jan_offset(hops[1]_cc).",
+      "magnitude": "10,000,000/10,000,000 rows inside May 1 - Jul 30 local (producing 91.94-day UTC span 2023-04-30 11:22 UTC to 2023-07-31 09:56 UTC). Local weekday weights hit 19.0/17.0/17.0/18.0/19.0/3.5/6.5% simultaneously in US(-5), GB(0), DE(+1), SG(+8), JP(+9), AU(+11). Cross-TZ start-swaps (n=248,897, |tz_o - tz_h1|>=5h): hops[1] TZ gives Sat=3.483% & 06->07h cliff 3.72x vs ORDERING_BIC8 Sat=6.881% & 0.95x. Consumer evening shift +1.8 to +2.6 pp on all 3 day types (WD, SAT, SUN). Flat overnight plateaus: WD 01-04h = 0.808%/h, SAT 02-05h = 1.28%/h, SUN 02-05h = 1.54%/h.",
+      "scope_and_exceptions": "No national holidays (July 4 normal), no Gulf Fri-Sat weekend (AE/SA follow Mon-Fri), no summer DST shift (all 26+ tested countries match January offsets despite May-July dates). Exception: Duplicate & Romance bursts draw relative offsets from an anchor timestamp.",
+      "confidence": "High",
+      "reality_label": "hybrid",
+      "economic_explanation": "Realistic diurnal business/consumer payment waves and lower weekend volume, paired with artificial hand-typed weekly Multinomial quotas, piecewise-constant hourly cliffs, frozen January time zones in May-July, and Western Mon-Fri calendars applied globally (including Gulf states).",
+      "alternative_explanation_rejected": "Rejected UTC-defined weekly/weekday calendars (UTC smears Mon/Fri to 18.34% and Sat to 4.35%), rejected deterministic exact 50,000*q_w weekly quotas (counts vary ±25 to ±1,543, matching Multinomial chi2=10.71, p=0.554), and rejected smooth intra-hour intensity (10-min bins inside hr 06 and hr 07 are dead flat with an instant 3.68x step at 07:00:00).",
+      "evidence_10m": "analyst_r1_frontier.txt Sec 10A-10F; analyst_r2_refine.txt D-A6 (6E); validator_r1_part2.txt Part G & validator_r1_micro.txt Micro-4.",
+      "evidence_jul_holdout": "Apr-Jun vs Jul 24-hour weekday PMF max |diff| = 0.0580 pp (mean 0.0220 pp); Jul weekly weights [10, 12, 15, 19] match Multinomial exact.",
+      "superseded_prior_claims": [
+        "shawn v1 '08:00 opening, 17:00-19:00 peak' (true: 07:00 jump, 16:00-18:00 peak)",
+        "Analyst R1-11 'exact deterministic 50,000-unit quotas' and 'AU=UTC+10' (refined: Multinomial draws, AU=UTC+11.0 AEDT)"
+      ],
+      "rubric_tags": [
+        "1.2",
+        "1.3",
+        "1.5",
+        "2.2"
+      ]
+    },
+    {
+      "rule_id": "S3-01",
+      "station": "Station 3 (Amount)",
+      "feature_group": "Payment Value Distribution & Confounders",
+      "title": "Exact Log-Normal Amount Law: Country + 1.0*HighTier + 2.0*Bo + 2.0*Bb + N(0, 2.0^2) with Zero Account/Receiver Effects",
+      "one_sentence_headline": "Normal log payment values obey ln(USD_raw) = alpha(o_cc) + 1.0*I(ordering_bank_high_tier) + 2.0*I(O='B') + 2.0*I(B='B') + N(0, 2.0^2) (Jul holdout beta = 0.997, 2.000, 1.998; KS p=0.058 on 500k rows), with exact ZERO account-level persistence (ICC=0.000000) and ZERO receiver-country/tier effect.",
+      "condition": "All normal payments (anom='NONE', n=9,992,994); follows ORDERING_BIC8 (customer's bank) even on start-swapped payments.",
+      "formula_or_rule": "ln(USD_raw) = alpha(ORDERING_COUNTRY) + 1.0 * I(ORDERING_BANK_TIER == High) + 2.0 * I(ORDERING_TYPE == 'B') + 2.0 * I(BENEFICIARY_TYPE == 'B') + eps, where eps ~ i.i.d. Normal(0, sigma=2.0). Bank tier ~ i.i.d. Bernoulli(0.5) per bank (49.30% pooled high-tier across 101 countries), independent of bank size and bank speed.",
+      "magnitude": "Full 9.32M-row FE-OLS: beta_tier=1.00153±0.00140 (exp=2.722x=e), beta_Bo=1.99812±0.00164 (exp=7.375x=e^2), beta_Bb=2.00051±0.00147 (exp=7.393x=e^2). Unrounded USD SD=2.0014 (exact 2.000); overall SD=2.0258 (skew=-0.015, excess_kurt=+0.021, 500k KS vs Normal p=0.058). Exact one-way ANOVA across 136,578 accounts (8.76M rows): ICC=0.000000 (true account RE SD=0.00000). Receiver bank tier diff = -0.00023 ln (Jul t=-0.09); receiver country R^2 = 0.000009.",
+      "scope_and_exceptions": "Applies to all normal, duplicate, account-replacement, and customer-recall payments. Exceptions: CEO_SCAM (3-GMM, skips +1.0*tier), ROMANCE_SCAM (separate 1.5x anchored sequence), FAT_FINGER_MISTAKE (x10^k shift).",
+      "confidence": "High",
+      "reality_label": "hybrid",
+      "economic_explanation": "Realistic wealth-ordered country baselines (calibration-only: GDP per capita proxy) and B2B > B2C/C2B > C2C hierarchy (each business party ×e^2 ≈ 7.39x), paired with artificial exact Euler-constant log steps (1.0 and 2.0), 50/50 binary bank tiers unrelated to bank size, and zero per-customer spending persistence (ICC=0: a giant multinational and a corner shop at the same bank draw from the exact same amount distribution).",
+      "alternative_explanation_rejected": "Rejected FINDINGS.md R8 'account spending personality (+7 R^2)' (proven 100% due to ordering bank tier; true account ICC=0.000000), rejected JN '2.4x bank tier' (exact e=2.718x), and rejected 'currency affects amount' (<=1.4% within account).",
+      "evidence_10m": "analyst_r1_frontier.txt Sec 5A-5F; analyst_r2_refine.txt D-A2 (2D: unrounded USD sd=2.0014).",
+      "evidence_jul_holdout": "validator_r1.txt V5-5A..5C (tiers learned strictly on Apr-Jun -> Jul holdout n=2,645,685): beta_tier=0.99679±0.00263, beta_Bo=1.99997±0.00308, beta_Bb=1.99811±0.00275; Jul USD-unrounded sd=2.0058; Jul receiver tier t=-0.09.",
+      "superseded_prior_claims": [
+        "FINDINGS.md R8 'customer account personality explains +7 R^2' (ICC=0.000000; 100% bank tier)",
+        "onnv1 #26 'bank tiers 2.4x apart' (exact e = 2.718x)"
+      ],
+      "rubric_tags": [
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "rule_id": "S3-02",
+      "station": "Station 3 (Amount & Rounding)",
+      "feature_group": "Local-Currency Rounding & Downward Floor Operator",
+      "title": "Scale-Invariant Local-Currency Floor-Truncation Rounding (~38.3% Rounded; Pure 10^k Sig-Figs + {1, 2.5, 5, 7.5}×10^m Floor)",
+      "one_sentence_headline": "Before FX conversion, ~38.3% of normal payments are rounded in universal 2-decimal local unit-space across ALL 152 currencies (incl. 0-dec JPY/KRW/CLP/IDR/VND/HUF and 3-dec KWD/BHD/OMR, 100.00% 2-dec fractional) via plain integer rounding (~21.5%) plus scale-invariant FLOOR truncation onto 3-sig (1.1%), 2-sig (2.5%), 1-sig (4.6%), {1,2.5,5,7.5}*10^m (2.1%), and {1,5}*10^m (5.8%) grids — matching observed mag>=3 shift (-0.1468 ln) to 0.0001 ln, with the extra -0.048 ln on mag 0..2 fully explained by low-mag floor(x) truncation and +2-3 pp higher whole%.",
+      "condition": "All normal, duplicate, recall, CEO, account-replacement, and fat-finger payments (applied AFTER fat-finger x10^k, BEFORE daily FX conversion). Skipped by ROMANCE_SCAM (2.2% whole USD).",
+      "formula_or_rule": "In local currency x with m = floor(log10(x)): with prob ~62.1% keep 2 decimals (unrounded); ~21.5% plain integer round/floor (zero shift on mag>=1, never rounds to 0); ~1.1% floor to 10^(m-2) (3-sig); ~2.5% floor to 10^(m-1) (2-sig); ~4.6% floor to 10^m (1-sig); ~2.1% floor onto {1, 2.5, 5, 7.5}*10^m; ~5.8% floor onto {1, 5}*10^m (no separate 10^m tier needed; floor({1,5}) maps [1,5)->1 and [5,10)->5, matching 10k/50k ratio 2.705!). Zero 5/10/25/50/250/500/1.5/3.5 fixed grids exist.",
+      "magnitude": "USD mag=4 disjoint densities (tx/grid-pt): plain integers (non-5, 5, 10, 25, 50, 250) ALL identical 1.19-1.26; 3-sig (100, 500, 2500) ALL 7.35-7.83; 2-sig (1000, 5000 excl 25k/75k) ALL 143-148; {25k,75k} = 2,205; {10k..90k excl 50k} = 6,274; {50k} = 13,110. Floor bin test (mag=4 digits k=2..9 excl 5): n_k0000 / unr_FLOOR[k,k+1) flat 7.54-9.17%. Exact -0.048 ln rounding floor gap CLOSED to 0.0001 ln: on USD >= $1,000 (mag >= 3, n=1,302,850), observed E[eps|whole]-E[eps|unr] = -0.1468 ln (mag 3..6: -0.1467 ln) vs floor simulation -0.1469 ln! Adding mag=0..2 ($1-$999) deepens pooled shift to -0.1949 ln strictly via (a) plain_int floor(x) truncation on $1-$99 (d_eps_w = -0.2850 at mag=0, -0.2146 at mag=1, -0.1769 at mag=2 vs -0.135 at mag=4..7) and (b) +1.8-3.0 pp higher whole% at negative-eps mag=0..2 (40.60%, 41.03%, 39.85% vs 38.05% at mag=4..5 -> -0.032 ln composition shift). Sub-dollar mag=-1 ($0.10-$0.99, n=292) also undergoes scale-invariant floor rounding ($0.50=11.3%, $0.25/$0.75=4.5%, dimes=16.8%). Non-USD (>=$1,000, tol=0.030 (10k-mode FX)): EUR 37.91%/18.43%, GBP 38.73%/18.56%, CHF 37.97%/18.35% (tol=0.015 yields 33.58%/34.90%/33.48%; high-precision FX tol=0.030 yields 40.7-40.8%, ~37.0% debiased after subtracting 3.7% cent noise). 0-decimal & 3-decimal currencies (USD >= $500, daily recovered FX): JPY ({1,5}=8.69%, {2.5,7.5}=0.76%, 1-sig=11.50%, 2-sig=14.36%) matches 2-dec EUR (8.69%, 0.81%, 11.54%, 14.70%) to 0.04 pp; KRW/CLP/IDR/HUF/VND show identical grids; 3-decimal KWD/BHD/OMR show identical integer & coarse grids AND 100.00% 2-decimal fractional local amounts on single-day $20-$200 precision audits (BHD 100.00% vs 39.1% 3-dec random; KWD 100.00% vs 30.0%; OMR 100.00% vs 40.2%).",
+      "scope_and_exceptions": "Verified on 1.70M USD + 4.84M EUR/GBP/CHF + 335k 0-decimal (JPY/KRW/CLP/IDR/VND/HUF) & 3-decimal (KWD/BHD/OMR) normal payments. Generator ignores ISO 4217 minor-unit decimals completely, applying identical 2-decimal unit-space rounding to all 152 currencies. Minimum USD_AMOUNT = $0.01 (0 rows == $0).",
+      "confidence": "High",
+      "reality_label": "realistic",
+      "economic_explanation": "Mirrors real-world invoice vs round-sum transfer behavior (exact cents for commercial invoices vs clean psychological benchmarks 1,000 / 2,500 / 5,000 / 10,000 for treasury/consumer transfers), though implementing coarse rounding via floor truncation (creating a -18% downward bias on rounded payments) is a synthetic coding shortcut.",
+      "alternative_explanation_rejected": "Rejected symmetric nearest-rounding and log-nearest rounding (predicts delta_eps = -0.0016 ln vs observed -0.1949 ln, and fails digit-2 bin ratio by 30%). Rejected fixed absolute dollar grids ($5, $10, $25, $50, $250, $500) and half-integer mantissas (1.5, 3.5, 4.5, 5.5, 6.5, 8.5, 9.5) via flat disjoint grid-point densities.",
+      "evidence_10m": "analyst_r1_frontier.txt Sec 4A-4G & 9C; analyst_r2_refine.txt D-A2 (2A-2G); validator_r1.txt V4-4A/4B & Micro-3; validator_r2.txt D-V4 (G1); analyst_r3_closure.txt Corner 4 (4A-4G).",
+      "evidence_jul_holdout": "validator_r1.txt V4-4A: all 8 USD mag=4 disjoint buckets stable within 0.1-0.2 pp between Apr-Jun and Jul.",
+      "superseded_prior_claims": [
+        "Analyst R1-05 JSON summary misreported EUR/GBP/CHF whole% as 38.30/38.55/38.23% against all-amount txt 35.69/36.05/35.58% (reconciled: >=$1k tol=0.030 (10k-mode FX) gives 37.91/38.73/37.97%; tol=0.015 gives 33.58/34.90/33.48%; high-precision FX tol=0.030 gives 40.7-40.8%)",
+        "Round 2 residual -0.048 ln rounding-floor gap (resolved to 0.0001 ln: mag>=3 observed -0.1468 ln == simulated -0.1469 ln; mag 0..2 plain_int floor + higher whole% accounts for 100% of the extra -0.048 ln)"
+      ],
+      "rubric_tags": [
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "2.1",
+        "3.2"
+      ]
+    },
+    {
+      "rule_id": "S4-01",
+      "station": "Station 4 (Route, Swaps & Masking)",
+      "feature_group": "Route Length, Swaps, Gap Masking & Correspondent Network",
+      "title": "Independent 5%/5% Endpoint Swaps, 1/e Visible Chain + 5%/5% Masking ('...'), and Fast-Hub Volume-Weighted Covered Network",
+      "one_sentence_headline": "Routes undergo independent 5.0% start/end swaps, add visible hops with probability 1/e (63.23% Direct) and cosmetic '...' masks at 5% per link + 5% extension (zero time/currency/FX cost), while deterministic Covered status on normal Covered/Indirect (hops[1], hops[-1]) pairs (21,432/618,342 = 3.466%, 0 mixed) concentrates in 15 fast mega-hubs (44.3% of Covered pairs), exhibits a +0.712 ln (2.04x) two-way FE volume uplift plus latent affinity, and hits a formal 75.76% irreducible Bernoulli entropy floor with ZERO hidden bank-ID deterministic rules.",
+      "condition": "All normal payments; Covered classification keyed strictly on (hops[1], hops[-1]) (NOT ORDERING_BIC8/BENEFICIARY_BIC8, which produces 20,247 false mixed pairs due to swaps).",
+      "formula_or_rule": "(1) Start-swap P(hops[1]!=ORDERING_BIC8)=4.985%, End-swap P(hops[-1]!=BENEFICIARY_BIC8)=4.995%, Both=0.247% (exact independence 0.249%). (2) Visible extra hops ~ Geometric(p=1/e=0.3679), each link masked with '...' at 5%, each '...' extended by another '...' at 5% (beats 40%+1/8 round constants by +15.9 LL, Direct share 6,008,014 vs 6,005,145 [1.9 SE] vs 6,000,000 [5.2 SE]). (3) Covered pairs are deterministic per directed (hops[1], hops[-1]) edge: 618,342 normal Covered/Indirect pairs (21,432 Covered = 3.466%, 0 mixed; all rows = 618,954, 21,435 Covered = 3.463%; path_len>2 adds 24,857 Direct A;...;B gap pairs -> 643,199 normal / 643,851 all rows). (4) Volume-Boost vs Selection Causality (all 618,342 pairs): Two-Way Fixed Effects (7,844 sender FE + 7,708 receiver FE) gives is_Covered = +0.71215 +/- 0.00441 ln (2.0384x, t=+161.6; global OLS +1.0602 ln = 2.887x), uniform across all Top 15 hubs (+0.45..+0.69 ln, mean +0.5812 ln = 1.788x, med +0.6304 ln = 1.878x; identical direct% 63.3% vs 63.3% at matched volume); reverse-direction Indirect volume on A->B Covered vs Indirect also rises +0.4564 ln (1.578x vs +1.2620 ln = 3.533x forward), proving BOTH ~2x directional traffic uplift AND latent bilateral affinity. (5) Deterministic Rule Search inside Top 15 hubs (N=43,888, p=21.62%, H(Y)=0.7532 bits): ALL bank-ID (iban_bnum, mod k, bic_lex_rank), amount tier, speed, and country-rank features add ZERO AUC gain over volume/corridor baseline (0.8045 -> 0.8043-0.8051; FULL 0.8110, H(Y|X)=0.5707 bits -> 75.76% irreducible stochastic Bernoulli floor).",
+      "magnitude": "Direct=63.233%, Indirect=32.606%, Covered=4.161%, has_gap=7.672%. Strictly leak-free 5-fold CV on Covered pairs: Global GBDT AUC=0.9195 (McFadden R^2=0.3817); GroupKFold-by-unseen-sender AUC=0.9019 (R^2=0.3294); Within-Top-15-Hubs GBDT AUC=0.8160 (R^2=0.2570); Jul new-pair holdout AUC=0.8120 (R^2=0.1683, exogenous-only 0.7472 / R^2=0.0442). No nesting: first middle bank in sender's currency zone 14.16% vs 14.19% chance. Cover payment is 1 row (only 101/415,962 have same-amount 24h twin).",
+      "scope_and_exceptions": "Scams never end-swap (0/4,070); Romance never start-swaps (0/2,476). Sending banks split bimodally into closed-list vs open; 215 hub banks pay ~2,078 partners each. Middle banks over-sample top size octile (1.07x vs 0.56-0.68x for octiles 1-7).",
+      "confidence": "High",
+      "reality_label": "hybrid",
+      "economic_explanation": "Realistic correspondent hub-and-spoke concentration and cover-method arrangements with high-volume counterparties (where standing bilateral funding lines justify operational setup), paired with artificial memoryless geometric hop chains, cosmetic '...' masks that add zero time/FX/currency, and absence of real-world nesting or dual-message MT103/MT202COV pairing.",
+      "alternative_explanation_rejected": "Rejected 'receiver-bank trait drives Covered' (cross-hub receiver correlation = 0.009), rejected 'sharp volume threshold for Covered' (smooth decile curve 13.8%->57.2%), rejected '40% + 1/8 round constants' (misses Direct count by 5.2 SE), and rejected MASTER claim 'hidden links cannot produce adjacent ...' (5% extension step produces A;...;...;B).",
+      "evidence_10m": "V4_FINDINGS.md V1; analyst_r1_frontier.txt Sec 8A-8F; analyst_r2_refine.txt D-A4 (4A-4B) & D-A6 (6F); validator_r1_part2.txt Part A & Part E; validator_r2.txt D-V4 (G2); analyst_r3_closure.txt Corner 3 (3A-3D).",
+      "evidence_jul_holdout": "validator_r1_part2.txt Part E: 95,725 NEW Jul-only pairs confirm AUC=0.8120 (R^2=0.1683) and 0 mixed pairs across Apr-Jun and Jul.",
+      "superseded_prior_claims": [
+        "MASTER '40% + 1/8 round constants' (1/e + 5% + 5% wins by +15.9 LL; 40% misses Direct by 5.2 SE)",
+        "MASTER 'a hidden link can never produce adjacent ...' (falsified by A;...;...;B)",
+        "google_doc.txt / R1-09 '322,631 or 551,586 pairs keyed on ORDERING/BENEFICIARY' (strict (hops[1], hops[-1]) key on normal Covered/Indirect gives 618,342 pairs, 21,432 Covered = 3.466%, 0 mixed; path_len>2 adds 24,857 Direct A;...;B gap pairs -> 643,199)"
+      ],
+      "rubric_tags": [
+        "1.2",
+        "1.3",
+        "1.5",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1"
+      ]
+    },
+    {
+      "rule_id": "S5-01",
+      "station": "Station 5 (Currency & Conversions)",
+      "feature_group": "Currency Selection, Corridor Uplift & FX Conversion Count",
+      "title": "Route-Imposes-Currency (Refuting Clearing Jurisdiction), Country-Specific Corridor Preference with Exact 8.7x/105.7x On-Route Uplift, and Exact Visible-Border Conversions",
+      "one_sentence_headline": "Routes are built FIRST and then impose currency via sender-country preference W(h1_cc, X) boosted ~100x when X is on any visible hop 2..k (position-symmetric, z=-0.37) and ~11x off-route for EUR/USD (producing exact 8.67x EUR/USD vs 105.7x other uplift), while CURRENCY_CONVERSION_COUNT equals visible home-currency borders on 99.99998% of rows.",
+      "condition": "All normal payments; currency follows visible hops[1..k] AFTER start/end swaps and '...' masking (hidden '...' hops impose zero currency).",
+      "formula_or_rule": "(1) Causal direction = Hypothesis B (Route -> Currency): US middle-bank share on non-US endpoints (18.37%) equals its overall middle-bank share (18.36%), and non-clearing currencies (GBP 91.6%, CHF 92.8%, SGD 82.0%, CNY 80.8%, AUD 65.8%, JPY 61.0%, KRW 57.0%, UAH 52.2%) show the same ~100x imposition as USD/EUR. (2) Each sender COUNTRY h1_cc (NOT just currency: within EUR, AT->US is 9.75% vs DE->US 3.16% and IT->GB is 6.80% vs FR->GB 0.79%, with tight within-country bank SD 0.7-0.8 pp) has bilateral preference W(h1_cc, X) (r=0.873 with bilateral trade share across 535 corridors). On-route hops j=2..k (middle OR beneficiary, identical weight: pooled P_mid - P_last = -0.0068 pp, z=-0.37) boost W by ~100x; off-route EUR/USD get ~11x vehicle boost (yielding P_on/P_off median = 8.67x IQR [8.34, 9.00] for EUR/USD vs 105.67x IQR [87.0, 124.8] for all other currencies; 2-param log-linear model R^2=0.838, r=0.915 across 220 corridors). (3) p_h1 decays monotonically with visible hops: 93.99% (k=2) -> 90.70% (k=3) -> 88.09% (k=4) -> 85.89% (k=5); external off-route currency is 49.1% EUR / 31.1% USD. (4) CURRENCY_CONVERSION_COUNT = sum_{i=1..k-1} I(home_ccy(h_i) != home_ccy(h_{i+1})), ignoring payment CURRENCY_CODE (9,999,998/10,000,000 = 99.99998%; 100.000% on qflag=N).",
+      "magnitude": "On start-swaps (n=295,993), currency follows first_hop 92.94% vs ORDERING_BIC8 0.72%; on end-swaps (n=292,054), last_hop 4.04% vs BENEFICIARY_BIC8 0.77%. Matched (c1,cl) gap test (n=234,279): P(ext) = 1.370% no-gap vs 1.427% with '...' (~70x below ~4% real middle-bank imposition).",
+      "scope_and_exceptions": "Applies to all 10M rows. Two single-row rounding/boundary exceptions on CURRENCY_CONVERSION_COUNT across 10M rows (qflag != N).",
+      "confidence": "High",
+      "reality_label": "artificial",
+      "economic_explanation": "In real correspondent banking (Swift workshop), USD clearing strictly requires a US correspondent (100% jurisdiction rule) and FX conversions depend on the payment currency vs bank nostro currencies. Here, the generator reverses causality (building a currency-blind route first, letting ANY visible intermediary impose its currency at ~100x uplift — causing 33.5% of non-US USD payments to bypass the US — and letting EUR outrank USD 49.1% vs 31.1% as an external vehicle), while computing conversions solely from bank home-currency borders.",
+      "alternative_explanation_rejected": "Rejected Hypothesis A (real-world USD/EUR clearing jurisdiction routing: falsified by 18.37% vs 18.36% US middle-bank share and 91.6-92.8% GBP/CHF middle-bank imposition). Rejected R1-02 simple rank-1 scalar w(c_j) (falsified by 7.5x corridor odds-ratio violation and 8.6x IT->GB vs FR->GB within-EUR gap).",
+      "evidence_10m": "analyst_r1_frontier.txt Sec 1A-1E & 2A-2F; analyst_r2_refine.txt D-A3 (3A-3D); validator_r1.txt V1-1A..1E; Cross-Checker C1.",
+      "evidence_jul_holdout": "validator_r1.txt V1-1A: Apr-Jun vs Jul imposition identical (USD 5.713% vs 5.722%; EUR 10.896% vs 11.031%).",
+      "superseded_prior_claims": [
+        "TEAM_DOC_CROSSCHECK.md §5.3 & VALIDATED_RANKING.md 'partial real-world currency jurisdiction clearing' (refuted: causal direction is Route -> Currency)",
+        "R1-02 'sender-independent rank-1 scalar w(c_j)' (refined to sender-country corridor preference W(h1_cc, X) + universal 100x on-route / 11x EUR-USD vehicle boosts)"
+      ],
+      "rubric_tags": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "rule_id": "S5-02",
+      "station": "Station 5 (Duration)",
+      "feature_group": "Settlement Duration, 3-Tier Bank Delays & Per-Hop Covered Edge Delay",
+      "title": "Exact Additive Duration Law: 3 Bank Speed Tiers (Global KS p=0.519), Fixed U[0,600s] Per Visible Adjacent Covered Hop (r=0.99988), and Exact round(Gamma(2, 5.0s)) Noise",
+      "one_sentence_headline": "TOTAL_DURATION equals the sum of each visible bank's fixed delay across THREE speed tiers (29.1% Instant ~1.1s, 23.2% Medium mega-hubs, 47.7% Slow Weibull(1.49, 30.3m); global 4,012-bank KS p=0.519), PLUS a fixed U[0, 600s] delay on EACH visible adjacent Covered edge (r=0.999882 across direct/3-hop paths; KS p=0.280), PLUS one exact round(Gamma(2, 5.0s)) noise term per payment (TVD=0.0057).",
+      "condition": "All 10,000,000 rows; delays attach strictly to VISIBLE banks and VISIBLE adjacent edges (h_i, h_{i+1}) on BIC8_PATH ('...' adds 0s).",
+      "formula_or_rule": "TOTAL_DURATION = round(sum_{v in visible_banks} d_bank(v) + sum_{i=1..k-1} I((h_i, h_{i+1}) in Covered_edges) * d_edge(h_i, h_{i+1}) + eps_tx), where: (a) eps_tx ~ Gamma(shape=2, scale=5.0s) (exact moments: mean=9.976s vs 10.000, sd=7.096 vs 7.071, skew=1.4135 vs 1.4142, kurt=2.998 vs 3.000; universal within-pair SD=6.85-6.91s across Fast-Fast, Slow-Fast, Slow-Slow); (b) d_edge(u,v) ~ i.i.d. Uniform[0, 600s] fixed per directed Covered edge (mean=303.8s, sd=172.3s, KS p=0.280; cross-path direct vs internal 3-hop r=0.999882 across 4,281 edges; Apr-Jun vs Jul r=0.999899, MAE=1.82s); (c) d_bank(v) follows a 3-component mixture (gauge-pinned E[noise]=10.000s, 4,012 banks, global KS D=0.0128, p=0.5185): 29.14% Instant Gamma(12.28, 0.087s, mean=1.07s) + 23.19% Medium LogNormal(s=2.14, scale=2.40s; clean [4..60s) slice = 8.28% of banks, med=13.1s, median volume 9,049 tx = 15x Instant / 19x Slow, holding 8/15 Covered hubs!) + 47.67% Slow Weibull(shape=1.488, scale=1815.8s ≈ 30.0 min; left-truncated X>120s MLE shape=1.426, scale=1800.0s, KS p=0.108, rejecting Gamma(2) p=0.0029).",
+      "magnitude": "3-hop all-fast 8-cell proof: (cov_AB=T, cov_AX=F, cov_XB=F) median=32s vs (F,F,F)=34s (0s endpoint effect!); Indirect (F,T,F)=341s, (F,F,T)=342s (+300s single edge!); Indirect (F,T,T)=638s, Covered (T,T,T)=638s (+600s double edge!). All-fast Indirect-only means: k=2 25.85s, k=3 33.84s (+7.99s), k=4 42.12s (+8.28s). A;...;B non-Covered all-fast mean=25.83s (0s hidden-bank delay). Scam '17x slower' completely disappears once bank speed & unused pairs are controlled.",
+      "scope_and_exceptions": "Applies to 100% of normal and anomaly rows (scams are NOT inherently slower; they merely land at small slow banks and unused non-Covered edges). In 4,012-bank Huber IRLS (MAE=1.306s), 2.74% (5.76% on high-volume fast-fast subset) of direct-only (n_nd=0) pairs carry hidden Covered edge delays.",
+      "confidence": "High",
+      "reality_label": "hybrid",
+      "economic_explanation": "Realistic separation between automated STP/GPI banks (seconds) and manual/batch-processing banks (~24-30 min) plus extra reconciliation time on cover-settlement corridors. However, attaching cover-corridor delays additively to every adjacent hop of an Indirect payment (even when TRANSACTION_TYPE_CODE='Indirect'), giving 0s to Covered payments whose internal hops are non-Covered, and zero delay on masked '...' hops are pure synthetic graph-edge artifacts.",
+      "alternative_explanation_rejected": "Rejected 'Covered delay attaches to endpoint pair (ORDERING, BENEFICIARY)' (3-hop (T,F,F)=32s vs Indirect (F,T,T)=638s). Rejected V6 'Slow banks follow Gamma(k=2)' (fails KS p=0.0029 after removing Covered contamination; Weibull(1.43-1.49, 1800s) passes p=0.108-0.519). Rejected 'only 2 bank speed tiers' (100% of 567 Medium-Instant pairs sit >8s above Instant+noise, Apr-Jun vs Jul r=0.969; Medium tier = mega-hubs with 15x median volume). Rejected 'per-bank noise ~5s' (within-pair SD stays 6.86-6.91s regardless of path length or slow banks).",
+      "evidence_10m": "analyst_r1_frontier.txt Sec 3A-3G; analyst_r2_refine.txt D-A4 (4A-4F); validator_r1.txt V2-2E & V3-3A..3C; validator_r1_part2.txt Part A.",
+      "evidence_jul_holdout": "validator_r1_part2.txt Part A: Covered edge Apr-Jun vs Jul r=0.999899 (MAE=1.82s); Medium/Instant bank delays Apr-Jun vs Jul r=0.9689 (MAE=0.496s); 3-hop 8-cell table identical on Jul holdout.",
+      "superseded_prior_claims": [
+        "google_doc.txt / VALIDATED_RANKING.md Rank #1 'Covered extra delay attaches to endpoint pair' (overturned: attaches per visible adjacent hop)",
+        "V4_FINDINGS.md V6 'Slow banks follow Gamma(shape=2)' (overturned: Weibull(1.43-1.49, 1800s) passes KS; Gamma(2) rejected p=0.0029)",
+        "google_doc.txt 'only 2 bank speed tiers (~2s vs ~23m)' (overturned: 3 genuine tiers — Instant ~1.1s, Medium mega-hubs ~13-15s, Slow ~27m)",
+        "CK/ZX early '~5s noise per bank' (overturned: single round(Gamma(2, 5.0s)) term per payment)"
+      ],
+      "rubric_tags": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "2.1",
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "rule_id": "S6-01",
+      "station": "Station 6 (FX Engine & Free-Text)",
+      "feature_group": "Daily FX Random Walk, UTC Rollover & Text Templates",
+      "title": "Independent Uniform[-1.5%, +1.5%] Daily FX Walk Across All Currencies (Breaking USD/EUR Pegs) Rolling Over at Exact UTC 00:00:00, Plus Token-Template Details",
+      "one_sentence_headline": "Every non-USD currency evolves via an independent daily random walk U[-1.5%, +1.5%] (1,421 steps: SD=0.871%, kurt=1.839, KS p=0.066) breaking all pegs and flipping at exact UTC 00:00:00, while free-text DETAILS/TOKENS follow a crisp MT103 grammar (2% bare BIC + 3% /acct\\nBIC = 5% BIC-only; ~15% structured 1/2/3/ fixed 100.000% per sender vs 77.50% mixed per payee; 99.93-99.97% <=35-char wrap; invariant across all 6 anomalies).",
+      "condition": "All non-USD payments across all 93 UTC dates; FX lookup executes AFTER local-to-UTC timestamp conversion.",
+      "formula_or_rule": "(1) Daily FX: r_c(d) = r_c(d-1) * (1 + u_{c,d}), u_{c,d} ~ i.i.d. Uniform[-0.015, +0.015] independently per currency (pairwise |corr| = 0.0865 across top 8); USD_AMOUNT = round(local_amount * r_c(UTC_date), 2). Exact UTC 00:00:00 rollover verified on EUR, JPY, AUD, CNY, CAD, HKD with 0 genuine exceptions. (2) Exact Free-Text & TOKEN Generative Grammar (ALL 10,000,000 rows): (a) BIC-only (~5.0% total) decomposes into 1.88% (O) / 2.00% (B) bare 8-char BIC8 (no account line; TOKENS='<chr:9999AA99>', zero '<bic>' tag) + 3.08% (O) / 3.00% (B) 2-line '/<acct>\\n<BIC8>' = 4.96% (O) / 5.00% (B) total. (b) Structured '1/ 2/ 3/' format: 15.90% of non-BIC Ordering (10.52% full 1/2/3/, 5.38% 1/3/ no 2/) and 14.80% of non-BIC Beneficiary (10.17% full 1/2/3/, 4.62% 1/3/). Persistence (>=5 normal tx): ORDERING is 100.000% FIXED per sender account (0.000% mixed on both 1/2/3/ and BIC-only across 149,708 accounts), whereas BENEFICIARY is RE-DRAWN PER PAYMENT from customers[1,000,000 - cid] (77.503% mixed on 1/2/3/ and 28.077% mixed on BIC-only across 183,433 accounts!). (c) Unstructured multi-line (~84-85% of non-BIC; ~48% carry explicit <line_break:35>/<line_break:70> tags). (d) Name patterns (0.0000% B/C cross-contamination, 0 '<title>' tags in 10M rows): Consumers = 53.6-54.5% <first_name><last_name>, 15.1-15.9% initial <chr:A><last_name>, 17.7-19.1% <last_name>-only, 15.4-17.1% joint <separator:+/->, 7.3-7.5% <other_words>-only; Businesses = 62.4% <business>-only, 24.6-25.2% <business>+<company_keyword>, 2.0-2.3% <company_keyword>-only, 10.5-10.8% <other_words>-only. (e) Address & noise components (non-BIC): <street> 71.0-74.1%, <city> 66.2-70.4%, <post_code> 43.7-47.0%; strictly mutually exclusive country (0.0000% both: <country_code> 61.8-63.6%, <country_name> 23.6-24.3%, missing 12.7-13.8%); trailing noise <finance_word> 8.1-8.2%, <numerical> 9.6-9.8%, <stop_word> 4.0-4.1%, <truncation> 0.002%. (f) MT103 35-char wrap compliance: 99.9695% (O, 3,053 >35) and 99.9268% (B, 7,318 >35; max 58 chars; 100% of >35 exceptions are long structured '3/CC/<city>' lines; 52.8-53.7% hit exact 35 chars; <=5 lines 99.84% O / 99.92% B). (g) Anomaly invariance: ZERO token/grammar differences across all 6 ANOMALY_TYPE classes vs Normal.",
+      "magnitude": "Pooled 16-currency FX steps (n=1,421): 98.94% inside ±1.5% (1% outliers = 2-day gaps in thin SEK/NOK), SD=0.8712% (theory 0.8660%), Pearson kurtosis=1.8388 (theory 1.8000), KS vs U[-1.5%,+1.5%]=0.0345 (p=0.0658). Peg drift over 90 days: HKD 13.01%, AED 14.08%, SAR 12.10%, QAR 14.8%, XOF 23.6%.",
+      "scope_and_exceptions": "Verified on 18 currencies (16 in Analyst R1 + QAR/XOF in Validator Part F). USD rate fixed at 1.0000.",
+      "confidence": "High",
+      "reality_label": "artificial",
+      "economic_explanation": "Textbook departure from real-world foreign exchange markets: real daily FX returns are leptokurtic/fat-tailed (kurtosis > 5, not platykurtic Uniform 1.80), cross-correlated via global dollar/macro factors (not independent r=0.08), and hard pegs (HKD 7.75-7.85 band, AED 3.6725, SAR 3.75, QAR 3.64, XOF-EUR peg) cannot drift 12-24% in 90 days.",
+      "alternative_explanation_rejected": "Rejected Gaussian/GBM FX returns (kurtosis 1.84 rejects Normal 3.0 overwhelmingly; hard cutoff at ±1.5%). Rejected local-midnight FX rollover (JPY/AUD/CNY/CAD/HKD all flip strictly at UTC 00:00:00). Rejected Validator pre-midnight EUR false matches (38 pre / 19 post proven 100% statistical coincidences vs ~60 expected).",
+      "evidence_10m": "analyst_r1_frontier.txt Sec 9A-9B; validator_r1_part2.txt Part F; VALIDATED_RANKING.md Rank #5 & #11; analyst_r3_closure.txt Corner 2 (2A-2E).",
+      "evidence_jul_holdout": "Daily random walk stationary across all 93 UTC dates (Apr 30 - Jul 31).",
+      "superseded_prior_claims": [
+        "Early pass-1 BIC-only estimate 3% (exact: 4.96% O / 5.00% B total, decomposing cleanly into 1.88-2.00% bare BIC8 + 3.00-3.08% '/<acct>\\n<BIC8>')"
+      ],
+      "rubric_tags": [
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "rule_id": "S7-01",
+      "station": "Station 7 (Anomalies - Scams & Mule Pool)",
+      "feature_group": "Shared Mule Pool, Romance, CEO & Account Replacement Scams",
+      "title": "Shared 1,068-Account Mule Pool (28.5% B / 71.5% C), Separate Romance Pipeline (1.5x Unrounded), CEO 3-GMM + High-Baseline (>=6.5) Mega Suppression, and Account Replacement",
+      "one_sentence_headline": "All three scam types (4,070 rows) draw payees uniformly from ONE shared 1,068-account normal-customer mule pool (28.46% B / 71.54% C; 615/1,068 also in normal traffic); ROMANCE runs on a separate customer-level unrounded 1.5x pipeline (first 23.7% of file), while CEO_SCAM follows a 3-GMM where regular CEO (<$2.5M) hits tiers 50/50 (9.66 vs 9.99/100k B-tx) and Mega CEO (>=$2.5M, ~base_ln+9.65) is selectively suppressed at high-baseline banks (bank_base_ln>=6.5), creating the 2.0x low-tier excess (18.7% vs 9.3%, p=7.8e-5).",
+      "condition": "All 4,070 scam rows: ROMANCE_SCAM (2,476 rows, 500 blocks), CEO_SCAM (945 rows), ACCOUNT_REPLACEMENT_SCAM (649 rows).",
+      "formula_or_rule": "(1) Mule Pool: 1,068 unique accounts observed (Chao1 pool size ~1,700-1,800), 28.46% B / 71.54% C (0 mixed; identical to normal beneficiaries 28.82% B / 71.18% C), 615/1,068 (57.6%) active in normal O or B traffic; placed by population, flat per head across country wealth (88/108/97 per 10k). Scams never end-swap (0/4,070) and rarely use Covered (0.84% vs 11.3% non-direct normal) solely because 76.6% land on unused bank pairs. (2) ROMANCE_SCAM (customer-level injection: 68% victims have 0 normal payments): 500 contiguous blocks in rows [4,695 .. 2,370,402] (0-23.70% of CSV), C senders only -> random mule (73.1% C->C / 26.9% C->B), lengths ~ Uniform{2..8} ({61,95,64,71,74,66,69}), never start/end-swapped, single route & duration copied per block, inter-payment gap median=215s (mean=306s, ~18 min total sequence), amount = exp(a0 + k*ln(1.5) + N(0, 0.29^2)) (anchored-line consecutive step corr=-0.494, start med=$33.3), SKIPS rounding completely (2.2% whole USD vs 38.6%). (3) CEO_SCAM (payment-level, B senders only -> random mule 72.3% B->C / 27.7% B->B; n=945, 894 with classified bank_tier): 3-component GMM: C1_low 20.4% (med $319, sd=3.20; E[y|hi]-E[y|lo]=+0.82 ln), C2_mid 63.6% (med $20,504, sd=1.92; wt 57.9% low vs 70.6% hi), C3_mega 16.0% (med $5.69M, sd=0.84; wt 21.0% low vs 10.0% hi, ratio 2.10x). EXACT RESOLUTION OF 2.0x LOW-TIER MEGA BIAS (Corner 1): Neither bank concentration (109 unique Mega banks; row-weighted 30.47% vs unweighted 32.11% hi-tier; consistent across ALL 4 bank-volume quartiles & ALL 3 speed tiers) NOR an inverted -1.0*tier rule (inside Mega CEO >=$2.5M, BOTH alpha_cc=+0.541+/-0.103 [t=+5.24, p=6.9e-7] and bank_ht=+0.603+/-0.117 [t=+5.15, p=1.0e-6] are strongly POSITIVE, tracking bank_base_ln + 9.65!). Incidence rate per 100k normal B-tx proves regular CEO (<$2.5M) is EXACTLY 50/50 across tiers (9.66 low vs 9.99 high per 100k; 387 vs 379 = 49.48% hi-tier vs 49.55% normal; OLS beta_alpha=+1.009, beta_ht=+0.127 n.s., beta_Bb=-0.313 n.s.), whereas Mega CEO (>=$2.5M) collapses monotonically above bank_base_ln >= 6.5 (mega/100k: 3.29 low / 4.65 high at base_bin 5.5 -> 2.53 / 1.56 at 6.0 -> 0.00 / 1.28 at 6.5 -> 0.60 at 7.0 -> 0.00 at 7.5!). This upper-baseline suppression removes ~50 rich-country high-tier Mega rows (39 vs 89, Fisher p=7.8e-5; matching the -58 total CEO deficit 418 hi vs 476 low) while leaving lower-alpha high-tier banks untouched (RUB 66.7%, BHD/OMR/SAR/QAR 100% hi-tier vs CHF 6.3%, GB 17.6%, US 28.6%). (4) ACCOUNT_REPLACEMENT_SCAM (payment-level, normal sender mix 78.3% B / 21.7% C -> random mule -> 57.0% B->C / 21.3% B->B): normal amount (~1.1x usual), normal rounding (40.0% whole USD), new never-before-seen mule account (0% prior reuse), no name reuse.",
+      "magnitude": "ROMANCE rule-based detector: 99.7% recall / 96.1% precision. Mule pool B/C ratio (28.5/71.5%) matches every scam type's receiver B/C split within 1.5 pp (ROMANCE 26.9/73.1, CEO 27.7/72.3, ACCOUNT_REPLACEMENT 26.5/73.5).",
+      "scope_and_exceptions": "All 4,070 scam rows. CEO_SCAM Mega (>=$2.5M) high-baseline suppression above bank_base_ln >= 6.5 is fully confirmed across 109 unique banks, all 4 volume quartiles, all 3 speed tiers, and both Apr-Jun and Jul holdouts.",
+      "confidence": "High",
+      "reality_label": "hybrid",
+      "economic_explanation": "Realistic typologies (shared money-mule networks, romance escalating grooming transfers, BEC big-ticket tier, invoice-redirect normal-sized transfers) and flat-per-capita mule placement (not wealth-driven), paired with artificial synthetic tells (18-minute romance sequences crammed into the first 23.7% of the file, skipping rounding, identical copied route/duration, and 27% business mules in romance scams because the pool is unsegmented).",
+      "alternative_explanation_rejected": "Rejected 'scams are 17x slower due to fraud screening' (100% bank-speed & unused-pair confounding; 0s gap on matched routes). Rejected 'poorest countries 120x more scams' (rate-per-received-payment artifact; flat 88/108/97 per 10k population). Rejected CK pass-2 'CEO scams are 3x or 1,000x usual amount' (3-GMM independent of sender tier). Rejected 'ROMANCE is C->C only' (26.9% C->B due to unsegmented mule pool).",
+      "evidence_10m": "analyst_r1_frontier.txt Sec 7A & 7D; analyst_r2_refine.txt D-A5 (5A-5I) & D-A6 (6C); validator_r1_part2.txt Part D; analyst_r3_closure.txt Corner 1 (1A-1O).",
+      "evidence_jul_holdout": "analyst_r2_refine.txt 5I: CEO >=$2.5M low-tier bias holds in Apr-Jun (27.8% hi-tier vs 49.8%) and Jul (38.7% vs 48.6%); Romance confined strictly to first 23.7% of file.",
+      "superseded_prior_claims": [
+        "COMPETITION_SUMMARY.md '5 anomalies, C->C romance, high-value CEO' (6 anomalies; 26.9% C->B romance; 3-GMM CEO)",
+        "Analyst R1-08 '441/1,068 mules in normal traffic' (refined to 615/1,068 = 57.6% checking both O and B roles)",
+        "CK/shawn 'poorest countries 120x more scams' (flat per capita)",
+        "CK/shawn 'CEO scams are 3x / 1000x usual' (3-GMM)"
+      ],
+      "rubric_tags": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "rule_id": "S7-02",
+      "station": "Station 7 (Anomalies - Operational Errors & Recalls)",
+      "feature_group": "Duplicate Payments, Fat-Finger Mistakes & Customer Recalls",
+      "title": "Exact Error Mechanics: Duplicates = k i.i.d. U[a,a+2h] (Identical B=C), Fat-Finger = Raw 2-Dec -> ×10^k U{-2,+1,+2,+3,+4} -> Normal Rounding (p=0.973), Recall = Pure Random Label",
+      "one_sentence_headline": "DUPLICATE_PAYMENT clones amount/path/duration 100% into k in {2..5} contiguous rows with k i.i.d. U[a, a+7200s] timestamps identically for Business and Consumer (MW p=0.320); FAT_FINGER_MISTAKE multiplies raw 2-decimal amounts by 10^k (k ~ Uniform{-2,+1,+2,+3,+4}) BEFORE normal rounding (USD trailing-zero chi2=0.87, p=0.973); and CUSTOMER_RECALL is a pure i.i.d. random label across all 24 features (Bonferroni min p=0.530, 0/317 reverse matches).",
+      "condition": "All 2,936 operational anomaly rows: FAT_FINGER_MISTAKE (1,940), DUPLICATE_PAYMENT (679 in 185 blocks), CUSTOMER_RECALL (317).",
+      "formula_or_rule": "(1) DUPLICATE_PAYMENT: 185 contiguous CSV blocks of k in {2:37, 3:43, 4:49, 5:56} (consistent with Uniform{2..5}, chi2=4.25, p=0.24), 185/185 identical USD_AMOUNT, BIC8_PATH, TOTAL_DURATION; timestamps drawn as k i.i.d. Uniform[a, a+7200s] (span ~ Beta(k-1, 2)*7200, KS p=0.100, 0.626, 0.957, 0.324 across k=2..5; rejects t0+(k-1)U[0,7200] p=5.7e-11). ZERO difference between Business (n=149, med span 4,089s) and Consumer (n=36, med span 3,434s; MW p=0.320, KS p=0.382). (2) FAT_FINGER_MISTAKE: Exact pipeline = raw 2-decimal local amount -> multiply by 10^k with k ~ Uniform{-2, +1, +2, +3, +4} (EM deconvolution n=1,764: 19.0%, 17.4%, 26.3%, 17.4%, 18.5%; k=-3: 0.00%, k=-1: 1.37%, k=0: 0.04%) -> apply normal rounding step (predicts USD trailing-zero vector [10.88, 12.39, 25.69, 18.88, 17.83, 14.34]% vs observed [11.39, 11.08, 26.58, 18.67, 18.67, 13.61]%, chi2=0.87, df=5, p=0.9727!!). No original twin kept anywhere in CSV (0/1,940). (3) CUSTOMER_RECALL: Pure i.i.d. random label (~3.2 per 100k payments); 24-feature battery (incl. FILE_ROW, amount, duration, gap, Covered, mule, swap, bank tier/speed) gives Bonferroni min p=0.530 (80% power rules out >=0.16 SD continuous / >=7.8 pp binary shifts); 0/317 CSV-neighbor matches and 0/317 global reverse-payment matches.",
+      "magnitude": "Duplicate rule-based detector: 100% recall / 96.0% precision. Fat-finger USD whole-dollar rate = 77.53% vs 38.64% normal (detectable in aggregate, unidentifiable per row: 27.8% recall / 8.8% precision). Recall: 0% detectability (pure random label).",
+      "scope_and_exceptions": "All 2,936 operational anomaly rows. Payment-level injection (hits senders proportional to normal volume: median sender activity 267-333 normal tx).",
+      "confidence": "High",
+      "reality_label": "artificial",
+      "economic_explanation": "Maps cleanly to ISO 20022/Swift recall reason codes (DUPL, AM09, CUST), but reveals three crisp synthetic shortcuts: (a) the handbook's two-story framing for Business (race condition) vs Consumer (spouse) duplicates is NOT implemented — one identical <=2h cloning code path generates both; (b) Fat-Finger omits k=-1 (dropping a single digit) while including k=-2 (missing decimal shift down) and k=+1..+4; (c) CUSTOMER_RECALL has no observable payment signature, reflecting real-world external disputes/order cancellations that happen off-rail.",
+      "alternative_explanation_rejected": "Rejected Analyst R1-08 'Fat-Finger multiplication happens AFTER rounding' (decisively refuted by USD trailing-zero chi2=60.45, p=9.79e-12 vs raw-2dec->10^k->rounding chi2=0.87, p=0.9727!). Rejected 'Duplicate B vs C different timing mechanisms' (MW p=0.320). Rejected 'Duplicate t0 + (k-1) U[0,7200]' (KS p=5.7e-11). Rejected CK pass-3 '8 unlabelled duplicates' (coincidences from 3 mega-accounts, non-adjacent in CSV).",
+      "evidence_10m": "analyst_r1_frontier.txt Sec 7B, 7C, 7E; validator_r1_part2.txt Part D; validator_r1_micro.txt Micro-2.",
+      "evidence_jul_holdout": "All three operational anomalies distributed uniformly across Apr-Jun, Jul, and FILE_ROW (0..10M).",
+      "superseded_prior_claims": [
+        "Analyst R1-08 'Fat-Finger x10^k occurs AFTER rounding' (reversed: raw 2-dec -> x10^k -> normal rounding, chi2=0.87, p=0.973)",
+        "Handbook / COMPETITION_SUMMARY.md 'B vs C duplicate mechanisms' (identical code path, MW p=0.320)",
+        "CK pass-3 '8 unlabelled duplicates' (coincidences from 3 mega-accounts)"
+      ],
+      "rubric_tags": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    }
+  ],
+  "simulation_parameters_1m": {
+    "n_rows_reference": 10000000,
+    "calendar": {
+      "iso_week_start_local": "2023-05-01",
+      "n_weeks": 13,
+      "weekly_multinomial_weights_out_of_200": [
+        15,
+        10,
+        10,
+        17,
+        17,
+        15,
+        17,
+        24,
+        19,
+        10,
+        12,
+        15,
+        19
+      ],
+      "weekday_pmf_mon_to_sun": [
+        0.19,
+        0.17,
+        0.17,
+        0.18,
+        0.19,
+        0.035,
+        0.065
+      ],
+      "hourly_pmf_local_24h": {
+        "WD_B": [
+          0.01627,
+          0.00809,
+          0.00809,
+          0.00805,
+          0.00807,
+          0.00957,
+          0.02206,
+          0.08041,
+          0.06255,
+          0.05008,
+          0.0567,
+          0.04434,
+          0.04115,
+          0.05378,
+          0.04711,
+          0.05667,
+          0.08102,
+          0.07644,
+          0.07806,
+          0.06538,
+          0.04917,
+          0.0344,
+          0.02786,
+          0.0147
+        ],
+        "WD_C": [
+          0.01711,
+          0.00858,
+          0.00839,
+          0.00863,
+          0.00843,
+          0.00966,
+          0.02139,
+          0.08224,
+          0.05795,
+          0.04631,
+          0.05371,
+          0.04242,
+          0.04017,
+          0.0518,
+          0.04423,
+          0.05337,
+          0.07361,
+          0.07617,
+          0.0838,
+          0.07199,
+          0.05474,
+          0.03795,
+          0.03115,
+          0.0162
+        ],
+        "SAT_B": [
+          0.03224,
+          0.01942,
+          0.01292,
+          0.01306,
+          0.01273,
+          0.01273,
+          0.0265,
+          0.04567,
+          0.0703,
+          0.07867,
+          0.07118,
+          0.06592,
+          0.05202,
+          0.05998,
+          0.05257,
+          0.04578,
+          0.05292,
+          0.05972,
+          0.05817,
+          0.04524,
+          0.0399,
+          0.02638,
+          0.02658,
+          0.01941
+        ],
+        "SAT_C": [
+          0.0285,
+          0.01993,
+          0.01244,
+          0.01226,
+          0.01281,
+          0.01155,
+          0.02231,
+          0.04011,
+          0.06275,
+          0.07326,
+          0.07044,
+          0.06339,
+          0.05601,
+          0.06259,
+          0.05248,
+          0.04939,
+          0.05729,
+          0.06266,
+          0.06513,
+          0.04916,
+          0.04233,
+          0.02767,
+          0.02589,
+          0.01965
+        ],
+        "SUN_B": [
+          0.0288,
+          0.02179,
+          0.01524,
+          0.01565,
+          0.01543,
+          0.01526,
+          0.02187,
+          0.03731,
+          0.06785,
+          0.07484,
+          0.0634,
+          0.05769,
+          0.05751,
+          0.0637,
+          0.04852,
+          0.04862,
+          0.05493,
+          0.06171,
+          0.0608,
+          0.04883,
+          0.04201,
+          0.02779,
+          0.02832,
+          0.02212
+        ],
+        "SUN_C": [
+          0.02767,
+          0.0216,
+          0.01387,
+          0.0133,
+          0.01341,
+          0.01473,
+          0.02055,
+          0.0343,
+          0.06153,
+          0.06965,
+          0.06334,
+          0.05778,
+          0.05661,
+          0.06545,
+          0.05145,
+          0.05006,
+          0.05896,
+          0.06631,
+          0.06619,
+          0.05072,
+          0.04359,
+          0.02836,
+          0.02864,
+          0.02192
+        ]
+      }
+    },
+    "parties": {
+      "party_pair_pmf": {
+        "BB": 0.22715,
+        "BC": 0.56049,
+        "CB": 0.06102,
+        "CC": 0.15134
+      },
+      "mirror_index_formula": "1000000 - cid",
+      "beneficiary_foreign_row_share": 0.335,
+      "bic_only_text_prob": {
+        "ordering_total_fixed_per_account": 0.04958,
+        "ordering_bare_bic8": 0.01879,
+        "ordering_acct_nl_bic8": 0.0308,
+        "beneficiary_total_per_payment": 0.04999,
+        "beneficiary_bare_bic8": 0.02,
+        "beneficiary_acct_nl_bic8": 0.02999
+      },
+      "active_ordering_accounts_10m": {
+        "total_accounts": 390725,
+        "unique_cids": 383761,
+        "business_accounts": 175563,
+        "consumer_accounts": 215162,
+        "empirical_targets": {
+          "all_gini": 0.8668,
+          "all_top1_share": 0.4585,
+          "all_median": 3,
+          "all_p99": 404,
+          "all_max": 75773,
+          "B_gini": 0.8689,
+          "B_top1_share": 0.411,
+          "B_median": 4,
+          "B_p99": 689,
+          "B_max": 75773,
+          "C_gini": 0.7785,
+          "C_top1_share": 0.3819,
+          "C_median": 2,
+          "C_p99": 126,
+          "C_max": 14549
+        },
+        "within_country_lognormal_sd": {
+          "B": 1.6,
+          "C": 1.0
+        },
+        "zt_poisson_lognormal_mle": {
+          "all": {
+            "mu": -0.098,
+            "sigma": 2.449,
+            "ks": 0.081,
+            "sim_gini": 0.8576,
+            "sim_top1": 0.4585
+          },
+          "B": {
+            "mu": 0.313,
+            "sigma": 2.39,
+            "ks": 0.0225,
+            "sim_gini": 0.8595,
+            "sim_top1": 0.4556
+          },
+          "C": {
+            "mu": -0.361,
+            "sigma": 2.127,
+            "ks": 0.0933,
+            "sim_gini": 0.7705,
+            "sim_top1": 0.3249
+          }
+        },
+        "engine_1m_scaled_pool_fix": {
+          "scale_rule": "Scale customer pool proportionally to N/10M (28,500 B + 71,500 C at N=1M) to prevent 10x zero-truncation Gini compression (0.8267 -> 0.867)",
+          "option_a_2type_lognormal": {
+            "n_pool_B_1m": 28500,
+            "n_pool_C_1m": 71500,
+            "sigma_B": 2.55,
+            "sigma_C": 2.15,
+            "tx_share_B": 0.78764,
+            "sim_gini_1m": 0.8646,
+            "sim_med_B": 4,
+            "sim_p99_B": 685
+          },
+          "option_b_2regime_hub_lognormal": {
+            "n_pool_B_1m": 28500,
+            "n_pool_C_1m": 71500,
+            "hub_frac": 0.1,
+            "hub_shift_ln": 3.6,
+            "sigma_B": 1.6,
+            "sigma_C": 1.0,
+            "sim_gini_1m": 0.8598,
+            "sim_top1_1m": 0.495
+          }
+        }
+      },
+      "text_token_grammar": {
+        "structured_123_nonbic_prob": {
+          "ordering_fixed_per_account": 0.159,
+          "beneficiary_per_payment": 0.148
+        },
+        "structured_persistence_ge5tx_mixed_pct": {
+          "ordering": 0.0,
+          "beneficiary": 77.503
+        },
+        "mt103_le35_char_compliance": {
+          "ordering": 0.999695,
+          "beneficiary": 0.999268
+        },
+        "consumer_name_rates": {
+          "first_last": 0.543,
+          "initial_last": 0.157,
+          "last_only": 0.181,
+          "joint_sep": 0.158,
+          "other_only": 0.074,
+          "title": 0.0
+        },
+        "business_name_rates": {
+          "biz_only": 0.624,
+          "biz_plus_kw": 0.248,
+          "kw_only": 0.022,
+          "other_only": 0.107
+        },
+        "address_component_rates": {
+          "street": 0.727,
+          "city": 0.68,
+          "post_code": 0.454,
+          "country_code": 0.624,
+          "country_name": 0.242,
+          "missing_country": 0.133,
+          "both_country": 0.0
+        },
+        "noise_token_rates": {
+          "finance_word": 0.0815,
+          "numerical": 0.0972,
+          "stop_word": 0.0408,
+          "truncation": 2e-05
+        },
+        "anomaly_invariant": true
+      }
+    },
+    "top35_countries": [
+      {
+        "cc": "US",
+        "share": 0.15827,
+        "home_ccy": "USD",
+        "alpha_low": 6.128,
+        "jan_utc_offset_h": -5.0
+      },
+      {
+        "cc": "CH",
+        "share": 0.07865,
+        "home_ccy": "CHF",
+        "alpha_low": 6.3957,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "GB",
+        "share": 0.06627,
+        "home_ccy": "GBP",
+        "alpha_low": 5.7051,
+        "jan_utc_offset_h": 0.0
+      },
+      {
+        "cc": "FR",
+        "share": 0.05389,
+        "home_ccy": "EUR",
+        "alpha_low": 5.5103,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "DE",
+        "share": 0.05094,
+        "home_ccy": "EUR",
+        "alpha_low": 5.7487,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "SG",
+        "share": 0.03933,
+        "home_ccy": "SGD",
+        "alpha_low": 6.2272,
+        "jan_utc_offset_h": 8.0
+      },
+      {
+        "cc": "CN",
+        "share": 0.03418,
+        "home_ccy": "CNY",
+        "alpha_low": 4.2794,
+        "jan_utc_offset_h": 8.0
+      },
+      {
+        "cc": "IT",
+        "share": 0.02986,
+        "home_ccy": "EUR",
+        "alpha_low": 5.3762,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "BE",
+        "share": 0.0296,
+        "home_ccy": "EUR",
+        "alpha_low": 5.7353,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "LU",
+        "share": 0.02902,
+        "home_ccy": "EUR",
+        "alpha_low": 6.6122,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "NL",
+        "share": 0.02107,
+        "home_ccy": "EUR",
+        "alpha_low": 5.9571,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "HK",
+        "share": 0.02099,
+        "home_ccy": "HKD",
+        "alpha_low": 5.6811,
+        "jan_utc_offset_h": 8.0
+      },
+      {
+        "cc": "JP",
+        "share": 0.01934,
+        "home_ccy": "JPY",
+        "alpha_low": 5.2684,
+        "jan_utc_offset_h": 9.0
+      },
+      {
+        "cc": "AU",
+        "share": 0.01833,
+        "home_ccy": "AUD",
+        "alpha_low": 5.8196,
+        "jan_utc_offset_h": 11.0
+      },
+      {
+        "cc": "IM",
+        "share": 0.01802,
+        "home_ccy": "GBP",
+        "alpha_low": 5.7051,
+        "jan_utc_offset_h": 0.0
+      },
+      {
+        "cc": "FI",
+        "share": 0.01533,
+        "home_ccy": "EUR",
+        "alpha_low": 5.686,
+        "jan_utc_offset_h": 2.0
+      },
+      {
+        "cc": "ES",
+        "share": 0.01516,
+        "home_ccy": "EUR",
+        "alpha_low": 5.3251,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "CA",
+        "share": 0.01245,
+        "home_ccy": "CAD",
+        "alpha_low": 5.6673,
+        "jan_utc_offset_h": -5.0
+      },
+      {
+        "cc": "KR",
+        "share": 0.01196,
+        "home_ccy": "KRW",
+        "alpha_low": 5.2474,
+        "jan_utc_offset_h": 9.0
+      },
+      {
+        "cc": "AT",
+        "share": 0.01071,
+        "home_ccy": "EUR",
+        "alpha_low": 5.8067,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "AE",
+        "share": 0.01066,
+        "home_ccy": "AED",
+        "alpha_low": 5.5425,
+        "jan_utc_offset_h": 4.0
+      },
+      {
+        "cc": "SA",
+        "share": 0.01029,
+        "home_ccy": "SAR",
+        "alpha_low": 5.1439,
+        "jan_utc_offset_h": 3.0
+      },
+      {
+        "cc": "RU",
+        "share": 0.0088,
+        "home_ccy": "RUB",
+        "alpha_low": 4.4938,
+        "jan_utc_offset_h": 3.0
+      },
+      {
+        "cc": "UA",
+        "share": 0.0073,
+        "home_ccy": "UAH",
+        "alpha_low": 3.4413,
+        "jan_utc_offset_h": 2.0
+      },
+      {
+        "cc": "IE",
+        "share": 0.00699,
+        "home_ccy": "EUR",
+        "alpha_low": 6.517,
+        "jan_utc_offset_h": 0.0
+      },
+      {
+        "cc": "PA",
+        "share": 0.00681,
+        "home_ccy": "PAB",
+        "alpha_low": 4.6245,
+        "jan_utc_offset_h": -5.0
+      },
+      {
+        "cc": "DK",
+        "share": 0.00677,
+        "home_ccy": "DKK",
+        "alpha_low": 5.9949,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "QA",
+        "share": 0.00655,
+        "home_ccy": "QAR",
+        "alpha_low": 6.0278,
+        "jan_utc_offset_h": 3.0
+      },
+      {
+        "cc": "LI",
+        "share": 0.00586,
+        "home_ccy": "CHF",
+        "alpha_low": 6.3957,
+        "jan_utc_offset_h": 1.0
+      },
+      {
+        "cc": "TR",
+        "share": 0.0058,
+        "home_ccy": "TRY",
+        "alpha_low": 4.584,
+        "jan_utc_offset_h": 3.0
+      },
+      {
+        "cc": "MY",
+        "share": 0.00566,
+        "home_ccy": "MYR",
+        "alpha_low": 4.1928,
+        "jan_utc_offset_h": 8.0
+      },
+      {
+        "cc": "IN",
+        "share": 0.00556,
+        "home_ccy": "INR",
+        "alpha_low": 2.6621,
+        "jan_utc_offset_h": 5.5
+      },
+      {
+        "cc": "JE",
+        "share": 0.00509,
+        "home_ccy": "GBP",
+        "alpha_low": 3.9619,
+        "jan_utc_offset_h": 0.0
+      },
+      {
+        "cc": "AR",
+        "share": 0.00505,
+        "home_ccy": "ARS",
+        "alpha_low": 4.4048,
+        "jan_utc_offset_h": -3.0
+      },
+      {
+        "cc": "IL",
+        "share": 0.00504,
+        "home_ccy": "ILS",
+        "alpha_low": 5.6277,
+        "jan_utc_offset_h": 2.0
+      }
+    ],
+    "amount_and_rounding": {
+      "beta_high_tier": 1.0,
+      "beta_B_ordering": 2.0,
+      "beta_B_beneficiary": 2.0,
+      "bank_high_tier_prob": 0.5,
+      "residual_sigma_ln": 2.0,
+      "account_re_icc": 0.0,
+      "receiver_tier_effect": 0.0,
+      "rounding_operator": "floor_truncation_on_coarse_tiers",
+      "rounding_mixture_weights": {
+        "unrounded_2dec": 0.6222,
+        "plain_integer": 0.2159,
+        "sig3_floor_10m2": 0.0111,
+        "sig2_floor_10m1": 0.0256,
+        "sig1_floor_10m0": 0.0464,
+        "quarter_floor_1_2p5_5_7p5": 0.021,
+        "half_floor_1_5": 0.0579
+      },
+      "min_usd_amount": 0.01,
+      "rounding_floor_gap_resolution": {
+        "usd_ge_1k_obs_shift_ln": -0.1468,
+        "usd_ge_1k_floor_sim_ln": -0.1469,
+        "usd_ge_1_obs_shift_ln": -0.1949,
+        "mag_0_to_2_extra_shift_ln": -0.0481,
+        "sub_dollar_mag_minus1_rounded": true,
+        "iso4217_decimals_ignored_universal_2dec": true,
+        "three_dec_currencies_2dec_frac_pct": {
+          "BHD": 100.0,
+          "KWD": 100.0,
+          "OMR": 100.0
+        },
+        "non_usd_ge1k_whole_label": "tol=0.030 (10k-mode FX): EUR 37.91%, GBP 38.73%, CHF 37.97%"
+      }
+    },
+    "routing_and_currency": {
+      "start_swap_prob": 0.049851,
+      "end_swap_prob": 0.049946,
+      "extra_visible_hop_prob": 0.36787944,
+      "link_mask_prob": 0.05,
+      "mask_extension_prob": 0.05,
+      "tx_type_shares": {
+        "Direct": 0.632332,
+        "Indirect": 0.326058,
+        "Covered": 0.041611
+      },
+      "covered_nondirect_pair_share": 0.03466,
+      "currency_on_route_uplift_non_eur_usd": 105.67,
+      "currency_on_route_uplift_eur_usd": 8.67,
+      "currency_hop1_share_by_distinct_k": {
+        "2": 0.93989,
+        "3": 0.90696,
+        "4": 0.88091,
+        "5": 0.85892
+      },
+      "currency_ext_eur_share": 0.491,
+      "currency_ext_usd_share": 0.3111,
+      "covered_nondirect_pair_count_normal": 618342,
+      "covered_pair_count_normal": 21432,
+      "path_len_gt2_pair_count_normal": 643199,
+      "direct_gap_pair_count_normal": 24857,
+      "covered_2way_fe_volume_uplift_ln": 0.71215,
+      "covered_2way_fe_volume_multiplier": 2.0384,
+      "top15_hub_irreducible_entropy_bits": 0.5707,
+      "top15_hub_marginal_entropy_bits": 0.7532,
+      "top15_hub_irreducible_entropy_pct": 75.76
+    },
+    "duration": {
+      "noise_distribution": "round(Gamma(shape=2.0, scale=5.0))",
+      "covered_edge_delay_distribution": "Uniform(0.0, 600.0)",
+      "covered_edge_attachment": "per_visible_adjacent_hop",
+      "bank_delay_3tier_mixture": {
+        "weights": {
+          "Instant": 0.2914,
+          "Medium": 0.2319,
+          "Slow": 0.4767
+        },
+        "Instant": {
+          "family": "Gamma",
+          "shape": 12.28,
+          "scale": 0.087,
+          "mean_s": 1.07
+        },
+        "Medium": {
+          "family": "LogNormal",
+          "sigma": 2.14,
+          "scale": 2.404,
+          "clean_slice_med_s": 13.07
+        },
+        "Slow": {
+          "family": "Weibull",
+          "shape": 1.4881,
+          "scale": 1815.8,
+          "left_trunc_120s_shape": 1.4258,
+          "left_trunc_120s_scale": 1800.0
+        }
+      }
+    },
+    "fx_engine": {
+      "daily_step_distribution": "Uniform(-0.015, +0.015)",
+      "rollover_time": "00:00:00 UTC",
+      "cross_currency_independence": true,
+      "pegs_respected": false
+    },
+    "anomalies_per_10m": {
+      "ROMANCE_SCAM": {
+        "rows": 2476,
+        "blocks": 500,
+        "lengths": "Uniform{2..8}",
+        "sender_type": "C",
+        "mule_pool_bc": {
+          "B": 0.2846,
+          "C": 0.7154
+        },
+        "start_ln_mean": 3.4387,
+        "start_ln_sd": 2.9093,
+        "step_multiplier": 1.5,
+        "anchored_line_noise_sd": 0.2892,
+        "inter_payment_dt_med_s": 215.0,
+        "inter_payment_dt_mean_s": 306.4,
+        "skips_rounding": true,
+        "file_row_max_frac": 0.23704,
+        "start_swap_prob": 0.0,
+        "end_swap_prob": 0.0
+      },
+      "FAT_FINGER_MISTAKE": {
+        "rows": 1940,
+        "pipeline_order": "raw_2dec -> x10^k -> normal_rounding",
+        "k_support": [
+          -2,
+          1,
+          2,
+          3,
+          4
+        ],
+        "k_weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ]
+      },
+      "CEO_SCAM": {
+        "rows": 945,
+        "sender_type": "B",
+        "mule_pool_bc": {
+          "B": 0.2846,
+          "C": 0.7154
+        },
+        "gmm3_ln_usd": [
+          {
+            "weight": 0.2039,
+            "mu": 5.7662,
+            "sd": 3.1958
+          },
+          {
+            "weight": 0.6358,
+            "mu": 9.9284,
+            "sd": 1.9153
+          },
+          {
+            "weight": 0.1603,
+            "mu": 15.5544,
+            "sd": 0.8372
+          }
+        ],
+        "high_cluster_high_tier_share": 0.3047,
+        "end_swap_prob": 0.0,
+        "mega_suppression_mechanism": "Regular CEO (<$2.5M) is 50/50 by tier (9.66 vs 9.99/100k B-tx); Mega CEO (>=$2.5M, ~bank_base_ln+9.65, inside-Mega beta_ht=+0.603 ln p=1.0e-6) is selectively suppressed above bank_base_ln>=6.5 (mega/100k drops from 3.29-4.65 at 5.5 -> 1.28 at 6.5 -> 0.60 at 7.0 -> 0.00 at 7.5)"
+      },
+      "DUPLICATE_PAYMENT": {
+        "rows": 679,
+        "blocks": 185,
+        "copy_count_dist": {
+          "2": 37,
+          "3": 43,
+          "4": 49,
+          "5": 56
+        },
+        "timestamp_model": "k i.i.d. Uniform[a, a+7200]",
+        "identical_fields": [
+          "USD_AMOUNT",
+          "BIC8_PATH",
+          "TOTAL_DURATION"
+        ],
+        "b_equals_c": true
+      },
+      "ACCOUNT_REPLACEMENT_SCAM": {
+        "rows": 649,
+        "sender_type_mix": "normal (78.3% B / 21.7% C)",
+        "mule_pool_bc": {
+          "B": 0.2846,
+          "C": 0.7154
+        },
+        "amount_model": "normal_amount_and_rounding",
+        "end_swap_prob": 0.0
+      },
+      "CUSTOMER_RECALL": {
+        "rows": 317,
+        "model": "i.i.d. random label (~3.17 per 100k normal payments)"
+      }
+    }
+  },
+  "column_coverage_matrix": {
+    "EPOCH_SECONDS": "S1-01 (local Jan-time 13 ISO weeks Multinomial + exact weekday/hourly step PMFs attached to hops[1], converted to UTC; exact UTC 00:00:00 FX rollover in S6-01; Duplicate k i.i.d. U[a,a+7200] & Romance ~215s gaps in S7-01/02)",
+    "CURRENCY_CODE": "S5-01 (Hyp B Route-Imposes-Currency; sender-country corridor preference W(h1_cc,X) with 100x on-route / 11x EUR-USD vehicle boosts; position-symmetric hops 2..k; '...' imposes nothing)",
+    "USD_AMOUNT": "S3-01 (exact country + 1*tier + 2*Bo + 2*Bb + N(0,2^2), ICC=0), S3-02 (local floor-truncation rounding), S6-01 (daily U[-1.5%,+1.5%] FX), S7-01/02 (Fat-Finger raw->10^k->round, Romance unrounded 1.5x, CEO 3-GMM)",
+    "ORDERING_BIC8": "S0-01 (0-indexed bank_num incl. 194 '0000XXXX' BICs; 100% domestic to ordering cid), S3-01 (carries amount tier & country alpha even when start-swapped), S4-01 (5% start-swap)",
+    "BENEFICIARY_BIC8": "S0-01 (~2/3 row domestic / ~1/3 foreign-bank payee account), S4-01 (5% end-swap; 0% on scams), S3-01 (zero receiver tier/country effect on amount)",
+    "BIC8_PATH": "S4-01 (Geometric(1/e) visible hops + 5%/5% '...' mask/extension; hops[1] governs clock & currency; hops[1..k] governs conversions & duration), S5-02 (per-adjacent-hop Covered delay)",
+    "TOTAL_DURATION": "S5-02 (sum visible 3-tier bank delays + sum visible adjacent Covered edge U[0,600s] + round(Gamma(2,5.0s)); '...' adds 0s; scam slowness fully confounded by bank speed & unused edges)",
+    "CONTINUITY_QFLAG": "S4-01 & S5-01 (flags '...' discontinuity gaps 7.672%; CURRENCY_CONVERSION_COUNT is 100.000% exact on qflag=N and 99.99998% overall)",
+    "CURRENCY_CONVERSION_COUNT": "S5-01 (exact count of home-currency borders crossed between consecutive visible banks on BIC8_PATH, ignoring CURRENCY_CODE: 9,999,998/10,000,000 exact)",
+    "PARTICIPANT_COUNT": "S4-01 (count of visible banks on BIC8_PATH, excluding '...' placeholders)",
+    "TRANSACTION_TYPE_CODE": "S4-01 (Direct 63.23%, Indirect 32.61%, Covered 4.16%; deterministic 0-mixed Covered vs Indirect strictly on 618,342 normal (hops[1], hops[-1]) pairs [21,432 Covered = 3.466%]; path_len>2 adds 24,857 Direct A;...;B pairs -> 643,199)",
+    "ORDERING_ACCOUNT": "S0-01 (100% decoded into [0, 999,998] alphabetical blocks; 390,725 active normal accounts / 383,761 unique CIDs; Gini=0.8668 from within-country LogNormal sd_B=1.60/sd_C=1.00 x 100x country traffic/capita disparity; IBAN mod-97 & 66/76 constant bank seeding incl. '0000' [72/76 strict <]; 99.95% single non-IBAN bank mask; 100% domestic)",
+    "BENEFICIARY_ACCOUNT": "S0-01 (100% decoded into [0, 999,998]; 2,728,889 total distinct accounts across O+B [1,380,259 IBAN + 1,348,630 non-IBAN; 2,793,122 role-account pairs]; 79.2-91.6% unique-account / 33.0-34.1% row-weighted foreign-bank accounts), S7-01 (1,068 shared mule pool)",
+    "ORDERING_DETAILS": "S6-01 (100.000% fixed per sender account on structured 1/2/3/ [15.90%] & BIC-only [1.88% bare + 3.08% /acct\\nBIC = 4.96%]; address country = ordering bank country 100%; 99.9695% <=35-char MT103 wrap)",
+    "ORDERING_TOKENS": "S6-01 (exact slot template matching ORDERING_DETAILS 100%; zero B/C name cross-contamination; zero <bic>/<title> tags; invariant across all 6 anomalies)",
+    "BENEFICIARY_DETAILS": "S0-01 & S6-01 (re-rendered per payment from EXACT MIRRORED profile customers[1,000,000 - cid]: 100.00% address country; 77.50% mixed structured 1/2/3/ [14.80%]; BIC-only 2.00% bare + 3.00% /acct\\nBIC = 5.00%; 99.9268% <=35-char MT103 wrap)",
+    "BENEFICIARY_TOKENS": "S0-01 & S6-01 (template matching BENEFICIARY_DETAILS 100%; encodes mirrored address country 100.0000%; invariant across all 6 anomalies)",
+    "ORDERING_TYPE": "S0-01 (B/C customer attribute; 78.76% B rows), S1-01 (consumer evening shift), S3-01 (+2.0 ln = x e^2), S7-01 (ROMANCE 100% C, CEO 100% B)",
+    "BENEFICIARY_TYPE": "S0-01 (100.0000% equal to ORDERING_TYPE(1,000,000 - cid) across 180,732 matched CIDs!), S3-01 (+2.0 ln = x e^2), S7-01 (mule pool 28.46% B / 71.54% C explains all scam splits)",
+    "ANOMALY_TYPE": "S7-01 & S7-02 (6 types, 7,006 rows: ROMANCE 2,476, FAT_FINGER 1,940, CEO 945, DUPLICATE 679, ACCOUNT_REPLACEMENT 649, CUSTOMER_RECALL 317)"
+  },
+  "rejected_hypotheses": [
+    "Real-world USD/EUR clearing jurisdiction (Hyp A): REJECTED — Hyp B (Route->Currency) proven via ~100x imposition on all minor non-clearing currencies and 18.37% vs 18.36% US middle-bank share.",
+    "Rank-1 sender-independent currency weight w(c_j): REJECTED — 7.5x corridor interaction and 8.6x within-EUR IT->GB vs FR->GB gap prove sender-country preference W(h1_cc, X).",
+    "Covered 0-10 min extra delay attaches to endpoint pair (ORDERING_BIC8, BENEFICIARY_BIC8): REJECTED — attaches strictly per visible adjacent hop (h_i, h_{i+1}) (3-hop (T,F,F)=32s vs Indirect (F,T,T)=638s; cross-path r=0.999882).",
+    "Slow-bank delays follow Gamma(k=2): REJECTED once Covered-edge contamination removed (KS p=0.0029); Weibull(1.43-1.49, 1800s) passes KS (p=0.108-0.519).",
+    "Only 2 bank speed tiers (fast vs slow): REJECTED — 3 genuine tiers (Instant ~1.1s, Medium mega-hubs ~13-15s [15x median volume, 8/15 Covered hubs], Slow ~27m); global 4,012-bank KS p=0.519.",
+    "Per-bank duration noise (~5s/bank): REJECTED — single round(Gamma(2, 5.0s)) term per payment (TVD=0.0057; universal within-pair SD=6.85-6.91s).",
+    "Hidden masked banks ('...') add delay, FX conversions, or impose currency: REJECTED — 0s delay (25.83s vs 25.85s), 0 conversions, 0 currency imposition (+0.057 pp vs ~4%).",
+    "Symmetric nearest-rounding or fixed $5/$10/$25/$50/$250/$500 grids: REJECTED — coarse tiers use floor truncation (-0.195 ln downward shift; flat floor-bin ratio 7.5-9.2%; zero intermediate grid mass).",
+    "Per-account persistent amount personality (ICC > 0): REJECTED — exact one-way ANOVA ICC=0.000000 across 136,578 accounts (8.76M rows).",
+    "Receiver country or receiver bank tier affects payment amount: REJECTED — Jul receiver tier t=-0.09, receiver country R^2=0.000009.",
+    "Mirror address formula is 999,999 - cid: REJECTED (off-by-1; 53.27% type match & 155-163 boundary errors) — exact formula is 1,000,000 - cid (100.0000% type & country match across 180,732 CIDs!).",
+    "Fat-Finger x10^k applied AFTER rounding: REJECTED (USD trailing-zero chi2=60.45, p=9.8e-12) — exact order is raw 2-dec -> x10^k U{-2,+1,+2,+3,+4} -> normal rounding (chi2=0.87, p=0.973).",
+    "Fat-Finger includes k=-1 or k=-3 shifts: REJECTED by EM deconvolution (k=-3: 0.00%, k=-1: 1.37%).",
+    "Business vs Consumer DUPLICATE_PAYMENT use distinct timing mechanisms (race condition vs spouse): REJECTED — identical k i.i.d. U[a, a+7200s] path (MW p=0.320, KS p=0.382).",
+    "FX rates respect hard currency pegs or roll over at local midnight: REJECTED — HKD/AED/SAR/QAR/XOF drift 12-24% via U[-1.5%,+1.5%]; all currencies flip at exact UTC 00:00:00 ([-2s, +0s]).",
+    "Weekly quotas are deterministic exact 50,000*q_w in UTC: REJECTED — Multinomial(10M, q_w/200) (chi2=10.71, p=0.554) in LOCAL January time (AU=UTC+11).",
+    "No money chains / standing orders / holidays / Gulf weekends / nesting / 2-row cover payments / recall signatures: CONFIRMED NEGATIVE RESULTS (forwarding 14.24% vs 14.19%; repeats 0.0-0.1%; July 4 normal; nesting 14.16% vs 14.19%; cover twins 101/415,962; recall 24-feature Bonf min p=0.530, 0/317 reverse matches).",
+    "Scams are 17x slower or 120x concentrated in poor countries: REJECTED AS CONFOUNDING ARTIFACTS — matched routes show 0s scam delay gap; scams per 10k population are flat across wealth (88/108/97).",
+    "CEO_SCAM >= $2.5M low-tier bias is caused by bank concentration or an inverted -1.0*tier amount rule: REJECTED — spans 109 unique banks (30.47% row-wt vs 32.11% bank-unwt) across all 4 volume quartiles & all 3 speed tiers, and inside >=$2.5M bank_ht is strongly POSITIVE (+0.603 ln, p=1.0e-6); caused by selective suppression of Mega CEO above bank_base_ln >= 6.5 (mega/100k drops from 3.29-4.65 at 5.5 to 0.00 at 7.5).",
+    "Hidden deterministic bank-ID, modulo, tier, speed, or country-rank rule governs within-hub Covered pairs: REJECTED — 0.000 AUC gain across all 8 candidate feature families inside Top 15 hubs (N=43,888), establishing a formal 75.76% irreducible Bernoulli entropy floor (0.5707/0.7532 bits).",
+    "ISO 4217 minor-unit decimals (0-dec JPY/KRW/CLP/IDR/VND/HUF; 3-dec KWD/BHD/OMR) are respected in amount rounding: REJECTED — JPY matches EUR to 0.04 pp in unit-space ({1,5}=8.69% vs 8.69%, 1-sig=11.50% vs 11.54%), and 100.00% of fractional BHD/KWD/OMR payments are 2-decimal (vs 30-40% 3-dec random).",
+    "Structured '1/ 2/ 3/' free-text format is fixed per beneficiary account or differs across anomaly classes: REJECTED — 77.50% of repeat beneficiary accounts (>=5 tx) mix structured/unstructured (vs 0.000% on ordering accounts); zero token/grammar difference across all 6 ANOMALY_TYPE classes.",
+    "Single-family Pareto/Weibull/NegBin/unscaled-pool LogNormal explains the 0.8668 ordering-account Gini: REJECTED — true structure is within-country LogNormal (sd_C=1.00, sd_B=1.60) convolved with ~100x cross-country traffic-per-capita disparity (best pooled MLE: ZT-PoisLogNormal, B KS=0.0225)."
+  ],
+  "hypothesis_evolution_log": [
+    "Currency Jurisdiction: Pass 1-3 Hyp A (partial USD/EUR clearing) -> R1-01/V1 Hyp B (universal Route->Currency) -> R2 D-A3 (sender-country corridor preference W(h1_cc,X) + universal 100x on-route / 11x EUR-USD vehicle boosts).",
+    "Duration & Covered Delay: Pass 1-3 endpoint Covered + 2 bank tiers + Gamma(2) slow banks -> R1-03/04 per-visible-adjacent-hop Covered (r=0.99988) + 3 speed tiers + Weibull slow -> R2 D-A4 gauge-pinned 3-tier mixture (4,012-bank KS p=0.519; Medium = 15x-volume mega-hubs).",
+    "Rounding & Amount: Pass 1-3 account personality + symmetric rounding -> R1-05/06 exact ICC=0 + {1,2.5,5,7.5}*10^m grids -> R2 D-A2 floor-truncation operator explaining the -0.195 ln downward shift.",
+    "Customer Identity: Pass 3/onnv1 999,999 - cid address mirror + unexplained 48.9% dual-role type mismatch -> R1-07 100% non-IBAN digit-strip decoding -> R2 D-A1 exact 1,000,000 - cid unifying type (100.0000%), address country (100.0000%), and name (63.3%/67.5%) in ONE bug.",
+    "Anomalies: Pass 1-3 CEO 3x/1000x + Fat-Finger post-rounding + Duplicate B!=C -> R1/V1/R2 CEO 3-GMM + low-tier bank inversion (p=6.3e-5), Fat-Finger raw->10^k->rounding (p=0.973), Duplicate k i.i.d. U[a,a+7200] identical B=C (p=0.320).",
+    "Round 3 Surgical Closure (5 Corners): Closed CEO Mega low-tier bias -> high-baseline (bank_base_ln>=6.5) suppression; closed -0.048 ln rounding gap -> exact 0.0001 ln match on mag>=3 + mag 0..2 plain_int floor/composition & universal 2-dec unit-space on 0/3-dec currencies; closed Covered causality -> +0.712 ln (2.04x) 2-way FE uplift + 75.76% irreducible Bernoulli entropy floor; closed free-text grammar -> 2% bare + 3% /acct\\nBIC = 5% BIC-only & 0% vs 77.5% structured persistence; closed account Gini -> within-country LogNormal (sd_B=1.60, sd_C=1.00) x 100x country traffic/capita + ZT-PoisLogNormal / scaled-pool 1M fix."
+  ],
+  "data_prep_sensitivity_log": [
+    "Covered pair key & filter (G2): Keying on (ORDERING_BIC8, BENEFICIARY_BIC8) creates 20,247 false mixed pairs due to 5% start/end swaps; keying strictly on (hops[1], hops[-1]) on anom='NONE' & TRANSACTION_TYPE_CODE IN ('Covered','Indirect') gives 618,342 pairs (21,432 Covered = 3.466%, 0 mixed; all rows = 618,954, 21,435 Covered = 3.463%), whereas path_len > 2 adds 24,857 Direct A;...;B gap pairs (643,199 normal / 643,851 all rows).",
+    "Home-currency & timezone attribution: Using ORDERING_BIC8 biases home currency down from 93.4% to 89.5% and smears cross-TZ start-swapped Saturday rates from 3.48% to 6.88%; using hops[1] recovers exact generator parameters.",
+    "Customer ID vs Account ID (G3): Exact CID range is [0, 999,998] (includes 0); total distinct accounts = 2,728,889 (1,380,259 IBAN + 1,348,630 non-IBAN; 2,793,122 role-account pairs); active normal ordering accounts = 390,725 vs 383,761 unique decoded CIDs. Measuring repeat payees by account gives 17.7% vs 30.4% by CID; measuring foreign payees by unique account gives 79-92% vs 33.0-34.1% row-weighted.",
+    "Non-USD rounding tolerance (G1): Evaluating EUR/GBP/CHF on all rows with tol=0.015 drops whole% to 35.6% due to USD $0.01 quantization; >=$1,000 with tol=0.030 (10k-mode FX) yields EUR 37.91% / GBP 38.73% / CHF 37.97% (vs tol=0.015: 33.58%/34.90%/33.48%; high-precision FX tol=0.030: 40.7-40.8%, ~37.0% debiased after subtracting 3.7% cent noise).",
+    "DuckDB timestamp casting: Avoiding local-TZ to_timestamp() via make_timestamp(EPOCH_SECONDS*1000000) prevents UTC+8 local-machine shift; using exact January half-hour offsets (AU:+11.0, IN/NP:+5.5, IR:+3.5) places 10,000,000/10,000,000 rows cleanly inside May 1 - Jul 30 local.",
+    "Anomaly sender baselines: Comparing anomaly senders to account-weighted baselines falsely suggests payment-level anomalies target mega-corps; payment-weighted baselines expose customer-level (Romance: median 0 normal tx) vs payment-level (other 5: 101-333 tx) injection.",
+    "1M-engine account pool scaling (Corner 5): Sampling N=1M rows from an unscaled 390k-account pool compresses acct_gini from 0.8668 to 0.8267 via 10x zero-truncation; scaling customer pool proportionally to N/10M restores scale-invariant Gini = 0.865-0.867."
+  ],
+  "unexplained_stochastic_inventory": [
+    "Irreducible stochastic Bernoulli entropy inside Top-15 Covered hubs: formally proven at 0.5707 / 0.7532 bits (75.76% of binary entropy) after exhausting all volume, reciprocity, degree, bank-ID, modulo, tier, speed, and country-rank features (0.000 AUC gain).",
+    "Exact business rationale behind the hand-typed 13-week Multinomial integer vector [15,10,10,17,17,15,17,24,19,10,12,15,19].",
+    "Individual payment-level detectability of CUSTOMER_RECALL (pure random label, 0% recoverable) and per-row Fat-Finger k recovery (overlapping +/-0.88 log10 normal variance)."
+  ],
+  "compliance_and_citations": {
+    "external_data_policy": "Zero external primary datasets used. All rules, rates, country shares, alpha_cc levels, and offsets are derived strictly from the 10,000,000 provided Swift rows. External benchmarks below are cited strictly as Calibration / Economic Interpretation Only (APA 7th):",
+    "calibration_references_apa7": [
+      "United Nations, Department of Economic and Social Affairs, Population Division. (2024). World Population Prospects 2024 [Calibration only: customer block-size ordering].",
+      "World Bank. (2024). World Development Indicators: GDP per capita (current US$) [Calibration only: country amount baseline economic interpretation].",
+      "Internet Assigned Numbers Authority (IANA). (2023). Time Zone Database (tzdata 2023c) [Calibration only: January standard/AEDT UTC offsets].",
+      "International Organization for Standardization. (2022). ISO 9362:2022 Banking — Banking telecommunication messages — Business identifier code (BIC) [Calibration only: BIC8 structure & test suffix '0']."
+    ],
+    "tools_and_ai_disclosure": "Analysis executed on all 10,000,000 rows using Python 3.14, DuckDB 2.0.0, NumPy 2.5.1, SciPy 1.18.0, scikit-learn 1.9.1, and Matplotlib 3.11.0, assisted by an iterative multi-agent Analyst-Validator-Cross-Checker scientific workflow with independent code verification on every claim."
+  }
+}

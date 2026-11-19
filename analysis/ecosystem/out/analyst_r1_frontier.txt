@@ -1,0 +1,983 @@
+ANALYST R1 FRONTIER RUN — Started at 2026-11-18 10:42:07
+Total rows in payments.parquet: 10,000,000
+Home currency mapping: 228 countries -> 152 distinct home currencies (min purity=0.7287, median=0.9184)
+
+================================================================================
+SECTION 1: CAUSAL DIRECTION OF CURRENCY JURISDICTION (Hyp A vs Hyp B)
+================================================================================
+
+1A. USD & EUR causal symmetry check (non-gap, path_len 3-5, neither endpoint in zone):
+test | n_total | n_with_mid | P(mid)% | P(mid|ccy)% | P(mid|!ccy)% | P(ccy|mid)% | P(ccy|!mid)%
+--------------------------------------------------------------------------------------------------
+USD (neither endpoint USD) | 2101764 | 508016 | 24.171 | 73.788 | 23.231 | 5.673 | 0.642
+EUR (neither endpoint EUR) | 1551399 | 595483 | 38.384 | 83.376 | 36.022 | 10.834 | 1.346
+
+1B. Universal Middle-Bank Imposition Test across Top 15 Currencies (path_len=3, no gap, c1!=X, c3!=X):
+X | n_elig | n_X_mid | n_ccy_X | P(mid)% | P(mid|X)% | P(mid|!X)% | P(X|mid)% | P(X|!mid)%
+---------------------------------------------------------------------------------------------
+EUR | 1054130 | 319986 | 44953 | 30.355 | 77.839 | 28.24 | 10.935 | 1.357
+USD | 1428298 | 262371 | 22550 | 18.369 | 66.501 | 17.597 | 5.716 | 0.6479
+GBP | 1738590 | 168233 | 5517 | 9.676 | 91.626 | 9.416 | 3.005 | 0.0294
+CHF | 1750553 | 193337 | 3435 | 11.044 | 92.751 | 10.884 | 1.648 | 0.016
+SGD | 1936747 | 87357 | 943 | 4.511 | 81.972 | 4.473 | 0.885 | 0.0092
+CNY | 1956440 | 80510 | 2416 | 4.115 | 80.836 | 4.02 | 2.426 | 0.0247
+HKD | 2016884 | 28498 | 334 | 1.413 | 55.389 | 1.404 | 0.649 | 0.0075
+JPY | 2022665 | 32215 | 766 | 1.593 | 60.966 | 1.57 | 1.45 | 0.015
+AUD | 2023590 | 34820 | 336 | 1.721 | 65.774 | 1.71 | 0.635 | 0.0058
+CAD | 2049065 | 22291 | 159 | 1.088 | 51.572 | 1.084 | 0.368 | 0.0038
+KRW | 2050095 | 26109 | 149 | 1.274 | 57.047 | 1.269 | 0.326 | 0.0032
+AED | 2056089 | 11168 | 255 | 0.543 | 37.255 | 0.539 | 0.851 | 0.0078
+SAR | 2056621 | 16680 | 159 | 0.811 | 44.654 | 0.808 | 0.426 | 0.0043
+RUB | 2062202 | 12966 | 145 | 0.629 | 35.862 | 0.626 | 0.401 | 0.0045
+UAH | 2066440 | 24158 | 228 | 1.169 | 52.193 | 1.163 | 0.493 | 0.0053
+
+1C. Path length distribution for non-USD/non-EUR endpoint pairs (no gap) — testing if longer routes dilute c1 & boost USD/EUR:
+path_len | n_all | pct_all | n_usd | pct_usd | n_eur | pct_eur | n_c1 | pct_c1 | P(ccy=c1)% | P(ccy=USD)%
+------------------------------------------------------------------------------------------------------------
+2 | 1699965 | 66.076 | 12782 | 41.275 | 23969 | 34.961 | 1636938 | 67.44 | 96.292 | 0.752
+3 | 592977 | 23.048 | 10517 | 33.961 | 25849 | 37.703 | 544402 | 22.429 | 91.808 | 1.774
+4 | 207283 | 8.057 | 5375 | 17.357 | 13145 | 19.173 | 183478 | 7.559 | 88.516 | 2.593
+5 | 72515 | 2.819 | 2294 | 7.408 | 5597 | 8.164 | 62445 | 2.573 | 86.113 | 3.163
+
+1D. US share as middle bank vs ordering/beneficiary bank:
+scope | us_share_pct | n
+---------------------------
+middle_bank_on_nonUS_endpoints (all ccy) | 18.369 | 1428298
+middle_bank_on_nonUS_endpoints (non-USD ccy) | 17.597 | 1405748
+middle_bank_overall (all path_len=3) | 18.36 | 2096401
+ordering_bank_overall (all normal) | 16.272 | 9738757
+beneficiary_bank_overall (all normal) | 19.739 | 9738757
+
+1E. Does a hidden bank ('...') also impose its currency? (Comparing vis_hops=2 with/without gap, c1!=cl):
+vis_hops | has_gap | path_len | n | pct_c1 | pct_cl_only | pct_outside_visible
+---------------------------------------------------------------------------------
+2 | False | 2 | 5062016 | 93.989 | 4.554 | 1.457
+2 | True | 3 | 252096 | 93.955 | 4.543 | 1.502
+2 | True | 4 | 12657 | 93.561 | 4.867 | 1.572
+3 | False | 3 | 1768018 | 91.353 | 4.451 | 1.136
+3 | True | 4 | 176730 | 91.33 | 4.425 | 1.119
+
+================================================================================
+SECTION 2: EXACT CURRENCY SELECTION FORMULA (Station 5)
+================================================================================
+
+2A. Exact currency share by hop position on all-distinct-currency routes (no gap):
+k | n | p_h1% | p_h2% | p_h3% | p_h4% | p_last% | p_ext% | p_ext_USD% | p_ext_EUR%
+-------------------------------------------------------------------------------------
+2 | 5062016 | 93.9892 |  |  |  | 4.5542 | 1.4567 | 0.4532 | 0.7152
+3 | 1312073 | 90.6962 | 4.1239 |  |  | 4.01 | 1.1699 | 0.3517 | 0.5395
+4 | 295891 | 88.0912 | 3.7132 | 3.6933 |  | 3.5486 | 0.9537 | 0.2761 | 0.4154
+5 | 59143 | 85.8918 | 3.3225 | 3.3275 | 3.4205 | 3.2836 | 0.7541 | 0.2249 | 0.3128
+
+2B. External (off-route) currencies on Direct (k=2, c1!=c2) routes:
+ccy | n | pct_of_ext%
+------------------------
+EUR | 36202 | 49.097
+USD | 22942 | 31.114
+GBP | 1288 | 1.747
+CNY | 1112 | 1.508
+CHF | 752 | 1.02
+JPY | 658 | 0.892
+SGD | 414 | 0.561
+AED | 398 | 0.54
+HKD | 321 | 0.435
+AUD | 316 | 0.429
+XOF | 313 | 0.424
+SEK | 267 | 0.362
+UAH | 250 | 0.339
+SAR | 233 | 0.316
+RUB | 211 | 0.286
+
+2C. Direct (k=2) same-zone vs cross-zone currency shares:
+same_zone | n | pct_c1% | pct_c2_only% | pct_ext% | pct_ext_USD%
+-------------------------------------------------------------------
+False | 5062016 | 93.9892 | 4.5542 | 1.4567 | 0.4532
+True | 941826 | 98.7437 | 0 | 1.2563 | 0.4404
+ | 1 | 100 | 0 | 0 | 0
+
+2D. Direct (k=2, c1!=c2): P(ccy=c2) by beneficiary currency c2 (testing currency strength):
+c2 | n | pct_c1% | pct_c2% | pct_ext%
+----------------------------------------
+EUR | 1233377 | 87.96 | 11.216 | 0.823
+USD | 936911 | 92.857 | 5.943 | 1.2
+GBP | 484488 | 95.064 | 3.161 | 1.775
+CNY | 194443 | 95.71 | 2.471 | 1.819
+CHF | 483362 | 96.549 | 1.688 | 1.763
+JPY | 95391 | 96.851 | 1.419 | 1.73
+SGD | 220023 | 97.236 | 0.898 | 1.867
+AED | 51547 | 97.253 | 0.848 | 1.899
+HKD | 101602 | 97.341 | 0.766 | 1.894
+AUD | 95460 | 97.548 | 0.654 | 1.799
+CAD | 62296 | 97.666 | 0.432 | 1.902
+SAR | 52487 | 97.841 | 0.429 | 1.73
+KRW | 61464 | 97.961 | 0.265 | 1.773
+
+2E. Direct (k=2, c1!=c2): P(ccy=c1) by sender currency c1 (testing currency strength):
+c1 | n | pct_c1% | pct_c2% | pct_ext%
+----------------------------------------
+EUR | 1212975 | 97.187 | 2.146 | 0.667
+SAR | 61465 | 94.955 | 3.394 | 1.651
+USD | 728166 | 94.492 | 4.474 | 1.034
+HKD | 122849 | 94.291 | 4.313 | 1.395
+JPY | 112719 | 94.059 | 4.463 | 1.478
+GBP | 477996 | 93.738 | 4.735 | 1.527
+CHF | 454571 | 93.5 | 4.857 | 1.643
+SGD | 222744 | 93.289 | 5.064 | 1.647
+CNY | 192709 | 92.051 | 5.983 | 1.966
+KRW | 71170 | 92.016 | 6.097 | 1.887
+AED | 62832 | 91.598 | 6.056 | 2.346
+CAD | 74300 | 90.463 | 7.071 | 2.466
+AUD | 110129 | 90.407 | 7.356 | 2.237
+RUB | 52582 | 76.958 | 16.781 | 6.261
+
+2F. Position symmetry test on k=3 (swapping middle hop c2 and last hop c3):
+c1 | c2 | c3 | n | p_c1% | p_c2% | p_c3% | p_ext%
+----------------------------------------------------
+EUR | CHF | GBP | 6125 | 94.61 | 1.65 | 2.97 | 0.77
+EUR | GBP | CHF | 5280 | 94.91 | 2.86 | 1.53 | 0.7
+GBP | EUR | USD | 10779 | 85.56 | 9.56 | 4.65 | 0.23
+GBP | USD | EUR | 10030 | 85.97 | 4.78 | 8.98 | 0.27
+JPY | GBP | USD | 646 | 88.08 | 4.49 | 5.26 | 2.17
+JPY | USD | GBP | 647 | 91.65 | 4.33 | 3.25 | 0.77
+USD | EUR | JPY | 1697 | 89.16 | 10.25 | 0.35 | 0.24
+USD | JPY | EUR | 1589 | 88.99 | 1.07 | 9.82 | 0.13
+[Sections 1-2 finished in 42.3s]
+
+================================================================================
+SECTION 3: COVERED EXTRA DELAY ATTACHMENT & EXACT DURATION MODEL
+================================================================================
+3.0 Pair Covered classification: 551,586 pairs with >=1 non-direct, 20,062 Covered, 0 mixed
+Bank speed classification (from Indirect-only direct payments, n>=30): [(False, 2679), (True, 2720)]
+
+3A. Direct (A->B) fast-fast pairs: Covered-type vs Indirect-type (is extra delay FIXED per pair?):
+pair_is_cov | n_pairs | med_pair_min | med_pair_med | q90_pair_med | med_within_sd | q90_within_sd
+-----------------------------------------------------------------------------------------------------
+False | 31254 | 16 | 23 | 39 | 6.86 | 8.57
+True | 4310 | 318 | 325.25 | 562 | 6.93 | 8.29
+
+3B. 3-hop (A->X->B) all-fast routes: Covered delay attachment test (cov_AB vs cov_AX vs cov_XB):
+cov_AB | cov_AX | cov_XB | n | q10 | med | q90 | mean
+--------------------------------------------------------
+False | False | False | 332714 | 17 | 34 | 54 | 34.8
+False | False | True | 77595 | 102 | 342 | 573 | 339.8
+False | True | False | 26806 | 94 | 341 | 568 | 335.3
+False | True | True | 8056 | 308.5 | 638 | 974 | 642.1
+True | False | False | 41618 | 17 | 32 | 51 | 33.1
+True | False | True | 7358 | 97.7 | 341 | 571 | 338.4
+True | True | False | 29869 | 96 | 345 | 571 | 337.9
+True | True | True | 8344 | 318 | 638 | 965 | 637
+
+3C. Swapped direct fast-fast routes: does Covered extra delay follow (ORDERING, BENEFICIARY) or (first_hop, last_hop)?
+cov_ob_bb | cov_h1_hl | n | med | mean
+-----------------------------------------
+False | False | 148239 | 25 | 26.4
+False | True | 22545 | 333 | 329.7
+True | False | 15898 | 24 | 25.2
+True | True | 7992 | 332 | 329.8
+
+3D. Per-payment noise distribution (subtracting exact route minimum on high-volume fixed fast routes, Indirect-only):
+  k=2: n=270,060, mean=9.9758s, std=7.0961s, med=8.0000s, skew=1.4135, kurt=2.9984
+  (TOTAL_DURATION integer? True; continuous MLE fits on n=200,000 positive residuals):
+    Gamma(k=2.0577, scale=4.8778)              | KS=0.04149 | avg_LL=-3.18199
+    Gamma(k=2, scale=5.0 fixed)                | KS=0.03890 | avg_LL=-3.18224
+    Gamma(k=2, scale=5.0184)                   | KS=0.03755 | avg_LL=-3.18222
+    Exponential(scale=10.0369)                 | KS=0.17506 | avg_LL=-3.30626
+    Weibull(c=1.4942, scale=11.1573)           | KS=0.04961 | avg_LL=-3.19239
+    LogNormal(s=0.7762, scale=7.7215)          | KS=0.07765 | avg_LL=-3.20958
+    Normal(mu=10.0369, sd=7.0861)              | KS=0.12245 | avg_LL=-3.37708
+  k=3: n=782, mean=9.2570s, std=7.4817s, med=7.0000s, skew=1.4247, kurt=2.4154
+  k=4: n=0, mean=nans, std=nans, med=nans, skew=nan, kurt=nan
+
+3E. All-fast Indirect-only durations by path_len (identifies E[d_fast] and E[noise]):
+path_len | n | mean_dur | med_dur | q05
+------------------------------------------
+2 | 3143675 | 25.85358 | 24 | 7
+3 | 828679 | 33.84323 | 32 | 12
+4 | 226270 | 42.12075 | 40 | 17
+  => Linear decomposition (k=2 vs k=3): E[d_fast] = 7.9896s, E[noise] = 9.8743s
+  => Check k=3 vs k=4: E[d_fast] = 8.2775s
+
+3F. Joint OLS fast-bank delays (n_banks=1139 with >=200 tx; weighted pair-mean RMSE=2.139s):
+  Jointly solved E[noise] = 9.4820s
+  Fast-bank delay quantiles [min, p05, p25, p50, p75, p95, max]: 0.083, 0.799, 1.193, 1.419, 6.245, 21.247, 94.312
+  Fast-bank delay mean=5.6861s, std=10.3139s, skew=4.5737, kurt=28.1941
+  Fast-bank delay histogram [sec bins]: [0-1):136, [1-2):607, [2-3):37, [3-5):44, [5-10):103, [10-20):139, [20-40):55, [40-60):7, [60-100):11
+    Fast-bank Uniform       : params=[0.0827, 94.2296] | KS=0.7318 (p=0) | avg_LL=-4.5457
+    Fast-bank Gamma(free)   : params=[0.7275, 0, np.float64(7.8154)] | KS=0.2946 (p=4.168e-88) | avg_LL=-2.7002
+    Fast-bank Gamma(k=2)    : params=[2, 0, np.float64(2.8431)] | KS=0.5037 (p=5.332e-268) | avg_LL=-3.1780
+    Fast-bank Exponential   : params=[0.0, 5.6861] | KS=0.3656 (p=5.922e-137) | avg_LL=-2.7380
+    Fast-bank Normal        : params=[np.float64(5.6861), np.float64(10.3139)] | KS=0.3098 (p=1.345e-97) | avg_LL=-3.7524
+    Fast-bank LogNormal     : params=[np.float64(1.1489), 0, np.float64(2.4888)] | KS=0.2542 (p=2.352e-65) | avg_LL=-2.4696
+
+3G. Ultra-clean SLOW-BANK delays (Indirect-only, fast-partner subtracted; n_banks=2537, median within-bank sd=16.10s):
+  Quantiles [min, p05, p25, p50, p75, p95, max] (sec): 96.2, 231.8, 739.4, 1422.9, 2319.2, 3750.5, 6995.2
+  Mean=1627.54s (27.126m), std=1122.89s (18.715m), skew=0.9846, kurt=1.0590
+  5% KS critical value = 0.0270
+Distribution | KS | KS_p | LogLik | AIC | Params
+---------------------------------------------------
+Weibull(loc=0) | 0.02204 | 0.16729 | -21040.43335 | 42084.8667 | 1.474, 0.000, 1800.483
+Beta(free) | 0.02393 | 0.10777 | -21003.68201 | 42015.36401 | 1.235, 5.241, 94.188, 8013.396
+Weibull(free loc) | 0.02964 | 0.02269 | -21015.12946 | 42036.25892 | 1.332, 87.682, 1669.883
+TruncNorm(0, inf) | 0.03157 | 0.01244 | -21076.6387 | 42161.2774 | -0.507, inf, 815.104, 1607.221
+Gamma(free, loc=0) | 0.03437 | 0.00488 | -21051.45188 | 42106.90375 | 1.870, 0.000, 870.298
+Gamma(k=2, loc=0) | 0.03554 | 0.00322 | -21054.86368 | 42111.72736 | 2.000, 0.000, 813.772
+Gamma(free, free loc) | 0.04321 | 1.4863e-04 | -21042.91173 | 42091.82346 | 1.578, 72.117, 985.949
+Rayleigh(free loc) | 0.07612 | 3.1314e-13 | -21159.5072 | 42323.01441 | -269.298, 1558.667
+LogNormal(loc=0) | 0.07712 | 1.4372e-13 | -21192.78199 | 42389.56399 | 0.844, 0.000, 1217.118
+Normal | 0.08632 | 6.7456e-17 | -21418.87392 | 42841.74785 | 1627.543, 1122.890
+Rayleigh(loc=0) | 0.13202 | 5.1036e-39 | -21264.12676 | 42530.25352 | 0.000, 1398.173
+Triangular(free) | 0.2211 | 2.1034e-109 | -21384.18035 | 42774.36071 | 0.000, 96.212, 6903.515
+  Smallest 10 slow banks (sec): [np.float64(96.2), np.float64(97.5), np.float64(97.6), np.float64(98.2), np.float64(98.4), np.float64(99.3), np.float64(100.3), np.float64(100.9), np.float64(101.8), np.float64(104.8)]
+  Largest 10 slow banks (sec): [np.float64(5914.3), np.float64(5951.8), np.float64(5984.8), np.float64(6002.3), np.float64(6237.9), np.float64(6414.4), np.float64(6416.6), np.float64(6447.6), np.float64(6823.1), np.float64(6995.2)]
+[Section 3 finished in 109.9s]
+
+================================================================================
+SECTION 4: EXACT ROUNDING ALGORITHM (V2 Grid-Snap Test)
+================================================================================
+
+4A. USD normal payments (mag >= 3, i.e., >=$1,000): trailing zero breakdown:
+n | tz=0(cents)% | tz=1(.X0)% | tz>=2(whole)% | tz=2% | tz>=3(x10)% | tz>=4(x100)%
+-------------------------------------------------------------------------------------
+1321164 | 56.1291 | 5.6161 | 38.2548 | 19.195 | 19.0598 | 16.6963
+
+4B. Top 35 mantissas among USD payments (mag 3..6) rounded to >=2 sig figs (tz >= mag+1):
+mantissa | n | pct%
+----------------------
+1 | 88530 | 41.841
+5 | 38681 | 18.282
+2 | 12059 | 5.699
+2.5 | 8941 | 4.226
+3 | 8690 | 4.107
+4 | 6454 | 3.05
+6 | 4809 | 2.273
+7 | 3724 | 1.76
+7.5 | 3194 | 1.51
+8 | 3121 | 1.475
+9 | 2575 | 1.217
+1.1 | 1538 | 0.727
+1.2 | 1454 | 0.687
+1.3 | 1289 | 0.609
+1.4 | 1214 | 0.574
+1.5 | 1073 | 0.507
+1.6 | 1065 | 0.503
+1.7 | 999 | 0.472
+1.8 | 932 | 0.44
+1.9 | 918 | 0.434
+2.1 | 768 | 0.363
+2.2 | 746 | 0.353
+2.4 | 730 | 0.345
+2.3 | 717 | 0.339
+2.6 | 633 | 0.299
+2.7 | 580 | 0.274
+2.8 | 548 | 0.259
+3.1 | 511 | 0.242
+2.9 | 503 | 0.238
+3.2 | 472 | 0.223
+3.3 | 464 | 0.219
+3.6 | 456 | 0.216
+3.4 | 435 | 0.206
+3.5 | 434 | 0.205
+3.7 | 411 | 0.194
+
+4C. Mantissa group structure (mag 3..6, tz >= mag+1) — testing 1/2.5/5/10 grid:
+group | n_mant | total_tx | mean_per_mant | pct%
+---------------------------------------------------
+1.0 or 5.0 | 2 | 127211 | 63605.5 | 60.123
+2.5 or 7.5 | 2 | 12135 | 6067.5 | 5.735
+other integer (2,3,4,6,7,8,9) | 7 | 41432 | 5918.9 | 19.582
+other 2-sig (X.1,X.2,...) | 72 | 28244 | 392.3 | 13.349
+other .5 (1.5,3.5,4.5,5.5,6.5,8.5,9.5) | 7 | 2563 | 366.1 | 1.211
+
+4D. Top 20 fractional parts (.YZ) among 3-sig-fig USD payments (mag 4..6, tz = mag):
+.YZ | n
+----------
+2 | 139
+7 | 128
+25 | 128
+6 | 126
+16 | 121
+13 | 120
+19 | 119
+11 | 118
+12 | 117
+18 | 116
+4 | 115
+26 | 114
+15 | 113
+17 | 113
+1 | 112
+9 | 112
+3 | 111
+5 | 110
+14 | 109
+22 | 107
+
+4E. Divisibility by fixed dollar steps across magnitudes 10^0 .. 10^7:
+mag | n | whole% | %5 | %10 | %25 | %50 | %100 | %250 | %500 | %1000 | %5000
+-------------------------------------------------------------------------------
+0 | 8607 | 40.49 | 10.91 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+1 | 71934 | 40.82 | 22.54 | 18.79 | 9.09 | 7.1 | 0 | 0 | 0 | 0 | 0
+2 | 299830 | 39.8 | 22.26 | 20.08 | 16.84 | 16.41 | 14.68 | 6.52 | 5.17 | 0 | 0
+3 | 584878 | 38.46 | 21.47 | 19.36 | 17.22 | 16.79 | 16.47 | 14.31 | 14.25 | 13 | 3.7
+4 | 509039 | 38.04 | 20.86 | 18.74 | 17.42 | 16.99 | 16.77 | 15.77 | 15.73 | 15.59 | 13.5
+5 | 194073 | 38.06 | 20.92 | 18.85 | 17.57 | 17.16 | 16.94 | 16.81 | 16.76 | 16.74 | 15.86
+6 | 31193 | 39.2 | 22.25 | 20 | 18.77 | 18.31 | 18.1 | 17.98 | 17.96 | 17.94 | 17.92
+7 | 1950 | 37.64 | 21.74 | 19.64 | 18.87 | 18.31 | 17.95 | 17.85 | 17.79 | 17.79 | 17.79
+
+4F. Relative-to-magnitude grid (among whole-dollar USD, scaled = a / 10^(mag-2) in [100,1000)):
+mag | n_whole | rel_1(3sig)% | rel_5% | rel_10(2sig)% | rel_25% | rel_50% | rel_100(1sig)% | rel_250% | rel_500%
+--------------------------------------------------------------------------------------------------------------
+2 | 119346 | 100 | 55.93 | 50.44 | 42.3 | 41.21 | 36.88 | 16.39 | 12.98
+3 | 224917 | 50.34 | 43.67 | 42.84 | 37.21 | 37.05 | 33.8 | 12.39 | 9.63
+4 | 193640 | 44.08 | 41.35 | 40.99 | 35.56 | 35.48 | 32.69 | 9.05 | 6.77
+5 | 73871 | 43.98 | 41.68 | 41.41 | 36.13 | 36.07 | 33.75 | 6.53 | 4.73
+6 | 12229 | 45.67 | 43.43 | 43.17 | 38 | 37.98 | 35.92 | 4.93 | 3.38
+7 | 734 | 47.28 | 44.14 | 43.6 | 40.19 | 40.19 | 38.96 | 2.04 | 1.09
+
+4G. Exact divisor partition for USD mag=4 ($10,000-$99,999):
+bucket | count | pct_total% | density_per_grid_pt
+----------------------------------------------------
+cents | 315399 | 61.9597 | 0.04
+w_not5 | 87479 | 17.1851 | 1.21
+5_only | 10786 | 2.1189 | 1.2
+10_only | 8877 | 1.7439 | 1.23
+25_only | 2155 | 0.4233 | 1.2
+50_only | 1133 | 0.2226 | 1.26
+100_only | 5292 | 1.0396 | 7.35
+250_only | 214 | 0.042 | 1.19
+500_only | 703 | 0.1381 | 7.81
+1000_only | 10658 | 2.0937 | 148.03
+2500_only | 141 | 0.0277 | 7.83
+5000_only(ex25k) | 1001 | 0.1966 | 143
+10000_only(ex50k) | 50191 | 9.86 | 6273.88
+25000_only(25k/75k) | 4410 | 0.8663 | 2205
+50000 | 13110 | 2.5754 | 13110
+[Section 4 USD part finished in 1.7s — non-USD/JPY check will follow Section 9 FX recovery!]
+
+================================================================================
+SECTION 5: EXACT AMOUNT RESIDUAL DISTRIBUTION & CONFOUNDERS (Station 3)
+================================================================================
+
+5A. Bank tier gap & split across 101 countries (>=10 banks with >=20 tx):
+  Gap (high - low, ln units): mean=1.03640 (SE=0.00872), median=1.02941, exp(mean)=2.81904
+  High-tier fraction: mean=0.48936 (SE=0.01041), pooled=0.49301
+cc | n_banks | c_low | c_high | gap_ln | high_frac
+-----------------------------------------------------
+US | 724 | 6.12796 | 7.14067 | 1.01271 | 0.51657
+GB | 439 | 5.70512 | 6.7048 | 0.99968 | 0.48292
+FR | 317 | 5.51026 | 6.55733 | 1.04707 | 0.46372
+DE | 298 | 5.74868 | 6.76272 | 1.01404 | 0.50671
+CN | 234 | 4.2794 | 5.27329 | 0.9939 | 0.47436
+CH | 212 | 6.39568 | 7.41829 | 1.02261 | 0.48585
+HK | 149 | 5.68108 | 6.71727 | 1.03619 | 0.51007
+SG | 145 | 6.2272 | 7.25002 | 1.02282 | 0.51034
+JP | 141 | 5.26842 | 6.25201 | 0.9836 | 0.49645
+ES | 129 | 5.32511 | 6.30689 | 0.98178 | 0.50388
+LU | 126 | 6.61218 | 7.63385 | 1.02167 | 0.55556
+NL | 118 | 5.9571 | 6.98968 | 1.03257 | 0.44915
+IT | 110 | 5.37625 | 6.44505 | 1.06881 | 0.50909
+AU | 93 | 5.8196 | 6.84625 | 1.02664 | 0.39785
+AE | 89 | 5.54252 | 6.5861 | 1.04358 | 0.51685
+
+5B. Exact Fixed-Effects OLS on 9,317,123 normal rows (absorbing 101 country FEs):
+  beta_high_tier = 1.001529 (SE=0.001403)  [exact 1.0000 -> exp=2.72244]
+  beta_B_order   = 1.998119 (SE=0.001644)  [exact 2.0000 -> exp=7.37517]
+  beta_B_benef   = 2.000512 (SE=0.001466)  [exact 2.0000 -> exp=7.39284]
+  Within-country R^2 = 0.293636, Residual std = 2.025830
+
+5C. Exact Residual Distribution (eps = ln(USD) - alpha_cc - 1*tier - 2*Bo - 2*Bb) on n=9,317,123:
+  mean=-0.000000, std=2.025819, skew=-0.014934, excess_kurt=0.020909
+  min=-14.1479, max=11.1985
+  quantiles [0.01%,0.1%,1%,5%,25%,50%,75%,95%,99%,99.9%,99.99%]: [-7.7895, -6.3137, -4.7275, -3.3422, -1.3644, 0.0108, 1.3629, 3.3252, 4.6967, 6.2347, 7.4834]
+  KS vs Normal(0, 2.0220): D=0.00176 (p=0.09091)
+  KS vs Student-t(df=1406.66, sc=2.0210): D=0.00367 (p=2.905e-06)
+
+5D. Per-account variance decomposition (accounts with >=5 tx, n_accts=141,683, n_tx=8,923,686):
+  Within-account SD (sigma_payment)  = 2.02585
+  Between-account raw SD             = 0.59743
+  True account random-effect SD      = 0.00000
+  Intraclass Correlation (ICC)       = 0.00000  (total SD = 2.02585)
+
+5E. Confounder tests on eps (exact mean differences across ALL ~9.9M rows):
+  Receiver bank tier (high - low): diff = +0.001082 ln (SE=0.001370, t=+0.79)
+  Receiver country (n_cc=77 with >=10k tx): R^2 = 0.000009, min_mean=-0.03073, max_mean=+0.04465
+  start_swap   -> 0: +0.00002 (n=8,852,839); 1: -0.00041 (n=464,284)
+  end_swap     -> 0: +0.00027 (n=8,851,863); 1: -0.00518 (n=465,260)
+  tx_type      -> Covered: +0.00428 (n=370,507); Direct: +0.00040 (n=5,891,164); Indirect: -0.00130 (n=3,055,452)
+  sender_slow  -> 0: -0.00017 (n=7,402,842); 1: +0.00059 (n=1,885,574)
+  path_len     -> 2: +0.00054 (n=5,597,283); 3: +0.00027 (n=2,233,673); 4: -0.00346 (n=892,733); 5: +0.00067 (n=356,133)
+
+5F. Residual mean & std by party pair (bo, bb_t):
+is_B_o | is_B_b | n | mean_eps | std_eps | skew_eps
+------------------------------------------------------
+0 | 0 | 1403519 | 0.00254 | 2.02868 | -0.025
+0 | 1 | 562037 | -0.00132 | 2.02787 | -0.01359
+1 | 0 | 5226620 | -8.6934e-04 | 2.02484 | -0.01343
+1 | 1 | 2124947 | 8.0742e-04 | 2.0258 | -0.01231
+[Section 5 finished in 87.8s]
+
+================================================================================
+SECTION 6: NON-IBAN ACCOUNTS & FULL CUSTOMER UNIVERSE DECODING
+================================================================================
+
+6A. Complete account format taxonomy across all distinct ordering + beneficiary accounts:
+format | n_accts | n_cc | min_len | max_len | sample1
+--------------------------------------------------------
+IBAN_std (_FAKE_CCddBBBB<cust>) | 1380259 | 76 | 28 | 28 | _FAKE_DE86022600000000287788
+FAKE_other | 1374688 | 151 | 12 | 26 | _FAKE_0-70149-.7 
+FAKE_digits_only | 38175 | 45 | 12 | 26 | _FAKE_00000000000000991100
+
+6B. Top 20 non-IBAN countries: lengths and min/max account strings:
+cc | n_accts | min_l | max_l | min_acct | max_acct | sample_bic
+------------------------------------------------------------------
+CN | 68429 | 13 | 26 | _FAKE_ .00103731 | _FAKE_Z002.63297 | 0082CNB0
+US | 41905 | 12 | 26 | _FAKE_  00009USD1/8/2.58 | _FAKE_Z009.60288 | 0754US30
+IN | 25692 | 13 | 26 | _FAKE_  00004INR2/1/7.95 | _FAKE_V0059I5334Q | 0047INB0
+JP | 12654 | 12 | 26 | _FAKE_ .00625050 | _FAKE_X064JPY0143. | 0189JPJ0
+RU | 10171 | 12 | 26 | _FAKE_  00008RUB2/5/1.28 | _FAKE_V0083I8503Q | 0001RUM0
+BD | 6338 | 12 | 24 | _FAKE_/0000BDT/2.9881 | _FAKE_T0000000002 4 B689 | 0005BDD0
+KR | 5759 | 13 | 26 | _FAKE_ 000/654004A | _FAKE_U6 60250 | 0028KRS0
+VN | 5553 | 13 | 26 | _FAKE_ 000/969430A | _FAKE_XX0VND00/09/7976F0 | 0016VNV0
+MX | 5317 | 14 | 26 | _FAKE_-069581.6 | _FAKE_W000069..4-.64L3 | 0020MXM0
+ID | 5077 | 13 | 26 | _FAKE_ 000/385228A | _FAKE_Y00B416507 | 0062IDJ0
+ZA | 5029 | 13 | 26 | _FAKE_ .00987262 | _FAKE_ZAR00D. /9871-87 | 0091ZAJ0
+CA | 4908 | 12 | 26 | _FAKE_  00000CAD8/4/9.67 | _FAKE_Z000.85086 | 0102CAT0
+AR | 4200 | 13 | 25 | _FAKE_ 000/012534A | _FAKE_Y00B018141 | 0032ARB0
+NG | 4083 | 13 | 25 | _FAKE_ 000/723652A | _FAKE_R.0000007R51702T | 0008NGL0
+CO | 3958 | 12 | 25 | _FAKE_  00002COP7/6/0.46 | _FAKE_O000000Y028 25 98 | 0016COB0
+MY | 3750 | 13 | 26 | _FAKE_ 710 87E7 | _FAKE_MYRO71/5 345 H/ | 0032MYK0
+AU | 3482 | 12 | 26 | _FAKE_ .00019492 | _FAKE_X001AUD9439. | 0075AU20
+PH | 3289 | 14 | 26 | _FAKE_-00000768999 | _FAKE_S000J0000/780E021 | 0020PHM0
+TH | 2628 | 14 | 25 | _FAKE_-00B00/00008Z7.4323 | _FAKE_THB87T8/679 | 0003THB0
+UG | 2368 | 13 | 26 | _FAKE_0./000091D.1493 | _FAKE_I9177Q85 | 0018UGK0
+
+6C. Concrete non-IBAN account examples (account, bic, last_digits):
+cc | account | bic
+---------------------
+AU | _FAKE_ .00019492 | 0105AU20
+AU | _FAKE_ 0000000.00001.9488 | 0101AU20
+AU | _FAKE_ 0000000.00001.9527 | 0101AU20
+CA | _FAKE_  00000CAD8/4/9.67 | 0003CAT0
+CA | _FAKE_ 0085060 | 0096CAT0
+CA | _FAKE_-0 850-4-I3 | 0079CAT0
+CN | _FAKE_ .00103731 | 0396CNB0
+CN | _FAKE_ .00184973 | 0396CNB0
+CN | _FAKE_ .00222338 | 0396CNB0
+HK | _FAKE_  00003HKD7/6/4.57 | 0089HKH0
+HK | _FAKE_  00003HKD7/6/7.71 | 0089HKH0
+HK | _FAKE_  00003HKD7/6/9.83 | 0089HKH0
+IN | _FAKE_  00004INR2/1/7.95 | 0100INB0
+IN | _FAKE_  00004INR2/1/9.80 | 0100INB0
+IN | _FAKE_  00004INR2/2/1.57 | 0100INB0
+JP | _FAKE_ .00625050 | 0101JPJ0
+JP | _FAKE_ .00640086 | 0101JPJ0
+JP | _FAKE_ 06...2JPY-5083 | 0134JPJ0
+KR | _FAKE_ 000/654004A | 0064KRS0
+KR | _FAKE_ 654012K KRW | 0072KRS0
+KR | _FAKE_ 654067K KRW | 0072KRS0
+MY | _FAKE_ 710 87E7 | 0021MYK0
+MY | _FAKE_-0000000710/941/  | 0035MYK0
+MY | _FAKE_-0000000710/949/  | 0035MYK0
+SG | _FAKE_ .00857215 | 0128SGS0
+SG | _FAKE_ .00857381 | 0128SGS0
+SG | _FAKE_ .00857385 | 0128SGS0
+US | _FAKE_  00009USD1/8/2.58 | 0470US30
+US | _FAKE_  00009USD5/5/5.38 | 0970US30
+US | _FAKE_ .00918189 | 0401US30
+
+6D. Global 0..999,999 Customer ID Decoding (IBAN substr(15) vs NON-IBAN strip non-digits):
+cc | kind | n_accts | in_0_999999 | min_cid | max_cid
+--------------------------------------------------------
+AR | NON_IBAN | 4198 | 4198 | 12497 | 18155
+AU | NON_IBAN | 3482 | 3482 | 19387 | 22905
+BR | IBAN | 6709 | 6709 | 57126 | 83262
+CA | NON_IBAN | 4907 | 4907 | 84965 | 90198
+CH | IBAN | 1428 | 1428 | 91699 | 93157
+CN | NON_IBAN | 68357 | 68357 | 103336 | 276026
+DE | IBAN | 10521 | 10521 | 286304 | 297023
+ES | IBAN | 5923 | 5923 | 322686 | 328970
+FR | IBAN | 8818 | 8818 | 346465 | 355414
+GB | IBAN | 9103 | 9103 | 355739 | 364991
+HK | NON_IBAN | 1135 | 1135 | 376368 | 377526
+IN | NON_IBAN | 25589 | 25589 | 419175 | 598509
+IT | IBAN | 7246 | 7246 | 615703 | 623125
+JP | NON_IBAN | 12650 | 12650 | 624950 | 640303
+KR | NON_IBAN | 5759 | 5759 | 653940 | 660377
+MX | NON_IBAN | 5310 | 5310 | 694641 | 710850
+MY | NON_IBAN | 3750 | 3750 | 710856 | 715350
+NL | IBAN | 2381 | 2381 | 753582 | 756003
+SG | NON_IBAN | 951 | 951 | 857087 | 858064
+US | NON_IBAN | 41905 | 41905 | 917788 | 960881
+ZA | NON_IBAN | 5028 | 5028 | 987172 | 995200
+
+6E. Sample beneficiary accounts + details + tokens (for mirror rule test on non-IBAN):
+  cc=AU | acct=_FAKE_00000.00000000.19544 | tokens=/<separator:/><chr:99999.99999999.99999>
+<chr:9999AA99> | text='//00000.00000000.19544\n0120AU20'
+  cc=US | acct=_FAKE_G0000.000933.096/ | tokens=/<chr:A9999.999999.999/>
+<other_words:13>
+2/<chr:99> <street:13> <post_code:BR:8>
+3/<country_code:BR>/<city:BR:5> | text='/G0000.000933.096/\n1/VASCONCELOS\n2/78 FAZENDA JESUS 62203233\n3/BR/ROCH'
+  cc=US | acct=_FAKE_0USD0.03-59.0W72 | tokens=/<chr:9AAA9.99-99.9A99>
+<business:5> <company_keyword:3> <street:10> <chr:999> <city:KE:10> <country_name:KE:en-gb> | text='/0USD0.03-59.0W72\nCLARK INC GUY ESTATE 198 LAKE DYLAN\nKENYA'
+  cc=US | acct=_FAKE_USDO67/4 373 H/ | tokens=/<separator:/><chr:AAAA99/9 999 A/>
+<first_name:7> <last_name:5> | text='//USDO67/4 373 H/\nCLARISA LANDA'
+  cc=CN | acct=_FAKE_0-00T 120375 | tokens=/<chr:9-99A 999999>
+<line_break:35><first_name:6> <last_name:12> <street:12> <chr:9/9> <city:TH:6> <country_code:TH> | text='/0-00T 120375\nFIRYAA THNADPHAASAA TH.EPHIIYYAA 5/\n1 AEMS`D TH'
+  cc=US | acct=_FAKE_00.9H33 ./001- | tokens=/<chr:99.9A99 ./999->
+<last_name:5> | text='/00.9H33 ./001-\nSILVA'
+  cc=DE | acct=_FAKE_DE43033000000000286969 | tokens=/<iban:22>
+<first_name:5> <last_name:10> <country_code:MY> | text='/DE43033000000000286969\nKADIR LAKSMIWATI MY'
+  cc=JP | acct=_FAKE_6A360.54- | tokens=/<chr:9A999.99->
+<line_break:35><first_name:6> <last_name:4> <street:13> <chr:99> <post_code:GB:7> <city:GB:14> <country_code:GB> | text='/6A360.54-\nWILSON MARK HAMILTON ISLE 80 CA3 7T\nR WEST MARIEFORT GB'
+  cc=US | acct=_FAKE_00000095090-2/ | tokens=/<chr:99999999999-9/>
+<chr:A> <last_name:6> <other_words:3> <other_words:2> <post_code:BF:5> <city:BF:3> <country_code:BF> | text='/00000095090-2/\nC DIJOUX RUE TESSIER 7 71574 ROY BF'
+  cc=US | acct=_FAKE_00.0000000F095O0G303 | tokens=/<chr:99.9999999A999A9A999>
+<line_break:35><first_name:5> <last_name:7> <chr:999> <street:22> <post_code:BF:5> <country_name:BF:en-gb> | text='/00.0000000F095O0G303\nAGNES SANCHEZ 311 BOULEVARD YVES RE\nNAULT 20526 '
+
+6F. Mirror rule (999,999 - decoded_cid -> address country in TOKENS) on IBAN vs NON-IBAN payees:
+is_iban | n_with_tok_cc | n_in_mir_blk | mirror_match% | bank_cc_match%
+--------------------------------------------------------------------------
+False | 1192117 | 1189349 | 99.987 | 4.09
+True | 1240942 | 1237985 | 99.988 | 0.472
+
+6F2. Non-IBAN obfuscation template consistency per bank (replacing digits with 'D'):
+n_noniban_banks | single_tmpl_banks | pct_single_tmpl% | max_tmpls
+---------------------------------------------------------------------
+2173 | 2171 | 99.91 | 2
+
+6G. Resolving 'first customers = one per bank' (Tab 25 62.6-77.9% vs Junonn 99.1%):
+cc | n_bks | max_bn | n_accts_1st | n_dist_cid | eq_offset% | monotone% | strict_inc%
+----------------------------------------------------------------------------------------
+DE | 386 | 451 | 374 | 374 | 100 | 100 | 100
+ES | 170 | 218 | 160 | 160 | 0 | 100 | 100
+FR | 420 | 487 | 416 | 416 | 0 | 100 | 100
+GB | 583 | 677 | 574 | 574 | 0 | 100 | 100
+IT | 161 | 189 | 156 | 156 | 0 | 100 | 100
+NL | 161 | 188 | 159 | 159 | 0 | 100 | 100
+  First 20 DE accounts (cid, bank_num, bic, type):
+cid | bnum | bic | type
+--------------------------
+286304 | 1 | 0001DEF0 | B
+286305 | 2 | 0002DEF0 | B
+286307 | 4 | 0004DEF0 | B
+286309 | 6 | 0006DEF0 | C
+286310 | 7 | 0007DEF0 | C
+286311 | 8 | 0008DEF0 | B
+286312 | 9 | 0009DEF0 | C
+286313 | 10 | 0010DEF0 | C
+286315 | 12 | 0012DEF0 | C
+286316 | 13 | 0013DEF0 | B
+286317 | 14 | 0014DEF0 | B
+286318 | 15 | 0015DEF0 | B
+286319 | 16 | 0016DEF0 | B
+286320 | 17 | 0017DEF0 | C
+286321 | 18 | 0018DEF0 | B
+286322 | 19 | 0019DEF0 | C
+286323 | 20 | 0020DEF0 | C
+286324 | 21 | 0021DEF0 | C
+286325 | 22 | 0022DEF0 | B
+286326 | 23 | 0023DEF0 | C
+[Section 6 finished in 68.1s]
+
+================================================================================
+SECTION 7: SHARED MULE POOL & ANOMALY MECHANICS (Station 7)
+================================================================================
+
+7A. Shared mule pool B/C composition (unique accounts vs payment-weighted by scam type):
+group | n | pct_B% | pct_C% | mixed_type | also_normal
+---------------------------------------------------------
+All 1,068 unique mule accounts | 1068 | 28.46 | 71.54 | 0 | 441
+Mules seen in ROMANCE_SCAM (unique accts) | 378 | 27.78 | 72.22 | 0 | 138
+Mules seen in CEO_SCAM (unique accts) | 634 | 29.02 | 70.98 | 0 | 298
+Mules seen in ACCOUNT_REPLACEMENT (unique) | 462 | 26.84 | 73.16 | 0 | 211
+anom | n_tx | send_B% | pay_B% | pay_C% | CC% | CB% | BC% | BB%
+------------------------------------------------------------------
+ACCOUNT_REPLACEMENT_SCAM | 649 | 78.27 | 26.5 | 73.5 | 16.49 | 5.24 | 57.01 | 21.26
+CEO_SCAM | 945 | 100 | 27.72 | 72.28 | 0 | 0 | 72.28 | 27.72
+NONE | 9992994 | 78.76 | 28.82 | 71.18 | 15.13 | 6.1 | 56.05 | 22.71
+ROMANCE_SCAM | 2476 | 0 | 26.86 | 73.14 | 73.14 | 26.86 | 0 | 0
+  Mule activity by (scam type, mule B/C type):
+anom | mule_type | n_accts | n_tx | tx_per_acct
+--------------------------------------------------
+ACCOUNT_REPLACEMENT_SCAM | B | 124 | 172 | 1.387
+ACCOUNT_REPLACEMENT_SCAM | C | 338 | 477 | 1.411
+CEO_SCAM | B | 184 | 262 | 1.424
+CEO_SCAM | C | 450 | 683 | 1.518
+ROMANCE_SCAM | B | 105 | 665 | 6.333
+ROMANCE_SCAM | C | 273 | 1811 | 6.634
+
+7B. DUPLICATE_PAYMENT exact mechanics (679 rows, 185 contiguous blocks):
+  Copy-count distribution: {2: 37, 3: 43, 4: 49, 5: 56}
+  Identical across copies: amount=185/185, path=185/185, duration=185/185
+  Business blocks (n=149): span med=4089.0s, mean=3961.0s, max=7039s | offset-from-first (n=396) med=2710.0s, mean=2864.0s, max=7039s
+  Consumer blocks (n=36): span med=3434.0s, mean=3661.7s, max=7043s | offset-from-first (n=98) med=2463.5s, mean=2679.2s, max=7043s
+  B vs C span test: Mann-Whitney p=0.3204, KS D=0.1624 (p=0.3818)
+  B vs C offset-from-first test: Mann-Whitney p=0.3189, KS D=0.0882 (p=0.5387)
+  k=2 exact gap (n=37): mean=2875.6s, med=2992.0s, max=6940s, KS vs U[0,7200] p=0.01748, KS vs Expon p=0.1386
+  Pooled offset-from-first (n=494): quantiles [0,10,25,50,75,90,100]% = [np.float64(0.0), np.float64(441.2), np.float64(1254.8), np.float64(2686.5), np.float64(4232.0), np.float64(5396.2), np.float64(7043.0)]
+  Pooled offset KS vs Uniform[0, 7200]: D=0.1685 (p=1.004e-12)
+  Pooled inter-copy gap (n=494): mean=1461.6s, med=1099.0s, KS vs Uniform[0,7200] p=1.226e-96, KS vs Expon p=0.5883
+
+7C. FAT_FINGER_MISTAKE exact multiplier recovery:
+  Total fat-finger rows scored: 1931 (using account mean: 1843, normal within-acct SD in log10 = 0.8798)
+  EM deconvolution on n=1843 (fixed within-acct SD=0.8798 log10):
+    k = -3: weight =   0.00%
+    k = -2: weight =  19.15%
+    k = -1: weight =   1.05%
+    k = +0: weight =   1.51%
+    k = +1: weight =  17.20%
+    k = +2: weight =  25.21%
+    k = +3: weight =  15.42%
+    k = +4: weight =  20.45%
+  EM deconvolution with free SD (fitted SD=0.8898 log10 vs normal 0.8798):
+    k = -3: weight =   0.00%
+    k = -2: weight =  19.21%
+    k = -1: weight =   1.02%
+    k = +0: weight =   1.33%
+    k = +1: weight =  17.26%
+    k = +2: weight =  25.28%
+    k = +3: weight =  15.60%
+    k = +4: weight =  20.29%
+
+  7C(b) Exact USD trailing-zero distribution (normal vs FAT_FINGER_MISTAKE):
+anom | n | tz=0% | tz=1% | tz=2% | tz=3% | tz=4% | tz>=5% | whole(>=2)%
+--------------------------------------------------------------------------
+FAT_FINGER_MISTAKE | 316 | 11.39 | 11.08 | 26.58 | 18.67 | 18.67 | 13.61 | 77.53
+NONE | 1702039 | 55.75 | 5.61 | 19.51 | 3.58 | 4.16 | 11.39 | 38.64
+  Exact empirical trailing-zero vectors [tz0, tz1, tz2, tz3, tz4, tz>=5] under slip-AFTER-rounding for each k:
+    k=-2: [np.float64(74.84), np.float64(9.11), np.float64(4.73), np.float64(5.54), np.float64(4.0), np.float64(1.77)]
+    k=-1: [np.float64(55.53), np.float64(24.82), np.float64(4.17), np.float64(4.19), np.float64(5.52), np.float64(5.76)]
+    k=+1: [np.float64(0.0), np.float64(55.81), np.float64(5.5), np.float64(19.63), np.float64(3.64), np.float64(15.41)]
+    k=+2: [np.float64(0.0), np.float64(0.0), np.float64(55.81), np.float64(5.5), np.float64(19.63), np.float64(19.06)]
+    k=+3: [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(55.81), np.float64(5.5), np.float64(38.69)]
+    k=+4: [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(55.81), np.float64(44.19)]
+    OBS : [np.float64(11.39), np.float64(11.08), np.float64(26.58), np.float64(18.67), np.float64(18.67), np.float64(13.61)] (n=316)
+    Pred Uniform{-2,+1,+2,+3,+4}: [np.float64(14.97), np.float64(12.98), np.float64(13.21), np.float64(17.3), np.float64(17.72), np.float64(23.82)]  (chi2=60.73, df=5)
+    Pred EM-weights {-2: np.float64(0.194), -1: np.float64(0.011), 1: np.float64(0.175), 2: np.float64(0.256), 3: np.float64(0.157), 4: np.float64(0.208)}: [np.float64(15.14), np.float64(11.78), np.float64(16.21), np.float64(14.7), np.float64(18.95), np.float64(23.21)]  (chi2=39.99)
+    NNLS digit-only fit: {-2: np.float64(0.161), -1: np.float64(0.0), 1: np.float64(0.176), 2: np.float64(0.455), 3: np.float64(0.152), 4: np.float64(0.057)} -> [np.float64(12.04), np.float64(11.27), np.float64(27.14), np.float64(15.3), np.float64(14.22), np.float64(20.03)] (chi2=13.42)
+  USD fat-finger trailing zeros by estimated k_est = round(log10(amt/acct_mean)):
+k_est | n | med_usd | tz0% | tz1% | tz2% | tz3% | tz4% | tz5+%
+-----------------------------------------------------------------
+-3 | 14 | 7.91 | 42.9 | 0 | 42.9 | 14.3 | 0 | 0
+-2 | 39 | 77.06 | 48.7 | 10.3 | 23.1 | 12.8 | 2.6 | 2.6
+-1 | 21 | 728 | 28.6 | 14.3 | 33.3 | 9.5 | 9.5 | 4.8
+0 | 16 | 10949.1 | 18.8 | 25 | 43.8 | 0 | 6.3 | 6.3
+1 | 44 | 72179.55 | 0 | 31.8 | 45.5 | 2.3 | 4.5 | 15.9
+2 | 43 | 7.5195e+05 | 0 | 14 | 39.5 | 27.9 | 4.7 | 14
+3 | 62 | 6.8762e+06 | 0 | 3.2 | 22.6 | 33.9 | 21 | 19.4
+4 | 47 | 8.0000e+07 | 0 | 0 | 4.3 | 27.7 | 53.2 | 14.9
+5 | 17 | 7.5574e+08 | 0 | 0 | 0 | 11.8 | 64.7 | 23.5
+  Top 25 largest USD fat-finger amounts (exact USD_AMOUNT, sender usual geo_mean, log10 ratio):
+usd_amount | usual_geo_m | log10_ratio
+-----------------------------------------
+4.2880e+09 | 18024.38 | 5.38
+2.1505e+09 | 19701.89 | 5.04
+1.8139e+09 | 16253.94 | 5.05
+1.6379e+09 | 15934.72 | 5.01
+1.1337e+09 | 18361.48 | 4.79
+1.0000e+09 | 19235.18 | 4.72
+8.7642e+08 | 18635.47 | 4.67
+8.7422e+08 | 18268.82 | 4.68
+7.7817e+08 | 28972.45 | 4.43
+7.5574e+08 | 2846.81 | 5.42
+5.2682e+08 | 6090.61 | 4.94
+5.2224e+08 | 20323.66 | 4.41
+5.0000e+08 | 6647.41 | 4.88
+4.8803e+08 | 10722.59 | 4.66
+3.8712e+08 | 16094.15 | 4.38
+3.6825e+08 | 14192.85 | 4.41
+3.5863e+08 | 17563.72 | 4.31
+3.5000e+08 | 19020.74 | 4.26
+3.0308e+08 | 5141.52 | 4.77
+2.6090e+08 | 3982.27 | 4.82
+2.3235e+08 | 7762.34 | 4.48
+2.1087e+08 | 2556.06 | 4.92
+1.8805e+08 | 8664.84 | 4.34
+1.7108e+08 | 18840.89 | 3.96
+1.6975e+08 | 22880.76 | 3.87
+
+  7C(c) 0-decimal currencies (JPY, KRW) fat-finger vs normal:
+ccy | anom | n | med_usd | mean_ln
+-------------------------------------
+JPY | FAT_FINGER_MISTAKE | 35 | 1.0153e+05 | 11.278
+JPY | NONE | 184136 | 2813.61 | 7.876
+KRW | FAT_FINGER_MISTAKE | 20 | 1.1537e+05 | 11.711
+KRW | NONE | 108718 | 2858.72 | 7.942
+
+7D. CEO_SCAM Gaussian Mixture Modeling (n=945):
+  1-component GMM: LL=-2568.53, BIC=5150.75, AIC=5141.05
+    comp: weight=1.0000, mu_ln=9.9740 (median=$21,460), sd_ln=3.6659
+  2-component GMM: LL=-2566.97, BIC=5168.19, AIC=5143.94
+    comp: weight=0.5242, mu_ln=8.2009 (median=$3,644), sd_ln=3.3958
+    comp: weight=0.4758, mu_ln=11.9275 (median=$151,380), sd_ln=2.8740
+  3-component GMM: LL=-2495.07, BIC=5044.94, AIC=5006.13
+    comp: weight=0.2117, mu_ln=5.8009 (median=$331), sd_ln=3.2631
+    comp: weight=0.6264, mu_ln=9.9507 (median=$20,967), sd_ln=1.9596
+    comp: weight=0.1619, mu_ln=15.5190 (median=$5,493,198), sd_ln=0.8373
+  High cluster (posterior > 0.5): n=468 / 945 (49.52%)
+  High cluster USD (n=85): median=$100,000, sd_ln=2.0973
+  High cluster non-USD (n=383): median=$199,800, sd_ln=2.1297
+is_cluster | n | hi_tier% | med_act | usual_usd | pay_C% | shared_mule% | big5% | usd%
+-----------------------------------------------------------------------------------------
+0 | 835 | 49.6 | 96 | 5665 | 71.9 | 57.4 | 39.4 | 16.2
+1 | 110 | 24.5 | 113.5 | 4210 | 75.5 | 57.3 | 52.7 | 14.5
+
+7E. CUSTOMER_RECALL 20-feature statistical battery (317 rows vs 200k random normal baseline):
+  Recall n=317, Normal baseline sample n=199,557
+feature | recall_mean | normal_mean | diff | raw_p | bonf_p | test
+---------------------------------------------------------------------
+has_gap | 0.11041 | 0.07625 | 0.03416 | 0.02207 | 0.52964 | z-test
+path_len | 2.73817 | 2.66393 | 0.07424 | 0.10252 | 1 | MW/KS(D=0.045)
+is_direct | 0.58991 | 0.63195 | -0.04205 | 0.12088 | 1 | z-test
+is_mule | 0.00315 | 8.3184e-04 | 0.00232 | 0.15267 | 1 | z-test
+pc | 2.62461 | 2.58113 | 0.04347 | 0.16256 | 1 | MW/KS(D=0.042)
+sender_act | 2049.11356 | 2262.30923 | -213.19567 | 0.21155 | 1 | MW/KS(D=0.059)
+n_fx | 1.38801 | 1.34174 | 0.04627 | 0.21176 | 1 | MW/KS(D=0.033)
+same_cc | 0.05363 | 0.07043 | -0.0168 | 0.24273 | 1 | z-test
+is_Bb | 0.26814 | 0.28736 | -0.01922 | 0.44981 | 1 | z-test
+bank_slow | 0.18612 | 0.20279 | -0.01667 | 0.46065 | 1 | z-test
+dur | 719.43849 | 777.02117 | -57.58268 | 0.51888 | 1 | MW/KS(D=0.045)
+start_sw | 0.04416 | 0.05065 | -0.00649 | 0.59859 | 1 | z-test
+is_covered | 0.04732 | 0.04212 | 0.0052 | 0.64512 | 1 | z-test
+is_Bo | 0.77603 | 0.78617 | -0.01015 | 0.65977 | 1 | z-test
+utc_hr | 12.14196 | 12.31921 | -0.17726 | 0.67163 | 1 | MW/KS(D=0.022)
+is_home_ccy | 0.94006 | 0.9342 | 0.00586 | 0.67391 | 1 | z-test
+ln_amt | 8.15139 | 8.15282 | -0.00144 | 0.68347 | 1 | MW/KS(D=0.038)
+is_usd | 0.16088 | 0.16869 | -0.00781 | 0.71077 | 1 | z-test
+bank_tier | 0.48311 | 0.49198 | -0.00888 | 0.76022 | 1 | z-test
+epoch | 1.6869e+09 | 1.6869e+09 | -10017.02104 | 0.83196 | 1 | MW/KS(D=0.035)
+dow | 2.94322 | 2.92884 | 0.01438 | 0.84529 | 1 | MW/KS(D=0.012)
+is_whole | 0.07571 | 0.07364 | 0.00207 | 0.88778 | 1 | z-test
+end_sw | 0.04732 | 0.04887 | -0.00155 | 0.89792 | 1 | z-test
+FILE_ROW (0..1) | 0.49727 | 0.5 | -0.00273 | 0.93921 | 1 | KS(D=0.029)
+  Minimum Bonferroni-adjusted p across 24 features: 0.5296 (feature: has_gap)
+  Power note (n=317): 80% power at alpha=0.05 detects ~0.16 SD continuous shift or ~7.8pp shift on a 50% binary feature.
+[Section 7 finished in 110.0s]
+
+================================================================================
+SECTION 8: COVERED PAIR SELECTION EXACT RULE (All 322,631 Pairs)
+================================================================================
+8A. All directed pairs with >=1 non-direct: n=551,586, Covered=20,062 (3.637%), active Covered senders=3830/7688
+
+8B. Top 25 senders by number of Covered pairs:
+sender_bic | nd_pairs | cov_pairs | cov_pct% | slow | tier | vol
+-------------------------------------------------------------------
+0412FRP0 | 2784 | 965 | 34.66 | 0 | 1 | 62904
+0004IMD0 | 3472 | 960 | 27.65 | 0 | -1 | 1.2859e+05
+0085BEB0 | 2929 | 942 | 32.16 | 0 | 1 | 74337
+0309CHZ0 | 3361 | 788 | 23.45 | 0 | 0 | 1.0858e+05
+0300CHZ0 | 2664 | 697 | 26.16 | 0 | 0 | 59846
+0611US30 | 2496 | 614 | 24.6 | 0 | 0 | 43854
+0380CNB0 | 2972 | 585 | 19.68 | 0 | 1 | 73848
+0624GB20 | 2442 | 565 | 23.14 | 0 | 0 | 45106
+0026FIH0 | 3056 | 555 | 18.16 | 0 | 1 | 80102
+0033US30 | 2705 | 537 | 19.85 | 0 | 1 | 58553
+0127IT20 | 2614 | 472 | 18.06 | 0 | 1 | 53019
+0010DEF0 | 2066 | 438 | 21.2 | 0 | 1 | 31086
+0068IT20 | 2369 | 300 | 12.66 | 0 | 0 | 42045
+0261CHZ0 | 2070 | 287 | 13.86 | 0 | 0 | 30679
+0175DEF0 | 2458 | 250 | 10.17 | 0 | 1 | 45490
+0137BEB0 | 2114 | 128 | 6.05 | 0 | 1 | 32785
+0551US30 | 2050 | 103 | 5.02 | 0 | 1 | 30058
+0026UAU0 | 2298 | 90 | 3.92 | 0 | 0 | 40316
+0042CHZ0 | 1570 | 82 | 5.22 | 0 | 1 | 17206
+0045JPJ0 | 844 | 68 | 8.06 | 0 | 1 | 5346
+0174HKH0 | 1295 | 61 | 4.71 | 0 | 0 | 11627
+0041NOK0 | 861 | 56 | 6.5 | 0 | 1 | 5666
+0185NL20 | 1922 | 56 | 2.91 | 0 | 0 | 29835
+0157CNB0 | 1150 | 56 | 4.87 | 0 | 0 | 9745
+0388US30 | 1287 | 56 | 4.35 | 0 | 1 | 11758
+  Concentration: total=20,062 | top15=8,955 (44.6%) | top20=9,426 (47.0%) | top50=10,844 (54.1%) | top100=12,281 (61.2%) | senders>=1: 3830, >=10: 240
+
+8C. Nested Predictive Models on ALL 551k directed pairs (5-fold CV, STRICTLY LEAK-FREE OOF sender rate):
+  M1: Sender-only (OOF propensity + size/speed/tier)   | 5-fold AUC = 0.7479 | McFadden R^2 = 0.1378
+  M2: + Receiver features (size/deg/speed/tier)        | 5-fold AUC = 0.7608 | McFadden R^2 = 0.1413
+  M3: + Exogenous pair (same_cc, same_zone)            | 5-fold AUC = 0.7843 | McFadden R^2 = 0.1602
+  M4: + Endogenous pair (volume, rank, reciprocity)    | 5-fold AUC = 0.8723 | McFadden R^2 = 0.2657
+  M4-GBDT: Full nonlinear (HistGradientBoosting)       | 5-fold AUC = 0.9194 | McFadden R^2 = 0.3808
+
+8D. WITHIN TOP 15 HUB SENDERS ONLY (n_pairs=40,458, Covered rate=22.13%):
+  Hub-M1: Sender-only                                  | 5-fold AUC = 0.6046 | McFadden R^2 = 0.0229
+  Hub-M2: + Receiver features                          | 5-fold AUC = 0.6677 | McFadden R^2 = 0.0649
+  Hub-M3: + Exogenous pair (same_cc, same_zone)        | 5-fold AUC = 0.6869 | McFadden R^2 = 0.0791
+  Hub-M4: + Volume, rank, reciprocity (LogReg)         | 5-fold AUC = 0.7805 | McFadden R^2 = 0.1869
+  Hub-M4-GBDT: Full nonlinear (HistGradientBoosting)   | 5-fold AUC = 0.8158 | McFadden R^2 = 0.2566
+
+8E. Hub-sender Covered share by within-hub partner volume decile (1=busiest, 10=quietest):
+dec10 | pairs | min_vol | med_vol | cov_pct% | same_cc%
+----------------------------------------------------------
+1 | 4053 | 34 | 92 | 57.22 | 7
+2 | 4052 | 17 | 31 | 28.53 | 6.9
+3 | 4049 | 10 | 16 | 20.62 | 5.9
+4 | 4049 | 7 | 10 | 18.87 | 5.5
+5 | 4046 | 5 | 7 | 17.25 | 5.1
+6 | 4045 | 3 | 5 | 17.33 | 4.8
+7 | 4042 | 2 | 4 | 16.45 | 4
+8 | 4042 | 2 | 2 | 15.73 | 4.4
+9 | 4041 | 1 | 2 | 15.05 | 4.3
+10 | 4039 | 1 | 1 | 14.19 | 4.5
+
+8F. Hub pairs: direct vs non-direct share (does Covered change direct_share?):
+cov | pairs | mean_direct | mean_nondirect | direct_share%
+-------------------------------------------------------------
+0 | 31503 | 8.67 | 5.05 | 63.188
+1 | 8955 | 34.6 | 18.78 | 64.825
+[Section 8 finished in 117.1s]
+
+================================================================================
+SECTION 9: DAILY FX SERIES (TOP 16 CURRENCIES) & EXACT MIDNIGHT ROLLOVER
+================================================================================
+
+9A. Daily FX random-walk recovery across 16 currencies (purely from repeated USD_AMOUNT ratios; Uniform[-1.5%,+1.5%] has SD=0.866%, Pearson kurt=1.80):
+ccy | days | steps | min% | max% | mean% | sd% | kurt | in±1.5% | KS_U | KS_p | range%
+-----------------------------------------------------------------------------------------
+EUR | 93 | 92 | -1.47 | 1.513 | 0.0839 | 0.8022 | 2.165 | 98.9 | 0.1102 | 0.1983 | 10.63
+GBP | 91 | 90 | -1.462 | 1.492 | -0.0723 | 0.9466 | 1.657 | 100 | 0.1023 | 0.2832 | 14.24
+CHF | 92 | 91 | -1.465 | 1.52 | 0.0944 | 0.9114 | 1.761 | 97.8 | 0.1208 | 0.1294 | 9.98
+JPY | 92 | 91 | -1.459 | 1.505 | -0.0663 | 0.8483 | 1.847 | 98.9 | 0.0937 | 0.378 | 8.08
+CNY | 92 | 91 | -1.436 | 1.512 | -0.05 | 0.7943 | 2.034 | 97.8 | 0.1137 | 0.1761 | 7
+CAD | 92 | 91 | -1.471 | 1.49 | 0.0601 | 0.8585 | 1.732 | 100 | 0.0775 | 0.6169 | 11.53
+AUD | 92 | 91 | -1.425 | 1.492 | 0.039 | 0.8813 | 1.701 | 100 | 0.0596 | 0.8835 | 9.37
+HKD | 92 | 91 | -1.469 | 1.506 | 0.1011 | 0.768 | 2.162 | 98.9 | 0.1224 | 0.12 | 13.01
+SGD | 92 | 91 | -1.456 | 1.512 | -0.1486 | 0.8626 | 1.821 | 98.9 | 0.1002 | 0.2999 | 19.79
+SEK | 84 | 80 | -2.256 | 1.499 | 0.1265 | 0.8889 | 2.218 | 98.8 | 0.0818 | 0.6276 | 15.46
+NOK | 81 | 74 | -2.466 | 1.506 | -0.1795 | 0.8645 | 2.318 | 97.3 | 0.1469 | 0.074 | 20.01
+INR | 89 | 87 | -1.461 | 1.515 | 0.0256 | 0.8457 | 1.718 | 98.9 | 0.0598 | 0.8968 | 14.55
+MYR | 92 | 90 | -1.447 | 1.497 | 0.1671 | 0.9166 | 1.709 | 100 | 0.1362 | 0.0645 | 22.19
+AED | 91 | 90 | -1.461 | 1.507 | 0.0267 | 0.9378 | 1.586 | 98.9 | 0.095 | 0.3675 | 14.08
+SAR | 91 | 90 | -1.393 | 1.493 | 0.0508 | 0.8332 | 1.77 | 100 | 0.0803 | 0.5791 | 12.1
+KRW | 92 | 91 | -1.475 | 1.506 | 0.2717 | 0.8488 | 2.048 | 97.8 | 0.1649 | 0.0125 | 28.52
+  POOLED across 16 currencies (1421 daily steps): min=-2.4662%, max=1.5199%, mean=0.0350%, sd=0.8712% (Uniform theory=0.8660%), Pearson kurt=1.8388 (theory=1.800), in ±1.5%: 98.94%, KS vs U[-1.5%,+1.5%]=0.0345 (p=0.06575)
+  Pairwise |corr| across 28 currency pairs (top 8): mean=0.0865, max=0.2265
+
+9B. Exact FX Rollover Timestamp Test (UTC 00:00 vs Local Midnight) on big-step days (|step| > 0.8%):
+  EUR: [-2h..00:00 UTC] PREV_rate=1747, CUR_rate=   2 | [00:00..+2h UTC] PREV_rate=   0, CUR_rate=1106 | tightest bracket=[-2s, +0s]
+  JPY: [-2h..00:00 UTC] PREV_rate= 325, CUR_rate=   0 | [00:00..+2h UTC] PREV_rate=   0, CUR_rate= 254 | tightest bracket=[-10s, +57s]
+  AUD: [-2h..00:00 UTC] PREV_rate= 243, CUR_rate=   0 | [00:00..+2h UTC] PREV_rate=   0, CUR_rate= 204 | tightest bracket=[-3s, +19s]
+  CNY: [-2h..00:00 UTC] PREV_rate= 440, CUR_rate=   0 | [00:00..+2h UTC] PREV_rate=   0, CUR_rate= 525 | tightest bracket=[-22s, +29s]
+  CAD: [-2h..00:00 UTC] PREV_rate= 272, CUR_rate=   0 | [00:00..+2h UTC] PREV_rate=   0, CUR_rate= 223 | tightest bracket=[-38s, +26s]
+  HKD: [-2h..00:00 UTC] PREV_rate= 290, CUR_rate=   0 | [00:00..+2h UTC] PREV_rate=   0, CUR_rate= 342 | tightest bracket=[-11s, +5s]
+
+9C. Rounding rule verification across Non-USD & 0-decimal currencies (EUR, GBP, CHF, JPY, KRW):
+ccy | n | whole% | div10% | div100% | div1000% | div5000%
+------------------------------------------------------------
+EUR | 3172461 | 35.69 | 17.77 | 13.88 | 9.25 | 5.44
+GBP | 866106 | 36.05 | 17.83 | 13.6 | 8.61 | 4.69
+CHF | 799940 | 35.58 | 17.85 | 14.2 | 9.73 | 5.81
+JPY | 182056 | 100 | 26.68 | 14.45 | 12.83 | 11.69
+KRW | 107468 | 100 | 100 | 23.32 | 14.77 | 13.69
+[Section 9 finished in 69.6s]
+
+================================================================================
+SECTION 10: EXACT TIMING & CALENDAR PARAMETERS (All 10M Rows)
+================================================================================
+10A. Dataset time bounds:
+  Min EPOCH_SECONDS = 1682853746 (2023-04-30 11:22:26 UTC)
+  Max EPOCH_SECONDS = 1690797361 (2023-07-31 09:56:01 UTC)
+  Exact span = 91.939988 days, distinct UTC dates = 93
+  Dataset starts on ISO day-of-week 7 (2023-04-30)
+
+10B. Weekly 50,000-payment units (7-day blocks from dataset start date 00:00 UTC):
+wk | d_start | d_end | n | units_50k | int | err%
+----------------------------------------------------
+1 | 2023-04-30 | 2023-05-06 | 701900 | 14.038 | 14 | 0.271
+2 | 2023-05-07 | 2023-05-13 | 515984 | 10.3197 | 10 | 3.197
+3 | 2023-05-14 | 2023-05-20 | 500180 | 10.0036 | 10 | 0.036
+4 | 2023-05-21 | 2023-05-27 | 827647 | 16.5529 | 17 | -2.63
+5 | 2023-05-28 | 2023-06-03 | 851337 | 17.0267 | 17 | 0.157
+6 | 2023-06-04 | 2023-06-10 | 755640 | 15.1128 | 15 | 0.752
+7 | 2023-06-11 | 2023-06-17 | 844618 | 16.8924 | 17 | -0.633
+8 | 2023-06-18 | 2023-06-24 | 1178995 | 23.5799 | 24 | -1.75
+9 | 2023-06-25 | 2023-07-01 | 966155 | 19.3231 | 19 | 1.701
+10 | 2023-07-02 | 2023-07-08 | 526470 | 10.5294 | 11 | -4.278
+11 | 2023-07-09 | 2023-07-15 | 593065 | 11.8613 | 12 | -1.156
+12 | 2023-07-16 | 2023-07-22 | 741011 | 14.8202 | 15 | -1.199
+13 | 2023-07-23 | 2023-07-29 | 937462 | 18.7492 | 19 | -1.32
+14 | 2023-07-30 | 2023-07-31 | 59536 | 1.1907 | 1 | 19.072
+  Sum of nearest integers = 201 units = 10,050,000 payments
+  ISO Monday-Sunday weeks:
+mon_start | n | units_50k
+----------------------------
+2023-04-24 00:00:00 | 6161 | 0.1232
+2023-05-01 00:00:00 | 745342 | 14.9068
+2023-05-08 00:00:00 | 500252 | 10.005
+2023-05-15 00:00:00 | 503176 | 10.0635
+2023-05-22 00:00:00 | 849087 | 16.9817
+2023-05-29 00:00:00 | 849665 | 16.9933
+2023-06-05 00:00:00 | 750832 | 15.0166
+2023-06-12 00:00:00 | 854063 | 17.0813
+2023-06-19 00:00:00 | 1198021 | 23.9604
+2023-06-26 00:00:00 | 946874 | 18.9375
+2023-07-03 00:00:00 | 500516 | 10.0103
+2023-07-10 00:00:00 | 600413 | 12.0083
+2023-07-17 00:00:00 | 751584 | 15.0317
+2023-07-24 00:00:00 | 941703 | 18.8341
+2023-07-31 00:00:00 | 2311 | 0.0462
+
+10C. Day-of-week shares in UTC (1=Mon .. 7=Sun):
+isodow | n | pct_utc%
+------------------------
+1 | 1833685 | 18.3368
+2 | 1708480 | 17.0848
+3 | 1704615 | 17.0462
+4 | 1801042 | 18.0104
+5 | 1833702 | 18.337
+6 | 434935 | 4.3494
+7 | 683541 | 6.8354
+
+10D. Day-of-week shares in LOCAL January time (Mon..Sun %) for far-from-UTC countries (testing if calendar is local vs UTC):
+cc(tz) | n | Mon% | Tue% | Wed% | Thu% | Fri% | Sat% | Sun%
+--------------------------------------------------------------
+US(UTC-5) | 1581398 | 19.09 | 16.91 | 17.02 | 17.99 | 18.98 | 3.5 | 6.51
+GB(UTC+0) | 662058 | 18.9 | 17.01 | 17.02 | 18.01 | 19.1 | 3.5 | 6.48
+DE(UTC+1) | 509136 | 19 | 17.03 | 17.01 | 18 | 18.99 | 3.51 | 6.47
+SG(UTC+8) | 393045 | 19.01 | 17.02 | 17.12 | 17.93 | 18.98 | 3.46 | 6.49
+JP(UTC+9) | 193288 | 18.9 | 16.91 | 16.98 | 17.97 | 19.07 | 3.56 | 6.61
+AU(UTC+10) | 182985 | 18.92 | 17.13 | 17.08 | 17.84 | 18.92 | 3.51 | 6.6
+
+10E. Exact 24-hour local-time profiles (% of day) across 30 unambiguous-offset countries (Weekday / Saturday / Sunday x B / C):
+local_hr | WD_B% | WD_C% | SAT_B% | SAT_C% | SUN_B% | SUN_C%
+---------------------------------------------------------------
+0 | 1.628 | 1.712 | 3.223 | 2.803 | 2.896 | 2.767
+1 | 0.809 | 0.86 | 1.933 | 1.992 | 2.175 | 2.152
+2 | 0.809 | 0.836 | 1.296 | 1.236 | 1.524 | 1.382
+3 | 0.806 | 0.86 | 1.297 | 1.236 | 1.568 | 1.319
+4 | 0.808 | 0.843 | 1.27 | 1.277 | 1.541 | 1.336
+5 | 0.956 | 0.971 | 1.27 | 1.152 | 1.528 | 1.473
+6 | 2.206 | 2.14 | 2.656 | 2.242 | 2.195 | 2.049
+7 | 8.039 | 8.221 | 4.568 | 4.033 | 3.735 | 3.419
+8 | 6.25 | 5.793 | 7.02 | 6.298 | 6.777 | 6.149
+9 | 5.006 | 4.625 | 7.846 | 7.294 | 7.476 | 6.954
+10 | 5.669 | 5.352 | 7.117 | 7.001 | 6.331 | 6.315
+11 | 4.433 | 4.239 | 6.578 | 6.329 | 5.775 | 5.774
+12 | 4.115 | 4.013 | 5.203 | 5.609 | 5.758 | 5.676
+13 | 5.375 | 5.173 | 6.024 | 6.227 | 6.379 | 6.549
+14 | 4.707 | 4.417 | 5.231 | 5.271 | 4.862 | 5.161
+15 | 5.668 | 5.329 | 4.597 | 4.948 | 4.853 | 5.026
+16 | 8.102 | 7.354 | 5.304 | 5.732 | 5.496 | 5.897
+17 | 7.644 | 7.628 | 5.969 | 6.305 | 6.152 | 6.644
+18 | 7.808 | 8.39 | 5.829 | 6.536 | 6.074 | 6.607
+19 | 6.538 | 7.21 | 4.519 | 4.936 | 4.874 | 5.102
+20 | 4.92 | 5.483 | 4.001 | 4.226 | 4.199 | 4.35
+21 | 3.442 | 3.802 | 2.643 | 2.766 | 2.786 | 2.846
+22 | 2.788 | 3.126 | 2.67 | 2.591 | 2.827 | 2.863
+23 | 1.473 | 1.622 | 1.938 | 1.961 | 2.215 | 2.189
+
+10F. Piecewise-constant vs smooth hour transition test (local hours 06:00-07:59, 10-min bins, weekdays):
+hr | min_bin | n
+-------------------
+6 | 0 | 18773
+6 | 10 | 18914
+6 | 20 | 19078
+6 | 30 | 18978
+6 | 40 | 18935
+6 | 50 | 18553
+7 | 0 | 69765
+7 | 10 | 69944
+7 | 20 | 69500
+7 | 30 | 69194
+7 | 40 | 69501
+7 | 50 | 69369
+
+[Section 10 finished in 24.4s]
+TOTAL RUNTIME: 634.5s

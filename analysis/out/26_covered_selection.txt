@@ -1,0 +1,84 @@
+
+### C1 sender propensity (share of its pairs Covered) by sender size decile
+dec | banks | med_prop | share_above_5pct
+8 | 135 | 0.038 | 0.207
+9 | 406 | 0.026 | 0.123
+10 | 667 | 0.024 | 0.205
+
+### C2 hub senders (propensity > 5%, 40+ pairs): Covered share by the pair's volume rank within that sender
+volume_fifth_1_busiest | pairs | covered
+1 | 8221 | 0.357
+2 | 8201 | 0.177
+3 | 8179 | 0.131
+4 | 8156 | 0.119
+5 | 8131 | 0.103
+
+### C3 hub senders: Covered share by receiver size decile
+dec | pairs | covered
+2 | 1 | 0
+3 | 5 | 0.2
+4 | 13 | 0.385
+5 | 51 | 0.392
+6 | 233 | 0.356
+7 | 886 | 0.302
+8 | 3173 | 0.253
+9 | 8621 | 0.185
+10 | 27905 | 0.161
+
+### C4 hub senders: Covered share by same country / same currency zone
+same_country | same_zone | pairs | covered
+False | False | 33993 | 0.165
+False | True | 3977 | 0.205
+True | True | 2918 | 0.292
+
+### C5 is the receiver also a hub sender? Covered share (hub senders only)
+receiver_is_hub | pairs | covered
+True | 4470 | 0.188
+False | 36418 | 0.177
+
+### C6 reciprocity: if A->B is Covered, is B->A Covered? (both directions observed, A hub)
+fwd | n | reverse_cov
+False | 2227 | 0.214
+True | 633 | 0.246
+
+### C7 does a non-hub receiver get Covered from all hubs or from one? (receivers with Covered pairs from 2+ hubs)
+k | receivers | mean_share
+some | 1812 | 0.211
+never | 138 | 0
+
+### C8 within one hub, Covered pairs vs others: correlation of receiver Covered-ness across hubs (is it a receiver trait?)
+corr_with_other_hubs_on_same_receiver | n
+0.009 | 39707
+
+### C9 Covered pairs among hub senders: share of the pair's payments that are direct (Covered pairs still go direct sometimes?)
+cov | pairs | direct_share | avg_payments
+False | 33619 | 0.616 | 28.1
+True | 7269 | 0.63 | 78.4
+
+### C10 list of hub senders and their propensity
+ob | prop | pairs
+0412FRP0 | 0.429 | 1421
+0085BEB0 | 0.391 | 1550
+0300CHZ0 | 0.351 | 1295
+0611US30 | 0.32 | 1170
+0004IMD0 | 0.319 | 2054
+0624GB20 | 0.319 | 1172
+0010DEF0 | 0.292 | 907
+0309CHZ0 | 0.282 | 1923
+0380CNB0 | 0.263 | 1550
+0033US30 | 0.25 | 1374
+0127IT20 | 0.246 | 1268
+0026FIH0 | 0.221 | 1664
+0045JPJ0 | 0.19 | 231
+0261CHZ0 | 0.188 | 893
+0068IT20 | 0.18 | 1114
+0423DEF0 | 0.175 | 80
+0175DEF0 | 0.14 | 1186
+0018KYK0 | 0.118 | 245
+0003CZP0 | 0.117 | 206
+0036BEB0 | 0.111 | 54
+0041NOK0 | 0.105 | 229
+0040GB20 | 0.102 | 49
+0003FRP0 | 0.102 | 216
+0901US30 | 0.1 | 231
+0053RUM0 | 0.094 | 53

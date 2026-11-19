@@ -1,0 +1,241 @@
+=====================================================================================
+1,000,000-ITERATION MULTI-AGENT CONVERGENCE & SYNTHETIC CAKE ENGINE
+Started at 2026-11-18 15:59:02
+=====================================================================================
+Extracting exact 10,000,000-row & 2.90M Jul-holdout ground truth from data/payments.parquet...
+Ground truth extracted in 99.5s.
+
+[AnalystEngine] Simulating N = 1,000,000 synthetic payments strictly from unified_rules.json (8-station causal DAG)...
+[AnalystEngine] 1,000,000-row Synthetic Cake generated in 9.5s.
+
+[ValidatorEngine] Evaluating 9 Monte Carlo convergence checkpoints (1,000 -> 1,000,000)...
+  N=    1,000 | wk_TVD=0.03098 | dow_TVD=0.02629 | pc_TVD=0.03683 | amt_KS=0.03997 (Jul=0.04053) | dur_KS=0.03620 | comp=0.03737
+  N=    5,000 | wk_TVD=0.01653 | dow_TVD=0.01107 | pc_TVD=0.00447 | amt_KS=0.01171 (Jul=0.01145) | dur_KS=0.02337 | comp=0.01499
+  N=   10,000 | wk_TVD=0.01407 | dow_TVD=0.01134 | pc_TVD=0.00310 | amt_KS=0.00952 (Jul=0.00916) | dur_KS=0.02181 | comp=0.01115
+  N=   50,000 | wk_TVD=0.00546 | dow_TVD=0.00342 | pc_TVD=0.00268 | amt_KS=0.00642 (Jul=0.00643) | dur_KS=0.01840 | comp=0.00628
+  N=  100,000 | wk_TVD=0.00409 | dow_TVD=0.00285 | pc_TVD=0.00100 | amt_KS=0.00405 (Jul=0.00669) | dur_KS=0.01873 | comp=0.00520
+  N=  250,000 | wk_TVD=0.00347 | dow_TVD=0.00118 | pc_TVD=0.00101 | amt_KS=0.00382 (Jul=0.00620) | dur_KS=0.01822 | comp=0.00438
+  N=  500,000 | wk_TVD=0.00230 | dow_TVD=0.00119 | pc_TVD=0.00039 | amt_KS=0.00538 (Jul=0.00744) | dur_KS=0.01875 | comp=0.00401
+  N=  750,000 | wk_TVD=0.00189 | dow_TVD=0.00084 | pc_TVD=0.00101 | amt_KS=0.00509 (Jul=0.00743) | dur_KS=0.01933 | comp=0.00403
+  N=1,000,000 | wk_TVD=0.00145 | dow_TVD=0.00110 | pc_TVD=0.00092 | amt_KS=0.00515 (Jul=0.00746) | dur_KS=0.02006 | comp=0.00405
+[CrossCheckerEngine] Saved publication-quality chart -> C:\Users\Chee\Documents\umdac-datathon2026\analysis\charts\22_1m_convergence_cake_validation.png
+
+=====================================================================================
+FINAL 1,000,000-ITERATION END-TO-END CONVERGENCE SCORECARD
+=====================================================================================
+  MC O(1/sqrt(N)) log-log slope : -0.4987 (theoretical -0.5000)
+  Composite 1M divergence       : 0.00405
+  Station Gates Passed          : 22/22 (100.0%)
+    [PASS] S1_calendar_weeks_tvd_lt_0.005
+    [PASS] S1_calendar_dow_tvd_lt_0.005
+    [PASS] S1_calendar_wdb_hr_tvd_lt_0.010
+    [PASS] S2_party_pair_tvd_lt_0.005
+    [PASS] S2_acct_gini_and_top1_within_0.015
+    [PASS] S3_ln_amt_ks_10m_lt_0.025
+    [PASS] S3_ln_amt_ks_jul_lt_0.025
+    [PASS] S3_usd_whole_within_1.5pp
+    [PASS] S3_usd_floor_shift_within_0.015ln
+    [PASS] S3_usd_mag4_8bucket_tvd_lt_0.025
+    [PASS] S4_participant_count_tvd_lt_0.005
+    [PASS] S4_tx_type_tvd_lt_0.005
+    [PASS] S4_has_gap_within_0.5pp
+    [PASS] S5_ccy_home_within_1.0pp
+    [PASS] S5_dur_ks_10m_lt_0.040
+    [PASS] S5_cov3_8cell_mae_lt_15s
+    [PASS] S5_noise_gamma25_tvd_lt_0.005
+    [PASS] S6_fx_step_sd_within_0.05pp
+    [PASS] S6_text_bic_and_123_within_0.5pp
+    [PASS] S6_mt103_35char_within_0.1pp
+    [PASS] S7_ff_usd_whole_within_5pp
+    [PASS] S7_romance_step_corr_neg
+
+Key Quantitative Comparisons (Real 10M vs Synthetic 1M):
+{
+  "station_1_calendar": {
+    "weeks_13_tvd": 0.00145,
+    "weeks_13_chi2_p": 0.471,
+    "dow_7_tvd": 0.0011,
+    "hourly_6curves_tvd": {
+      "WD_B": 0.00243,
+      "WD_C": 0.00414,
+      "SAT_B": 0.01007,
+      "SAT_C": 0.02634,
+      "SUN_B": 0.00627,
+      "SUN_C": 0.01743
+    },
+    "utc_span_days_real": 91.94,
+    "utc_span_days_sim": 91.854
+  },
+  "station_2_parties": {
+    "party_pair_tvd": 0.00035,
+    "party_pair_real": {
+      "BB": 0.22715,
+      "BC": 0.56049,
+      "CB": 0.06102,
+      "CC": 0.15134
+    },
+    "party_pair_sim": {
+      "BB": 0.22734,
+      "BC": 0.56033,
+      "CB": 0.06117,
+      "CC": 0.15116
+    },
+    "acct_gini_real": 0.8668,
+    "acct_gini_sim": 0.8589,
+    "acct_top1_share_real": 0.4585,
+    "acct_top1_share_sim": 0.4514,
+    "foreign_ben_row_share_sim": 0.3349
+  },
+  "station_3_amount_rounding": {
+    "ln_amt_ks_10m": 0.00515,
+    "ln_amt_ks_jul": 0.00746,
+    "ln_amt_mean_real": 8.159,
+    "ln_amt_mean_sim": 8.1578,
+    "ln_amt_sd_real": 2.5833,
+    "ln_amt_sd_sim": 2.5873,
+    "ln_amt_q_mae_10m": 0.0127,
+    "ln_amt_q_mae_jul": 0.0126,
+    "bank_tier_gap_ln_sim": 1.0003,
+    "party_pair_med_usd_real": {
+      "BB": 22883.0,
+      "BC": 3117.51,
+      "CB": 3236.32,
+      "CC": 463.65
+    },
+    "party_pair_med_usd_sim": {
+      "BB": 22746.26,
+      "BC": 3139.88,
+      "CB": 3305.36,
+      "CC": 458.63
+    },
+    "usd_whole_pct_real": 38.636,
+    "usd_whole_pct_sim": 38.593,
+    "usd_div10_pct_real": 19.126,
+    "usd_div10_pct_sim": 18.74,
+    "usd_floor_shift_ln_real": -0.1896,
+    "usd_floor_shift_ln_sim": -0.2024,
+    "usd_mag4_8bucket_tvd": 0.00698
+  },
+  "station_4_routing": {
+    "participant_count_tvd": 0.00092,
+    "tx_type_tvd": 0.00092,
+    "has_gap_pct_real": 7.672,
+    "has_gap_pct_sim": 7.723,
+    "start_swap_pct_real": 4.985,
+    "start_swap_pct_sim": 5.022,
+    "end_swap_pct_real": 4.995,
+    "end_swap_pct_sim": 5.024,
+    "both_swap_pct_real": 0.247,
+    "both_swap_pct_sim": 0.253
+  },
+  "station_5_currency_duration": {
+    "ccy_home_pct_real": 93.415,
+    "ccy_home_pct_sim": 93.404,
+    "conv_exact_visible_border_pct_sim": 100.0,
+    "dur_ks_10m": 0.02006,
+    "dur_ks_jul": 0.01788,
+    "dur_quantiles_real": [
+      15.0,
+      26.0,
+      56.0,
+      1104.0,
+      2547.0,
+      3402.0
+    ],
+    "dur_quantiles_sim": [
+      15.0,
+      26.0,
+      58.0,
+      1166.0,
+      2568.0,
+      3439.0
+    ],
+    "k2_slow_step_meds_real": {
+      "0": 24.0,
+      "1": 1433.0,
+      "2": 3063.0
+    },
+    "k2_slow_step_meds_sim": {
+      "0": 25.0,
+      "1": 1433.0,
+      "2": 3086.0
+    },
+    "cov3_8cell_meds_real": {
+      "000": 34.0,
+      "001": 342.0,
+      "010": 341.0,
+      "011": 637.0,
+      "100": 32.0,
+      "101": 340.0,
+      "110": 345.0,
+      "111": 637.0
+    },
+    "cov3_8cell_meds_sim": {
+      "000": 34.0,
+      "001": 338.0,
+      "010": 336.0,
+      "011": 636.0,
+      "100": 33.0,
+      "101": 334.0,
+      "110": 335.0,
+      "111": 636.0
+    },
+    "cov3_8cell_mae_sec": 3.5,
+    "noise_gamma25_pmf_tvd": 0.00192
+  },
+  "station_6_fx": {
+    "fx_step_sd_pct_sim": 0.8654,
+    "fx_step_sd_pct_theory": 0.866,
+    "fx_step_kurt_sim": 1.7998,
+    "fx_step_kurt_theory": 1.8,
+    "fx_90d_median_drift_pct_sim": 12.65,
+    "fx_utc_rollover_exact_pct": 100.0,
+    "ordering_bic_only_pct_real": 4.958,
+    "ordering_bic_only_pct_sim": 5.062,
+    "beneficiary_bic_only_pct_real": 4.999,
+    "beneficiary_bic_only_pct_sim": 4.997,
+    "ordering_struct_123_pct_real": 16.007,
+    "ordering_struct_123_pct_sim": 15.964,
+    "beneficiary_struct_123_pct_real": 15.011,
+    "beneficiary_struct_123_pct_sim": 15.025,
+    "ordering_123_mixed_ge5_pct_sim": 0.0,
+    "ordering_mt103_le35_pct_real": 99.9695,
+    "ordering_mt103_le35_pct_sim": 99.9561,
+    "beneficiary_mt103_le35_pct_real": 99.9268,
+    "beneficiary_mt103_le35_pct_sim": 99.9263
+  },
+  "station_7_anomalies": {
+    "anom_counts_per_1m_real": {
+      "DUPLICATE_PAYMENT": 67.9,
+      "CUSTOMER_RECALL": 31.7,
+      "ACCOUNT_REPLACEMENT_SCAM": 64.9,
+      "CEO_SCAM": 94.5,
+      "FAT_FINGER_MISTAKE": 194.0,
+      "ROMANCE_SCAM": 247.6
+    },
+    "anom_counts_per_1m_sim": {
+      "ROMANCE_SCAM": 248,
+      "FAT_FINGER_MISTAKE": 194,
+      "CEO_SCAM": 94,
+      "DUPLICATE_PAYMENT": 68,
+      "ACCOUNT_REPLACEMENT_SCAM": 65,
+      "CUSTOMER_RECALL": 32
+    },
+    "romance_step_corr_sim": -0.5338,
+    "romance_usd_whole_pct_sim": 0.0,
+    "ff_usd_tz_tvd": 0.0332,
+    "ff_usd_whole_pct_real": 77.53,
+    "ff_usd_whole_pct_sim": 75.67,
+    "ceo_ge2p5m_hitier_pct_sim": 37.5,
+    "dup_mean_spans_by_k_sim": {
+      "2": 2373.9,
+      "3": 3617.4,
+      "4": 4296.3,
+      "5": 4762.6
+    },
+    "recall_ln_amt_diff_sim": 0.0303
+  }
+}
+
+Saved JSON report -> C:\Users\Chee\Documents\umdac-datathon2026\analysis\ecosystem\out\convergence_1m_report.json
+TOTAL 1M ENGINE RUNTIME: 185.0s

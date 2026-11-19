@@ -1,0 +1,72 @@
+
+### L1 slow-bank delays: count and quantiles (seconds)
+banks | mn | q | mx | mean | sd
+2413 | -8 | [223.60000000000002, 731.0, 1413.0, 2305.0, 3738.0000000000005] | 6976 | 1621 | 1125
+
+### L2 histogram in 5-minute bins
+minutes_from | banks
+-5 | 1
+0 | 191
+5 | 301
+10 | 271
+15 | 261
+20 | 247
+25 | 226
+30 | 199
+35 | 165
+40 | 147
+45 | 120
+50 | 75
+55 | 64
+60 | 57
+65 | 27
+70 | 18
+75 | 12
+80 | 12
+85 | 4
+90 | 1
+95 | 9
+100 | 1
+105 | 2
+110 | 1
+115 | 1
+
+### L3 histogram of ln(delay) in 0.25 bins
+ln_bin | banks
+4.25 | 4
+4.5 | 22
+4.75 | 21
+5 | 37
+5.25 | 59
+5.5 | 62
+5.75 | 100
+6 | 111
+6.25 | 125
+6.5 | 180
+6.75 | 222
+7 | 256
+7.25 | 304
+7.5 | 316
+7.75 | 302
+8 | 187
+8.25 | 77
+8.5 | 23
+8.75 | 4
+
+### L4 Kolmogorov-Smirnov distance of slow-bank delays to candidate laws (smaller = better; 5% critical value ~ 0.028)
+log-normal (median 1206 s, sd 0.85 ln): KS = 0.080
+exponential (mean 1622 s): KS = 0.115
+gamma shape 2 (scale 811 s): KS = 0.040
+uniform (89-6976 s): KS = 0.461
+
+### L5 fast-fast direct pairs: 10th-percentile duration per pair (floor) distribution
+q | pairs
+[5.0, 11.0, 20.0, 31.0, 435.1499999999978] | 22118
+
+### L6 share of banks that are slow, by bank size fifth
+ntile5 | slow_share | banks
+1 | 0.568 | 998
+2 | 0.558 | 998
+3 | 0.526 | 998
+4 | 0.527 | 997
+5 | 0.323 | 997

@@ -1,0 +1,29 @@
+
+### D1 duplicate groups: span / expected span under U(0, 2 h), business vs consumer senders
+B groups 149, C groups 36, median ratio B 1.00 vs C 0.84, Mann-Whitney p = 0.201
+
+### D2 routes with non-US end banks: share with a US middle bank, by payment currency
+ERROR Binder Error: Deprecated lambda arrow (->) detected. Please transition to the new lambda syntax, i.e.., lambda x, i: x + i, before DuckDB's next release.
+Use SET lambda_syntax='ENABLE_SINGLE_ARROW' to revert to the deprecated behavior.
+For more information, see https://duckdb.org/docs/current/sql/functions/lambda.html.
+
+### D3 normal non-direct payments: pairs and mixed Covered/Indirect pairs under two keys
+key | pairs | mixed | covered
+route ends (hops[1], hops[-1]) | 618342 | 0 | 21432
+named banks (ORDERING, BENEFICIARY) | 753904 | 20247 | 51686
+
+### D4 sender accounts: non-IBAN digits as customer numbers (mod 1,000,000)
+non_iban_accounts | in_range | countries | overlapping_country_blocks | alphabetical_inversions
+279938 | 279938 | 228 | 0 | 0
+
+### D5 EUR 100,000 spike: payments in the last / first hour of each UTC day carry that UTC day's rate?
+spike_payments_near_midnight | pct_utc_day_rate
+849 | 100
+
+### D5b pegged currencies: drift of the recovered daily rate (max/min - 1) for HKD, AED, SAR, QAR, XOF
+c | n
+AED | 97087
+HKD | 197371
+QAR | 59831
+SAR | 97033
+XOF | 25860

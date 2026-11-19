@@ -1,0 +1,308 @@
+
+### Same bank: slow as sender vs slow as receiver (q05>100s)
+slow_as_sender | slow_as_receiver | banks
+False | False | 1510
+False | True | 2
+True | False | 58
+True | True | 1315
+
+### Variance of log duration explained (direct payments)
+by_bank_pair | by_receiver_country
+0.985 | 0.051
+
+### Within one bank pair: spread of duration (p90/p10), fast pairs vs slow pairs
+slow | med_p90_over_p10 | pairs
+True | 1.02 | 2754
+False | 1.99 | 3710
+
+### Slow banks: typical delay differs by bank (median duration of slow sender banks, log2 bins)
+bin | banks
+6 | 9
+7 | 67
+8 | 156
+9 | 309
+10 | 514
+11 | 503
+12 | 81
+13 | 1
+
+### Scam beneficiary banks vs normal: bank size decile (1=smallest) of the receiving bank
+k | small_or_mid_bank | top_decile_bank | n
+mistake | 0.092 | 0.817 | 2452
+scam | 0.428 | 0.344 | 3658
+normal | 0.079 | 0.818 | 8327954
+
+### EUR payments under $50k: shape in euros after dividing by that day's rate
+whole_euros | multiple_of_100 | multiple_of_1000 | n
+36.4 | 13.8 | 8.4 | 2658138
+
+### Same measure for USD payments under $50k (for comparison)
+whole | k100 | k1000
+38.6 | 15 | 9.9
+
+### Top receiving accounts
+acct | n | senders | types | t | cc | med
+_FAKE_41GBP/9 1 67 | 53350 | 20538 | 1 | C | IM | 1963
+_FAKE_41GBP/9 1 62 | 34330 | 15225 | 1 | B | IM | 1.409e+04
+_FAKE_00E69 0N 873 | 18272 | 8225 | 1 | C | MQ | 2216
+_FAKE_.62313E9 | 16438 | 7535 | 1 | B | JE | 1.457e+04
+_FAKE_CH30030900000000092956 | 15203 | 8120 | 1 | C | CH | 1957
+_FAKE_LU87007000000000669775 | 14656 | 6809 | 1 | C | LU | 2108
+
+### Top sending accounts
+acct | n | receivers | t | cc | med
+_FAKE_41GBP/9 1 67 | 75803 | 38415 | B | IM | 5736
+_FAKE_41GBP/9 1 62 | 49629 | 25357 | B | IM | 5427
+_FAKE_00E69 0N 873 | 27737 | 4687 | B | MQ | 580
+_FAKE_.62313E9 | 19947 | 11774 | B | JE | 606
+_FAKE_LU35012400000000669820 | 18812 | 7648 | B | LU | 9322
+_FAKE_LU76003500000000669861 | 18701 | 8244 | B | LU | 2.346e+04
+
+### Concentration: share of payments sent by the top 1% / 10% of sender accounts
+top1pct | top10pct
+0.459 | 0.828
+
+### Payments per sender account: quantiles by type
+t | q | accts
+C | [2.0, 15.0, 126.0, 14551.0] | 215523
+B | [4.0, 70.0, 688.9200000000128, 75803.0] | 175609
+
+### Receiver accounts: distinct types seen per account (accounts with >=5 receipts)
+k | accts
+1 | 183817
+
+### Receiver accounts: distinct detail texts per account (accounts with >=5 receipts)
+k | accts
+1 | 77
+2 | 74
+3 | 124
+4 | 2468
+5 | 32642
+6 | 148432
+
+### Sender accounts: distinct detail texts per account (>=5 payments)
+k | accts
+1 | 41258
+2 | 18733
+3 | 15499
+4 | 10397
+5 | 9543
+6 | 54608
+
+### One receiving account, its different texts (example)
+t | det
+C | /BE63013700000000051764 | GARRETT MILLER 281 SAMUEL JUNCTION | 51070 KATHERINECHESTER US
+C | /BE63013700000000051764 | 0137BEB0
+C | /BE63013700000000051764 | GARRETT MILLER 281 SAMUEL JUNCTION | 51070 KATHERINECHESTER UNITED STATE | S
+C | /BE63013700000000051764 | GARRETT SAMUEL JUNCTION 281 KATHERI | NECHESTER UNITED STATES
+C | /BE63013700000000051764 | G MILLER 281 SAMUEL JUNCTION KATHER | INECHESTER US
+C | /BE63013700000000051764 | MILLER 281 SAMUEL JUNCTION 51070 KA | THERINECHESTER UNITED STATES
+
+### One sending account, its texts over time (example)
+t | det
+C | /00 Z-0L0009.3484F.1. | MILLS LAURA 2001 DEBBIE KEYS 08391 | NORTH STEPHANIE US
+C | /00 Z-0L0009.3484F.1. | MILLS LAURA 2001 DEBBIE KEYS 08391 | NORTH STEPHANIE US
+C | /00 Z-0L0009.3484F.1. | MILLS LAURA 2001 DEBBIE KEYS 08391 | NORTH STEPHANIE US
+C | /00 Z-0L0009.3484F.1. | MILLS LAURA 2001 DEBBIE KEYS 08391 | NORTH STEPHANIE US
+C | /00 Z-0L0009.3484F.1. | MILLS LAURA 2001 DEBBIE KEYS 08391 | NORTH STEPHANIE US
+C | /00 Z-0L0009.3484F.1. | MILLS LAURA 2001 DEBBIE KEYS 08391 | NORTH STEPHANIE US | GROSS
+
+### Repeat payments to the same receiver: share of all normal payments
+repeat_share | n
+0.1736 | 1734514
+
+### Repeat payments: gap since the previous one (days)
+gap | n | same_amount | med_ratio
+a <1d | 314633 | 0.001 | 1
+b 1-6d | 464217 | 0 | 1
+c 6-8d (weekly) | 116609 | 0 | 0.99
+d 8-13d | 186232 | 0 | 1
+e 13-15d (fortnight) | 66282 | 0 | 0.99
+f 15-27d | 260231 | 0 | 1
+g 27-32d (monthly) | 77755 | 0 | 1.02
+h >32d | 248555 | 0 | 1.01
+
+### After receiving money: is there an outgoing payment of a similar amount (+-5%) within 24h? vs the 24h BEFORE (chance level)
+anom | receipts | forwarded_after | similar_before | any_out_after
+ACCOUNT_REPLACEMENT_SCAM | 649 | 0.0031 | 0 | 0.1002
+CEO_SCAM | 945 | 0 | 0 | 0.1037
+CUSTOMER_RECALL | 317 | 0.1041 | 0.0852 | 0.5394
+DUPLICATE_PAYMENT | 679 | 0.0913 | 0.0677 | 0.5361
+FAT_FINGER_MISTAKE | 1940 | 0.0397 | 0.0387 | 0.4943
+NONE | 257275 | 0.1424 | 0.1419 | 0.7656
+ROMANCE_SCAM | 2476 | 0.0024 | 0 | 0.0468
+
+### ORDERING tokens by anomaly (share of rows containing the token)
+anom | stop_word | finance_word | other_word | numerical | country_name | separator | truncation | len | breaks
+ACCOUNT_REPLACEMENT_SCAM | 0.026 | 0.059 | 0.367 | 0.096 | 0.23 | 0.071 | 0 | 65 | 2.17
+CEO_SCAM | 0.041 | 0.069 | 0.346 | 0.093 | 0.236 | 0.075 | 0 | 66 | 2.18
+CUSTOMER_RECALL | 0.05 | 0.066 | 0.319 | 0.11 | 0.265 | 0.12 | 0 | 67 | 2.21
+DUPLICATE_PAYMENT | 0.022 | 0.085 | 0.33 | 0.078 | 0.171 | 0.146 | 0 | 64 | 2.11
+FAT_FINGER_MISTAKE | 0.043 | 0.085 | 0.338 | 0.087 | 0.234 | 0.097 | 0 | 66 | 2.22
+NONE | 0.039 | 0.079 | 0.348 | 0.095 | 0.237 | 0.097 | 0 | 66 | 2.2
+ROMANCE_SCAM | 0.047 | 0.077 | 0.314 | 0.084 | 0.233 | 0.149 | 0 | 62 | 2.17
+
+### BENEFICIARY tokens by anomaly (share of rows containing the token)
+anom | stop_word | finance_word | other_word | numerical | country_name | separator | truncation | len | breaks
+ACCOUNT_REPLACEMENT_SCAM | 0.037 | 0.072 | 0.307 | 0.091 | 0.256 | 0.149 | 0 | 64 | 2.18
+CEO_SCAM | 0.039 | 0.068 | 0.302 | 0.096 | 0.232 | 0.154 | 0 | 64 | 2.19
+CUSTOMER_RECALL | 0.038 | 0.073 | 0.297 | 0.117 | 0.259 | 0.167 | 0 | 67 | 2.2
+DUPLICATE_PAYMENT | 0.043 | 0.056 | 0.343 | 0.081 | 0.289 | 0.14 | 0 | 66 | 2.16
+FAT_FINGER_MISTAKE | 0.038 | 0.086 | 0.302 | 0.093 | 0.236 | 0.131 | 0 | 67 | 2.21
+NONE | 0.04 | 0.08 | 0.311 | 0.096 | 0.238 | 0.137 | 0 | 67 | 2.21
+ROMANCE_SCAM | 0.043 | 0.08 | 0.3 | 0.092 | 0.211 | 0.164 | 0 | 65 | 2.2
+
+### Account number appears in the first line of the details text
+anom | benef_acct_in_text | sender_acct_in_text
+ACCOUNT_REPLACEMENT_SCAM | 0.945 | 0.94
+CEO_SCAM | 0.932 | 0.938
+CUSTOMER_RECALL | 0.943 | 0.959
+DUPLICATE_PAYMENT | 0.948 | 0.935
+FAT_FINGER_MISTAKE | 0.939 | 0.957
+NONE | 0.939 | 0.944
+ROMANCE_SCAM | 0.937 | 0.93
+
+### Beneficiary first line starts with '//' or '/' or other
+anom | dbl | single | none
+ACCOUNT_REPLACEMENT_SCAM | 0.102 | 0.843 | 0.055
+CEO_SCAM | 0.096 | 0.836 | 0.068
+CUSTOMER_RECALL | 0.11 | 0.833 | 0.057
+DUPLICATE_PAYMENT | 0.1 | 0.848 | 0.052
+FAT_FINGER_MISTAKE | 0.102 | 0.838 | 0.061
+NONE | 0.097 | 0.842 | 0.061
+ROMANCE_SCAM | 0.112 | 0.826 | 0.063
+
+### Structured '1/ 2/ 3/' address format: per sender bank share (banks >=2000 payments), histogram
+bin | banks
+0 | 469
+0.1 | 337
+0.2 | 95
+0.3 | 43
+0.4 | 16
+0.5 | 10
+0.6 | 2
+0.7 | 2
+0.8 | 2
+0.9 | 3
+1 | 15
+
+### Structured format: per sender ACCOUNT (>=30 payments), histogram
+bin | accts
+0 | 36346
+1 | 5923
+
+### USD-currency rows: trailing zeros of the amount in cents (0, 1, 2+)
+anom | n | tz0 | tz1 | tz2plus
+NONE | 1702039 | 0.558 | 0.056 | 0.386
+FAT_FINGER_MISTAKE | 316 | 0.114 | 0.111 | 0.775
+
+### Spread of log10(amount) around the sender's own usual level: normal vs fat finger
+anom | n | mean_shift | sd
+ACCOUNT_REPLACEMENT_SCAM | 570 | 0.033 | 0.895
+CEO_SCAM | 712 | 0.686 | 1.558
+CUSTOMER_RECALL | 281 | 0.024 | 0.886
+DUPLICATE_PAYMENT | 583 | -0.082 | 0.891
+FAT_FINGER_MISTAKE | 1716 | 1.582 | 2.197
+NONE | 8801647 | 0 | 0.874
+
+### Fat finger: shift vs sender's usual level, half-decade bins (share %)
+shift | n
+-4 | 4
+-3.5 | 15
+-3 | 43
+-2.5 | 55
+-2 | 93
+-1.5 | 63
+-1 | 49
+-0.5 | 47
+0 | 51
+0.5 | 74
+1 | 139
+1.5 | 161
+2 | 166
+2.5 | 182
+3 | 155
+3.5 | 150
+4 | 114
+4.5 | 79
+5 | 53
+5.5 | 16
+6 | 6
+7 | 1
+
+### Romance: step-to-step growth factor quantiles
+q | share_increasing
+[0.7600162171418892, 1.1373839009287925, 1.5, 1.9820614957492475, 2.868407937230741] | 0.829
+
+### Romance: growth factor by step
+seq | med_growth | n
+2 | 1.49 | 500
+3 | 1.5 | 439
+4 | 1.46 | 344
+5 | 1.51 | 280
+6 | 1.55 | 209
+7 | 1.53 | 135
+8 | 1.46 | 69
+
+### Romance: growth of the LAST payment vs earlier ones
+is_last | med | n
+True | 1.45 | 500
+False | 1.51 | 1476
+
+### Romance: time between payments (seconds) quantiles and whole-sequence span (minutes)
+gap_s | span_min
+[32.0, 215.0, 709.5, 1394.0] | [3.395, 17.791666666666668, 40.403333333333336]
+
+### Romance: same route and duration within a pair?
+same_path | same_duration
+1 | 1
+
+### Romance victims: normal payments by the same account (history)
+q | no_history
+[0.0, 0.0, 4.0] | 0.688
+
+### Romance first payment vs the victim's own usual amount
+first_over_usual | last_over_usual
+0.42 | 2.18
+
+### CEO: absolute amount quantiles & roundness
+q | k1000
+[39.268, 2793.55, 20602.13, 166227.44, 7628298.087999992] | 0.028
+
+### CEO: shift vs sender's usual level, half-decade bins
+shift | n
+-4.5 | 1
+-4 | 1
+-3.5 | 5
+-3 | 3
+-2.5 | 8
+-2 | 16
+-1.5 | 28
+-1 | 49
+-0.5 | 81
+-0 | 98
+0.5 | 110
+1 | 93
+1.5 | 59
+2 | 29
+2.5 | 29
+3 | 43
+3.5 | 49
+4 | 10
+
+### CEO: by beneficiary type, median amount and ratio to normal B->x median
+BENEFICIARY_TYPE | n | med
+B | 262 | 1.518e+04
+C | 683 | 2.556e+04
+
+### Scam receiving accounts: how many receipts in total and how many are scams
+k | avg_receipts | scam_share | accts
+ROMANCE_SCAM | 10.4 | 0.874 | 378
+ACCOUNT_REPLACEMENT_SCAM | 5.4 | 0.747 | 192
+CEO_SCAM | 13.9 | 0.695 | 498
+
+### Scam accounts used by more than one scam type
+k | count_star()
+3 | 54
+1 | 716
+2 | 298
