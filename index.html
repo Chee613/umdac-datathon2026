@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team DDoS · Swift Reverse Engineering Deliverables</title>
+<link rel="stylesheet" href="shared/tokens.css">
+<style>
+  :root {
+    --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --navy: #0b1b33;
+    --blue: #2a78d6;
+    --blue-dark: #1450a8;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --line: #e2e8f0;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+  }
+  .container {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .logos {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 8px;
+  }
+  .logos img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+  }
+  .badge {
+    background: #e0edff;
+    color: var(--blue-dark);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 999px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+  p.lead {
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: var(--ink-2);
+    max-width: 680px;
+    line-height: 1.5;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(12, 29, 54, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(12, 29, 54, 0.08);
+    border-color: #cbd5e1;
+  }
+  .card-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .card h2 {
+    font-size: 24px;
+    font-weight: 750;
+    color: var(--navy);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .card p {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 15.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(118deg, #1450a8 0%, #2a78d6 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(42, 120, 214, 0.3);
+  }
+  .btn-primary:hover {
+    opacity: 0.95;
+  }
+  .links {
+    margin-top: 14px;
+    display: flex;
+    gap: 12px;
+  }
+  .links a {
+    font-size: 13.5px;
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+  footer {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--ink-3);
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logos">
+      <img src="shared/assets/umdac-logo.png" alt="UMDAC">
+      <img src="shared/assets/swift-logo.png" alt="Swift">
+    </div>
+    <span class="badge">Team DDoS · Preliminary Round Submission</span>
+    <h1>Reverse Engineering the Synthetic Dataset</h1>
+    <p class="lead">Interactive presentations and empirical rule dashboard uncovering the 6-step payment generation engine behind 10,000,000 synthetic Swift transactions.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div>
+        <div class="card-tag">Interactive Presentation (20 Slides)</div>
+        <h2>Pitch Deck</h2>
+        <p>Detective-narrative pitch deck exploring our 10 hypotheses, the 6-step payment recipe, 1/e routing law, and 1M simulation re-make (100% match).</p>
+      </div>
+      <div>
+        <a class="btn btn-primary" href="deck/">Launch Slide Deck ▸</a>
+        <div class="links">
+          <a href="submission/final/DDoS_SlideDeck.pdf" download>Download PDF (14.7 MB)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="card-tag">Rules Register (15 Pages)</div>
+        <h2>Executive Dashboard</h2>
+        <p>Bento-style rules dashboard with sidebar navigation, 22 validation gates, hidden daily FX curve, and full 20-column claim traceability matrix.</p>
+      </div>
+      <div>
+        <a class="btn btn-primary" href="dashboard/">Open Dashboard ▸</a>
+        <div class="links">
+          <a href="submission/final/DDoS_Dashboard.pdf" download>Download Dashboard PDF</a>
+          <span>·</span>
+          <a href="dashboard/appendix.html">Technical Appendix</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    UMDAC Datathon 2026 · Team DDoS (Tan Chee Keat, Yong Jun Onn, Wong Zixin)
+  </footer>
+</div>
+</body>
+</html>

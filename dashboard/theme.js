@@ -18,7 +18,7 @@
   const nav = document.createElement('nav');
   nav.className = 'side-nav';
   nav.setAttribute('aria-label', 'Pages');
-  nav.innerHTML = `<div class="sn-head"><img src="../../shared/assets/swift-logo.png" alt="Swift"><div class="sn-title">DDoS</div>`
+  nav.innerHTML = `<div class="sn-head"><img src="../shared/assets/swift-logo.png" alt="Swift"><div class="sn-title">DDoS</div>`
     + `<div class="sn-sub">${fixed ? 'Technical appendix' : 'Dashboard'}</div></div><div class="sn-list">`
     + pages.map((p, i) => { const id = idOf(p); return `<button type="button" class="sn-pill" data-i="${i}" title="${esc(id + ' · ' + topicOf(p))}">`
       + `<span class="sn-id">${esc(id)}</span><span class="sn-lab">${esc(LABELS[id] || id)}</span></button>`; }).join('') + '</div>';
@@ -49,7 +49,7 @@
   /* dashboard rule pages: a wide chart in a tall card leaves empty bands above and below it.
      Measure how tall the chart row really needs to be, shrink it to that, and let the
      takeaway cards below take the freed height. Screen only: the values are read by
-     @media screen rules in theme-v7.css, so the printed PDF keeps its own layout. */
+     @media screen rules in theme.css, so the printed PDF keeps its own layout. */
   function fitHero() {
     if (fixed) return;
     const p = pages.find((q) => q.classList.contains('active'));

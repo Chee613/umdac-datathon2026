@@ -1,7 +1,7 @@
 /* v7 visual theme for the dashboard and its technical appendix.
    Visual layer only: loaded after style.css and each page's own <style>. It re-maps the colour
    tokens to the v7 slide deck (Swift blues on a pale blue page), turns blocks into bento cards,
-   hides the page footer and lays out the left sidebar (built by theme-v7.js).
+   hides the page footer and lays out the left sidebar (built by theme.js).
    No text, number or chart is changed here. */
 :root {
   --bg: #f2f6fb; --card: #eef4fd; --card-2: #dbeafc; --line: #dce5f0;
@@ -130,7 +130,7 @@ table.t td { border-top: 1px solid var(--line); }
   .side-on .viewport { left: var(--nav-w) !important; width: auto !important; right: 0; background: var(--bg) !important; }
   .side-on .viewport .page { width: 100% !important; height: 100% !important; }
 
-  /* appendix: one fixed 1920 × 1440 page, scaled to fit beside the sidebar (values from theme-v7.js) */
+  /* appendix: one fixed 1920 × 1440 page, scaled to fit beside the sidebar (values from theme.js) */
   .side-on.fixed-pages #root { position: fixed; left: var(--nav-w); top: 0; right: 0; bottom: 0; overflow: hidden; }
   .side-on.fixed-pages .page { display: none !important; }
   .side-on.fixed-pages .page.active { display: flex !important; position: absolute; left: var(--ox, 0); top: var(--oy, 0); margin: 0;
@@ -261,7 +261,7 @@ table.t td { border-top: 1px solid var(--line); }
 .d-card-title { font-size: clamp(14px, 1.08vw, 20px); margin-top: clamp(2px, 0.4vh, 5px); }
 .d-card-desc { font-size: clamp(12.5px, 0.9vw, 17px); line-height: 1.35; }
 @media screen {
-  /* set by fitHero() in theme-v7.js: the chart row shrinks to the charts, the cards take the rest */
+  /* set by fitHero() in theme.js: the chart row shrinks to the charts, the cards take the rest */
   .page.fit-hero > .d-hero { flex: 1 1 var(--hero-h); }
   .page.fit-hero > .d-cards { flex: 0 1 auto; min-height: min(26vh, 295px); }
   .page.fit-hero .d-card { justify-content: center; gap: clamp(4px, 0.8vh, 10px); }
