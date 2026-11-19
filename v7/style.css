@@ -214,19 +214,23 @@ canvas { display: block; width: 100%; }
 
 /* ---------- slide 2: the 6-step assembly line (map of the deck) ---------- */
 .line-title { font-size: 80px; margin-top: 60px; max-width: 1720px; }
-.line6 { display: grid; grid-template-columns: 1fr 48px 1fr 48px 1fr 48px 1fr 48px 1fr 48px 1fr; align-items: stretch; margin: auto 0 0; }
-.line6 .st { position: relative; background: var(--card); border: 1px solid var(--line); border-top: 7px solid var(--blue); border-radius: 26px; padding: 28px 24px 26px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow); min-height: 450px; }
+/* a 3 x 2 snake: 1 -> 2 -> 3 along the top, down to 4, then 4 -> 5 -> 6 back along the bottom */
+.line6 { display: grid; grid-template-columns: 1fr 64px 1fr 64px 1fr; grid-template-rows: 1fr 56px 1fr; margin: auto 0; }
+.line6 .s1 { grid-area: 1 / 1; } .line6 .a12 { grid-area: 1 / 2; } .line6 .s2 { grid-area: 1 / 3; } .line6 .a23 { grid-area: 1 / 4; } .line6 .s3 { grid-area: 1 / 5; }
+.line6 .a34 { grid-area: 2 / 5; }
+.line6 .s6 { grid-area: 3 / 1; } .line6 .a56 { grid-area: 3 / 2; } .line6 .s5 { grid-area: 3 / 3; } .line6 .a45 { grid-area: 3 / 4; } .line6 .s4 { grid-area: 3 / 5; }
+.line6 .st { position: relative; background: var(--card); border: 1px solid var(--line); border-top: 7px solid var(--blue); border-radius: 26px; padding: 26px 30px 26px; display: grid; grid-template-columns: 64px 1fr; grid-template-rows: auto 1fr auto; column-gap: 20px; row-gap: 16px; align-items: center; box-shadow: var(--shadow); min-height: 250px; }
 .line6 .st .n { width: 64px; height: 64px; border-radius: 50%; background: var(--grad); color: #fff; font-family: var(--font); font-size: 34px; font-weight: 750; display: grid; place-items: center; }
-.line6 .st h3 { font-family: var(--font); font-size: 32px; line-height: 1.12; color: var(--ink); margin-top: 4px; min-height: 2.24em; }
-.line6 .st p { font-size: 25px; line-height: 1.36; color: var(--ink-2); flex: 1; }
+.line6 .st h3 { font-family: var(--font); font-size: 34px; line-height: 1.12; color: var(--ink); }
+.line6 .st p { grid-column: 1 / -1; align-self: start; font-size: 26px; line-height: 1.36; color: var(--ink-2); }
 .line6 .st p b { color: var(--ink); }
-.line6 .st .pp { align-self: flex-start; font-size: 21px; font-weight: 700; color: var(--blue-deep); background: var(--blue-2); border-radius: 999px; padding: 7px 16px; }
-.line6 .st:last-child { border-top-color: var(--orange); }
-.line6 .st:last-child .n { background: var(--orange); }
-.line6 .ar { align-self: center; justify-self: center; width: 0; height: 0; border-top: 17px solid transparent; border-bottom: 17px solid transparent; border-left: 22px solid var(--blue); }
-.line-foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 30px; margin-bottom: 16px; padding: 14px 28px; border-radius: 999px; background: var(--tint); font-size: 22px; font-weight: 650; color: var(--ink-2); }
-.line-foot .dir { color: var(--blue); }
-.line-foot .dir::after { content: "  →"; }
+.line6 .st .pp { grid-column: 1 / -1; justify-self: start; font-size: 21px; font-weight: 700; color: var(--blue-deep); background: var(--blue-2); border-radius: 999px; padding: 7px 16px; }
+.line6 .s6 { border-top-color: var(--orange); }
+.line6 .s6 .n { background: var(--orange); }
+.line6 .ar { align-self: center; justify-self: center; width: 0; height: 0; border: 17px solid transparent; }
+.line6 .ar.r { border-right: 0; border-left: 22px solid var(--blue); }
+.line6 .ar.l { border-left: 0; border-right: 22px solid var(--blue); }
+.line6 .ar.d { border-bottom: 0; border-top: 22px solid var(--blue); }
 @media print { .line6 .st { box-shadow: none; } }
 
 /* slide 6: the third part of each line, "what it changes" */
@@ -241,6 +245,10 @@ canvas { display: block; width: 100%; }
 /* a title at the top of a chart card */
 .fig .fig-t { font-family: var(--font); font-size: 28px; line-height: 1.3; color: var(--ink-2); padding: 8px 10px 14px; text-wrap: balance; }
 .fig .fig-t b { color: var(--ink); font-weight: 700; }
+/* a big headline above a chart card's title, with the key number in blue */
+.fig .fig-h { font-family: var(--font); font-size: 38px; line-height: 1.1; font-weight: 750; color: var(--ink); padding: 8px 10px 4px; }
+.fig .fig-h b { color: var(--blue); font-size: 56px; font-weight: 800; letter-spacing: -.01em; }
+.fig .fig-h + .fig-t { padding-top: 4px; }
 
 /* slide 5: four test tiles in one column (test 4 got its own tile) */
 .checks .body { margin: 26px 0 auto !important; }
@@ -305,3 +313,55 @@ canvas { display: block; width: 100%; }
 /* page 16: partly explained cards */
 .card.acc-p { border-top: 7px solid var(--fix); }
 .card.acc-p .k { color: var(--fix); }
+
+/* pages 7-15 without the footer strip: the body grows into the freed space and its cards stretch */
+.slide.inv .body { flex: 1 1 auto !important; min-height: 0; margin: 28px 0 0 !important; align-items: stretch !important; }
+.slide.inv .body > .col > .fig { flex: 1; justify-content: center; }
+.slide.inv .body > .grid { align-content: stretch; }
+.slide.inv .say, .slide.inv .note { margin-bottom: 0 !important; }
+
+/* page 10: the two bottom lines back at the normal note / blue-line size */
+.slide.cur .note { font-size: 26px; padding: 18px 28px; }
+.slide.cur .say { font-size: 29px; padding: 20px 30px; margin-top: 20px !important; }
+/* page 12: a bigger bottom blue line */
+.slide.clk .say { font-size: 33px; padding: 26px 36px; border-radius: 28px; }
+/* page 15: a bigger bottom note */
+.slide.key .note { font-size: 29px; padding: 22px 32px; margin-top: 22px; }
+
+/* page 16: the four open patterns fill the page, with bigger titles */
+.open4 .body { margin: 40px 0 0; align-items: stretch; }
+.open4 .grid { gap: 28px; grid-auto-rows: 1fr; }
+.open4 .card { padding: 36px 44px 38px; display: flex; flex-direction: column; justify-content: center; }
+.open4 .card .k { font-size: 22px; margin-bottom: 12px; }
+.open4 .card h3 { font-size: 46px; line-height: 1.15; }
+.open4 .card p { font-size: 30px; line-height: 1.4; margin-top: 16px; }
+
+/* header: UMDAC logo to the left of the Swift logo */
+.top .logos { display: flex; align-items: center; gap: 26px; }
+.logo.umdac { height: 50px; mix-blend-mode: normal; }
+
+/* page 4: title on the left, the detective following the steps on the right */
+.s-head { align-items: center; }
+.s-head .lead { margin-top: 14px; }
+.s-bot { flex: none; height: 330px; width: auto; margin: 18px 40px -8px 0; }
+
+/* page 2: the detective fitting puzzle pieces, to the right of the title */
+.line-head { align-items: center; }
+.line-head .line-title { margin-top: 0; }
+.l-bot { flex: none; height: 240px; width: auto; margin: 18px 60px 12px 0; }
+
+/* page 10: the detective with two banknotes, beside the title and sitting on the cards */
+.m-head { align-items: flex-end; }
+.m-bot { flex: none; height: 282px; width: auto; margin: -128px 64px -30px 0; position: relative; z-index: 1; }
+/* page 9: the detective with a stopwatch, beside the title and sitting on the cards */
+.m-head { gap: 24px; }
+.m-head > div { flex: 1; min-width: 0; }
+.t-bot { flex: none; height: 214px; width: auto; margin: -160px 16px -30px 0; position: relative; z-index: 1; }
+/* page 8: the detective flipping a coin, beside the title and sitting on the cards */
+.c-bot { flex: none; height: 300px; width: auto; margin: -190px 16px -30px 0; position: relative; z-index: 1; }
+/* page 12: the detective flying on a plane, beside the title and just above the cards */
+.p-bot { flex: none; height: 230px; width: auto; margin: -120px 16px -6px 0; position: relative; z-index: 1; }
+/* page 15: the detective inspecting a tortoise, beside the title and sitting on the cards */
+.tu-bot { flex: none; height: 272px; width: auto; margin: -162px 16px -30px 0; position: relative; z-index: 1; }
+/* page 20: the detective resting along the bottom of the last slide, case closed */
+.r-bot { align-self: center; height: 200px; width: auto; margin-top: auto; margin-bottom: -12px; }

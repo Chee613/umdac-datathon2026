@@ -35,15 +35,43 @@
     root.style.setProperty('--ox', ((w - 1920 * s) / 2) + 'px');
     root.style.setProperty('--oy', ((h - 1440 * s) / 2) + 'px');
   }
+  /* dashboard rule pages: a wide chart in a tall card leaves empty bands above and below it.
+     Measure how tall the chart row really needs to be, shrink it to that, and let the
+     takeaway cards below take the freed height. Screen only: the values are read by
+     @media screen rules in theme-v7.css, so the printed PDF keeps its own layout. */
+  function fitHero() {
+    if (fixed) return;
+    const p = pages.find((q) => q.classList.contains('active'));
+    const hero = p && p.querySelector(':scope > .d-hero'), cards = p && p.querySelector(':scope > .d-cards');
+    if (!hero || !cards) return;
+    p.classList.remove('fit-hero');
+    const avail = hero.getBoundingClientRect().height;               // what the row gets today
+    let need = 0;
+    for (const f of hero.querySelectorAll(':scope > .d-frame')) {
+      const img = f.querySelector(':scope > img');
+      if (img) {
+        if (!img.naturalWidth) return;                               // not loaded yet: refit on load
+        const drawn = img.clientWidth * img.naturalHeight / img.naturalWidth;
+        need = Math.max(need, f.offsetHeight - img.clientHeight + Math.min(drawn, img.clientHeight + 9999));
+      }
+    }
+    hero.style.flex = 'none'; hero.style.height = 'auto';            // natural height of any non-chart card
+    for (const f of hero.querySelectorAll(':scope > .d-frame')) if (!f.querySelector(':scope > img')) need = Math.max(need, f.offsetHeight);
+    hero.style.flex = ''; hero.style.height = '';
+    if (!need || need >= avail - 4) return;
+    p.style.setProperty('--hero-h', Math.ceil(need) + 'px');
+    p.classList.add('fit-hero');
+  }
   function show(i) {
     i = Math.max(0, Math.min(pages.length - 1, i));
     pages.forEach((p, j) => p.classList.toggle('active', j === i));
     pills.forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
     history.replaceState(null, '', '#' + idOf(pages[i]));
-    fit();
+    fit(); fitHero();
   }
   nav.addEventListener('click', (e) => { const b = e.target.closest('.sn-pill'); if (b) show(+b.dataset.i); });
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', () => { fit(); fitHero(); });
+  document.querySelectorAll('.d-frame > img').forEach((im) => im.addEventListener('load', fitHero));
   const start = pages.findIndex((p) => '#' + idOf(p) === location.hash);
   show(start < 0 ? 0 : start);
 })();

@@ -1039,7 +1039,7 @@ pages.push(`<section class="page">
     </div>
 
     <div style="flex:0.85;display:flex;flex-direction:column;gap:clamp(8px,1vh,14px);min-height:0">
-      <div class="d-frame" style="flex:1.35;min-height:0">
+      <div class="d-frame prep-card" style="flex:1;min-height:0">
         <div class="panel-head">6 Critical Data-Prep & Rigor Decisions</div>
         <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding-top:4px">
           <table class="t" style="height:100%">
@@ -1051,9 +1051,9 @@ pages.push(`<section class="page">
         </div>
       </div>
 
-      <div class="d-frame" style="flex:0.75;background:var(--bg-subtle);justify-content:center">
-        <div class="panel-head" style="color:var(--ink-3)">Responsible & Transparent Data Use</div>
-        <div style="font-size:clamp(11.5px,0.76vw,14px);line-height:1.4;color:var(--ink-2)">
+      <div class="d-frame use-card" style="flex:none">
+        <div class="panel-head">Responsible & Transparent Data Use</div>
+        <div class="use-body">
           <b>Evidence-only:</b> Only Swift’s 10M dataset proves rules; UN WPP, World Bank, and ISO standards are labelled calibration-only.<br>
           <b>Privacy:</b> All party names are synthetic and masked.<br>
           <b>Zero hand-entry:</b> Every metric is computed directly by reproducible Python/DuckDB scripts.

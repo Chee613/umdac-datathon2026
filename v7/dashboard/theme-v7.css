@@ -27,7 +27,7 @@
    DASHBOARD (fluid full-screen pages: .d-* classes)
    ================================================================= */
 .d-kicker { color: var(--blue); letter-spacing: .12em; }
-.d-tag { background: var(--grad); color: #fff; border-radius: 999px; padding: 3px 12px; box-shadow: var(--hero-shadow); }
+.d-tag { background: var(--grad) border-box; color: #fff; border-radius: 999px; padding: 3px 12px; box-shadow: var(--hero-shadow); }
 .d-title { color: var(--ink); letter-spacing: -0.022em; }
 .d-title .hl { color: var(--blue); } .d-title .hx { color: var(--orange); }
 .d-sub { color: var(--ink-2); }
@@ -41,8 +41,8 @@
 .d-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
 .d-card-val { color: var(--blue); }
 .d-card-val.or { color: var(--orange); }
-.d-cards .d-card:first-child { background: var(--grad); border-color: transparent; box-shadow: var(--hero-shadow); }
-.d-cards .d-card:first-child:has(.d-card-val.or) { background: var(--grad-o); box-shadow: 0 12px 28px rgba(194,70,26,.25); }
+.d-cards .d-card:first-child { background: var(--grad) border-box; border-color: transparent; box-shadow: var(--hero-shadow); }
+.d-cards .d-card:first-child:has(.d-card-val.or) { background: var(--grad-o) border-box; box-shadow: 0 12px 28px rgba(194,70,26,.25); }
 .d-cards .d-card:first-child .d-card-val, .d-cards .d-card:first-child .d-card-title { color: #fff; }
 .d-cards .d-card:first-child .d-card-val small, .d-cards .d-card:first-child .d-card-desc { color: #dbe9ff; }
 .d-cards .d-card:first-child:has(.d-card-val.or) .d-card-desc { color: #ffe6da; }
@@ -51,8 +51,8 @@
 /* infographics */
 .step-item, .finding-row, .info-subcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
 .step-item.swap-box { background: #fff3ec; border-color: #f6b89c; }
-.step-num { background: var(--grad); }
-.step-num.swap { background: var(--grad-o); }
+.step-num { background: var(--grad) border-box; }
+.step-num.swap { background: var(--grad-o) border-box; }
 .info-subcard .mini-tag { color: var(--blue); }
 .mt103-box { background: var(--navy); }
 .token-chip { background: var(--card); border-color: var(--blue-2); color: var(--blue-dark); }
@@ -68,7 +68,7 @@ table.t td { border-top: 1px solid var(--line); }
    ================================================================= */
 .top { color: var(--blue); }
 .kicker { font-size: 18px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
-.kicker .n { background: var(--grad); color: #fff; letter-spacing: .02em; font-size: 18px; padding: 5px 16px; box-shadow: var(--hero-shadow); }
+.kicker .n { background: var(--grad) border-box; color: #fff; letter-spacing: .02em; font-size: 18px; padding: 5px 16px; box-shadow: var(--hero-shadow); }
 .fields { color: var(--ink-3); }
 .rule, .simple { color: var(--ink); font-weight: 750; letter-spacing: -0.022em; }
 .rule .hl, .simple .hl { color: var(--blue); }
@@ -78,7 +78,7 @@ table.t td { border-top: 1px solid var(--line); }
 .kpi .v { color: var(--blue); font-weight: 750; }
 .kpi .v small { color: var(--ink-3); }
 .kpi .l { color: var(--ink-2); }
-.krow .kpi:first-child { background: var(--grad); border: 0; box-shadow: var(--hero-shadow); }
+.krow .kpi:first-child { background: var(--grad) border-box; border: 0; box-shadow: var(--hero-shadow); }
 .krow .kpi:first-child .v, .krow .kpi:first-child .l { color: #fff; }
 .krow .kpi:first-child .v small { color: #cfe5ff; }
 .frame { background: #fcfcfb; border: 1px solid var(--line); border-radius: 22px; padding: 12px 14px; box-shadow: var(--shadow); }
@@ -90,7 +90,7 @@ table.t td { border-top: 1px solid var(--line); }
 .rrow { border-bottom: 1px solid var(--line); } .rrow:last-child { border-bottom: 0; }
 .rrow .rid, .rcard .rid { background: var(--navy); }
 .card { background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
-.card[style*="--blue-2"] { background: var(--grad) !important; border: 0; box-shadow: var(--hero-shadow); }
+.card[style*="--blue-2"] { background: var(--grad) border-box !important; border: 0; box-shadow: var(--hero-shadow); }
 .card[style*="--blue-2"], .card[style*="--blue-2"] b { color: #fff !important; }
 .rcard { background: var(--white); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
 .rcard .rf .k, .rcard .nb { color: var(--blue); }
@@ -121,7 +121,7 @@ table.t td { border-top: 1px solid var(--line); }
     background: var(--card); color: var(--blue-dark); font-size: clamp(10px, 0.66vw, 12px); font-weight: 800; letter-spacing: .02em; }
   .sn-pill:hover { background: var(--card); color: var(--ink); }
   .sn-pill:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .sn-pill[aria-current="page"] { background: var(--grad); color: #fff; box-shadow: var(--hero-shadow); }
+  .sn-pill[aria-current="page"] { background: var(--grad) border-box; color: #fff; box-shadow: var(--hero-shadow); }
   .sn-pill[aria-current="page"] .sn-id { background: rgba(255,255,255,.22); color: #fff; }
 
   /* dashboard: the fluid page fills the space right of the sidebar */
@@ -146,3 +146,44 @@ table.t td { border-top: 1px solid var(--line); }
   .d-frame, .d-card, .d-tag, .kpi, .frame, .rlist, .card, .rcard, .band > div, .kicker .n,
   .row > div:has(> table.t), .row > div > div:has(> table.t) { box-shadow: none !important; }
 }
+
+/* every gradient fill above is sized to the border box ("var(--grad) border-box"), so a card with
+   a transparent 1px border shows no strip of repeated gradient along its edge */
+
+/* rule pages: tighter chart cards, bigger takeaway cards along the bottom */
+.d-frame { padding: clamp(5px, 0.6vh, 8px) clamp(6px, 0.55vw, 10px) clamp(5px, 0.6vh, 8px); gap: clamp(3px, 0.45vh, 6px); }
+.mt103-wrap { padding: clamp(4px, 0.6vh, 8px) clamp(6px, 0.6vw, 10px); }
+.d-cards { margin-top: clamp(10px, 1.4vh, 18px); gap: clamp(12px, 1vw, 18px); }
+.d-card { padding: clamp(12px, 1.7vh, 22px) clamp(14px, 1.15vw, 22px); gap: clamp(3px, 0.5vh, 6px); }
+.d-card-val { font-size: clamp(24px, 2.05vw, 40px); }
+.d-card-val small { font-size: clamp(14px, 1.08vw, 20px); }
+.d-card-title { font-size: clamp(14px, 1.08vw, 20px); margin-top: clamp(2px, 0.4vh, 5px); }
+.d-card-desc { font-size: clamp(12.5px, 0.9vw, 17px); line-height: 1.35; }
+@media screen {
+  /* set by fitHero() in theme-v7.js: the chart row shrinks to the charts, the cards take the rest */
+  .page.fit-hero > .d-hero { flex: 1 1 var(--hero-h); }
+  .page.fit-hero > .d-cards { flex: 0 1 auto; min-height: min(26vh, 295px); }
+  .page.fit-hero .d-card { justify-content: center; gap: clamp(4px, 0.8vh, 10px); }
+  .page.fit-hero .d-card-val { font-size: clamp(25px, 2.25vw, 43px); }
+  .page.fit-hero .d-card-val small { font-size: clamp(14px, 1.18vw, 22px); }
+  .page.fit-hero .d-card-title { font-size: clamp(14.5px, 1.18vw, 22px); }
+  .page.fit-hero .d-card-desc { font-size: clamp(12.5px, 0.97vw, 18px); line-height: 1.36; }
+}
+@media print {
+  /* PDF (1920 × 1080 pages): same balance as on screen. The chart row gives up the empty
+     bands around its wide charts and the takeaway cards below get that height and larger type */
+  .page:has(> .d-hero):has(> .d-cards) > .d-cards { min-height: 250px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card { justify-content: center; gap: 7px; padding: 18px 22px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card-val { font-size: 42px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card-val small { font-size: 21px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card-title { font-size: 21px; }
+  .page:has(> .d-hero):has(> .d-cards) .d-card-desc { font-size: 17.5px; line-height: 1.36; }
+}
+
+/* D12 Method: the 6 decisions table gets the height; the data-use card is sized to its text and colour coded */
+.prep-card table.t td { font-size: clamp(12px, 0.84vw, 15.5px); }
+.use-card { background: var(--grad) border-box !important; border-color: transparent !important; box-shadow: var(--hero-shadow) !important;
+  padding: clamp(10px, 1.3vh, 16px) clamp(14px, 1.1vw, 20px) !important; gap: clamp(4px, 0.7vh, 8px) !important; }
+.use-card .panel-head { color: #cfe5ff !important; }
+.use-body { font-size: clamp(12px, 0.82vw, 15px); line-height: 1.42; color: #e6f0ff; }
+.use-body b { color: #fff; }
