@@ -1,0 +1,174 @@
+{
+  "baseline": 99.09822241012235,
+  "seed_noise": 0.012981817669739826,
+  "rows": [
+    {
+      "rule": "route_graph",
+      "label": "Which bank pays which bank",
+      "how": "Receiver bank shuffled across rows",
+      "drop": 0.9382428449558375,
+      "pillar_delta": {
+        "dist": 0.0058681499560655406,
+        "text": 0.0002733954761541899,
+        "theil": 0.002918743050233524,
+        "graph": 0.044520077857534535
+      }
+    },
+    {
+      "rule": "swaps_mask",
+      "label": "5% swapped endpoints and hidden '...' links",
+      "how": "No swaps, no hidden links",
+      "drop": 0.8669296004717495,
+      "pillar_delta": {
+        "dist": 0.02115337676853825,
+        "text": 0.0001483491604979733,
+        "theil": 0.001120991822609487,
+        "graph": 0.012999320914991789
+      }
+    },
+    {
+      "rule": "hops",
+      "label": "1/e rule for number of stops",
+      "how": "Same average stops, Poisson shape",
+      "drop": 0.6296924715617962,
+      "pillar_delta": {
+        "dist": 0.018738297303692177,
+        "text": 0.00018984472616493352,
+        "theil": 0.0008287349561626656,
+        "graph": 0.0025290257074684977
+      }
+    },
+    {
+      "rule": "mirror",
+      "label": "Receiver address from the mirror customer table",
+      "how": "Address in the bank's own country",
+      "drop": 0.4176767223585074,
+      "pillar_delta": {
+        "dist": -1.734723475976807e-18,
+        "text": 0.016557382886155287,
+        "theil": 0.00012473834015413012,
+        "graph": 0.0
+      }
+    },
+    {
+      "rule": "who_pays",
+      "label": "A few big customers send most payments",
+      "how": "Each bank's rows spread evenly over its accounts",
+      "drop": 0.36581178217663535,
+      "pillar_delta": {
+        "dist": 0.007949168250815425,
+        "text": -0.0005118489678175488,
+        "theil": 0.004652257830122266,
+        "graph": 3.7681596263421796e-05
+      }
+    },
+    {
+      "rule": "time",
+      "label": "Office-hours calendar",
+      "how": "Uniform week, weekday and hour",
+      "drop": 0.36466914179008825,
+      "pillar_delta": {
+        "dist": 0.012013270759832792,
+        "text": 0.0001376754033115095,
+        "theil": -2.1072588949646882e-05,
+        "graph": 9.742077205379673e-05
+      }
+    },
+    {
+      "rule": "currency",
+      "label": "The route decides the currency",
+      "how": "Currencies shuffled across rows",
+      "drop": 0.14519380340057353,
+      "pillar_delta": {
+        "dist": 1.1498025403500894e-05,
+        "text": 0.0004266197827738523,
+        "theil": 0.004393309346866204,
+        "graph": 0.00015893917754279327
+      }
+    },
+    {
+      "rule": "text",
+      "label": "Text tied to its account, bank and country",
+      "how": "Text pairs shuffled across rows",
+      "drop": 0.13419288573386723,
+      "pillar_delta": {
+        "dist": 0.0,
+        "text": 0.0,
+        "theil": 0.004473096191129173,
+        "graph": 0.0
+      }
+    },
+    {
+      "rule": "fraud",
+      "label": "6 fraud types",
+      "how": "No fraud rows",
+      "drop": 0.07682086772021535,
+      "pillar_delta": {
+        "dist": 0.0011339867745730169,
+        "text": 4.099658645123974e-05,
+        "theil": 0.0013509522001896152,
+        "graph": 8.318558773718829e-05
+      }
+    },
+    {
+      "rule": "duration",
+      "label": "Duration = bank speeds + link delays",
+      "how": "Durations shuffled across rows",
+      "drop": 0.056697775592581934,
+      "pillar_delta": {
+        "dist": 1.537043191195131e-05,
+        "text": -1.6183517938880496e-05,
+        "theil": 0.001850528735082377,
+        "graph": 7.50259020823249e-05
+      }
+    },
+    {
+      "rule": "rounding",
+      "label": "Human-style rounding",
+      "how": "All amounts left at 2 decimals",
+      "drop": 0.051853036258762586,
+      "pillar_delta": {
+        "dist": 0.0017235379718354895,
+        "text": 0.0,
+        "theil": 4.896570123307615e-06,
+        "graph": 0.0
+      }
+    },
+    {
+      "rule": "amount",
+      "label": "Amount depends on country, bank tier, business/consumer",
+      "how": "Amounts shuffled across rows",
+      "drop": 0.03487428849579999,
+      "pillar_delta": {
+        "dist": -8.199703990812227e-06,
+        "text": 0.00016839551998301672,
+        "theil": 0.001001348658744836,
+        "graph": 5.799545690757246e-05
+      }
+    },
+    {
+      "rule": "covered",
+      "label": "Covered decided by the bank pair",
+      "how": "Same Covered rate, random pairs",
+      "drop": 0.011786022696114173,
+      "pillar_delta": {
+        "dist": 0.00012845817722516827,
+        "text": 0.0001579268689595615,
+        "theil": 0.00017280503109236387,
+        "graph": -8.000301849327499e-05
+      }
+    },
+    {
+      "rule": "fx",
+      "label": "Daily exchange-rate walk",
+      "how": "Each currency's average rate every day",
+      "drop": 0.002614956772674759,
+      "pillar_delta": {
+        "dist": 8.647308874989296e-05,
+        "text": 0.0,
+        "theil": 6.921370065487379e-07,
+        "graph": 0.0
+      }
+    }
+  ]
+}

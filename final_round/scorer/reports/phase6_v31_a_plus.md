@@ -1,0 +1,19 @@
+# score_plus: `phase6_v31_a`
+
+- **Your Local Proxy Score (score.py, unchanged): 99.08 / 100**
+- **Extended score (+ account graph + character mix, 80/20): 98.98 / 100**
+- Sender accounts that also receive: generated 49.5% vs real 49.8%
+- Rows identical to an original row: 0
+
+## Extra checks (lower = better; noise floor = real sample B vs real sample A)
+| check | value | noise floor | excess |
+|---|---:|---:|---:|
+| sender_degree | 0.0255 | 0.0156 | 0.0099 |
+| receiver_degree | 0.0234 | 0.0106 | 0.0128 |
+| pair_multiplicity | 0.0452 | 0.0078 | 0.0374 |
+| receivers_per_sender | 0.0080 | 0.0020 | 0.0060 |
+| ORDERING_DETAILS_char_mix | 0.0148 | 0.0014 | 0.0134 |
+| BENEFICIARY_DETAILS_char_mix | 0.0179 | 0.0011 | 0.0168 |
+| accounts_in_both_roles | 0.0023 | 0.0011 | 0.0012 |
+
+Mean excess of the extra checks: 0.0139. Weights are a design choice; the official formula is not published.
