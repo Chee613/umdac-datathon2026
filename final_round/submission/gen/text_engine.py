@@ -1630,10 +1630,9 @@ class TextEngine:
             c4 = c3 + nd["fn_only"]
             c5 = c4 + nd["joint"]
             if u3 < c1:
-                if u4 < 0.85:
-                    name_d, name_t = f"{fn} {ln}", f"<first_name:{len(fn)}> <last_name:{len(ln)}>"
-                else:
-                    name_d, name_t = f"{ln} {fn}", f"<last_name:{len(ln)}> <first_name:{len(fn)}>"
+                # Name-order fix (Zoey, 2026-12-01): real TOKENS never put a last name before a first name
+                # (last_name>first_name 0.01% of tag pairs vs 1.1% before), so the 15% reversed variant is dropped.
+                name_d, name_t = f"{fn} {ln}", f"<first_name:{len(fn)}> <last_name:{len(ln)}>"
             elif u3 < c2:
                 init_c = fn[0] if fn else "A"
                 name_d, name_t = f"{init_c} {ln}", f"<chr:A> <last_name:{len(ln)}>"
@@ -1648,15 +1647,11 @@ class TextEngine:
                 else:
                     name_d, name_t = ln, f"<last_name:{len(ln)}>"
             elif u3 < c4:
-                if u4 < 0.92:
-                    name_d = f"{fn} {ln}"
-                    if is_123:
-                        name_t = f"<first_name:{len(fn)}>"
-                    else:
-                        L_ow = ow_vals[min(bisect_right(ow_cdf, u_ow_nm), len(ow_vals) - 1)]
-                        name_t = f"<first_name:{len(fn)}> <other_words:{L_ow}>"
-                else:
-                    name_d, name_t = fn, f"<first_name:{len(fn)}>"
+                # Name-order fix: in real TOKENS a first name is always followed by <last_name> (91%) or
+                # <other_words> (9%), never by an address tag or nothing; the lone "<first_name>" is dropped.
+                name_d = f"{fn} {ln}"
+                L_ow = ow_vals[min(bisect_right(ow_cdf, u_ow_nm), len(ow_vals) - 1)]
+                name_t = f"<first_name:{len(fn)}> <other_words:{L_ow}>"
             elif u3 < c5:
                 sd = cfg["sep_dist"]
                 sep_c = "+" if u4 < sd["+"] else ("-" if u4 < sd["+"] + sd["-"] else ",")
