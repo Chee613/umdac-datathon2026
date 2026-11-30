@@ -1,0 +1,14 @@
+currencies 155; fully estimated (>= 90 days): 65
+daily relative steps: sd 0.871% (U[-1.5,1.5]% -> 0.866%), min -1.50%, max 42.37%, share |step|>1.6%: 0.0003
+  EUR: day0 0.89768  min 0.82122 max 0.90850  drift 10.6%  days est 93
+  GBP: day0 0.75179  min 0.73135 max 0.83551  drift 14.2%  days est 91
+  JPY: day0 158.24112  min 156.03740 max 168.64060  drift 8.1%  days est 91
+  CHF: day0 0.83015  min 0.75648 max 0.83197  drift 10.0%  days est 92
+  HKD: day0 7.84535  min 7.10308 max 8.02709  drift 13.0%  days est 91
+  AED: day0 3.67250  min 3.54710 max 4.04646  drift 14.1%  days est 91
+  SAR: day0 3.75000  min 3.47710 max 3.89774  drift 12.1%  days est 90
+  QAR: day0 3.64000  min 3.16937 max 3.64000  drift 14.8%  days est 89
+  XOF: day0 588.83868  min 490.32106 max 606.47227  drift 23.7%  days est 80
+  EUR integer-local hit rate with boundary day: 0.3158
+  EUR integer-local hit rate with boundary day_p1h: 0.3096
+  EUR integer-local hit rate with boundary day_m1h: 0.3118

@@ -1,0 +1,37 @@
+  ex = df.select("i", pl.col("BIC8_PATH").str.split(";").alias("h")).explode("h").filter(pl.col("h") != "...")
+start-swapped rows with different homes: 433526  cur==h1 home: 0.9310  cur==OBIC home: 0.0162
+overall cur == hops[1] home: 0.93415
+A=  30 E=  2  LL=-2,721,800  (5.7s)
+A=  30 E=  4  LL=-2,715,233  (4.6s)
+A=  30 E=  8  LL=-2,749,748  (5.5s)
+A=  30 E= 12  LL=-2,794,229  (4.2s)
+A=  30 E= 20  LL=-2,878,767  (4.1s)
+A=  60 E=  2  LL=-2,746,925  (4.2s)
+A=  60 E=  4  LL=-2,713,175  (4.1s)
+A=  60 E=  8  LL=-2,706,577  (4.2s)
+A=  60 E= 12  LL=-2,720,848  (4.1s)
+A=  60 E= 20  LL=-2,763,101  (4.1s)
+A= 100 E=  2  LL=-2,780,937  (4.3s)
+A= 100 E=  4  LL=-2,734,475  (3.8s)
+A= 100 E=  8  LL=-2,706,624  (4.3s)
+A= 100 E= 12  LL=-2,703,634  (4.9s)
+A= 100 E= 20  LL=-2,719,174  (5.1s)
+A= 200 E=  2  LL=-2,840,677  (4.6s)
+A= 200 E=  4  LL=-2,783,793  (3.8s)
+A= 200 E=  8  LL=-2,737,323  (3.8s)
+A= 200 E= 12  LL=-2,718,075  (3.7s)
+A= 200 E= 20  LL=-2,706,336  (5.1s)
+A= 400 E=  2  LL=-2,910,491  (4.8s)
+A= 400 E=  4  LL=-2,848,066  (5.7s)
+A= 400 E=  8  LL=-2,791,179  (6.2s)
+A= 400 E= 12  LL=-2,762,290  (5.4s)
+A= 400 E= 20  LL=-2,733,195  (5.0s)
+best A=108.0 E=11.52 LL=-2,703,309
+ distinct-home-count=1: rows 1,086,092 P(h1 home) obs 0.9876 pred 0.9879
+ distinct-home-count=2: rows 6,254,477 P(h1 home) obs 0.9400 pred 0.9400
+ distinct-home-count=3: rows 1,944,361 P(h1 home) obs 0.9070 pred 0.9068
+ distinct-home-count=4: rows 537,264 P(h1 home) obs 0.8806 pred 0.8806
+ distinct-home-count=5: rows 133,680 P(h1 home) obs 0.8610 pred 0.8602
+per-country home rate obs/pred (top 15): [('US', np.float64(0.9439), np.float64(0.9439)), ('CH', np.float64(0.9301), np.float64(0.9301)), ('GB', np.float64(0.9275), np.float64(0.9275)), ('FR', np.float64(0.9728), np.float64(0.9728)), ('DE', np.float64(0.9774), np.float64(0.9774)), ('SG', np.float64(0.9195), np.float64(0.9195)), ('CN', np.float64(0.9052), np.float64(0.9052)), ('IT', np.float64(0.9655), np.float64(0.9655)), ('BE', np.float64(0.9672), np.float64(0.9672)), ('LU', np.float64(0.9693), np.float64(0.9693)), ('NL', np.float64(0.9711), np.float64(0.9711)), ('HK', np.float64(0.9285), np.float64(0.9285)), ('JP', np.float64(0.9279), np.float64(0.9279)), ('AU', np.float64(0.8823), np.float64(0.8823)), ('IM', np.float64(0.9267), np.float64(0.9267))]
+max per-country |home rate err| (n>=1000): 0.0000
+currency marginal JSD (model expectation vs data): 0.00000

@@ -1,0 +1,1080 @@
+{
+ "EUR": {
+  "rows": 3083874,
+  "days_est": 93,
+  "int_hit": 0.3158,
+  "hint": 0.92,
+  "rate_day0": 0.8976791627346439
+ },
+ "GBP": {
+  "rows": 839231,
+  "days_est": 91,
+  "int_hit": 0.3274,
+  "hint": 0.8,
+  "rate_day0": 0.7517920843811434
+ },
+ "CHF": {
+  "rows": 784477,
+  "days_est": 92,
+  "int_hit": 0.3139,
+  "hint": 0.9,
+  "rate_day0": 0.8301466769560574
+ },
+ "SGD": {
+  "rows": 358377,
+  "days_est": 92,
+  "int_hit": 0.3242,
+  "hint": 1.35,
+  "rate_day0": 1.2828285445771381
+ },
+ "CNY": {
+  "rows": 296389,
+  "days_est": 92,
+  "int_hit": 0.3527,
+  "hint": 7.1,
+  "rate_day0": 6.666386678426168
+ },
+ "HKD": {
+  "rows": 191517,
+  "days_est": 91,
+  "int_hit": 0.3558,
+  "hint": 7.8,
+  "rate_day0": 7.845352413230407
+ },
+ "JPY": {
+  "rows": 174754,
+  "days_est": 91,
+  "int_hit": 1.0,
+  "hint": 140,
+  "rate_day0": 158.24111832163135
+ },
+ "AUD": {
+  "rows": 161611,
+  "days_est": 92,
+  "int_hit": 0.3213,
+  "hint": 1.5,
+  "rate_day0": 1.4211776907278013
+ },
+ "CAD": {
+  "rows": 107656,
+  "days_est": 88,
+  "int_hit": 0.2922,
+  "hint": 1.35,
+  "rate_day0": 1.419232876245732
+ },
+ "KRW": {
+  "rows": 103617,
+  "days_est": 92,
+  "int_hit": 1.0,
+  "hint": 1300,
+  "rate_day0": 1343.8559042443542
+ },
+ "AED": {
+  "rows": 93937,
+  "days_est": 91,
+  "int_hit": 0.3253,
+  "hint": 3.67,
+  "rate_day0": 3.6724998328094483
+ },
+ "SAR": {
+  "rows": 93004,
+  "days_est": 90,
+  "int_hit": 0.3125,
+  "hint": 3.75,
+  "rate_day0": 3.7500000468750003
+ },
+ "DKK": {
+  "rows": 61642,
+  "days_est": 87,
+  "int_hit": 0.3414,
+  "hint": 6.8,
+  "rate_day0": 6.709458099434173
+ },
+ "RUB": {
+  "rows": 60479,
+  "days_est": 89,
+  "int_hit": 1.0,
+  "hint": 80,
+  "rate_day0": 100.0
+ },
+ "QAR": {
+  "rows": 57554,
+  "days_est": 89,
+  "int_hit": 0.3258,
+  "hint": 3.64,
+  "rate_day0": 3.6399996651200315
+ },
+ "PAB": {
+  "rows": 54768,
+  "days_est": 88,
+  "int_hit": 0.302,
+  "hint": 1,
+  "rate_day0": 1.0
+ },
+ "TRY": {
+  "rows": 50240,
+  "days_est": 88,
+  "int_hit": 0.6162,
+  "hint": 22,
+  "rate_day0": 49.83728127663178
+ },
+ "UAH": {
+  "rows": 49540,
+  "days_est": 89,
+  "int_hit": 0.6048,
+  "hint": 37,
+  "rate_day0": 45.55310581075418
+ },
+ "MYR": {
+  "rows": 47887,
+  "days_est": 91,
+  "int_hit": 0.3199,
+  "hint": 4.6,
+  "rate_day0": 2.038370282191982
+ },
+ "ILS": {
+  "rows": 46609,
+  "days_est": 89,
+  "int_hit": 0.3091,
+  "hint": 3.6,
+  "rate_day0": 3.1233407252397147
+ },
+ "ARS": {
+  "rows": 42209,
+  "days_est": 88,
+  "int_hit": 1.0,
+  "hint": 250,
+  "rate_day0": 153.78779335021594
+ },
+ "KYD": {
+  "rows": 40856,
+  "days_est": 85,
+  "int_hit": 0.3082,
+  "hint": 0.83,
+  "rate_day0": 0.831602214723018
+ },
+ "INR": {
+  "rows": 40463,
+  "days_est": 90,
+  "int_hit": 0.9804,
+  "hint": 82,
+  "rate_day0": 95.26976109206339
+ },
+ "ZAR": {
+  "rows": 38792,
+  "days_est": 88,
+  "int_hit": 0.4026,
+  "hint": 18.5,
+  "rate_day0": 16.671668167116806
+ },
+ "PLN": {
+  "rows": 37660,
+  "days_est": 86,
+  "int_hit": 0.3169,
+  "hint": 4.1,
+  "rate_day0": 3.9522567385977396
+ },
+ "CZK": {
+  "rows": 36824,
+  "days_est": 84,
+  "int_hit": 0.4326,
+  "hint": 22,
+  "rate_day0": 21.876644166538156
+ },
+ "BHD": {
+  "rows": 33308,
+  "days_est": 86,
+  "int_hit": 0.2872,
+  "hint": 0.376,
+  "rate_day0": 0.37599998370666776
+ },
+ "HUF": {
+  "rows": 33134,
+  "days_est": 83,
+  "int_hit": 1.0,
+  "hint": 340,
+  "rate_day0": 329.6165768131877
+ },
+ "TWD": {
+  "rows": 32438,
+  "days_est": 90,
+  "int_hit": 0.5199,
+  "hint": 31,
+  "rate_day0": 32.43942882816821
+ },
+ "SEK": {
+  "rows": 31866,
+  "days_est": 78,
+  "int_hit": 0.3442,
+  "hint": 10.5,
+  "rate_day0": 9.92427776068596
+ },
+ "BSD": {
+  "rows": 30494,
+  "days_est": 85,
+  "int_hit": 0.2875,
+  "hint": 1,
+  "rate_day0": 1.0
+ },
+ "RON": {
+  "rows": 27673,
+  "days_est": 80,
+  "int_hit": 0.3146,
+  "hint": 4.5,
+  "rate_day0": 4.802732562718887
+ },
+ "NZD": {
+  "rows": 26492,
+  "days_est": 86,
+  "int_hit": 0.2817,
+  "hint": 1.62,
+  "rate_day0": 1.7791314991673672
+ },
+ "CLP": {
+  "rows": 25225,
+  "days_est": 81,
+  "int_hit": 1.0,
+  "hint": 800,
+  "rate_day0": 985.8578688710453
+ },
+ "COP": {
+  "rows": 24465,
+  "days_est": 87,
+  "int_hit": 1.0,
+  "hint": 4200,
+  "rate_day0": 3164.4768486873745
+ },
+ "BWP": {
+  "rows": 24292,
+  "days_est": 83,
+  "int_hit": 0.3752,
+  "hint": 13,
+  "rate_day0": 13.833344169452932
+ },
+ "VND": {
+  "rows": 23783,
+  "days_est": 86,
+  "int_hit": 1.0,
+  "hint": 23500,
+  "rate_day0": 25849.144393320566
+ },
+ "BBD": {
+  "rows": 22757,
+  "days_est": 85,
+  "int_hit": 0.292,
+  "hint": 2,
+  "rate_day0": 1.9815321206356749
+ },
+ "ALL": {
+  "rows": 21627,
+  "days_est": 81,
+  "int_hit": 0.9053,
+  "hint": 98,
+  "rate_day0": 81.56274213939076
+ },
+ "KZT": {
+  "rows": 21072,
+  "days_est": 85,
+  "int_hit": 1.0,
+  "hint": 450,
+  "rate_day0": 455.2436845466308
+ },
+ "NOK": {
+  "rows": 20738,
+  "days_est": 82,
+  "int_hit": 0.3402,
+  "hint": 10.5,
+  "rate_day0": 9.271277582050804
+ },
+ "BRL": {
+  "rows": 17818,
+  "days_est": 75,
+  "int_hit": 0.2912,
+  "hint": 5,
+  "rate_day0": 5.376344086021503
+ },
+ "XCD": {
+  "rows": 17770,
+  "days_est": 79,
+  "int_hit": 0.2919,
+  "hint": 2.7,
+  "rate_day0": 2.707332973799513
+ },
+ "MUR": {
+  "rows": 17649,
+  "days_est": 81,
+  "int_hit": 0.597,
+  "hint": 45,
+  "rate_day0": 47.542074736141466
+ },
+ "XOF": {
+  "rows": 17164,
+  "days_est": 80,
+  "int_hit": 1.0,
+  "hint": 605,
+  "rate_day0": 588.8386805773913
+ },
+ "KWD": {
+  "rows": 16720,
+  "days_est": 74,
+  "int_hit": 0.2557,
+  "hint": 0.31,
+  "rate_day0": 0.3114333408077336
+ },
+ "MXN": {
+  "rows": 16619,
+  "days_est": 82,
+  "int_hit": 0.3952,
+  "hint": 17.5,
+  "rate_day0": 18.676019617290997
+ },
+ "BDT": {
+  "rows": 15656,
+  "days_est": 86,
+  "int_hit": 1.0,
+  "hint": 108,
+  "rate_day0": 124.05408758218577
+ },
+ "MOP": {
+  "rows": 12483,
+  "days_est": 65,
+  "int_hit": 0.2763,
+  "hint": 8,
+  "rate_day0": 8.080742781876507
+ },
+ "GTQ": {
+  "rows": 12352,
+  "days_est": 71,
+  "int_hit": 0.2966,
+  "hint": 7.8,
+  "rate_day0": 7.641450897564817
+ },
+ "LKR": {
+  "rows": 11864,
+  "days_est": 72,
+  "int_hit": 1.0,
+  "hint": 310,
+  "rate_day0": 332.2656530349143
+ },
+ "ANG": {
+  "rows": 11448,
+  "days_est": 68,
+  "int_hit": 0.2419,
+  "hint": 1.8,
+  "rate_day0": 1.0
+ },
+ "PYG": {
+  "rows": 11120,
+  "days_est": 62,
+  "int_hit": 1.0,
+  "hint": 7250,
+  "rate_day0": 11540.414531689983
+ },
+ "LBP": {
+  "rows": 11083,
+  "days_est": 69,
+  "int_hit": 1.0,
+  "hint": 15000,
+  "rate_day0": 8966.117043691886
+ },
+ "IQD": {
+  "rows": 9823,
+  "days_est": 77,
+  "int_hit": 1.0,
+  "hint": 1310,
+  "rate_day0": 606.1157074885596
+ },
+ "ISK": {
+  "rows": 9279,
+  "days_est": 68,
+  "int_hit": 1.0,
+  "hint": 137,
+  "rate_day0": 121.91949070814998
+ },
+ "BGN": {
+  "rows": 9146,
+  "days_est": 41,
+  "int_hit": 0.1234,
+  "hint": 1.8,
+  "rate_day0": 0.49999999999999994
+ },
+ "KHR": {
+  "rows": 8761,
+  "days_est": 70,
+  "int_hit": 1.0,
+  "hint": 4100,
+  "rate_day0": 4081.4160881259377
+ },
+ "IDR": {
+  "rows": 8712,
+  "days_est": 79,
+  "int_hit": 1.0,
+  "hint": 15000,
+  "rate_day0": 18175.20901490369
+ },
+ "THB": {
+  "rows": 8674,
+  "days_est": 76,
+  "int_hit": 0.4862,
+  "hint": 35,
+  "rate_day0": 33.77648076091656
+ },
+ "BMD": {
+  "rows": 8622,
+  "days_est": 62,
+  "int_hit": 0.2114,
+  "hint": 1,
+  "rate_day0": 1.0
+ },
+ "DOP": {
+  "rows": 7862,
+  "days_est": 67,
+  "int_hit": 0.6641,
+  "hint": 56,
+  "rate_day0": 60.91807189429006
+ },
+ "PHP": {
+  "rows": 7124,
+  "days_est": 55,
+  "int_hit": 0.6579,
+  "hint": 56,
+  "rate_day0": 62.1218333395455
+ },
+ "EGP": {
+  "rows": 6949,
+  "days_est": 61,
+  "int_hit": 0.6588,
+  "hint": 30.9,
+  "rate_day0": 56.09044022604069
+ },
+ "OMR": {
+  "rows": 6405,
+  "days_est": 53,
+  "int_hit": 0.1681,
+  "hint": 0.385,
+  "rate_day0": 0.1924017260084054
+ },
+ "DZD": {
+  "rows": 6286,
+  "days_est": 72,
+  "int_hit": 1.0,
+  "hint": 136,
+  "rate_day0": 135.2817513039349
+ },
+ "PEN": {
+  "rows": 6157,
+  "days_est": 55,
+  "int_hit": 0.2069,
+  "hint": 3.6,
+  "rate_day0": 3.451494082758547
+ },
+ "XPF": {
+  "rows": 6150,
+  "days_est": 63,
+  "int_hit": 1.0,
+  "hint": 110,
+  "rate_day0": 107.12143285628584
+ },
+ "UGX": {
+  "rows": 5875,
+  "days_est": 75,
+  "int_hit": 1.0,
+  "hint": 3700,
+  "rate_day0": 4371.794927885306
+ },
+ "UYU": {
+  "rows": 5870,
+  "days_est": 68,
+  "int_hit": 0.5046,
+  "hint": 38.5,
+  "rate_day0": 40.2134530085695
+ },
+ "JOD": {
+  "rows": 5725,
+  "days_est": 49,
+  "int_hit": 0.156,
+  "hint": 0.709,
+  "rate_day0": 0.6984215672579966
+ },
+ "AOA": {
+  "rows": 5202,
+  "days_est": 46,
+  "int_hit": 1.0,
+  "hint": 600,
+  "rate_day0": 915.6754480326002
+ },
+ "TND": {
+  "rows": 4856,
+  "days_est": 60,
+  "int_hit": 0.2193,
+  "hint": 3.1,
+  "rate_day0": 2.97669545131168
+ },
+ "MNT": {
+  "rows": 4651,
+  "days_est": 54,
+  "int_hit": 1.0,
+  "hint": 3500,
+  "rate_day0": 3641.6103929490782
+ },
+ "LAK": {
+  "rows": 4647,
+  "days_est": 55,
+  "int_hit": 1.0,
+  "hint": 19000,
+  "rate_day0": 11265.615269329393
+ },
+ "MMK": {
+  "rows": 4630,
+  "days_est": 58,
+  "int_hit": 1.0,
+  "hint": 2100,
+  "rate_day0": 4199.241407153202
+ },
+ "AWG": {
+  "rows": 4621,
+  "days_est": 38,
+  "int_hit": 0.1346,
+  "hint": 1.8,
+  "rate_day0": 1.789997494003508
+ },
+ "NGN": {
+  "rows": 4510,
+  "days_est": 70,
+  "int_hit": 1.0,
+  "hint": 600,
+  "rate_day0": 1344.8112977616126
+ },
+ "PGK": {
+  "rows": 4470,
+  "days_est": 55,
+  "int_hit": 0.2063,
+  "hint": 3.6,
+  "rate_day0": 2.2404445041896315
+ },
+ "LYD": {
+  "rows": 4154,
+  "days_est": 39,
+  "int_hit": 0.2123,
+  "hint": 4.8,
+  "rate_day0": 12.862728956575424
+ },
+ "XAF": {
+  "rows": 4029,
+  "days_est": 38,
+  "int_hit": 1.0,
+  "hint": 605,
+  "rate_day0": 1177.6770144243526
+ },
+ "BYN": {
+  "rows": 3844,
+  "days_est": 52,
+  "int_hit": 0.1818,
+  "hint": 3,
+  "rate_day0": 1.0
+ },
+ "AZN": {
+  "rows": 3760,
+  "days_est": 68,
+  "int_hit": 0.2247,
+  "hint": 1.7,
+  "rate_day0": 1.7000032583412834
+ },
+ "GHS": {
+  "rows": 3664,
+  "days_est": 56,
+  "int_hit": 0.289,
+  "hint": 11.5,
+  "rate_day0": 11.517464315056397
+ },
+ "CRC": {
+  "rows": 3483,
+  "days_est": 40,
+  "int_hit": 1.0,
+  "hint": 540,
+  "rate_day0": 363.815790970578
+ },
+ "NAD": {
+  "rows": 3475,
+  "days_est": 64,
+  "int_hit": 0.3496,
+  "hint": 18.5,
+  "rate_day0": 16.671668167116806
+ },
+ "AMD": {
+  "rows": 3412,
+  "days_est": 25,
+  "int_hit": 1.0,
+  "hint": 390,
+  "rate_day0": 425.4070081550524
+ },
+ "UZS": {
+  "rows": 3408,
+  "days_est": 63,
+  "int_hit": 1.0,
+  "hint": 11500,
+  "rate_day0": 12016.342225426577
+ },
+ "BAM": {
+  "rows": 3384,
+  "days_est": 31,
+  "int_hit": 0.1049,
+  "hint": 1.8,
+  "rate_day0": 1.0534162817066313
+ },
+ "ZWL": {
+  "rows": 3214,
+  "days_est": 35,
+  "int_hit": 1.0,
+  "hint": 1000,
+  "rate_day0": 1000.0
+ },
+ "MAD": {
+  "rows": 3143,
+  "days_est": 45,
+  "int_hit": 0.3108,
+  "hint": 10,
+  "rate_day0": 19.700625357088708
+ },
+ "CVE": {
+  "rows": 3052,
+  "days_est": 59,
+  "int_hit": 1.0,
+  "hint": 101,
+  "rate_day0": 98.98735931421554
+ },
+ "MKD": {
+  "rows": 3007,
+  "days_est": 26,
+  "int_hit": 0.3329,
+  "hint": 56,
+  "rate_day0": 27.542215330652354
+ },
+ "RSD": {
+  "rows": 2955,
+  "days_est": 61,
+  "int_hit": 1.0,
+  "hint": 108,
+  "rate_day0": 105.5149498856745
+ },
+ "KES": {
+  "rows": 2877,
+  "days_est": 62,
+  "int_hit": 1.0,
+  "hint": 140,
+  "rate_day0": 129.9692947712663
+ },
+ "HNL": {
+  "rows": 2857,
+  "days_est": 54,
+  "int_hit": 0.3752,
+  "hint": 24.6,
+  "rate_day0": 26.876354792251163
+ },
+ "BZD": {
+  "rows": 2791,
+  "days_est": 44,
+  "int_hit": 0.0666,
+  "hint": 2,
+  "rate_day0": 0.8049875418187454
+ },
+ "FJD": {
+  "rows": 2682,
+  "days_est": 42,
+  "int_hit": 0.1163,
+  "hint": 2.2,
+  "rate_day0": 1.1221077672299644
+ },
+ "TJS": {
+  "rows": 2631,
+  "days_est": 17,
+  "int_hit": 0.1064,
+  "hint": 11,
+  "rate_day0": 4.52394524216679
+ },
+ "MVR": {
+  "rows": 2533,
+  "days_est": 29,
+  "int_hit": 0.1942,
+  "hint": 15.4,
+  "rate_day0": 10.709734077371099
+ },
+ "CUP": {
+  "rows": 2427,
+  "days_est": 93,
+  "int_hit": 0.1965,
+  "hint": 24,
+  "rate_day0": 19.272959721174065
+ },
+ "RWF": {
+  "rows": 2364,
+  "days_est": 55,
+  "int_hit": 1.0,
+  "hint": 1130,
+  "rate_day0": 1477.7597162701343
+ },
+ "GNF": {
+  "rows": 2348,
+  "days_est": 32,
+  "int_hit": 1.0,
+  "hint": 8600,
+  "rate_day0": 4424.868824779283
+ },
+ "GEL": {
+  "rows": 2241,
+  "days_est": 93,
+  "int_hit": 0.0201,
+  "hint": 2.6,
+  "rate_day0": 1.9305019305019309
+ },
+ "YER": {
+  "rows": 2062,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 250,
+  "rate_day0": 109.49544498948843
+ },
+ "SDG": {
+  "rows": 2004,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 600,
+  "rate_day0": 1104.8631102229704
+ },
+ "VES": {
+  "rows": 1945,
+  "days_est": 44,
+  "int_hit": 0.2,
+  "hint": 27,
+  "rate_day0": 8.86894362012541
+ },
+ "PKR": {
+  "rows": 1889,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 285,
+  "rate_day0": 112.37981377893787
+ },
+ "NIO": {
+  "rows": 1860,
+  "days_est": 93,
+  "int_hit": 0.386,
+  "hint": 36.5,
+  "rate_day0": 37.081019245991946
+ },
+ "BND": {
+  "rows": 1803,
+  "days_est": 93,
+  "int_hit": 0.0067,
+  "hint": 1.35,
+  "rate_day0": 0.49442290957993845
+ },
+ "TOP": {
+  "rows": 1777,
+  "days_est": 93,
+  "int_hit": 0.0298,
+  "hint": 2.35,
+  "rate_day0": 2.3772732682338558
+ },
+ "ETB": {
+  "rows": 1767,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 55,
+  "rate_day0": 167.53729937345574
+ },
+ "MDL": {
+  "rows": 1680,
+  "days_est": 93,
+  "int_hit": 0.1232,
+  "hint": 18,
+  "rate_day0": 12.853461258599916
+ },
+ "CDF": {
+  "rows": 1617,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 2300,
+  "rate_day0": 1875.161146661039
+ },
+ "SRD": {
+  "rows": 1484,
+  "days_est": 93,
+  "int_hit": 0.3915,
+  "hint": 37,
+  "rate_day0": 35.245340859652224
+ },
+ "MRU": {
+  "rows": 1371,
+  "days_est": 93,
+  "int_hit": 0.4201,
+  "hint": 35,
+  "rate_day0": 40.41400102651562
+ },
+ "BTN": {
+  "rows": 1369,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 82,
+  "rate_day0": 101.99502264289498
+ },
+ "SSP": {
+  "rows": 1352,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 1000,
+  "rate_day0": 510.1780521401968
+ },
+ "IRR": {
+  "rows": 1307,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 42000,
+  "rate_day0": 105991.71144816464
+ },
+ "GYD": {
+  "rows": 1237,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 210,
+  "rate_day0": 102.11500600436234
+ },
+ "KGS": {
+  "rows": 1149,
+  "days_est": 93,
+  "int_hit": 0.7198,
+  "hint": 88,
+  "rate_day0": 70.14174321403975
+ },
+ "TMT": {
+  "rows": 1148,
+  "days_est": 93,
+  "int_hit": 0.034,
+  "hint": 3.5,
+  "rate_day0": 2.798714690278492
+ },
+ "SLL": {
+  "rows": 1145,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 20000,
+  "rate_day0": 18417.562988065423
+ },
+ "TZS": {
+  "rows": 1112,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 2350,
+  "rate_day0": 1544.4810543657331
+ },
+ "BOB": {
+  "rows": 1095,
+  "days_est": 93,
+  "int_hit": 0.1251,
+  "hint": 6.9,
+  "rate_day0": 12.169891687963975
+ },
+ "SYP": {
+  "rows": 1017,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 2500,
+  "rate_day0": 5000.577567309788
+ },
+ "DJF": {
+  "rows": 818,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 178,
+  "rate_day0": 137.81223083548667
+ },
+ "SBD": {
+  "rows": 783,
+  "days_est": 93,
+  "int_hit": 0.1852,
+  "hint": 8.3,
+  "rate_day0": 15.883352658079076
+ },
+ "NPR": {
+  "rows": 707,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 132,
+  "rate_day0": 117.47467059683294
+ },
+ "VUV": {
+  "rows": 583,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 120,
+  "rate_day0": 102.34352602369327
+ },
+ "ZMW": {
+  "rows": 535,
+  "days_est": 93,
+  "int_hit": 0.1664,
+  "hint": 20,
+  "rate_day0": 16.535526164576446
+ },
+ "TTD": {
+  "rows": 487,
+  "days_est": 93,
+  "int_hit": 0.1643,
+  "hint": 6.8,
+  "rate_day0": 17.254005805014387
+ },
+ "SHP": {
+  "rows": 453,
+  "days_est": 93,
+  "int_hit": 0.0155,
+  "hint": 0.8,
+  "rate_day0": 1.888128392730707
+ },
+ "AFN": {
+  "rows": 401,
+  "days_est": 93,
+  "int_hit": 0.7282,
+  "hint": 86,
+  "rate_day0": 72.91165400058006
+ },
+ "JMD": {
+  "rows": 380,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 155,
+  "rate_day0": 229.95906728602293
+ },
+ "GIP": {
+  "rows": 378,
+  "days_est": 93,
+  "int_hit": 0.0185,
+  "hint": 0.8,
+  "rate_day0": 1.35666802333469
+ },
+ "MZN": {
+  "rows": 377,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 64,
+  "rate_day0": 114.40338634023563
+ },
+ "LRD": {
+  "rows": 331,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 170,
+  "rate_day0": 374.91544319450986
+ },
+ "GMD": {
+  "rows": 315,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 60,
+  "rate_day0": 134.163582301811
+ },
+ "KMF": {
+  "rows": 306,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 450,
+  "rate_day0": 448.006081732432
+ },
+ "KPW": {
+  "rows": 246,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 900,
+  "rate_day0": 983.3363816761164
+ },
+ "SZL": {
+  "rows": 240,
+  "days_est": 93,
+  "int_hit": 0.1,
+  "hint": 18.5,
+  "rate_day0": 10.055467635389343
+ },
+ "BIF": {
+  "rows": 208,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 2800,
+  "rate_day0": 1052.9363766842623
+ },
+ "MWK": {
+  "rows": 205,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 1030,
+  "rate_day0": 1183.2099134752375
+ },
+ "LSL": {
+  "rows": 202,
+  "days_est": 93,
+  "int_hit": 0.1931,
+  "hint": 18.5,
+  "rate_day0": 16.42306606490562
+ },
+ "HTG": {
+  "rows": 166,
+  "days_est": 93,
+  "int_hit": 0.5602,
+  "hint": 140,
+  "rate_day0": 52.56518082422201
+ },
+ "SCR": {
+  "rows": 154,
+  "days_est": 93,
+  "int_hit": 0.1169,
+  "hint": 13.5,
+  "rate_day0": 12.862294665524077
+ },
+ "SOS": {
+  "rows": 129,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 570,
+  "rate_day0": 1219.3684484450127
+ },
+ "MGA": {
+  "rows": 128,
+  "days_est": 93,
+  "int_hit": 1.0,
+  "hint": 4400,
+  "rate_day0": 1422.2138495968816
+ },
+ "STN": {
+  "rows": 78,
+  "days_est": 93,
+  "int_hit": 0.5513,
+  "hint": 22.5,
+  "rate_day0": 54.84777693655267
+ },
+ "WST": {
+  "rows": 53,
+  "days_est": 93,
+  "int_hit": 0.0189,
+  "hint": 2.7,
+  "rate_day0": 1.7116630273450406
+ },
+ "ERN": {
+  "rows": 14,
+  "days_est": 93,
+  "int_hit": 0.1429,
+  "hint": 15,
+  "rate_day0": 10.023053021950487
+ },
+ "FKP": {
+  "rows": 5,
+  "days_est": 93,
+  "int_hit": 0.2,
+  "hint": 0.8,
+  "rate_day0": 1.0148962410678988
+ },
+ "SVC": {
+  "rows": 4,
+  "days_est": 93,
+  "int_hit": 0.5,
+  "hint": 8.75,
+  "rate_day0": 10.052984200307291
+ }
+}
