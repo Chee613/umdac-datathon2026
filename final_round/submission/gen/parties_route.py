@@ -214,6 +214,32 @@ def _assign_bank_cell_accounts(
     return local_ids, k
 
 
+# Per-customer activity (Jun Onn's v18 table, 2026-12-01 prototype): for every real customer of every bank,
+# its number of payments sent (no) and received (nb) in the 10M data, plus business/consumer type per role
+# and a small histogram of receive-only customers with 1-3 payments. Rows of a (bank, type) cell are handed
+# to that cell's customers by exact 1-in-10 thinning (multivariate hypergeometric), so the rank-size curve of
+# account activity and the both-roles overlap follow the real data. Bank order is identical to world.bic_list.
+USE_ONN_UNITS = True
+_ONN = None
+
+
+def _onn_units():
+    global _ONN
+    if _ONN is None:
+        import os
+        z = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ref", "onn_parties.npz"))
+        n_u = len(z["no"])
+        _ONN = {
+            "ptr": np.concatenate([[0], np.cumsum(z["deg"].astype(np.int64))]),
+            "no": z["no"].astype(np.int64),
+            "nb": z["nb"].astype(np.int64),
+            "ot": np.unpackbits(z["ot"])[:n_u].astype(np.int8),
+            "bt": np.unpackbits(z["bt"])[:n_u].astype(np.int8),
+            "hist": z["hist"].astype(np.int64),
+        }
+    return _ONN
+
+
 def generate_accounts(
     world: World,
     rng: np.random.Generator,
@@ -269,6 +295,7 @@ def generate_accounts(
         used_cid[c] = True
         return c
 
+    unit_str: dict[int, str] = {}       # customer unit -> account string (same string in both roles)
     for cell_i in range(world.n_banks * 2):
         lo, hi = int(o_offsets[cell_i]), int(o_offsets[cell_i + 1])
         cnt = hi - lo
@@ -287,11 +314,31 @@ def generate_accounts(
         ot3_tgt = int(world.o_top3_1m[bi, is_b])
         sig = 1.32 if is_b else 0.94
 
-        local_ids, k = _assign_bank_cell_accounts(rng, cnt, u_tgt, f1_tgt, mx_tgt, sig, ot2_tgt, ot3_tgt)
+        units_o = None
+        if USE_ONN_UNITS:
+            U = _onn_units()
+            ua = np.arange(U["ptr"][bi], U["ptr"][bi + 1])
+            ua = ua[(U["no"][ua] > 0) & (U["ot"][ua] == is_b)]
+            if len(ua) and int(U["no"][ua].sum()) >= cnt:
+                c_u = rng.multivariate_hypergeometric(U["no"][ua], cnt)
+                units_o = ua[c_u > 0]
+                local_ids = np.repeat(np.arange(len(units_o), dtype=np.int32), c_u[c_u > 0])
+                rng.shuffle(local_ids)
+                k = len(units_o)
+        if units_o is None:
+            local_ids, k = _assign_bank_cell_accounts(rng, cnt, u_tgt, f1_tgt, mx_tgt, sig, ot2_tgt, ot3_tgt)
         base_aid = len(o_acct_strs)
         o_acct_id[o_ord[lo:hi]] = base_aid + local_ids
-        for _ in range(k):
-            o_acct_strs.append(world.format_account(bi, sender_cid(ci)))
+        for j_u in range(k):
+            if units_o is not None:
+                u_id = int(units_o[j_u])
+                s_acc = unit_str.get(u_id)
+                if s_acc is None:
+                    s_acc = world.format_account(bi, sender_cid(ci))
+                    unit_str[u_id] = s_acc
+                o_acct_strs.append(s_acc)
+            else:
+                o_acct_strs.append(world.format_account(bi, sender_cid(ci)))
             o_acct_bank.append(bi)
             o_acct_is_B.append(is_b)
             o_acct_cc.append(ci)
@@ -307,6 +354,7 @@ def generate_accounts(
     b_acct_bank: list[int] = []
     b_acct_is_B: list[int] = []
     b_acct_addr_cc: list[int] = []
+    b_unit_strs: list[str] = []         # account string chosen by unit thinning ("" = not yet assigned)
 
     for cell_i in range(world.n_banks * 2):
         lo, hi = int(b_offsets[cell_i]), int(b_offsets[cell_i + 1])
@@ -326,9 +374,39 @@ def generate_accounts(
         t3_tgt = int(world.b_top3_1m[bi, is_b])
         sig = 1.70 if is_b else 1.50
 
-        local_ids, k = _assign_bank_cell_accounts(rng, cnt, u_tgt, f1_tgt, mx_tgt, sig, t2_tgt, t3_tgt)
+        units_b = None
+        if USE_ONN_UNITS:
+            U = _onn_units()
+            ua = np.arange(U["ptr"][bi], U["ptr"][bi + 1])
+            ua = ua[(U["nb"][ua] > 0) & (U["bt"][ua] == is_b)]
+            h_c = U["hist"][bi, :, is_b]                       # receive-only customers with 1, 2, 3 payments
+            w_all = np.concatenate([U["nb"][ua], np.repeat(np.array([1, 2, 3], dtype=np.int64), h_c)])
+            if len(w_all) and int(w_all.sum()) >= cnt:
+                c_u = rng.multivariate_hypergeometric(w_all, cnt)
+                sel = np.flatnonzero(c_u > 0)
+                units_b = np.full(len(sel), -1, dtype=np.int64)
+                explicit = sel < len(ua)
+                units_b[explicit] = ua[sel[explicit]]
+                local_ids = np.repeat(np.arange(len(sel), dtype=np.int32), c_u[sel])
+                rng.shuffle(local_ids)
+                k = len(sel)
+        if units_b is None:
+            local_ids, k = _assign_bank_cell_accounts(rng, cnt, u_tgt, f1_tgt, mx_tgt, sig, t2_tgt, t3_tgt)
         base_bid = len(b_acct_bank)
         b_acct_id[b_ord[lo:hi]] = base_bid + local_ids
+        if units_b is not None:
+            for u_id in units_b.tolist():
+                if u_id < 0:
+                    b_unit_strs.append("")                     # receive-only, gets a fresh number below
+                else:
+                    s_acc = unit_str.get(u_id)
+                    if s_acc is None:
+                        cid_u = sender_cid(ci) if U["no"][u_id] > 0 else receiver_cid()
+                        s_acc = world.format_account(bi, cid_u)
+                        unit_str[u_id] = s_acc
+                    b_unit_strs.append(s_acc)
+        else:
+            b_unit_strs.extend([""] * k)
         # Draw exact B/C-separated mirrored address countries for these k accounts!
         mir_p = world.b_mirror_probs_B[ci] if is_b else world.b_mirror_probs_C[ci]
         addr_ccs = rng.choice(world.n_cc, size=k, p=mir_p)
@@ -339,7 +417,7 @@ def generate_accounts(
     # Degree-preserving 1-to-1 same-bank sender<->receiver string reuse (~50% senders also receive; ~60% receiver tx shared)
     n_o_acct = len(o_acct_strs)
     n_b_acct = len(b_acct_bank)
-    b_acct_strs: list[str] = [""] * n_b_acct
+    b_acct_strs: list[str] = list(b_unit_strs) if USE_ONN_UNITS else [""] * n_b_acct
     o_vol = np.bincount(o_acct_id, minlength=n_o_acct).astype(np.float64)
     b_vol = np.bincount(b_acct_id, minlength=n_b_acct).astype(np.float64)
     send_rows_bank = np.bincount(o_bank, minlength=world.n_banks).astype(np.float64)
@@ -362,7 +440,7 @@ def generate_accounts(
         s_ids = o_by_bank[int(o_bk_off[bi]) : int(o_bk_off[bi + 1])]
         r_ids = b_by_bank[int(b_bk_off[bi]) : int(b_bk_off[bi + 1])]
         ns_b, nr_b = len(s_ids), len(r_ids)
-        if ns_b > 0 and nr_b > 0:
+        if ns_b > 0 and nr_b > 0 and not USE_ONN_UNITS:
             p_sr = 0.505 * min(1.0, 16.0 * send_rows_bank[bi] / max(ben_rows_bank[bi], 1.0))
             n_pick = min(ns_b, nr_b, int(acct_rng.binomial(ns_b, p_sr)))
             if n_pick > 0:
