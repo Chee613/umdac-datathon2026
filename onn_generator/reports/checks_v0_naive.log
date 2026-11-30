@@ -1,0 +1,36 @@
+=== V1. UNCOMPRESSED SIZE & ZIP PACKAGING ===
+  main.py                                            3,272 B
+  ref/naive.npz                                    107,851 B
+  TOTAL UNCOMPRESSED: 111,123 B (0.111 MB decimal; limit 5,000,000 B, target <= 4,500,000 B)
+  ZIP: my_generator/dist/submission_v0_naive.zip (103,445 B compressed, 111,123 B uncompressed) [PASS]
+
+=== V8. STATIC AST IMPORT AUDIT ===
+  third-party imports: ['numpy', 'polars']
+  stdlib imports     : ['os']
+  only stdlib + allowed libraries [PASS]
+
+=== V2/V3. ISOLATED RUN FROM FRESH UNZIP ===
+  runtime 22.0 s (limit 3600, target <= 900); peak RSS 1608.5 MB; sha256 aa305193d19a0b2321a8ae51c2b2c8a5c5ca600721f05da0e12c467800fe1eb1
+
+=== V6. DETERMINISM ACROSS PYTHONHASHSEED ===
+  PYTHONHASHSEED=0: 20.59 s, 1542.0 MB, sha256 aa305193d19a0b2321a8ae51c2b2c8a5c5ca600721f05da0e12c467800fe1eb1
+  PYTHONHASHSEED=12345: 21.47 s, 1600.5 MB, sha256 aa305193d19a0b2321a8ae51c2b2c8a5c5ca600721f05da0e12c467800fe1eb1
+  identical SHA-256 across 3 runs [PASS]
+
+=== V4. FORMAT (all rows, RFC 4180) ===
+  header exact (20 cols, no DISCLAIMER), 1,000,000 rows, ints clean, USD <= 2 dp, no BOM, UTF-8 strict [PASS]
+  empty ANOMALY_TYPE rows: 999,312
+
+=== V5. NO COPIED RECORDS vs ALL ORIGINAL ROWS ===
+  orig_rows: 10000000
+  full_row_matches: 0
+  strong_key_matches: 0
+  ordering_account_reused: 0
+  beneficiary_account_reused: 0
+  ordering_details_reused: 0
+  beneficiary_details_reused: 0
+  gen_distinct: {'ORDERING_ACCOUNT': 289387, 'BENEFICIARY_ACCOUNT': 603614, 'ORDERING_DETAILS': 5, 'BENEFICIARY_DETAILS': 5}
+  elapsed_s: 79.7
+  0 full-row and 0 strong-key matches [PASS]
+
+ALL REQUESTED CHECKS PASSED.

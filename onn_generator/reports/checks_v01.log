@@ -1,0 +1,72 @@
+=== V1. UNCOMPRESSED SIZE & ZIP PACKAGING ===
+  main.py                                              525 B
+  gen/__init__.py                                        1 B
+  gen/accounts.py                                    1,906 B
+  gen/anomalies.py                                   5,642 B
+  gen/pipeline.py                                    6,067 B
+  gen/stations.py                                   10,922 B
+  gen/text_placeholder.py                            1,489 B
+  gen/world.py                                       3,291 B
+  ref/banks.npz                                    143,999 B
+  ref/corridors.npz                              1,108,634 B
+  ref/currency.npz                                  34,589 B
+  ref/fx.npz                                        68,695 B
+  ref/parties.npz                                  476,126 B
+  ref/world.json                                    31,554 B
+  TOTAL UNCOMPRESSED: 1,893,440 B (1.893 MB decimal; limit 5,000,000 B, target <= 4,500,000 B)
+  ZIP: my_generator/dist/submission_v01.zip (1,849,849 B compressed, 1,893,440 B uncompressed) [PASS]
+
+=== V8. STATIC AST IMPORT AUDIT ===
+  third-party imports: ['numpy', 'polars']
+  stdlib imports     : ['json', 'os', 'sys', 'time']
+  only stdlib + allowed libraries [PASS]
+
+=== V2/V3. ISOLATED RUN FROM FRESH UNZIP ===
+  [stdout] [gen    0.3s] world loaded: 8739 banks, 571,071 corridors, 492,993 customer units
+           [gen    1.6s] Station 4 routes for 999,764 base payments
+           [gen    5.2s] Station 2 parties
+           [gen    9.4s] Stations 1/5 clock, currency, conversions, duration
+           [gen    9.7s] Station 3 amounts
+           [gen    9.9s] Station 7 expansion + shuffle
+           [gen   19.3s] paths and accounts
+           [gen   41.0s] wrote 1,000,000 rows -> C:\Users\yongj\AppData\Local\Temp\mygen_check_wfowxh76\output.csv (385.5 MB)
+  runtime 43.11 s (limit 3600, target <= 900); peak RSS 697.5 MB; sha256 9c6bda5ea81ce1bc59f136075a2374f57509c01a8bb50926685ebfd57e4e7816
+
+=== V6. DETERMINISM ACROSS PYTHONHASHSEED ===
+  [stdout] [gen    0.3s] world loaded: 8739 banks, 571,071 corridors, 492,993 customer units
+           [gen    1.3s] Station 4 routes for 999,764 base payments
+           [gen    4.4s] Station 2 parties
+           [gen    8.3s] Stations 1/5 clock, currency, conversions, duration
+           [gen    8.6s] Station 3 amounts
+           [gen    8.7s] Station 7 expansion + shuffle
+           [gen   18.6s] paths and accounts
+           [gen   38.5s] wrote 1,000,000 rows -> C:\Users\yongj\AppData\Local\Temp\mygen_check_8s29mq8h\output.csv (385.5 MB)
+  [stdout] [gen    0.3s] world loaded: 8739 banks, 571,071 corridors, 492,993 customer units
+           [gen    1.4s] Station 4 routes for 999,764 base payments
+           [gen    4.9s] Station 2 parties
+           [gen    9.0s] Stations 1/5 clock, currency, conversions, duration
+           [gen    9.3s] Station 3 amounts
+           [gen    9.4s] Station 7 expansion + shuffle
+           [gen   18.9s] paths and accounts
+           [gen   41.8s] wrote 1,000,000 rows -> C:\Users\yongj\AppData\Local\Temp\mygen_check_5z888z0d\output.csv (385.5 MB)
+  PYTHONHASHSEED=0: 40.26 s, 705.1 MB, sha256 9c6bda5ea81ce1bc59f136075a2374f57509c01a8bb50926685ebfd57e4e7816
+  PYTHONHASHSEED=12345: 43.63 s, 707.3 MB, sha256 9c6bda5ea81ce1bc59f136075a2374f57509c01a8bb50926685ebfd57e4e7816
+  identical SHA-256 across 3 runs [PASS]
+
+=== V4. FORMAT (all rows, RFC 4180) ===
+  header exact (20 cols, no DISCLAIMER), 1,000,000 rows, ints clean, USD <= 2 dp, no BOM, UTF-8 strict [PASS]
+  empty ANOMALY_TYPE rows: 999,317
+
+=== V5. NO COPIED RECORDS vs ALL ORIGINAL ROWS ===
+  orig_rows: 10000000
+  full_row_matches: 0
+  strong_key_matches: 0
+  ordering_account_reused: 4
+  beneficiary_account_reused: 41
+  ordering_details_reused: 0
+  beneficiary_details_reused: 0
+  gen_distinct: {'ORDERING_ACCOUNT': 150383, 'BENEFICIARY_ACCOUNT': 418034, 'ORDERING_DETAILS': 866992, 'BENEFICIARY_DETAILS': 934762}
+  elapsed_s: 61.6
+  0 full-row and 0 strong-key matches [PASS]
+
+ALL REQUESTED CHECKS PASSED.

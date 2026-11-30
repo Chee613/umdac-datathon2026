@@ -1,0 +1,1267 @@
+{
+  "run_name": "seed_v12_s1",
+  "target_path": "C:/Users/yongj/AppData/Local/Temp/claude/99a1860c2bee15a1/9dbffef8-0002-4f23-8d05-e3984d790b1c/scratchpad/variants\\seed_v12_s1\\output.csv",
+  "ref_rows": 1000000,
+  "gen_rows": 1000000,
+  "composite_distance": 0.013906292826308194,
+  "composite_score_100": 98.60937071736919,
+  "pillars": {
+    "dist_jsd_mean": 0.009732990340023182,
+    "text_jsd_mean": 0.027927113737678717,
+    "theils_u_20x20_mae": 0.0011348575792800842,
+    "theils_u_20x20_max": 0.03082572210629292,
+    "theils_u_ext_mae": 0.0013119443929653085,
+    "graph_dist_mean": 0.02442773344065023
+  },
+  "weights": {
+    "dist": 0.3,
+    "text": 0.25,
+    "theils_u": 0.3,
+    "graph": 0.15
+  },
+  "column_pillar_jsd": {
+    "EPOCH_SECONDS": 0.00608830572469061,
+    "USD_AMOUNT": 0.00980950219501708,
+    "TOTAL_DURATION": 0.0063027516008746995,
+    "CURRENCY_CODE": 0.00707497214235315,
+    "ORDERING_BIC8": 0.05219810801534457,
+    "BENEFICIARY_BIC8": 0.05187139734799427,
+    "CONTINUITY_QFLAG": 0.0011309986421091567,
+    "CURRENCY_CONVERSION_COUNT": 0.0016416041862423992,
+    "PARTICIPANT_COUNT": 0.0020604531973815498,
+    "TRANSACTION_TYPE_CODE": 0.001501450932360234,
+    "ORDERING_TYPE": 0.0008865403362996432,
+    "BENEFICIARY_TYPE": 0.00014059201250258852,
+    "ANOMALY_TYPE": 0.0011596619771191573,
+    "ORDERING_ACCOUNT": 0.007689817687615949,
+    "BENEFICIARY_ACCOUNT": 0.004817676712136566,
+    "BIC8_PATH": 0.0013540127303292699
+  },
+  "categorical_detail": {
+    "CURRENCY_CODE": {
+      "jsd_unbucketed": 0.00707497214235315,
+      "jsd_top200": 0.0070749721423550675,
+      "ref_distinct": 153,
+      "gen_distinct": 153
+    },
+    "ORDERING_BIC8": {
+      "jsd_unbucketed": 0.05219810801534457,
+      "jsd_top200": 0.009036288822710013,
+      "ref_distinct": 6924,
+      "gen_distinct": 6927
+    },
+    "BENEFICIARY_BIC8": {
+      "jsd_unbucketed": 0.05187139734799427,
+      "jsd_top200": 0.007907356354156968,
+      "ref_distinct": 6755,
+      "gen_distinct": 6701
+    },
+    "CONTINUITY_QFLAG": {
+      "jsd_unbucketed": 0.0011309986421091567,
+      "jsd_top200": 0.0011309986421091567,
+      "ref_distinct": 2,
+      "gen_distinct": 2
+    },
+    "CURRENCY_CONVERSION_COUNT": {
+      "jsd_unbucketed": 0.0016416041862423992,
+      "jsd_top200": 0.0016416041862423992,
+      "ref_distinct": 14,
+      "gen_distinct": 13
+    },
+    "PARTICIPANT_COUNT": {
+      "jsd_unbucketed": 0.0020604531973815498,
+      "jsd_top200": 0.0020604531973815446,
+      "ref_distinct": 15,
+      "gen_distinct": 14
+    },
+    "TRANSACTION_TYPE_CODE": {
+      "jsd_unbucketed": 0.001501450932360234,
+      "jsd_top200": 0.001501450932360223,
+      "ref_distinct": 3,
+      "gen_distinct": 3
+    },
+    "ORDERING_TYPE": {
+      "jsd_unbucketed": 0.0008865403362996432,
+      "jsd_top200": 0.0008865403362996432,
+      "ref_distinct": 2,
+      "gen_distinct": 2
+    },
+    "BENEFICIARY_TYPE": {
+      "jsd_unbucketed": 0.00014059201250258852,
+      "jsd_top200": 0.00014059201250258852,
+      "ref_distinct": 2,
+      "gen_distinct": 2
+    },
+    "ANOMALY_TYPE": {
+      "jsd_unbucketed": 0.0011596619771191573,
+      "jsd_top200": 0.0011596619771191575,
+      "ref_distinct": 7,
+      "gen_distinct": 7
+    },
+    "BIC8_PATH": {
+      "jsd_unbucketed": 0.7347997304397913,
+      "jsd_top200": 0.00841780150902503,
+      "ref_distinct": 615256,
+      "gen_distinct": 616871
+    },
+    "ORDERING_ACCOUNT": {
+      "jsd_unbucketed": 0.9999977700763791,
+      "jsd_top200": 0.2643843702334563,
+      "ref_distinct": 149971,
+      "gen_distinct": 150574
+    },
+    "BENEFICIARY_ACCOUNT": {
+      "jsd_unbucketed": 0.9999937450929359,
+      "jsd_top200": 0.22319462440547633,
+      "ref_distinct": 414097,
+      "gen_distinct": 417326
+    }
+  },
+  "graph": {
+    "endpoint": {
+      "ref_nodes": 7456,
+      "gen_nodes": 7430,
+      "ref_edges": 348077,
+      "gen_edges": 348372,
+      "top50_node_overlap": 49,
+      "top50_node_jaccard": 0.9607843137254902,
+      "jsds": {
+        "out_unw": 0.0318439649489374,
+        "in_unw": 0.026461159007702916,
+        "out_w": 0.025999041797494092,
+        "in_w": 0.023384620022583902,
+        "edge_w": 0.004306168525940918
+      }
+    },
+    "hop": {
+      "ref_nodes": 7506,
+      "gen_nodes": 7516,
+      "ref_edges": 563400,
+      "gen_edges": 563641,
+      "top50_node_overlap": 48,
+      "top50_node_jaccard": 0.9230769230769231,
+      "jsds": {
+        "out_unw": 0.029520777967580673,
+        "in_unw": 0.02796632747498806,
+        "out_w": 0.02987837185527616,
+        "in_w": 0.02958542792832901,
+        "edge_w": 0.00418694175896963
+      },
+      "top50_edge_overlap": 46
+    }
+  },
+  "theils_u_worst15": [
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "CURRENCY_CODE",
+      "u_ref": 0.09638239063866319,
+      "u_gen": 0.1272081127449561,
+      "abs_diff": 0.03082572210629292
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "TOTAL_DURATION",
+      "u_ref": 0.015400185994762516,
+      "u_gen": 0.035883703048348,
+      "abs_diff": 0.020483517053585486
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "ORDERING_DETAILS",
+      "u_ref": 0.010996788787843966,
+      "u_gen": 0.029614742596687896,
+      "abs_diff": 0.01861795380884393
+    },
+    {
+      "x": "ORDERING_DETAILS",
+      "y": "ORDERING_TOKENS",
+      "u_ref": 0.3547187652229124,
+      "u_gen": 0.373042689172273,
+      "abs_diff": 0.01832392394936061
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "ORDERING_BIC8",
+      "u_ref": 0.07103739043988141,
+      "u_gen": 0.08912346014175374,
+      "abs_diff": 0.01808606970187232
+    },
+    {
+      "x": "ORDERING_TOKENS",
+      "y": "ORDERING_DETAILS",
+      "u_ref": 0.34257656438019984,
+      "u_gen": 0.3599598655173361,
+      "abs_diff": 0.017383301137136264
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "BENEFICIARY_TOKENS",
+      "u_ref": 0.015747180902346298,
+      "u_gen": 0.032922604389935335,
+      "abs_diff": 0.017175423487589037
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "ORDERING_TOKENS",
+      "u_ref": 0.018704135215645696,
+      "u_gen": 0.035079055112412987,
+      "abs_diff": 0.01637491989676729
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "BENEFICIARY_DETAILS",
+      "u_ref": 0.01529783760305897,
+      "u_gen": 0.03158239422268938,
+      "abs_diff": 0.016284556619630408
+    },
+    {
+      "x": "BENEFICIARY_ACCOUNT",
+      "y": "BENEFICIARY_DETAILS",
+      "u_ref": 0.04801081682392953,
+      "u_gen": 0.033747916653512,
+      "abs_diff": 0.01426290017041753
+    },
+    {
+      "x": "BENEFICIARY_TOKENS",
+      "y": "BENEFICIARY_DETAILS",
+      "u_ref": 0.3338842870679308,
+      "u_gen": 0.3478169864223635,
+      "abs_diff": 0.013932699354432754
+    },
+    {
+      "x": "BENEFICIARY_DETAILS",
+      "y": "BENEFICIARY_TOKENS",
+      "u_ref": 0.34511701687456964,
+      "u_gen": 0.3581788985191433,
+      "abs_diff": 0.01306188164457367
+    },
+    {
+      "x": "BENEFICIARY_ACCOUNT",
+      "y": "BENEFICIARY_TOKENS",
+      "u_ref": 0.026650235534997076,
+      "u_gen": 0.01646836362196539,
+      "abs_diff": 0.010181871913031687
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "ORDERING_ACCOUNT",
+      "u_ref": 0.025942634228305145,
+      "u_gen": 0.035272372515675644,
+      "abs_diff": 0.0093297382873705
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "EPOCH_SECONDS",
+      "u_ref": 0.01065030028700223,
+      "u_gen": 0.018938903134814736,
+      "abs_diff": 0.008288602847812505
+    }
+  ],
+  "theils_u_ext_worst15": [
+    {
+      "x": "O_TEXT_STYLE",
+      "y": "O_CC",
+      "u_ref": 0.13232443653396672,
+      "u_gen": 0.028970638180829008,
+      "abs_diff": 0.10335379835313771
+    },
+    {
+      "x": "O_TEXT_STYLE",
+      "y": "H1_CC",
+      "u_ref": 0.11407797211359971,
+      "u_gen": 0.025615035502750332,
+      "abs_diff": 0.08846293661084938
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "HLAST_CC",
+      "u_ref": 0.19279182929658656,
+      "u_gen": 0.23621233661475996,
+      "abs_diff": 0.0434205073181734
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "B_CC",
+      "u_ref": 0.1934325166319616,
+      "u_gen": 0.2362719442434854,
+      "abs_diff": 0.04283942761152382
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "H1_CC",
+      "u_ref": 0.11202416067488587,
+      "u_gen": 0.14512620733275877,
+      "abs_diff": 0.033102046657872905
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "O_CC",
+      "u_ref": 0.11331124867638515,
+      "u_gen": 0.14536590065245064,
+      "abs_diff": 0.032054651976065496
+    },
+    {
+      "x": "O_TEXT_STYLE",
+      "y": "CURRENCY_CODE",
+      "u_ref": 0.04108990908075979,
+      "u_gen": 0.009461445356986252,
+      "abs_diff": 0.03162846372377354
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "CURRENCY_CODE",
+      "u_ref": 0.09638239063866319,
+      "u_gen": 0.1272081127449561,
+      "abs_diff": 0.03082572210629292
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "TOTAL_DURATION",
+      "u_ref": 0.015400185994762516,
+      "u_gen": 0.035883703048348,
+      "abs_diff": 0.020483517053585486
+    },
+    {
+      "x": "O_CC",
+      "y": "O_TEXT_STYLE",
+      "u_ref": 0.023498006785682667,
+      "u_gen": 0.005112707217301287,
+      "abs_diff": 0.018385299568381377
+    },
+    {
+      "x": "H1_CC",
+      "y": "O_TEXT_STYLE",
+      "u_ref": 0.020257845720430708,
+      "u_gen": 0.0045209447133877445,
+      "abs_diff": 0.015736901007042964
+    },
+    {
+      "x": "CURRENCY_CODE",
+      "y": "O_TEXT_STYLE",
+      "u_ref": 0.009853237923850029,
+      "u_gen": 0.0022570071424659662,
+      "abs_diff": 0.007596230781384062
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "USD_AMOUNT",
+      "u_ref": 0.09110636776589918,
+      "u_gen": 0.0984410448426937,
+      "abs_diff": 0.007334677076794513
+    },
+    {
+      "x": "ANOMALY_TYPE",
+      "y": "O_IS_IBAN",
+      "u_ref": 0.008476874524411036,
+      "u_gen": 0.014283301172796997,
+      "abs_diff": 0.005806426648385961
+    },
+    {
+      "x": "O_TEXT_STYLE",
+      "y": "O_IS_IBAN",
+      "u_ref": 0.00487563641428978,
+      "u_gen": 0.00039436694522286634,
+      "abs_diff": 0.004481269469066913
+    }
+  ],
+  "features_sorted_worst": [
+    {
+      "feature": "ORDERING_ACCOUNT [raw_exact]",
+      "group": "entity_raw_diagnostic",
+      "jsd": 0.9999977700763791,
+      "jsd_top200": 0.2643843702334563,
+      "detail": "distinct ref=149,971 gen=150,574"
+    },
+    {
+      "feature": "BENEFICIARY_ACCOUNT [raw_exact]",
+      "group": "entity_raw_diagnostic",
+      "jsd": 0.9999937450929359,
+      "jsd_top200": 0.22319462440547633,
+      "detail": "distinct ref=414,097 gen=417,326"
+    },
+    {
+      "feature": "BIC8_PATH [raw_exact]",
+      "group": "entity_raw_diagnostic",
+      "jsd": 0.7347997304397913,
+      "jsd_top200": 0.00841780150902503,
+      "detail": "distinct ref=615,256 gen=616,871"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[company_keyword]",
+      "group": "tokens_tag_len",
+      "jsd": 0.10297177859583288,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[company_keyword]",
+      "group": "tokens_tag_len",
+      "jsd": 0.07923780187698336,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_DETAILS.letter_count",
+      "group": "text_metric",
+      "jsd": 0.07902841149712657,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_DETAILS.char_len",
+      "group": "text_metric",
+      "jsd": 0.07114043074431681,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[first_name]",
+      "group": "tokens_tag_len",
+      "jsd": 0.06512982633357077,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_DETAILS.digit_count",
+      "group": "text_metric",
+      "jsd": 0.06228069942395144,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[other_words]",
+      "group": "tokens_tag_len",
+      "jsd": 0.05604946444119927,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[last_name]",
+      "group": "tokens_tag_len",
+      "jsd": 0.05541288544262332,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[street]",
+      "group": "tokens_tag_len",
+      "jsd": 0.05529500183444187,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_DETAILS.space_count",
+      "group": "text_metric",
+      "jsd": 0.05485521672135895,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_DETAILS.letter_count",
+      "group": "text_metric",
+      "jsd": 0.05482822808900195,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[first_name]",
+      "group": "tokens_tag_len",
+      "jsd": 0.05425333766278159,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_DETAILS.word_count",
+      "group": "text_metric",
+      "jsd": 0.0537113249238255,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_DETAILS.word_count",
+      "group": "text_metric",
+      "jsd": 0.05349992947631089,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_BIC8",
+      "group": "ref_categorical",
+      "jsd": 0.05219810801534457,
+      "jsd_top200": 0.009036288822710013,
+      "detail": "distinct ref=6,924 gen=6,927"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[line_break]",
+      "group": "tokens_tag_len",
+      "jsd": 0.05212522477681775,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_BIC8",
+      "group": "ref_categorical",
+      "jsd": 0.05187139734799427,
+      "jsd_top200": 0.007907356354156968,
+      "detail": "distinct ref=6,755 gen=6,701"
+    },
+    {
+      "feature": "BENEFICIARY_DETAILS.tag_count",
+      "group": "text_metric",
+      "jsd": 0.051477234557557795,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[city]",
+      "group": "tokens_tag_len",
+      "jsd": 0.051346625186405315,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[city]",
+      "group": "tokens_tag_len",
+      "jsd": 0.05055813712549619,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[line_break]",
+      "group": "tokens_tag_len",
+      "jsd": 0.04950905072419763,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_DETAILS.space_count",
+      "group": "text_metric",
+      "jsd": 0.04907022796927142,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.digit_count",
+      "group": "text_metric",
+      "jsd": 0.04880024253740563,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.letter_count",
+      "group": "text_metric",
+      "jsd": 0.04795195128664251,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_DETAILS.char_len",
+      "group": "text_metric",
+      "jsd": 0.04771626144370358,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[last_name]",
+      "group": "tokens_tag_count",
+      "jsd": 0.04493574730424629,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_DETAILS.tag_count",
+      "group": "text_metric",
+      "jsd": 0.04434731678452823,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.char_len",
+      "group": "text_metric",
+      "jsd": 0.04365213009311588,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_DETAILS.digit_count",
+      "group": "text_metric",
+      "jsd": 0.04325853513098955,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[last_name]",
+      "group": "tokens_tag_len",
+      "jsd": 0.043004500286644376,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[street]",
+      "group": "tokens_tag_len",
+      "jsd": 0.041861449322378015,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.letter_count",
+      "group": "text_metric",
+      "jsd": 0.041851373912772695,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.space_count",
+      "group": "text_metric",
+      "jsd": 0.04159477761066285,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.punct_count",
+      "group": "text_metric",
+      "jsd": 0.040048883103533654,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "graph_hop.top50_node_miss",
+      "group": "graph",
+      "jsd": 0.040000000000000036,
+      "detail": "overlap=48/50"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[other_words]",
+      "group": "tokens_tag_count",
+      "jsd": 0.0389246317885346,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_DETAILS.punct_count",
+      "group": "text_metric",
+      "jsd": 0.03880759737184003,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.punct_count",
+      "group": "text_metric",
+      "jsd": 0.038564755971423025,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[other_words]",
+      "group": "tokens_tag_len",
+      "jsd": 0.038543108049630126,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[chr]",
+      "group": "tokens_tag_len",
+      "jsd": 0.03631791857565937,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count",
+      "group": "text_metric",
+      "jsd": 0.03571580473522437,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[post_code]",
+      "group": "tokens_tag_len",
+      "jsd": 0.035319963118380336,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[chr]",
+      "group": "tokens_tag_count",
+      "jsd": 0.03486622668016302,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[first_name]",
+      "group": "tokens_tag_count",
+      "jsd": 0.03463464270456592,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.space_count",
+      "group": "text_metric",
+      "jsd": 0.03290010173692463,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.word_count",
+      "group": "text_metric",
+      "jsd": 0.03237165838961034,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "graph_endpoint.out_unw",
+      "group": "graph",
+      "jsd": 0.0318439649489374,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "BENEFICIARY_DETAILS.line_count",
+      "group": "text_metric",
+      "jsd": 0.031781594404588324,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.char_len",
+      "group": "text_metric",
+      "jsd": 0.03173038122318567,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[business]",
+      "group": "tokens_tag_len",
+      "jsd": 0.03146692653998042,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_DETAILS.line_count",
+      "group": "text_metric",
+      "jsd": 0.030716142717749327,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[chr]",
+      "group": "tokens_tag_len",
+      "jsd": 0.030440438475608872,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[chr]",
+      "group": "tokens_tag_count",
+      "jsd": 0.02993866310755491,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "graph_hop.out_w",
+      "group": "graph",
+      "jsd": 0.02987837185527616,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[business]",
+      "group": "tokens_tag_len",
+      "jsd": 0.029797254751347126,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "graph_hop.in_w",
+      "group": "graph",
+      "jsd": 0.02958542792832901,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "graph_hop.out_unw",
+      "group": "graph",
+      "jsd": 0.029520777967580673,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[post_code]",
+      "group": "tokens_tag_len",
+      "jsd": 0.02907087178885587,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "graph_hop.in_unw",
+      "group": "graph",
+      "jsd": 0.02796632747498806,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "BENEFICIARY_DETAILS.punct_count",
+      "group": "text_metric",
+      "jsd": 0.027500574425156885,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[line_break]",
+      "group": "tokens_tag_count",
+      "jsd": 0.027392635860332377,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[other_words]",
+      "group": "tokens_tag_count",
+      "jsd": 0.027176447471745125,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.word_count",
+      "group": "text_metric",
+      "jsd": 0.026716183096743527,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "graph_endpoint.in_unw",
+      "group": "graph",
+      "jsd": 0.026461159007702916,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "graph_endpoint.out_w",
+      "group": "graph",
+      "jsd": 0.025999041797494092,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[line_break]",
+      "group": "tokens_tag_count",
+      "jsd": 0.025967291252246352,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count",
+      "group": "text_metric",
+      "jsd": 0.0253526484220465,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.digit_count",
+      "group": "text_metric",
+      "jsd": 0.025201615597362517,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "ORDERING_ACCOUNT.digit_count",
+      "group": "account_struct",
+      "jsd": 0.02362285319916705,
+      "detail": "discrete"
+    },
+    {
+      "feature": "graph_endpoint.in_w",
+      "group": "graph",
+      "jsd": 0.023384620022583902,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "graph_endpoint.top50_node_miss",
+      "group": "graph",
+      "jsd": 0.020000000000000018,
+      "detail": "overlap=49/50"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[city]",
+      "group": "tokens_tag_count",
+      "jsd": 0.01984918227377064,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[country_code]",
+      "group": "tokens_tag_count",
+      "jsd": 0.018130461417732852,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[city]",
+      "group": "tokens_tag_count",
+      "jsd": 0.017311522961843497,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[country_code]",
+      "group": "tokens_tag_count",
+      "jsd": 0.01598196571993769,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[separator]",
+      "group": "tokens_tag_count",
+      "jsd": 0.015729920328227117,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[separator]",
+      "group": "tokens_tag_count",
+      "jsd": 0.01559980116224848,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_ACCOUNT.char_len",
+      "group": "account_struct",
+      "jsd": 0.012887965340244797,
+      "detail": "discrete"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.line_count",
+      "group": "text_metric",
+      "jsd": 0.012081358058630122,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[country_name]",
+      "group": "tokens_tag_count",
+      "jsd": 0.011254849879681443,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[last_name]",
+      "group": "tokens_tag_count",
+      "jsd": 0.01120117420166156,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_ACCOUNT.digit_count",
+      "group": "account_struct",
+      "jsd": 0.010807935152568135,
+      "detail": "discrete"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[country_name]",
+      "group": "tokens_tag_count",
+      "jsd": 0.010003346452524764,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "USD_AMOUNT",
+      "group": "numeric",
+      "jsd": 0.00980950219501708,
+      "detail": "log10_100bins"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[first_name]",
+      "group": "tokens_tag_count",
+      "jsd": 0.00960858022509357,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[stop_word]",
+      "group": "tokens_tag_count",
+      "jsd": 0.008722562204392438,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[business]",
+      "group": "tokens_tag_count",
+      "jsd": 0.008588405537754308,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[other_word]",
+      "group": "tokens_tag_count",
+      "jsd": 0.008294090655865278,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[stop_word]",
+      "group": "tokens_tag_len",
+      "jsd": 0.008189299204543164,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_ACCOUNT.tx_per_acct",
+      "group": "account_struct",
+      "jsd": 0.008055930415586169,
+      "detail": "distinct ref=414,097 gen=417,326"
+    },
+    {
+      "feature": "ORDERING_TOKENS.line_count",
+      "group": "text_metric",
+      "jsd": 0.007828883222819473,
+      "detail": "base_metric"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[stop_word]",
+      "group": "tokens_tag_count",
+      "jsd": 0.0076455558648624205,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[numerical]",
+      "group": "tokens_tag_len",
+      "jsd": 0.0074300514196424285,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "CURRENCY_CODE",
+      "group": "ref_categorical",
+      "jsd": 0.00707497214235315,
+      "jsd_top200": 0.0070749721423550675,
+      "detail": "distinct ref=153 gen=153"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[company_keyword]",
+      "group": "tokens_tag_count",
+      "jsd": 0.006965993295996239,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[other_word]",
+      "group": "tokens_tag_count",
+      "jsd": 0.006901289668067451,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_ACCOUNT.char_len",
+      "group": "account_struct",
+      "jsd": 0.006566292628992822,
+      "detail": "discrete"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[stop_word]",
+      "group": "tokens_tag_len",
+      "jsd": 0.006552110610073893,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_ACCOUNT.tx_per_acct",
+      "group": "account_struct",
+      "jsd": 0.006436543967562892,
+      "detail": "distinct ref=149,971 gen=150,574"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[finance_word]",
+      "group": "tokens_tag_count",
+      "jsd": 0.006389868293391247,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "TOTAL_DURATION",
+      "group": "numeric",
+      "jsd": 0.0063027516008746995,
+      "detail": "log10_100bins"
+    },
+    {
+      "feature": "EPOCH_SECONDS",
+      "group": "numeric",
+      "jsd": 0.00608830572469061,
+      "detail": "quantile_100bins"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[street]",
+      "group": "tokens_tag_count",
+      "jsd": 0.0057492975468506095,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[finance_word]",
+      "group": "tokens_tag_count",
+      "jsd": 0.005704334878721474,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[other_word]",
+      "group": "tokens_tag_len",
+      "jsd": 0.005553237144773322,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[numerical]",
+      "group": "tokens_tag_len",
+      "jsd": 0.005244612169408825,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[finance_word]",
+      "group": "tokens_tag_len",
+      "jsd": 0.004499754028370606,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "graph_endpoint.edge_w",
+      "group": "graph",
+      "jsd": 0.004306168525940918,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "graph_hop.edge_w",
+      "group": "graph",
+      "jsd": 0.00418694175896963,
+      "detail": "log_40bins"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[finance_word]",
+      "group": "tokens_tag_len",
+      "jsd": 0.0036973126958873893,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[street]",
+      "group": "tokens_tag_count",
+      "jsd": 0.0036295861224244596,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BIC8_PATH.hop_count",
+      "group": "path_struct",
+      "jsd": 0.002585680691103864,
+      "detail": "discrete"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[post_code]",
+      "group": "tokens_tag_count",
+      "jsd": 0.002583116127178627,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[post_code]",
+      "group": "tokens_tag_count",
+      "jsd": 0.0025612523379641306,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[other_word]",
+      "group": "tokens_tag_len",
+      "jsd": 0.0024396651169104745,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[business]",
+      "group": "tokens_tag_count",
+      "jsd": 0.002429356538694591,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[company_keyword]",
+      "group": "tokens_tag_count",
+      "jsd": 0.0021255621690497726,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "PARTICIPANT_COUNT",
+      "group": "ref_categorical",
+      "jsd": 0.0020604531973815498,
+      "jsd_top200": 0.0020604531973815446,
+      "detail": "distinct ref=15 gen=14"
+    },
+    {
+      "feature": "BENEFICIARY_ACCOUNT.letter_count",
+      "group": "account_struct",
+      "jsd": 0.0016572697446539425,
+      "detail": "discrete"
+    },
+    {
+      "feature": "CURRENCY_CONVERSION_COUNT",
+      "group": "ref_categorical",
+      "jsd": 0.0016416041862423992,
+      "jsd_top200": 0.0016416041862423992,
+      "detail": "distinct ref=14 gen=13"
+    },
+    {
+      "feature": "ORDERING_ACCOUNT.punct_count",
+      "group": "account_struct",
+      "jsd": 0.0016205935160692277,
+      "detail": "discrete"
+    },
+    {
+      "feature": "TRANSACTION_TYPE_CODE",
+      "group": "ref_categorical",
+      "jsd": 0.001501450932360234,
+      "jsd_top200": 0.001501450932360223,
+      "detail": "distinct ref=3 gen=3"
+    },
+    {
+      "feature": "BENEFICIARY_ACCOUNT.punct_count",
+      "group": "account_struct",
+      "jsd": 0.0012213293106305599,
+      "detail": "discrete"
+    },
+    {
+      "feature": "ORDERING_ACCOUNT.letter_count",
+      "group": "account_struct",
+      "jsd": 0.0012102711260340313,
+      "detail": "discrete"
+    },
+    {
+      "feature": "ANOMALY_TYPE",
+      "group": "ref_categorical",
+      "jsd": 0.0011596619771191573,
+      "jsd_top200": 0.0011596619771191575,
+      "detail": "distinct ref=7 gen=7"
+    },
+    {
+      "feature": "CONTINUITY_QFLAG",
+      "group": "ref_categorical",
+      "jsd": 0.0011309986421091567,
+      "jsd_top200": 0.0011309986421091567,
+      "detail": "distinct ref=2 gen=2"
+    },
+    {
+      "feature": "BIC8_PATH.has_ellipsis",
+      "group": "path_struct",
+      "jsd": 0.0011309986421091567,
+      "detail": "discrete"
+    },
+    {
+      "feature": "BIC8_PATH.end_swap",
+      "group": "path_struct",
+      "jsd": 0.0010663099894954009,
+      "detail": "discrete"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[numerical]",
+      "group": "tokens_tag_count",
+      "jsd": 0.000994274435408043,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[numerical]",
+      "group": "tokens_tag_count",
+      "jsd": 0.0009221634622879999,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TYPE",
+      "group": "ref_categorical",
+      "jsd": 0.0008865403362996432,
+      "jsd_top200": 0.0008865403362996432,
+      "detail": "distinct ref=2 gen=2"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[iban]",
+      "group": "tokens_tag_count",
+      "jsd": 0.0008671690930747445,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[truncation]",
+      "group": "tokens_tag_count",
+      "jsd": 0.000773138500911743,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BIC8_PATH.start_swap",
+      "group": "path_struct",
+      "jsd": 0.0006330615986086574,
+      "detail": "discrete"
+    },
+    {
+      "feature": "BENEFICIARY_ACCOUNT.is_iban",
+      "group": "account_struct",
+      "jsd": 0.0005973030203877648,
+      "detail": "discrete"
+    },
+    {
+      "feature": "ORDERING_ACCOUNT.is_iban",
+      "group": "account_struct",
+      "jsd": 0.0003606789766177025,
+      "detail": "discrete"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_count[truncation]",
+      "group": "tokens_tag_count",
+      "jsd": 0.0003211546944073061,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_count[iban]",
+      "group": "tokens_tag_count",
+      "jsd": 0.00019025704599056543,
+      "detail": "per_row_count"
+    },
+    {
+      "feature": "BENEFICIARY_TYPE",
+      "group": "ref_categorical",
+      "jsd": 0.00014059201250258852,
+      "jsd_top200": 0.00014059201250258852,
+      "detail": "distinct ref=2 gen=2"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[iban]",
+      "group": "tokens_tag_len",
+      "jsd": 0.0,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "ORDERING_TOKENS.tag_len[truncation]",
+      "group": "tokens_tag_len",
+      "jsd": 0.0,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[iban]",
+      "group": "tokens_tag_len",
+      "jsd": 0.0,
+      "detail": "tag_length"
+    },
+    {
+      "feature": "BENEFICIARY_TOKENS.tag_len[truncation]",
+      "group": "tokens_tag_len",
+      "jsd": 0.0,
+      "detail": "tag_length"
+    }
+  ],
+  "grader_assumptions": [
+    "JSD uses base-2 logarithm (range [0, 1]).",
+    "Continuous numeric columns use 100 shared bins from original (quantile for EPOCH_SECONDS; log10 for USD_AMOUNT and TOTAL_DURATION).",
+    "High-cardinality sampled entity columns (ORDERING_ACCOUNT, BENEFICIARY_ACCOUNT, BIC8_PATH) are scored in Pillar A using seed-invariant structural metrics (IBAN flag, char/digit/letter/punct counts, tx-per-account concentration, path hops/ellipsis/swaps), while exact raw string JSD (unbucketed and top-200) is reported separately as a diagnostic.",
+    "Free-text metrics assumed: char_len, line_count, word_count, digit_count, letter_count, space_count, punct_count, tag_count ('<'), plus per-TOKENS-tag occurrence counts and parsed tag lengths.",
+    "Theil's U 20x20 discretisation: 20 bins for numeric columns, exact values for low-card categoricals, original top-200 for BIC8s, dataset-own top-200 for accounts and BIC8_PATH (seed-invariant), and (line_count x char_len_decile) for free-text columns.",
+    "Composite score (0-100) is an internal diagnostic proxy (30% dist, 25% text, 30% Theil's U, 15% graph) and NOT the official leaderboard formula."
+  ],
+  "scorer_runtime_s": 82.75
+}

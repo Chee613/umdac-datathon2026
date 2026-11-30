@@ -1,0 +1,65 @@
+{
+  "name": "team_champion",
+  "target": "C:/Users/yongj/AppData/Local/Temp/claude/99a1860c2bee15a1/9dbffef8-0002-4f23-8d05-e3984d790b1c/scratchpad/champion/output.csv",
+  "friend_score_100": 99.04756057831355,
+  "extended_score_100": 97.31542917538422,
+  "friend_pillars": {
+    "dist_jsd_mean": 0.009567849907039358,
+    "text_jsd_mean": 0.011755250382066228,
+    "theils_u_20x20_mae": 0.0007763743787409395,
+    "theils_u_20x20_max": 0.015455262979678475,
+    "theils_u_ext_mae": 0.00041165744704363974,
+    "graph_dist_mean": 0.023215428904092315
+  },
+  "extra_checks": [
+    {
+      "check": "sender_degree",
+      "value": 0.029290289135698096,
+      "noise_floor": 0.009878512414548776,
+      "excess": 0.01941177672114932
+    },
+    {
+      "check": "receiver_degree",
+      "value": 0.020057105790619402,
+      "noise_floor": 0.004997142149985735,
+      "excess": 0.015059963640633667
+    },
+    {
+      "check": "pair_multiplicity",
+      "value": 0.04567469008781444,
+      "noise_floor": 0.008470035194844152,
+      "excess": 0.037204654892970285
+    },
+    {
+      "check": "receivers_per_sender",
+      "value": 0.00861674073927395,
+      "noise_floor": 0.0035784389994307424,
+      "excess": 0.005038301739843208
+    },
+    {
+      "check": "ORDERING_DETAILS_char_mix",
+      "value": 0.052964804396464185,
+      "noise_floor": 0.001175547803345834,
+      "excess": 0.05178925659311835
+    },
+    {
+      "check": "BENEFICIARY_DETAILS_char_mix",
+      "value": 0.04623577509661282,
+      "noise_floor": 0.0011750472454660824,
+      "excess": 0.04506072785114674
+    },
+    {
+      "check": "accounts_in_both_roles",
+      "value": 0.4997830017605809,
+      "noise_floor": 0.00043093265612637044,
+      "excess": 0.4993520691044545
+    }
+  ],
+  "extra_mean_excess": 0.09613096436333086,
+  "both_roles_share": {
+    "real": 0.49982996712697786,
+    "generated": 4.6965366396951274e-05
+  },
+  "identical_rows_vs_full_data": 0,
+  "runtime_s": 148.2
+}

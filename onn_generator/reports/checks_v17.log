@@ -1,0 +1,92 @@
+=== V1. UNCOMPRESSED SIZE & ZIP PACKAGING ===
+  main.py                                              525 B
+  gen/__init__.py                                        1 B
+  gen/accounts.py                                    5,273 B
+  gen/anomalies.py                                   7,267 B
+  gen/pipeline.py                                    7,171 B
+  gen/stations.py                                   14,217 B
+  gen/text.py                                       30,990 B
+  gen/text_placeholder.py                            1,489 B
+  gen/world.py                                       3,672 B
+  ref/banks.npz                                    157,927 B
+  ref/corridors.npz                              1,108,634 B
+  ref/currency.npz                                  34,589 B
+  ref/fx.npz                                        68,695 B
+  ref/parties.npz                                  504,830 B
+  ref/text_grammar.json                          1,624,652 B
+  ref/world.json                                    32,840 B
+  TOTAL UNCOMPRESSED: 3,602,772 B (3.603 MB decimal; limit 5,000,000 B, target <= 4,500,000 B)
+  ZIP: my_generator/dist/submission.zip (2,115,620 B compressed, 3,602,772 B uncompressed) [PASS]
+
+=== V8. STATIC AST IMPORT AUDIT ===
+  third-party imports: ['anyascii', 'faker', 'numpy', 'polars']
+  stdlib imports     : ['bisect', 'json', 'os', 'random', 're', 'sys', 'time']
+  only stdlib + allowed libraries [PASS]
+
+=== V2/V3. ISOLATED RUN FROM FRESH UNZIP ===
+  [stdout] [gen    0.3s] world loaded: 8739 banks, 571,071 corridors, 492,993 customer units
+           [gen    3.5s] Station 4 routes for 999,764 base payments
+           [gen    9.9s] Station 2 parties
+           [gen   14.2s] Stations 1/5 clock, currency, conversions, duration
+           [gen   14.5s] Station 3 amounts
+           [gen   14.7s] Station 7 expansion + shuffle
+           [gen   24.5s] paths and accounts
+           [gen  284.8s] ordering/beneficiary identities prepared (herded heavy accounts)
+           [gen  284.8s] text engine ready
+           [gen  307.3s] text chunk 0
+           [gen  367.6s] text chunk 300,000
+           [gen  423.9s] text chunk 600,000
+           [gen  479.8s] text chunk 900,000
+           [gen  480.5s] wrote 1,000,000 rows -> C:\Users\yongj\AppData\Local\Temp\mygen_check_hi2pc_wn\output.csv (496.3 MB)
+  runtime 482.92 s (limit 3600, target <= 900); peak RSS 1452.6 MB; sha256 4dcb73c5d1f41bf423bbe96f15bb0b4fa49ad54a049cf10fa75772a61ea4f013
+
+=== V6. DETERMINISM ACROSS PYTHONHASHSEED ===
+  [stdout] [gen    0.3s] world loaded: 8739 banks, 571,071 corridors, 492,993 customer units
+           [gen    4.1s] Station 4 routes for 999,764 base payments
+           [gen   10.2s] Station 2 parties
+           [gen   14.7s] Stations 1/5 clock, currency, conversions, duration
+           [gen   15.0s] Station 3 amounts
+           [gen   15.2s] Station 7 expansion + shuffle
+           [gen   24.9s] paths and accounts
+           [gen  293.3s] ordering/beneficiary identities prepared (herded heavy accounts)
+           [gen  293.3s] text engine ready
+           [gen  314.4s] text chunk 0
+           [gen  373.5s] text chunk 300,000
+           [gen  430.7s] text chunk 600,000
+           [gen  484.7s] text chunk 900,000
+           [gen  485.3s] wrote 1,000,000 rows -> C:\Users\yongj\AppData\Local\Temp\mygen_check_fjpg66uu\output.csv (496.3 MB)
+  [stdout] [gen    0.3s] world loaded: 8739 banks, 571,071 corridors, 492,993 customer units
+           [gen    3.7s] Station 4 routes for 999,764 base payments
+           [gen    9.9s] Station 2 parties
+           [gen   14.4s] Stations 1/5 clock, currency, conversions, duration
+           [gen   14.7s] Station 3 amounts
+           [gen   14.9s] Station 7 expansion + shuffle
+           [gen   24.8s] paths and accounts
+           [gen  288.2s] ordering/beneficiary identities prepared (herded heavy accounts)
+           [gen  288.2s] text engine ready
+           [gen  308.9s] text chunk 0
+           [gen  367.5s] text chunk 300,000
+           [gen  423.5s] text chunk 600,000
+           [gen  474.5s] text chunk 900,000
+           [gen  475.5s] wrote 1,000,000 rows -> C:\Users\yongj\AppData\Local\Temp\mygen_check_l6tayayg\output.csv (496.3 MB)
+  PYTHONHASHSEED=0: 488.14 s, 1438.7 MB, sha256 4dcb73c5d1f41bf423bbe96f15bb0b4fa49ad54a049cf10fa75772a61ea4f013
+  PYTHONHASHSEED=12345: 478.43 s, 1449.1 MB, sha256 4dcb73c5d1f41bf423bbe96f15bb0b4fa49ad54a049cf10fa75772a61ea4f013
+  identical SHA-256 across 3 runs [PASS]
+
+=== V4. FORMAT (all rows, RFC 4180) ===
+  header exact (20 cols, no DISCLAIMER), 1,000,000 rows, ints clean, USD <= 2 dp, no BOM, UTF-8 strict [PASS]
+  empty ANOMALY_TYPE rows: 999,317
+
+=== V5. NO COPIED RECORDS vs ALL ORIGINAL ROWS ===
+  orig_rows: 10000000
+  full_row_matches: 0
+  strong_key_matches: 0
+  ordering_account_reused: 29
+  beneficiary_account_reused: 205
+  ordering_details_reused: 814
+  beneficiary_details_reused: 2670
+  gen_distinct: {'ORDERING_ACCOUNT': 150031, 'BENEFICIARY_ACCOUNT': 416715, 'ORDERING_DETAILS': 387226, 'BENEFICIARY_DETAILS': 913818}
+  elapsed_s: 80.4
+  0 full-row and 0 strong-key matches [PASS]
+
+ALL REQUESTED CHECKS PASSED.

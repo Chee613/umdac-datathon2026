@@ -1,0 +1,65 @@
+{
+  "name": "mine_v16",
+  "target": "my_generator/submission/output.csv",
+  "friend_score_100": 98.55148436968537,
+  "extended_score_100": 98.65121197076682,
+  "friend_pillars": {
+    "dist_jsd_mean": 0.009581655222103854,
+    "text_jsd_mean": 0.028267115860136426,
+    "theils_u_20x20_mae": 0.0009695835687998076,
+    "theils_u_20x20_max": 0.019551796551721665,
+    "theils_u_ext_mae": 0.0010703936773198567,
+    "graph_dist_mean": 0.028353371338940402
+  },
+  "extra_checks": [
+    {
+      "check": "sender_degree",
+      "value": 0.01017197027657102,
+      "noise_floor": 0.009878512414548776,
+      "excess": 0.00029345786202224396
+    },
+    {
+      "check": "receiver_degree",
+      "value": 0.008747594839251171,
+      "noise_floor": 0.004997142149985735,
+      "excess": 0.003750452689265436
+    },
+    {
+      "check": "pair_multiplicity",
+      "value": 0.014638724504216815,
+      "noise_floor": 0.008470035194844152,
+      "excess": 0.006168689309372663
+    },
+    {
+      "check": "receivers_per_sender",
+      "value": 0.002704789843033679,
+      "noise_floor": 0.0035784389994307424,
+      "excess": 0.0
+    },
+    {
+      "check": "ORDERING_DETAILS_char_mix",
+      "value": 0.028494632864765182,
+      "noise_floor": 0.001175547803345834,
+      "excess": 0.02731908506141935
+    },
+    {
+      "check": "BENEFICIARY_DETAILS_char_mix",
+      "value": 0.029309399220022913,
+      "noise_floor": 0.0011750472454660824,
+      "excess": 0.02813435197455683
+    },
+    {
+      "check": "accounts_in_both_roles",
+      "value": 0.0012563295030043053,
+      "noise_floor": 0.00043093265612637044,
+      "excess": 0.0008253968468779349
+    }
+  ],
+  "extra_mean_excess": 0.009498776249073495,
+  "both_roles_share": {
+    "real": 0.49982996712697786,
+    "generated": 0.49857363762397355
+  },
+  "identical_rows_vs_full_data": 0,
+  "runtime_s": 155.9
+}

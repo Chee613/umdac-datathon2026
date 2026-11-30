@@ -1,0 +1,18 @@
+=== seed_v16_s1
+gen 522s
+  Local Proxy Score : 98.61 / 100 (dist=0.01392)
+  Dist JSD (16 cols): 0.00968
+  Text JSD (metrics): 0.02809
+  Theil's U 20x20   : MAE=0.00109  MAX=0.0308
+  Theil's U Ext     : MAE=0.00135
+  Graph dist mean   : 0.02443
+  Reports saved to  : D:\Projects\umdac-datathon2026-grand-finale\my_generator\reports\seed_v16_s1.md
+=== seed_v16_s2
+gen 523s
+  Local Proxy Score : 98.61 / 100 (dist=0.01389)
+  Dist JSD (16 cols): 0.00981
+  Text JSD (metrics): 0.02800
+  Theil's U 20x20   : MAE=0.00103  MAX=0.0248
+  Theil's U Ext     : MAE=0.00122
+  Graph dist mean   : 0.02427
+  Reports saved to  : D:\Projects\umdac-datathon2026-grand-finale\my_generator\reports\seed_v16_s2.md

@@ -1,0 +1,78 @@
+{
+ "V1": {
+  "uncompressed_bytes": 3602772,
+  "zip_bytes": 2115620,
+  "files": {
+   "main.py": 525,
+   "gen/__init__.py": 1,
+   "gen/accounts.py": 5273,
+   "gen/anomalies.py": 7267,
+   "gen/pipeline.py": 7171,
+   "gen/stations.py": 14217,
+   "gen/text.py": 30990,
+   "gen/text_placeholder.py": 1489,
+   "gen/world.py": 3672,
+   "ref/banks.npz": 157927,
+   "ref/corridors.npz": 1108634,
+   "ref/currency.npz": 34589,
+   "ref/fx.npz": 68695,
+   "ref/parties.npz": 504830,
+   "ref/text_grammar.json": 1624652,
+   "ref/world.json": 32840
+  }
+ },
+ "V8": {
+  "third_party": [
+   "anyascii",
+   "faker",
+   "numpy",
+   "polars"
+  ]
+ },
+ "V2V3": {
+  "elapsed_s": 482.92,
+  "peak_rss_mb": 1452.6,
+  "sha256": "4dcb73c5d1f41bf423bbe96f15bb0b4fa49ad54a049cf10fa75772a61ea4f013",
+  "csv_bytes": 496255175,
+  "hashseed": null
+ },
+ "V6": {
+  "runs": [
+   {
+    "elapsed_s": 488.14,
+    "peak_rss_mb": 1438.7,
+    "sha256": "4dcb73c5d1f41bf423bbe96f15bb0b4fa49ad54a049cf10fa75772a61ea4f013",
+    "csv_bytes": 496255175,
+    "hashseed": "0"
+   },
+   {
+    "elapsed_s": 478.43,
+    "peak_rss_mb": 1449.1,
+    "sha256": "4dcb73c5d1f41bf423bbe96f15bb0b4fa49ad54a049cf10fa75772a61ea4f013",
+    "csv_bytes": 496255175,
+    "hashseed": "12345"
+   }
+  ],
+  "identical": true
+ },
+ "V4": {
+  "rows": 1000000,
+  "empty_anomaly": 999317
+ },
+ "V5": {
+  "orig_rows": 10000000,
+  "full_row_matches": 0,
+  "strong_key_matches": 0,
+  "ordering_account_reused": 29,
+  "beneficiary_account_reused": 205,
+  "ordering_details_reused": 814,
+  "beneficiary_details_reused": 2670,
+  "gen_distinct": {
+   "ORDERING_ACCOUNT": 150031,
+   "BENEFICIARY_ACCOUNT": 416715,
+   "ORDERING_DETAILS": 387226,
+   "BENEFICIARY_DETAILS": 913818
+  },
+  "elapsed_s": 80.4
+ }
+}

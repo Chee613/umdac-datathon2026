@@ -1,0 +1,62 @@
+{
+ "V1": {
+  "uncompressed_bytes": 111123,
+  "zip_bytes": 103445,
+  "files": {
+   "main.py": 3272,
+   "ref/naive.npz": 107851
+  }
+ },
+ "V8": {
+  "third_party": [
+   "numpy",
+   "polars"
+  ]
+ },
+ "V2V3": {
+  "elapsed_s": 22.0,
+  "peak_rss_mb": 1608.5,
+  "sha256": "aa305193d19a0b2321a8ae51c2b2c8a5c5ca600721f05da0e12c467800fe1eb1",
+  "csv_bytes": 176168942,
+  "hashseed": null
+ },
+ "V6": {
+  "runs": [
+   {
+    "elapsed_s": 20.59,
+    "peak_rss_mb": 1542.0,
+    "sha256": "aa305193d19a0b2321a8ae51c2b2c8a5c5ca600721f05da0e12c467800fe1eb1",
+    "csv_bytes": 176168942,
+    "hashseed": "0"
+   },
+   {
+    "elapsed_s": 21.47,
+    "peak_rss_mb": 1600.5,
+    "sha256": "aa305193d19a0b2321a8ae51c2b2c8a5c5ca600721f05da0e12c467800fe1eb1",
+    "csv_bytes": 176168942,
+    "hashseed": "12345"
+   }
+  ],
+  "identical": true
+ },
+ "V4": {
+  "rows": 1000000,
+  "empty_anomaly": 999312
+ },
+ "V5": {
+  "orig_rows": 10000000,
+  "full_row_matches": 0,
+  "strong_key_matches": 0,
+  "ordering_account_reused": 0,
+  "beneficiary_account_reused": 0,
+  "ordering_details_reused": 0,
+  "beneficiary_details_reused": 0,
+  "gen_distinct": {
+   "ORDERING_ACCOUNT": 289387,
+   "BENEFICIARY_ACCOUNT": 603614,
+   "ORDERING_DETAILS": 5,
+   "BENEFICIARY_DETAILS": 5
+  },
+  "elapsed_s": 79.7
+ }
+}
