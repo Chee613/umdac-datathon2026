@@ -253,7 +253,7 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
    numpy 2.5.1 vs 2.5.5) give a slightly different file with the same score.
 
 8. **How long does it take?**
-   About 8 minutes in the official Docker image (507 s), 10–11 minutes on our laptop, within the 60-minute limit.
+   About 8.5 minutes in the official Docker image (507 s), 10–11 minutes on our laptop, within the 60-minute limit.
 
 9. **What haven't you solved yet?** *(was a slide; keep this answer ready)*
    We are 0.05 points from the best possible, spread over all four parts. The biggest piece is that a
