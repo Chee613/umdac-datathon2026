@@ -354,6 +354,11 @@ def _split_skeleton_line(line: str) -> list[tuple[bool, str]]:
     return segs
 
 
+def _tilt_score(x, tilt: dict[str, float]) -> float:
+    s = (x[0] + x[1]) if isinstance(x, tuple) else x
+    return sum(tilt.get(ch, 0.0) for ch in s)
+
+
 def _stratify_pool_by_len(
     items: list,
     target_probs: dict[str, float],
@@ -362,9 +367,14 @@ def _stratify_pool_by_len(
     key_fn=len,
     donor_by_len: dict[int, list] | None = None,
     donor_min_p: float = 0.0012,
+    tilt: dict[str, float] | None = None,
 ) -> list:
     """Exact deterministic Hamilton largest-remainder quota allocation over genuine Faker items
-    (with genuine cross-locale Faker donor fallback ONLY for zero-support tail lengths!)."""
+    (with genuine cross-locale Faker donor fallback ONLY for zero-support tail lengths!).
+
+    v37: with `tilt` (char -> log weight), items inside each length bucket are drawn by weighted sampling
+    without replacement, weight exp(sum of the item's character tilts), so pools lean toward the real
+    letter/digit mix. Strings are never edited."""
     if not items:
         return []
     if not target_probs:
@@ -407,7 +417,12 @@ def _stratify_pool_by_len(
             continue
         bucket = by_len[L]
         nb = len(bucket)
-        b_perm = rng.permutation(nb)
+        if tilt:
+            sc = np.fromiter((_tilt_score(x, tilt) for x in bucket), dtype=np.float64, count=nb)
+            keys = np.log(rng.random(nb) + 1e-300) * np.exp(-sc)
+            b_perm = np.argsort(-keys, kind="mergesort")
+        else:
+            b_perm = rng.permutation(nb)
         for k in range(q):
             out.append(bucket[int(b_perm[k % nb])])
 
@@ -871,34 +886,45 @@ class TextEngine:
         self.cc_kw_O: list[tuple[list[int], list[float]] | None] = [None] * world.n_cc
         self.cc_kw_B: list[tuple[list[int], list[float]] | None] = [None] * world.n_cc
 
-        def _build_strat_pool(bp: dict, ct: dict[str, dict[str, float]], g_fb: dict[str, dict[str, float]]) -> dict:
+        # v37: per-side character tilt for pool picks (ref/world_char_tilt.json; see build_ref/char_tilt.py)
+        tilt_by_side: dict[str, dict[str, float] | None] = {"O": None, "B": None}
+        tilt_path = ref_dir / "world_char_tilt.json"
+        if tilt_path.is_file():
+            with open(tilt_path, encoding="utf-8") as f_t:
+                t_cfg = json.load(f_t)
+            k_t = float(t_cfg.get("k", 1.0))
+            for sd in ("O", "B"):
+                if sd in t_cfg and k_t != 0.0:
+                    tilt_by_side[sd] = {c: k_t * float(v) for c, v in t_cfg[sd].items()}
+
+        def _build_strat_pool(bp: dict, ct: dict[str, dict[str, float]], g_fb: dict[str, dict[str, float]], tl=None) -> dict:
             biz_o_tgt = ct.get("biz_only", ct.get("business", g_fb.get("biz_only", g_fb.get("business", {}))))
             biz_k_tgt = ct.get("biz_kw", ct.get("business", g_fb.get("biz_kw", g_fb.get("business", {}))))
             return {
-                "fn": _stratify_pool_by_len(bp["fn"], ct.get("first_name", g_fb.get("first_name", {})), pool_size, t_rng, donor_by_len=donors["fn"]),
-                "ln": _stratify_pool_by_len(bp["ln"], ct.get("last_name", g_fb.get("last_name", {})), pool_size, t_rng, donor_by_len=donors["ln"]),
-                "biz": _stratify_pool_by_len(bp["biz"], biz_o_tgt, pool_size, t_rng, donor_by_len=donors["biz"]),
+                "fn": _stratify_pool_by_len(bp["fn"], ct.get("first_name", g_fb.get("first_name", {})), pool_size, t_rng, tilt=tl, donor_by_len=donors["fn"]),
+                "ln": _stratify_pool_by_len(bp["ln"], ct.get("last_name", g_fb.get("last_name", {})), pool_size, t_rng, tilt=tl, donor_by_len=donors["ln"]),
+                "biz": _stratify_pool_by_len(bp["biz"], biz_o_tgt, pool_size, t_rng, tilt=tl, donor_by_len=donors["biz"]),
                 "biz_kw": _stratify_pool_by_len(
-                    bp["biz_kw"], biz_k_tgt, pool_size, t_rng, key_fn=lambda p: len(p[0]), donor_by_len=donors["biz_kw"]
+                    bp["biz_kw"], biz_k_tgt, pool_size, t_rng, tilt=tl, key_fn=lambda p: len(p[0]), donor_by_len=donors["biz_kw"]
                 ),
                 "kw_by_len": bp["kw_by_len"],
-                "st": _stratify_pool_by_len(bp["st"], ct.get("street", g_fb.get("street", {})), pool_size, t_rng, donor_by_len=donors["st"], donor_min_p=0.0012),
-                "ci": _stratify_pool_by_len(bp["ci"], ct.get("city", g_fb.get("city", {})), pool_size, t_rng, donor_by_len=donors["ci"], donor_min_p=0.005),
-                "pc": _stratify_pool_by_len(bp["pc"], ct.get("post_code", g_fb.get("post_code", {})), pool_size, t_rng),
+                "st": _stratify_pool_by_len(bp["st"], ct.get("street", g_fb.get("street", {})), pool_size, t_rng, tilt=tl, donor_by_len=donors["st"], donor_min_p=0.0012),
+                "ci": _stratify_pool_by_len(bp["ci"], ct.get("city", g_fb.get("city", {})), pool_size, t_rng, tilt=tl, donor_by_len=donors["ci"], donor_min_p=0.005),
+                "pc": _stratify_pool_by_len(bp["pc"], ct.get("post_code", g_fb.get("post_code", {})), pool_size, t_rng, tilt=tl),
                 "is_cjk": bp["is_cjk"],
                 "is_zh": bp["is_zh"],
             }
 
         for ci, cc in enumerate(world.cc_list):
             bp = base_pools[self.loc_to_id[world.cc_locale[ci]]]
-            for target_list, len_map, g_fb, kw_list in (
-                (self.cc_pools_O, cc_len_O, glob_len_O, self.cc_kw_O),
-                (self.cc_pools_B, cc_len_B, glob_len_B, self.cc_kw_B),
+            for target_list, len_map, g_fb, kw_list, tl_side in (
+                (self.cc_pools_O, cc_len_O, glob_len_O, self.cc_kw_O, tilt_by_side["O"]),
+                (self.cc_pools_B, cc_len_B, glob_len_B, self.cc_kw_B, tilt_by_side["B"]),
             ):
                 ct = len_map.get(cc, {})
                 if "company_keyword" in ct:
                     kw_list[ci] = _parse_len_dict_to_cdf(ct["company_keyword"])
-                target_list.append(_build_strat_pool(bp, ct, g_fb))
+                target_list.append(_build_strat_pool(bp, ct, g_fb, tl_side))
 
         # Plain Python lists for ultra-fast bisect_right inside 1M loops
         self.fin_words: list[str] = self.gram["finance_words"]
@@ -1785,10 +1811,8 @@ class TextEngine:
             c4 = c3 + nd["fn_only"]
             c5 = c4 + nd["joint"]
             if u3 < c1:
-                if u4 < 0.85:
-                    name_d, name_t = f"{fn} {ln}", f"<first_name:{len(fn)}> <last_name:{len(ln)}>"
-                else:
-                    name_d, name_t = f"{ln} {fn}", f"<last_name:{len(ln)}> <first_name:{len(fn)}>"
+                # Real TOKENS never put <first_name> after <last_name> (0.01% of tag pairs): no reversed variant.
+                name_d, name_t = f"{fn} {ln}", f"<first_name:{len(fn)}> <last_name:{len(ln)}>"
             elif u3 < c2:
                 init_c = fn[0] if fn else "A"
                 name_d, name_t = f"{init_c} {ln}", f"<chr:A> <last_name:{len(ln)}>"
@@ -1803,15 +1827,10 @@ class TextEngine:
                 else:
                     name_d, name_t = ln, f"<last_name:{len(ln)}>"
             elif u3 < c4:
-                if u4 < 0.92:
-                    name_d = f"{fn} {ln}"
-                    if is_123:
-                        name_t = f"<first_name:{len(fn)}>"
-                    else:
-                        L_ow = ow_vals[min(bisect_right(ow_cdf, u_ow_nm), len(ow_vals) - 1)]
-                        name_t = f"<first_name:{len(fn)}> <other_words:{L_ow}>"
-                else:
-                    name_d, name_t = fn, f"<first_name:{len(fn)}>"
+                # Real <first_name> is always followed by <last_name> or <other_words>: never a lone first name.
+                name_d = f"{fn} {ln}"
+                L_ow = ow_vals[min(bisect_right(ow_cdf, u_ow_nm), len(ow_vals) - 1)]
+                name_t = f"<first_name:{len(fn)}> <other_words:{L_ow}>"
             elif u3 < c5:
                 sd = cfg["sep_dist"]
                 sep_c = "+" if u4 < sd["+"] else ("-" if u4 < sd["+"] + sd["-"] else ",")
