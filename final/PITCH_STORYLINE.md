@@ -13,9 +13,10 @@ browser console; `?print=1` shows every slide stacked for a PDF).
 "One program, four parts" (16) and Decision 1–5 (17–21) replace "Three decisions" and "Six choices";
 "4.4 MB of rules" became the appendix (29) together with Onn's "Copy the rules, not the rows";
 "What we haven't solved yet" was removed (its content is now judge question 9 below).
-**Added after that:** slide 25, "Spot the fake": a plain table of 8 payments (who paid, who got paid, amount, banks on
-the way, time taken), 4 real and 4 ours, drawn at random. Let the judges guess for 10 seconds (a timer bar drains),
-then press → once: row by row the "?" flips to Real or Ours, our rows fill with blue, and the answer replaces the question. ← hides the answer again; the printable view always shows it.
+**Added after that:** slide 25, "Spot the fake". Picking our rows out of real ones is too hard even when a generator
+is bad, so the game shows a *lazy fake* instead: real payments with each column shuffled on its own. Press → once:
+the broken cells turn red and each row says what is wrong. Press → again: three bar charts compare real, lazy fake
+and ours. ← steps back; the printable view shows everything.
 
 ---
 
@@ -40,6 +41,7 @@ Every number in the deck comes from this table. "Checked by" says how we know it
 | Zip size | 4.39 MB of 5 MB | Checker |
 | Rules in the generator | **37**, grouped by the 7 steps (rulebook, slide 6) | Our spec, tested on the 10M rows |
 | Text tuning data | Summary counts from **2M real rows kept apart** from samples A and B; no names or rows stored | `build_ref/text_targets.py`, `build_ref/char_tilt.py` |
+| Lazy fake (slide 25): real sample A, each column shuffled on its own | Breaks a rule in **50.8%** of rows (real 0, ours 0 of 1M); home currency 14.0% (real 93.4%, ours 93.4%); 4+ banks vs direct 1× slower (real 13.2×, ours 13.3×) | `generator/tools/lazy_fake_check.py` |
 
 **Measured on our first sample set** (say so if asked): the basic-copy score 81.92, the progress chart up to v28,
 the rule ranking on slide 7 (v31), and the v32–v34 gains on slide 23. The current samples are built in CSV row
@@ -56,11 +58,11 @@ order (`generator/scorer/00_convert_ordered.py`) so every team member scores aga
 | Approach and methodology | — | 3 ruler, 4 guess → test → keep loop |
 | Business insights and reconstructed rules | — | 5–15: the 7 steps, rulebook, which rules matter, five findings with analogies |
 | Technical implementation | — | 16 code design (one program, four parts), 17–21 five decisions (problem → choice → why), 29 appendix: what's in the 5 MB |
-| Evaluation and results | — | 22 progress, 23 kept vs dropped, 24 what's left, 25 spot-the-fake game, 26 proof |
+| Evaluation and results | — | 22 progress, 23 kept vs dropped, 24 what's left, 25 lazy-fake game and real vs lazy fake vs ours, 26 proof |
 | Insight quality | 30% | 6–15, 17–21 |
 | Generator performance | 25% | 3, 16, 22, 24, 25, 26 |
-| Evidence and data integrity | 20% | 4, 7, 23, 26, 29 |
-| Communication | 15% | Plain words throughout, one idea per slide, analogies on hard rules, a live guessing game (25) |
+| Evidence and data integrity | 20% | 4, 7, 23, 25, 26, 29 |
+| Communication | 15% | Plain words throughout, one idea per slide, analogies on hard rules, a game the judges can win (25) |
 | Interpretation and economic reasoning | 10% | 9, 11, 27 |
 
 **Workshop 2 advice we follow** (as reported from the transcript): show human reasoning with concrete decision
@@ -71,7 +73,7 @@ stories (slides 17–21, each problem → choice → why); do not pitch the gene
 
 ## 3. Timing
 
-The speaker-note timings add up to about **17.4 minutes** for the 28 main slides (the appendix,
+The speaker-note timings add up to about **17.5 minutes** for the 28 main slides (the appendix,
 slide 29, is only for questions). The 15 minutes **include Q&A**, so aim for about 11–12 minutes of talking:
 speak faster on the detail slides (9, 12, 13, 16, 22: about 15 s each), or skip them and jump
 back when a question comes up. Rehearse with a timer: slides usually run longer out loud.
@@ -200,23 +202,23 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
 
 > Where are the last points? Our score has four parts, and all four are now close to real data checked against itself. Names and addresses used to be the big gap, 0.19 points; after the version 36 text tuning they lose only 0.02. Altogether we are 0.05 points below the best possible, spread over all four parts, so there is no single big weakness left.
 
-### Slide 25. Can you spot the payments our program made up?
-*How well it works · Spot the fake · ~40 s · starts at 14:55*
+### Slide 25. A lazy fake: what’s wrong with each payment?
+*How well it works · Spot the fake · ~45 s · starts at 14:55*
 
-> Quick game before the numbers. Each row is one money transfer: who paid, who got paid, how much, how many banks it passed through, and how long it took. Four rows are real Swift payments; four were made up by our program. Take ten seconds: which ones are ours? [Pause, then press → once to reveal.] Ours are rows 2, 3, 5 and 8. All eight were drawn at random, with the same rule on both sides: we only kept rows whose names fit on one line. Even the odd parts, like a street name stuck onto a company name or a hidden bank in between, come from rules, not copied rows. The score says the same thing, which is the next slide.
+> Spotting our rows among real ones is too hard for anyone, even when a generator is bad, because single rows all look normal. So here is the game you can win. This is a lazy fake: we took real payments and shuffled each column on its own, so every value is real. What’s wrong with each row? [Pause, press →.] Row 1 says direct but used 4 banks. Row 2 changes currency 3 times between 2 banks. Row 3 is fine, by luck. Row 4 is a UK bank paying in Angolan kwanza, which never happens in a million real payments. Row 5 says it went via other banks but used only 2. Across a million rows, half of the lazy fake breaks a rule like this; real data breaks none, and so does ours. [Press →.] The same story in patterns: 93% of real payments are in the sending country’s own currency; the lazy fake gets 14%, ours 93%. Real payments through 4 or more banks take 13 times longer than direct ones; in the lazy fake there is no difference; ours, 13 times. Getting each column right is easy. Getting them to fit together is the hard part, and that is what our rules do.
 
 ### Slide 26. It holds up on fresh data, and copies nothing
-*How well it works · The proof · ~45 s · starts at 15:35*
+*How well it works · The proof · ~45 s · starts at 15:40*
 
 > Here is the proof. We built against one real sample, where we score 99.26. A second, separate sample was never used while building, and there we score 99.31, the same as real data checked against real data, so we are not memorising the practice sample. Different random numbers move the score by about 0.01. On the right: none of our payments matches any of the 10 million real ones, every run gives exactly the same file, even when Python’s internal hashing changes, the zip is 4.4 of 5 MB, and it runs in about 9 of the 60 minutes in the official image. The counts used to tune the text come from 2 million real rows kept apart from both test samples. With extra checks of our own, such as how accounts link up, the score is 99.22. [Fill in the official leaderboard scores for submissions 1 and 2.]
 
 ### Slide 27. The strongest rules are real business habits
-*Why banks care · What the rules tell us · ~45 s · starts at 16:20*
+*Why banks care · What the rules tell us · ~45 s · starts at 16:25*
 
 > What do these rules tell a bank? First, money flows through fixed partner banks, which is our strongest rule: the busy partner routes carry the most value, and an outage at a hub bank spreads along exactly those routes. Second, 93.4% of payments use the first bank’s own currency, so cash has to be ready in the home currency, with euros and dollars as the backup. Third, a small group of loyal customers sends a large share of payments and reuses the same payees: regular flows can be forecast, and a sudden new payee stands out, which is how account-swap scams look. Fourth, all scam money in the data lands in one shared pool of 1,068 mule accounts. Watching who receives money catches these rings, even when each victim’s payment looks normal on its own.
 
 ### Slide 28. Tested rules, not copied data
-*Summary · Thank you · ~20 s · starts at 17:05*
+*Summary · Thank you · ~20 s · starts at 17:10*
 
 > To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and scored 99.26 where the best possible is 99.31. Bank partnerships matter most, then customers and time. Every change was tested, and we dropped the one that didn’t help. It all fits in 4.4 MB and runs well within the time limit. Thank you, we are happy to take questions.
 
@@ -278,6 +280,11 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
    Fake word lists by country 1.29 MB, bank-pair counts 1.18, text templates 0.78, currencies and formats 0.57,
    bank list 0.33, the program itself 0.21, text summary counts 0.03: 4.39 MB in total, 0.61 MB free, no real rows.
 
+
+12. **Isn't the lazy fake on slide 25 a straw man?**
+   It is the simplest honest baseline: every column on its own is exactly right, which a column-by-column check
+   rewards. It shows why the scorer also checks how columns relate (Theil's U), and why we copy rules, not columns.
+   Numbers from `generator/tools/lazy_fake_check.py`.
 ---
 
 ## 6. Change log

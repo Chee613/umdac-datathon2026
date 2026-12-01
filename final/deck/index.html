@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../../preliminary/deck/style.css">
 <link rel="stylesheet" href="final.css?v=37">
 <link rel="stylesheet" href="zoey.css?v=1">
-<link rel="stylesheet" href="spot.css?v=3">
+<link rel="stylesheet" href="spot.css?v=6">
 <script src="../../shared/motion.js"></script>
 </head>
 <body>
@@ -672,93 +672,42 @@
   <aside class="notes">[~35 s] Where are the last points? Our score has four parts, and all four are now close to real data checked against itself. Names and addresses used to be the big gap, 0.19 points; after the version 36 text tuning they lose only 0.02. Altogether we are 0.05 points below the best possible, spread over all four parts, so there is no single big weakness left.</aside>
 </section>
 
-<!-- ================================================================ Spot the fake (press → once to reveal) -->
-<section class="slide spot" data-steps="1">
+<!-- ================================================================ Spot the fake: lazy fake table, then charts (two presses of → to reveal) -->
+<section class="slide spot" data-steps="2">
   <div class="top"><span class="sec">How well it works · <i>Spot the fake</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
-  <div class="sf-head">
-    <div>
-      <h1>Can you spot the payments <span class="b">our program made up</span>?</h1>
-      <p class="lead">Each row is one money transfer. Four are real Swift payments; four were made by our program.</p>
-    </div>
-    <div class="sf-timer" aria-hidden="true"><span>10 seconds to guess</span><div class="bar"><i></i></div></div>
-  </div>
-  <div class="sf-table" role="table" aria-label="Eight payments, four real and four made by our program">
-      <div class="sf-row sf-th" role="row"><span role="columnheader">#</span><span role="columnheader">Who paid</span><span role="columnheader">Who got paid</span><span role="columnheader">Amount</span><span role="columnheader">Banks on the way</span><span role="columnheader">Time taken</span><span role="columnheader">Answer</span></div>
-      <div class="sf-row real" role="row" style="--k:0">
-        <span class="n" role="cell">1</span>
-        <span class="who" role="cell"><b>V XAVIER</b><small>France</small></span>
-        <span class="who" role="cell"><b>ROWLAND-HILL RONALD LOCKS</b><small>Kyrgyzstan</small></span>
-        <span class="amt" role="cell"><b>$18,022.88</b><small>paid in euros</small></span>
-        <span class="stops" role="cell">Direct</span>
-        <span class="time" role="cell">21 sec</span>
-        <span class="tag" role="cell"><span class="q">?</span><span class="a">Real</span></span>
+  <h1>A lazy fake: <span class="b">what’s wrong</span> with each payment?</h1>
+  <p class="lead lz-lead">We took real payments and shuffled each column on its own. Every value is real; only the combinations are new.</p>
+  <div class="lz-table" role="table" aria-label="Five payments from a lazy fake">
+      <div class="lz-row lz-th" role="row"><span role="columnheader">#</span><span role="columnheader">Sent from</span><span role="columnheader">Received in</span><span role="columnheader">Currency</span><span role="columnheader">Labelled</span><span role="columnheader">Banks used</span><span role="columnheader">Currency changes</span><span role="columnheader">Time</span><span role="columnheader">What’s wrong?</span></div>
+      <div class="lz-row" role="row" style="--k:0">
+        <span class="n" role="cell">1</span><span class="fr" role="cell">France</span><span class="to" role="cell">United States</span><span class="cur" role="cell">Euro</span><span class="lab bad" role="cell">Direct</span><span class="bk bad" role="cell">4</span><span class="cc" role="cell">1</span><span class="tm" role="cell">40 sec</span>
+        <span class="why" role="cell"><i>✕</i><em>Says <b>direct</b>, but went through <b>4 banks</b></em></span>
       </div>
-      <div class="sf-row ours" role="row" style="--k:1">
-        <span class="n" role="cell">2</span>
-        <span class="who" role="cell"><b>YORK-AYALA DAWN ISLE</b><small>United States</small></span>
-        <span class="who" role="cell"><b>GUERRA LTDA.</b><small>United States</small></span>
-        <span class="amt" role="cell"><b>$13,768.99</b><small>paid in US dollars</small></span>
-        <span class="stops" role="cell">Direct</span>
-        <span class="time" role="cell">22 min</span>
-        <span class="tag" role="cell"><span class="q">?</span><span class="a">Ours</span></span>
+      <div class="lz-row" role="row" style="--k:1">
+        <span class="n" role="cell">2</span><span class="fr" role="cell">France</span><span class="to" role="cell">Germany</span><span class="cur" role="cell">Euro</span><span class="lab" role="cell">Direct</span><span class="bk bad" role="cell">2</span><span class="cc bad" role="cell">3</span><span class="tm" role="cell">19 sec</span>
+        <span class="why" role="cell"><i>✕</i><em><b>3 currency changes</b> between just <b>2 banks</b></em></span>
       </div>
-      <div class="sf-row ours" role="row" style="--k:2">
-        <span class="n" role="cell">3</span>
-        <span class="who" role="cell"><b>BONNIN SA</b><small>France</small></span>
-        <span class="who" role="cell"><b>AMY GONZALEZ</b><small>Belgium</small></span>
-        <span class="amt" role="cell"><b>$2,000.64</b><small>paid in euros</small></span>
-        <span class="stops" role="cell">Direct</span>
-        <span class="time" role="cell">7 min</span>
-        <span class="tag" role="cell"><span class="q">?</span><span class="a">Ours</span></span>
+      <div class="lz-row" role="row" style="--k:2">
+        <span class="n" role="cell">3</span><span class="fr" role="cell">United States</span><span class="to" role="cell">Germany</span><span class="cur" role="cell">US dollar</span><span class="lab" role="cell">Via other banks</span><span class="bk" role="cell">3</span><span class="cc" role="cell">1</span><span class="tm" role="cell">9 min</span>
+        <span class="why ok" role="cell"><i>✓</i><em>Nothing: shuffles get lucky sometimes</em></span>
       </div>
-      <div class="sf-row real" role="row" style="--k:3">
-        <span class="n" role="cell">4</span>
-        <span class="who" role="cell"><b>KOCH AG SCHAAFALLEE</b><small>Luxembourg</small></span>
-        <span class="who" role="cell"><b>JANE HOANG SO</b><small>United States</small></span>
-        <span class="amt" role="cell"><b>$34,946.19</b><small>paid in euros</small></span>
-        <span class="stops" role="cell">1 bank in between (hidden)</span>
-        <span class="time" role="cell">13 sec</span>
-        <span class="tag" role="cell"><span class="q">?</span><span class="a">Real</span></span>
+      <div class="lz-row" role="row" style="--k:3">
+        <span class="n" role="cell">4</span><span class="fr bad" role="cell">United Kingdom</span><span class="to" role="cell">China</span><span class="cur bad" role="cell">Angolan kwanza</span><span class="lab" role="cell">Direct</span><span class="bk" role="cell">2</span><span class="cc" role="cell">1</span><span class="tm" role="cell">6 min</span>
+        <span class="why" role="cell"><i>✕</i><em>A <b>UK bank</b> paying in <b>Angolan kwanza</b>: never seen in a million real payments</em></span>
       </div>
-      <div class="sf-row ours" role="row" style="--k:4">
-        <span class="n" role="cell">5</span>
-        <span class="who" role="cell"><b>RAO RU</b><small>Switzerland</small></span>
-        <span class="who" role="cell"><b>GAUTAMI CHANDER</b><small>Singapore</small></span>
-        <span class="amt" role="cell"><b>$14,205.72</b><small>paid in Swiss francs</small></span>
-        <span class="stops" role="cell">Direct</span>
-        <span class="time" role="cell">46 min</span>
-        <span class="tag" role="cell"><span class="q">?</span><span class="a">Ours</span></span>
-      </div>
-      <div class="sf-row real" role="row" style="--k:5">
-        <span class="n" role="cell">6</span>
-        <span class="who" role="cell"><b>SCHNYDER GMBH CHEMIN DE POLLA</b><small>Switzerland</small></span>
-        <span class="who" role="cell"><b>VOLODIMIR IVANCHENKO</b><small>France</small></span>
-        <span class="amt" role="cell"><b>$106,790.85</b><small>paid in Swiss francs</small></span>
-        <span class="stops" role="cell">Direct</span>
-        <span class="time" role="cell">29 sec</span>
-        <span class="tag" role="cell"><span class="q">?</span><span class="a">Real</span></span>
-      </div>
-      <div class="sf-row real" role="row" style="--k:6">
-        <span class="n" role="cell">7</span>
-        <span class="who" role="cell"><b>KADE ANDRES-MOHAUPT-GASSE</b><small>Germany</small></span>
-        <span class="who" role="cell"><b>PING ZHANG CHINA</b><small>Qatar</small></span>
-        <span class="amt" role="cell"><b>$23,686.38</b><small>paid in euros</small></span>
-        <span class="stops" role="cell">1 bank in between</span>
-        <span class="time" role="cell">45 sec</span>
-        <span class="tag" role="cell"><span class="q">?</span><span class="a">Real</span></span>
-      </div>
-      <div class="sf-row ours" role="row" style="--k:7">
-        <span class="n" role="cell">8</span>
-        <span class="who" role="cell"><b>BETER ELLALAAN</b><small>Netherlands</small></span>
-        <span class="who" role="cell"><b>SJ TRAN</b><small>Austria</small></span>
-        <span class="amt" role="cell"><b>$7,636.34</b><small>paid in euros</small></span>
-        <span class="stops" role="cell">1 bank in between</span>
-        <span class="time" role="cell">35 sec</span>
-        <span class="tag" role="cell"><span class="q">?</span><span class="a">Ours</span></span>
+      <div class="lz-row" role="row" style="--k:4">
+        <span class="n" role="cell">5</span><span class="fr" role="cell">Finland</span><span class="to" role="cell">United States</span><span class="cur" role="cell">Euro</span><span class="lab bad" role="cell">Via other banks</span><span class="bk bad" role="cell">2</span><span class="cc" role="cell">1</span><span class="tm" role="cell">18 sec</span>
+        <span class="why" role="cell"><i>✕</i><em>Says <b>via other banks</b>, but used only <b>2 banks</b></em></span>
       </div>
   </div>
-  <div class="say sf-say"><span class="s1">Look at the names, amounts, routes and times. <b>Which four are ours?</b></span><span class="s2">Ours are rows <b>2, 3, 5 and 8</b>. Our scorer can barely tell either: <b>99.26</b>, where real against real is 99.31.</span></div>
-  <aside class="notes">[~40 s] Quick game before the numbers. Each row is one money transfer: who paid, who got paid, how much, how many banks it passed through, and how long it took. Four rows are real Swift payments; four were made up by our program. Take ten seconds: which ones are ours? [Pause, then press → once to reveal.] Ours are rows 2, 3, 5 and 8. All eight were drawn at random, with the same rule on both sides: we only kept rows whose names fit on one line. Even the odd parts, like a street name stuck onto a company name or a hidden bank in between, come from rules, not copied rows. The score says the same thing, which is the next slide.</aside>
+  <div class="lz-charts" aria-label="Real, lazy fake and ours, 1 million payments each">
+    <div class="lz-key"><span class="re">Real</span><span class="lz">Lazy fake</span><span class="us">Ours</span><em>1 million payments each</em></div>
+    <div class="lz-panel" style="--p:0"><h3>Payments that break a rule</h3><div class="br re" style="--b:0;--w:0"><span class="nm">Real</span><span class="tr"><i></i><b>0</b></span></div><div class="br lz" style="--b:1;--w:0.8466666666666666"><span class="nm">Lazy fake</span><span class="tr"><i></i><b>50.8%</b></span></div><div class="br us" style="--b:2;--w:0"><span class="nm">Ours</span><span class="tr"><i></i><b>0 of 1M</b></span></div></div>
+    <div class="lz-panel" style="--p:1"><h3>Paid in the sending country’s own currency</h3><div class="br re" style="--b:0;--w:0.934"><span class="nm">Real</span><span class="tr"><i></i><b>93.4%</b></span></div><div class="br lz" style="--b:1;--w:0.14"><span class="nm">Lazy fake</span><span class="tr"><i></i><b>14.0%</b></span></div><div class="br us" style="--b:2;--w:0.934"><span class="nm">Ours</span><span class="tr"><i></i><b>93.4%</b></span></div></div>
+    <div class="lz-panel" style="--p:2"><h3>How much slower 4+ banks are than direct</h3><div class="br re" style="--b:0;--w:0.88"><span class="nm">Real</span><span class="tr"><i></i><b>13×</b></span></div><div class="br lz" style="--b:1;--w:0.06666666666666667"><span class="nm">Lazy fake</span><span class="tr"><i></i><b>1×</b></span></div><div class="br us" style="--b:2;--w:0.8866666666666667"><span class="nm">Ours</span><span class="tr"><i></i><b>13×</b></span></div></div>
+  </div>
+  <div class="say sf-say"><span class="t0">Every value here comes from real payments. <b>Can you see what’s wrong?</b></span><span class="t1">Four of five are impossible. Across a million rows, <b>half the lazy fake breaks a rule</b>. Ours: <b>none</b>.</span><span class="t2">The lazy fake gets every column right but <b>misses the patterns</b>. Ours lands on the real data.</span></div>
+  <aside class="notes">[~45 s] Spotting our rows among real ones is too hard for anyone, even when a generator is bad, because single rows all look normal. So here is the game you can win. This is a lazy fake: we took real payments and shuffled each column on its own, so every value is real. What’s wrong with each row? [Pause, press →.] Row 1 says direct but used 4 banks. Row 2 changes currency 3 times between 2 banks. Row 3 is fine, by luck. Row 4 is a UK bank paying in Angolan kwanza, which never happens in a million real payments. Row 5 says it went via other banks but used only 2. Across a million rows, half of the lazy fake breaks a rule like this; real data breaks none, and so does ours. [Press →.] The same story in patterns: 93% of real payments are in the sending country’s own currency; the lazy fake gets 14%, ours 93%. Real payments through 4 or more banks take 13 times longer than direct ones; in the lazy fake there is no difference; ours, 13 times. Getting each column right is easy. Getting them to fit together is the hard part, and that is what our rules do.</aside>
 </section>
 
 <section class="slide">
@@ -894,18 +843,20 @@
   let i = 0;
   const spring = M.createSpring({ onUpdate: (x) => (track.style.transform = `translate3d(${x}px,0,0)`) });
   function fit() { root.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); spring.jump(-i * innerWidth); }
-  /* slides with data-steps reveal in place first: → reveals, ← hides again.
-     Arriving forward starts hidden; arriving backward starts revealed. */
+  /* slides with data-steps="N" build in place: each → adds a step (classes st1..stN), ← removes one.
+     Arriving forward starts at step 0; arriving backward starts fully built. */
+  const steps = (s) => +s.dataset.steps || 0, at = (s) => +s.dataset.at || 0;
+  function setStep(s, k) { s.dataset.at = k; for (let j = 1; j <= steps(s); j++) s.classList.toggle('st' + j, j <= k); }
   function go(k, opts) {
     const from = i;
     i = Math.max(0, Math.min(n - 1, k));
-    if (slides[i].dataset.steps && i !== from) slides[i].classList.toggle('revealed', i < from);
+    if (steps(slides[i]) && i !== from) setStep(slides[i], i < from ? steps(slides[i]) : 0);
     spring.to(-i * innerWidth, Object.assign({ dampingRatio: 1, response: 0.38 }, opts));
     slots.forEach((s, j) => { s.classList.toggle('on', j === i); s.toggleAttribute('inert', j !== i); });
     history.replaceState(null, '', '#' + (i + 1));
   }
-  const next = () => { const s = slides[i]; if (s.dataset.steps && !s.classList.contains('revealed')) s.classList.add('revealed'); else go(i + 1); };
-  const prev = () => { const s = slides[i]; if (s.dataset.steps && s.classList.contains('revealed')) s.classList.remove('revealed'); else go(i - 1); };
+  const next = () => { const s = slides[i]; if (at(s) < steps(s)) setStep(s, at(s) + 1); else go(i + 1); };
+  const prev = () => { const s = slides[i]; if (at(s) > 0) setStep(s, at(s) - 1); else go(i - 1); };
   addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key;
