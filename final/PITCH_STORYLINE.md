@@ -1,20 +1,20 @@
-# Team DDoS · Grand Finale pitch storyline (v37, 28-slide deck)
+# Team DDoS · Grand Finale pitch storyline (v37, 29-slide deck)
 
-> **Deck:** [`final/deck/`](deck/index.html), 28 slides (27 + 1 appendix). On GitHub Pages: `/final/deck/`.
+> **Deck:** [`final/deck/`](deck/index.html), 29 slides (28 + 1 appendix). On GitHub Pages: `/final/deck/`.
 > **Submission:** `final/generator/dist/submission.zip` (v37), 4,392,265 bytes unpacked.
 > **Last updated:** 1 December 2026. Deck = Chee's v37 deck + Onn's code-design and Decision 1–5 slides
-> (branch `final-deck-zoey`). Supersedes the 25-slide version of this file.
+> + the interactive mirror slide (15) (branch `final-deck-zoey`). Supersedes the 25-slide version of this file.
 
 The slide-by-slide script below is generated from the deck's own headlines and speaker notes, so the two
 always agree. Present from the deck (arrow keys, F for fullscreen, N prints the current slide's notes to the
 browser console; `?print=1` shows every slide stacked for a PDF).
 
 **Motion:** each slide builds in about a second when you move forward: the headline rises, the cards follow in
-reading order, bars grow and numbers count up, and the blue takeaway lands last. On the progress chart (slide 22) the
+reading order, bars grow and numbers count up, and the blue takeaway lands last. On the progress chart (slide 23) the
 line draws itself and each version's point lights up in turn. Wait for the build before talking over a chart. Going
 back (←) shows a slide at rest straight away, so jumping back to answer a question is instant. A thin bar along the
 bottom shows how far through the deck you are. Also: slide 3's "how far we got" bar fills while its 99.7% counts
-up; on slide 5 an orange ring travels the 7 steps in order and lands on output.csv; on slide 25 the four "✓ Passed"
+up; on slide 5 an orange ring travels the 7 steps in order and lands on output.csv; on slide 26 the four "✓ Passed"
 tags stamp in one after another.
 
 **Slide 1 QR code:** the big QR on the title slide opens this deck online
@@ -28,9 +28,15 @@ to the score without it, that rule's bar fills with the points lost, and at the 
 turn that rule off; several can be off at once, and then the gauge shows the drops added up, marked as an estimate
 because each drop was measured on its own. 0 turns everything back on. Going back to the slide shows the finished ranking. Reduced-motion settings and `?print=1` show everything still.
 
+**Slide 15 (the mirror) is interactive:** it is `mirror_demo.html` inside the deck. Step 1 shows a world map
+("On a map, it makes no sense"): pick a country or type one, drag the slider, and see the same account's sender
+and receiver details. Click **Why? →** for step 2 ("In Swift's customer list, it's a mirror"). The demo's own
+**← / Next** buttons move between its two steps; the arrow keys, Space and PageUp/PageDown still move the deck,
+even after clicking inside the demo.
+
 **What changed from the 25-slide deck:** slide 10 (customers) redesigned with the same numbers; Onn's
-"One program, four parts" (16) and Decision 1–5 (17–21) replace "Three decisions" and "Six choices";
-"4.4 MB of rules" became the appendix (28) together with Onn's "Copy the rules, not the rows";
+"One program, four parts" (17) and Decision 1–5 (18–22) replace "Three decisions" and "Six choices";
+"4.4 MB of rules" became the appendix (29) together with Onn's "Copy the rules, not the rows";
 "What we haven't solved yet" was removed (its content is now judge question 9 below).
 
 ---
@@ -58,10 +64,10 @@ Every number in the deck comes from this table. "Checked by" says how we know it
 | Text tuning data | Summary counts from **2M real rows kept apart** from samples A and B; no names or rows stored | `build_ref/text_targets.py`, `build_ref/char_tilt.py` |
 
 **Measured on our first sample set** (say so if asked): the basic-copy score 81.92, the progress chart up to v28,
-the rule ranking on slide 7 (v31), and the v32–v34 gains on slide 23. The current samples are built in CSV row
+the rule ranking on slide 7 (v31), and the v32–v34 gains on slide 24. The current samples are built in CSV row
 order (`generator/scorer/00_convert_ordered.py`) so every team member scores against the same rows.
 
-**Placeholders to fill before presenting:** slide 25, official leaderboard scores for submissions 1 and 2.
+**Placeholders to fill before presenting:** slide 26, official leaderboard scores for submissions 1 and 2.
 
 ---
 
@@ -70,26 +76,26 @@ order (`generator/scorer/00_convert_ordered.py`) so every team member scores aga
 | Brief section / rubric | Weight | Slides |
 |---|---:|---|
 | Approach and methodology | — | 3 ruler, 4 guess → test → keep loop |
-| Business insights and reconstructed rules | — | 5–15: the 7 steps, rulebook, which rules matter, five findings with analogies |
-| Technical implementation | — | 16 code design (one program, four parts), 17–21 five decisions (problem → choice → why), 28 appendix: what's in the 5 MB |
-| Evaluation and results | — | 22 progress, 23 kept vs dropped, 24 what's left, 25 proof |
-| Insight quality | 30% | 6–15, 17–21 |
-| Generator performance | 25% | 3, 16, 22, 24, 25 |
-| Evidence and data integrity | 20% | 4, 7, 23, 25, 28 |
+| Business insights and reconstructed rules | — | 5–16: the 7 steps, rulebook, which rules matter, five findings with analogies, the interactive mirror (15) |
+| Technical implementation | — | 17 code design (one program, four parts), 18–22 five decisions (problem → choice → why), 29 appendix: what's in the 5 MB |
+| Evaluation and results | — | 23 progress, 24 kept vs dropped, 25 what's left, 26 proof |
+| Insight quality | 30% | 6–16, 18–22 |
+| Generator performance | 25% | 3, 17, 23, 25, 26 |
+| Evidence and data integrity | 20% | 4, 7, 15, 24, 26, 29 |
 | Communication | 15% | Plain words throughout, one idea per slide, analogies on hard rules |
-| Interpretation and economic reasoning | 10% | 9, 11, 26 |
+| Interpretation and economic reasoning | 10% | 9, 11, 27 |
 
 **Workshop 2 advice we follow** (as reported from the transcript): show human reasoning with concrete decision
-stories (slides 17–21, each problem → choice → why); do not pitch the generator as a product for Swift
-(slide 26 talks about banking habits, not our code); keep it concise.
+stories (slides 18–22, each problem → choice → why); do not pitch the generator as a product for Swift
+(slide 27 talks about banking habits, not our code); keep it concise.
 
 ---
 
 ## 3. Timing
 
-The speaker-note timings add up to about **16.8 minutes** for the 27 main slides (the appendix,
-slide 28, is only for questions). The 15 minutes **include Q&A**, so aim for about 11–12 minutes of talking:
-speak faster on the detail slides (9, 12, 13, 16, 22: about 15 s each), or skip them and jump
+The speaker-note timings add up to about **17.6 minutes** for the 28 main slides (the appendix,
+slide 29, is only for questions). The 15 minutes **include Q&A**, so aim for about 11–12 minutes of talking:
+speak faster on the detail slides (9, 12, 13, 17, 23: about 15 s each), or skip them and jump
 back when a question comes up. Rehearse with a timer: slides usually run longer out loud.
 
 ---
@@ -164,74 +170,79 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
 ### Slide 14. The text looks free, but it follows a template
 *Finding 4 · Names and addresses · ~45 s · starts at 7:55*
 
-> Finding four: names and addresses. They look free, but they follow a template: an account line, then name and address lines, sometimes numbered 1, 2, 3, and never longer than 35 characters per line, like a real bank payment message. The data’s own disclaimer told us it was made with Faker, a library of fake names by country. The most surprising rule: the receiver is the customer at the mirror position in the same list. Customer 123 pays customer 999,877, every time. We saved Faker’s word lists inside our zip so the text is the same on any computer.
+> Finding four: names and addresses. They look free, but they follow a template: an account line, then name and address lines, sometimes numbered 1, 2, 3, and never longer than 35 characters per line, like a real bank payment message. The data’s own disclaimer told us it was made with Faker, a library of fake names by country. The most surprising rule: the same account is written as customer n when it sends, and as customer 1,000,000 minus n when it receives, the mirror position in the same list. The next slide shows it. We saved Faker’s word lists inside our zip so the text is the same on any computer.
 
-### Slide 15. Six fraud types, each with its own fingerprint
-*Finding 5 · Fraud and mistakes · ~40 s · starts at 8:40*
+### Slide 15. The mirror: one account, customer n and customer 1,000,000 − n
+*Finding 4 · The mirror (interactive) · ~45 s · starts at 8:40*
+
+> Same account, same bank, same money. But when an account receives, Swift's program writes the name, address and type of customer 1,000,000 − n, the other end of the customer list. Bend the list into a circle and it's a mirror. We checked it on all 10 million payments: address country matched for 36,298 of 36,298 testable receivers, type for 41,293 of 41,293.
+
+### Slide 16. Six fraud types, each with its own fingerprint
+*Finding 5 · Fraud and mistakes · ~40 s · starts at 9:25*
 
 > Finding five: fraud and mistakes. There are six types, and together they are only 7 in every 10,000 payments, but each has a clear fingerprint. Romance scams are a person sending payments that keep getting bigger. Fat-finger mistakes put the decimal point in the wrong place. CEO scams come only from companies, at three typical amounts. Duplicates are the same payment repeated within two hours. Account swap scams are a normal payment to a brand-new payee. The scam money goes to a shared group of mule accounts. We make each one with its own recipe, at the real rate.
 
-### Slide 16. One program, four parts, run in order
-*How we built it · Code design · ~40 s · starts at 9:20*
+### Slide 17. One program, four parts, run in order
+*How we built it · Code design · ~40 s · starts at 10:05*
 
 > Here is the code design. The grader calls main.py once. It runs four parts in order. world.py loads the banks, currencies and word lists. parties_route.py picks the banks, route and customers. time_currency_amount.py adds the clock, currency, amount and fraud. text_engine.py writes the names and addresses. All of them read from a ref folder of 15 small tables: counts and lists, never real rows. Every column is built for all million rows at once with numpy and polars, which keeps it fast.
 
-### Slide 17. Pick the route first, swap the ends after
-*Decision 1 · Order of steps · ~40 s · starts at 10:00*
+### Slide 18. Pick the route first, swap the ends after
+*Decision 1 · Order of steps · ~40 s · starts at 10:45*
 
 > Now the decisions, and why we made them. Decision one is about order. 5% of payments start or end at a different bank than their route. Our first version picked the end banks, swapped them, then built the route. That broke about 10% of the special Covered links, because those links belong to a bank pair. So now we pick the route’s bank pair first, add stops, and swap the ends last. The number of different bank links now matches real data within 1%.
 
-### Slide 18. Store counts, never copies
-*Decision 2 · What we store · ~30 s · starts at 10:40*
+### Slide 19. Store counts, never copies
+*Decision 2 · What we store · ~30 s · starts at 11:25*
 
 > Decision two: what we store. We had 5 megabytes and could not copy rows. So we keep counts: how often each bank pair is used, which words exist. Never who. The biggest parts are fake word lists and bank-pair counts; the code itself is only 0.2 megabytes. In total 4.39 of 5. Counts can’t leak a real customer, and they still work on data we have never seen.
 
-### Slide 19. Give short numbers to the busiest customers
-*Decision 3 · Short account numbers · ~40 s · starts at 11:10*
+### Slide 20. Give short numbers to the busiest customers
+*Decision 3 · Short account numbers · ~40 s · starts at 11:55*
 
 > Decision three shows why we test everything. Some banks had too few short account numbers. Our first try shortened accounts at random. Receivers got better, but senders got five times worse: 0.011 to 0.055. Looking closer, short numbers belong to old customers, and old customers are the busiest. So we give short numbers to the busiest accounts, with separate targets for senders and receivers. Now both are at real-data level.
 
-### Slide 20. Fix one thing without breaking another
-*Decision 4 · Repeat payees · ~35 s · starts at 11:50*
+### Slide 21. Fix one thing without breaking another
+*Decision 4 · Repeat payees · ~35 s · starts at 12:35*
 
 > Decision four. Real senders pay the same payees more often than ours did: 9.7% against 6.9%. The easy fix, sending more money to known payees, would change how much each receiver gets, and that already matched. So we swap receivers between two payments, like swapping two guests’ seats. Anna now pays her landlord again, and every receiver keeps its total. We reached 9.5%, close to the real 9.7%.
 
-### Slide 21. Draw each name 3 times, keep the best fit
-*Decision 5 · Tuning the text · ~45 s · starts at 12:25*
+### Slide 22. Draw each name 3 times, keep the best fit
+*Decision 5 · Tuning the text · ~45 s · starts at 13:10*
 
 > Decision five: tuning the text. Each name looked fine on its own, but over the whole file the lengths, word counts and digits were off. Text was our biggest gap. So we make three versions of each row’s text and keep the one that brings the whole file closest to real summary counts, like trying on three sizes. The counts come from 2 million real rows kept apart from our test samples, and no names are stored. The text gap fell from 0.0101 to 0.0034, close to real data’s 0.0025. That was worth 0.17 points.
 
-### Slide 22. Each version got closer to real data
-*How well it works · Step by step · ~30 s · starts at 13:10*
+### Slide 23. Each version got closer to real data
+*How well it works · Step by step · ~30 s · starts at 13:55*
 
 > This is how we got here. The line shows how far we were below the best possible score. The basic copy was 17.4 points away. Version 1, with all 7 steps, was 4.6 away. Getting the bank network and the order right took us to about 1. Many small text fixes brought us to 0.22, and the text tuning plus the name-order fix in version 37 closed most of the rest: 0.05 points away. The scale is logarithmic so the late steps are visible. Points up to v28 were measured on our first sample set.
 
-### Slide 23. Five changes kept, one thrown away
-*How well it works · Final-round changes · ~45 s · starts at 13:40*
+### Slide 24. Five changes kept, one thrown away
+*How well it works · Final-round changes · ~45 s · starts at 14:25*
 
 > In the final round we tried six changes and kept five. Real letter mixes for big senders’ names, repeat payees and old customers’ account numbers, and removing blank lines. The biggest was version 36: we tune names and addresses to real summary counts, such as how long they are and how many words and digits they have. Each row is drawn three times and we keep the version that brings the whole file closest to those counts. That added 0.17 points. Version 37 then fixed name order, removing surname-first names that real data almost never has, and brought the letter mix of names closer to real; the main score stayed the same, and our extra checks rose from 99.19 to 99.22. The counts come from 2 million real rows that are not in either test sample, and they hold no actual names. One idea, copying real address layouts, made things worse and was dropped. Gains for v32 to v34 were measured on our first set of samples; v35 and v36 on the current one.
 
-### Slide 24. Every part is now close to real data
-*How well it works · What’s left · ~35 s · starts at 14:25*
+### Slide 25. Every part is now close to real data
+*How well it works · What’s left · ~35 s · starts at 15:10*
 
 > Where are the last points? Our score has four parts, and all four are now close to real data checked against itself. Names and addresses used to be the big gap, 0.19 points; after the version 36 text tuning they lose only 0.02. Altogether we are 0.05 points below the best possible, spread over all four parts, so there is no single big weakness left.
 
-### Slide 25. It holds up on fresh data, and copies nothing
-*How well it works · The proof · ~45 s · starts at 15:00*
+### Slide 26. It holds up on fresh data, and copies nothing
+*How well it works · The proof · ~45 s · starts at 15:45*
 
 > Here is the proof. We built against one real sample, where we score 99.26. A second, separate sample was never used while building, and there we score 99.31, the same as real data checked against real data, so we are not memorising the practice sample. Different random numbers move the score by about 0.01. On the right: none of our payments matches any of the 10 million real ones, every run gives exactly the same file, even when Python’s internal hashing changes, the zip is 4.4 of 5 MB, and it runs in about 9 of the 60 minutes in the official image. The counts used to tune the text come from 2 million real rows kept apart from both test samples. With extra checks of our own, such as how accounts link up, the score is 99.22. [Fill in the official leaderboard scores for submissions 1 and 2.]
 
-### Slide 26. The strongest rules are real business habits
-*Why banks care · What the rules tell us · ~45 s · starts at 15:45*
+### Slide 27. The strongest rules are real business habits
+*Why banks care · What the rules tell us · ~45 s · starts at 16:30*
 
 > What do these rules tell a bank? First, money flows through fixed partner banks, which is our strongest rule: the busy partner routes carry the most value, and an outage at a hub bank spreads along exactly those routes. Second, 93.4% of payments use the first bank’s own currency, so cash has to be ready in the home currency, with euros and dollars as the backup. Third, a small group of loyal customers sends a large share of payments and reuses the same payees: regular flows can be forecast, and a sudden new payee stands out, which is how account-swap scams look. Fourth, all scam money in the data lands in one shared pool of 1,068 mule accounts. Watching who receives money catches these rings, even when each victim’s payment looks normal on its own.
 
-### Slide 27. Tested rules, not copied data
-*Summary · Thank you · ~20 s · starts at 16:30*
+### Slide 28. Tested rules, not copied data
+*Summary · Thank you · ~20 s · starts at 17:15*
 
 > To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and scored 99.26 where the best possible is 99.31. Bank partnerships matter most, then customers and time. Every change was tested, and we dropped the one that didn’t help. It all fits in 4.4 MB and runs well within the time limit. Thank you, we are happy to take questions.
 
-### Slide 28. Copy the rules, not the rows
+### Slide 29. Copy the rules, not the rows
 *Appendix · What’s inside the 5 MB · only if asked in Q&A*
 
 > In: 10 million real payments. Out: 1 million new ones that look and behave the same, with no copies. In between sits our program: 4.4 megabytes of rules and counts and no real rows. The biggest parts are fake word lists and counts of how often each bank pair is used, then text templates, currencies and the bank list, plus about 210 KB of actual program; 0.61 MB of the 5 MB limit is still free. Making each column on its own would be easy, but it loses how columns link up; for example, the first bank’s country tells you the currency. So we copy the rules that tie them together.
@@ -247,7 +258,7 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
    score 99.31 on a sample we never used while building.
 
 2. **Did you tune to the scorer?**
-   Every rule (slides 6–15) is a mechanism tested against the 10M rows first. The v36–v37 text tuning does match
+   Every rule (slides 6–16) is a mechanism tested against the 10M rows first. The v36–v37 text tuning does match
    summary counts, but those counts come from 2M real rows kept apart from both test samples, and the fresh-sample
    score did not drop, so the tuning generalises.
 
@@ -255,9 +266,12 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
    After each bank there is a 1/e ≈ 37% chance of one more stop. So 1 − 1/e = 63.2% of payments are direct, and
    each longer route is 1/e times rarer. It matches the real route lengths exactly (slide 8).
 
-4. **Why is the receiver "1,000,000 − sender"?**
-   Every payment in the data obeys it: the receiver is the customer at the mirror position of the same customer
-   list (slide 14). We found it by lining up sender and receiver customer numbers.
+4. **What is the "1,000,000 − n" mirror?**
+   It is the same account written two ways: as customer n when it sends, and as customer 1,000,000 − n when it
+   receives, the other end of the same customer list. So a receiving account gets the name, address and
+   business-or-person type of customer 1,000,000 − n. It does **not** mean customer 123 always pays customer
+   999,877. We checked it on all 10 million payments: address country matched for 36,298 of 36,298 testable
+   receivers, and type for 41,293 of 41,293 (slides 14 and 15).
 
 5. **What did not work?**
    Copying real receiver layouts per country (v35): the layouts matched better but the details got worse, −0.10,
@@ -285,7 +299,7 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
    Let each payment vary the receiver's name length, which is fixed per account today and is the biggest piece of
    the last 0.05 points.
 
-11. **What's inside the 5 MB?** *(appendix, slide 28)*
+11. **What's inside the 5 MB?** *(appendix, slide 29)*
    Fake word lists by country 1.29 MB, bank-pair counts 1.18, text templates 0.78, currencies and formats 0.57,
    bank list 0.33, the program itself 0.21, text summary counts 0.03: 4.39 MB in total, 0.61 MB free, no real rows.
 
