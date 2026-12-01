@@ -24,6 +24,10 @@ html,body{height:100%;background:#2b2b2b;font-family:var(--text);color:var(--ink
 .top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .top .sec{font-size:21px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .top .sec i{font-style:normal;color:var(--ink-3)}
+/* logos as on the other deck slides (preliminary/deck/style.css) */
+.top .logos{display:flex;align-items:center;gap:26px}
+.logo{height:44px;mix-blend-mode:multiply}
+.logo.umdac{height:50px;mix-blend-mode:normal}
 h1{font-family:var(--font);font-size:64px;line-height:1.08;font-weight:750;letter-spacing:-.022em;margin-top:16px;color:var(--ink);transition:opacity .3s}
 h1 .b{color:var(--blue)} h1 .o{color:var(--orange)}
 .lead{font-size:29px;line-height:1.4;color:var(--ink-2);margin-top:12px;max-width:1700px;min-height:82px;transition:opacity .3s}
@@ -106,7 +110,7 @@ input[type=range]{width:100%;margin-top:10px;accent-color:var(--blue);height:28p
 .pair .x{flex:none;width:44px;height:44px;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--ink-3);font-size:22px}
 .evid{position:absolute;left:110px;width:1180px;bottom:30px;font-size:20px;color:var(--ink-3);line-height:1.35}
 .evid b{color:var(--ink-2)}
-.ctrl{position:absolute;right:110px;top:48px;display:flex;align-items:center;gap:16px}
+.ctrl{position:absolute;right:420px;top:46px;display:flex;align-items:center;gap:16px} /* left of the logos */
 .steps{display:flex;gap:10px}
 .steps i{width:14px;height:14px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .3s,transform .3s}
 .steps i.on{background:var(--blue);transform:scale(1.25)}
@@ -117,7 +121,7 @@ input[type=range]{width:100%;margin-top:10px;accent-color:var(--blue);height:28p
 </head>
 <body>
 <div id="stage"><section class="slide">
-  <div class="top"><span class="sec">14 · Finding 4 · <i>The mirror</i></span></div>
+  <div class="top"><span class="sec"><span id="slno">15</span> · Finding 4 · <i>The mirror</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <h1 id="h1"></h1>
 
   <div id="viz"><svg id="svg" viewBox="0 0 1200 850"></svg></div>
@@ -353,11 +357,25 @@ function play(){ stopPlay(); const start=n, t0=performance.now(), dur=9000;
 slider.addEventListener('pointerdown',stopPlay);
 document.getElementById('next').onclick=()=>go(step===H.length-1?0:step+1);
 document.getElementById('prev').onclick=()=>go(step-1);
+/* Inside the deck (an iframe), slide-show keys belong to the deck: forward them to the parent page,
+   which moves to the next/previous slide. The demo's own two steps use the on-screen ← / Next buttons.
+   Opened on its own (no parent), the keys still step through the demo. */
+const inDeck = window.parent !== window;
+const DECK_KEYS = new Set(['ArrowLeft','ArrowRight',' ','PageUp','PageDown','Home','End','f','F','n','N']);
 addEventListener('keydown',e=>{
   if(e.target===slider && (e.key==='ArrowLeft'||e.key==='ArrowRight')) return;
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  if(inDeck){
+    if(DECK_KEYS.has(e.key)){ e.preventDefault(); window.parent.postMessage({type:'dd-key', key:e.key, shiftKey:e.shiftKey}, '*'); }
+    return;
+  }
   if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();document.getElementById('next').click();}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(step-1);}
   if(e.key==='f'||e.key==='F'){ try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(_){} }});
+/* the deck tells the demo which slide number it is, so the header matches the other slides */
+addEventListener('message',e=>{
+  if(e.source!==window.parent || !e.data || e.data.type!=='dd-slide-number') return;
+  document.getElementById('slno').textContent=String(e.data.n).padStart(2,'0'); });
 
 pick('CH'); n=92500; slider.value=n; update(); go(0,true);
 }
