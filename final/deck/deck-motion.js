@@ -88,7 +88,7 @@
     const blockDelay = (el) => { for (let e = el; e && e !== slide; e = e.parentElement) if (delayOf.has(e)) return delayOf.get(e); return T.block0; };
 
     let j = 0;
-    slide.querySelectorAll('.tr > i, .bb > div').forEach((el) => { el.classList.add('dm-barx'); el.style.setProperty('--dm-d', blockDelay(el) + T.bar + Math.min(j++, 14) * T.barStep + 'ms'); });
+    slide.querySelectorAll('.tr > i, .bb > div').forEach((el) => { if (el.closest('[data-nomotion]')) return; el.classList.add('dm-barx'); el.style.setProperty('--dm-d', blockDelay(el) + T.bar + Math.min(j++, 14) * T.barStep + 'ms'); });
     j = 0;
     slide.querySelectorAll('.vb > i').forEach((el) => { el.classList.add('dm-bary'); el.style.setProperty('--dm-d', blockDelay(el) + T.bar + Math.min(j++, 14) * 40 + 'ms'); });
 
