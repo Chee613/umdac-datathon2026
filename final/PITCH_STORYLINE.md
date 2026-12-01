@@ -22,10 +22,10 @@ to the score without it, that rule's bar fills with the points lost, and at the 
 turn that rule off; several can be off at once, and then the gauge shows the drops added up, marked as an estimate
 because each drop was measured on its own. 0 turns everything back on. Going back to the slide shows the finished ranking.
 
-**Slide 8 (the 1/e rule) simulates itself:** about a second after it appears, 360 payments hop along the route track
-(bank 1 → bank 2 always, then a 37% chance of each further stop) and drop into their rows, so the blue bars grow live
+**Slide 8 (the 1/e rule) simulates itself:** about a second after it appears, 240 payments hop along the route track
+(bank 1 → bank 2 always, then a 37% chance of each further stop; the first few go slowly, one by one, then faster) and drop into their rows, so the blue bars grow live
 next to the grey real ones. The counter then fast-forwards to our generator's 1,000,000 payments, the bars settle on its
-shares (63.2 / 23.3 / 8.6 / 5.0%), and two orange "× 0.37 = 1/e" arrows draw between the bars. About 7 seconds in all;
+shares (63.2 / 23.3 / 8.6 / 5.0%), and two orange "× 0.37 = 1/e" arrows draw between the bars. About 15 seconds in all;
 going back to the slide shows the finished chart. Reduced-motion settings and `?print=1` show everything still.
 
 **What changed from the 25-slide deck:** slide 10 (customers) redesigned with the same numbers; Onn's

@@ -1,5 +1,6 @@
 /* Slide 8: the 1/e rule, simulated live.
-   About a second after the slide arrives (going forward), 360 payments hop along the route track: every payment goes
+   About a second after the slide arrives (going forward), 240 payments hop along the route track (the first few
+   slowly, one by one, with each bank lighting up as the coin is tossed; then faster and faster): every payment goes
    from bank 1 to bank 2, then at each bank a 1/e ≈ 37% coin decides whether it goes one stop further (5+ is the tail).
    Each payment then drops into its row, so the blue bars grow live next to the grey real bars. When the last one lands
    the counter fast-forwards to the 1,000,000 payments of our generator and the bars settle on its exact shares, then
@@ -8,7 +9,7 @@
 (function () {
   const viz = document.querySelector('.rt-viz');
   if (!viz) return;
-  const slide = viz.closest('.slide'), root = document.documentElement, P = 1 / Math.E, N = 360;
+  const slide = viz.closest('.slide'), root = document.documentElement, P = 1 / Math.E, N = 240;
   const nodes = [...viz.querySelectorAll('.rt-node')];
   const us = [...viz.querySelectorAll('.pairs .pr .us')];
   const FINAL = us.map((b) => ({ w: b.style.width, t: b.textContent }));
@@ -67,16 +68,22 @@
   /* ---------- the simulation ---------- */
   let counts, landed, spawned, spawner = 0, timers = [], anims = [], rand;
   function stop() {
-    clearInterval(spawner); spawner = 0; timers.forEach(clearTimeout); timers = [];
+    clearTimeout(spawner); spawner = 0; timers.forEach(clearTimeout); timers = [];
+    nodes.forEach((n) => n.classList.remove('ping'));
     anims.forEach((a) => a.cancel()); anims = []; layer.querySelectorAll('.rt-dot').forEach((d) => d.remove());
     viz.classList.remove('rt-ff');
   }
+  /* the first payments travel slowly, one by one, and each bank lights up as the coin is tossed;
+     then the pace builds to a stream (slow = 1 for the first payment, falling towards 0) */
+  const pingAt = (j, ms) => timers.push(setTimeout(() => { nodes[j].classList.add('ping'); timers.push(setTimeout(() => nodes[j].classList.remove('ping'), 260)); }, ms));
   function launch() {
     let L = 2; while (L < 5 && rand() < P) L++;                    // banks on the route; 5 stands for 5 or more
+    const slow = Math.pow(0.86, spawned);
     spawned++;
     const pts = []; for (let j = 0; j < L; j++) pts.push(pos(nodes[j]));
     const end = pos(us[L - 2], 1, 0.5); end.x = Math.max(end.x - 10, pos(us[L - 2], 0, 0.5).x + 6);
-    const hop = 190, fly = 560, total = hop * (L - 1) + fly + 120;
+    const hop = Math.round(230 + 380 * slow), fly = Math.round(560 + 480 * slow), total = hop * (L - 1) + fly + 120;
+    if (slow > 0.25) for (let j = 1; j < L; j++) pingAt(j, 120 + hop * j);
     const f = [{ transform: `translate(${pts[0].x}px,${pts[0].y}px) scale(.3)`, opacity: 0, offset: 0, easing: 'ease-out' },
                { transform: `translate(${pts[0].x}px,${pts[0].y}px) scale(1)`, opacity: 1, offset: 120 / total, easing: 'ease-in-out' }];
     for (let j = 1; j < L; j++) f.push({ transform: `translate(${pts[j].x}px,${pts[j].y}px) scale(1)`, opacity: 1, offset: (120 + hop * j) / total, easing: 'cubic-bezier(.5,0,.6,1)' });
@@ -90,7 +97,7 @@
       counts[L - 2]++; landed++;
       cnt.textContent = landed.toLocaleString('en-US');
       setBars(counts.map((c) => c / landed));
-      if (landed === N) timers.push(setTimeout(fastForward, 450));
+      if (landed === N) timers.push(setTimeout(fastForward, 800));
     };
   }
   function start() {
@@ -98,13 +105,18 @@
     counts = [0, 0, 0, 0]; landed = 0; spawned = 0; rand = rng(2718);
     cnt.textContent = '0'; what.textContent = 'payments simulated'; setBars([0, 0, 0, 0]);
     timers.push(setTimeout(() => {
-      spawner = setInterval(() => { for (let i = 0; i < 2 && spawned < N; i++) launch(); if (spawned >= N) { clearInterval(spawner); spawner = 0; } }, 26);
+      const tick = () => {
+        const gap = Math.max(34, Math.round(900 * Math.pow(0.84, spawned)));
+        for (let i = 0; i < (gap <= 34 ? 2 : 1) && spawned < N; i++) launch();
+        if (spawned < N) spawner = setTimeout(tick, gap); else spawner = 0;
+      };
+      tick();
     }, 1300));
   }
   function fastForward() {
     viz.classList.add('rt-ff');
     what.textContent = 'payments: our generator’s full run';
-    const t0 = performance.now(), from = landed, to = 1000000, dur = 1000;
+    const t0 = performance.now(), from = landed, to = 1000000, dur = 1700;
     const step = (now) => {
       const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
       cnt.textContent = Math.round(from + (to - from) * e).toLocaleString('en-US');
@@ -112,7 +124,7 @@
     };
     requestAnimationFrame(step);
     finalBars();
-    timers.push(setTimeout(() => { viz.classList.remove('rt-ff'); drawArrows(false); }, 1050));
+    timers.push(setTimeout(() => { viz.classList.remove('rt-ff'); drawArrows(false); }, 1900));
   }
   function done() {
     stop(); finalBars();

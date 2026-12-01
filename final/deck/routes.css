@@ -33,4 +33,4 @@
 .rt-x small { font-weight: 600; font-size: 16px; opacity: .9; }
 
 /* fast-forward to the full run: bars glide to their final size */
-.s-routes .rt-viz.rt-ff .pairs .pr .bb .us { transition: width 950ms cubic-bezier(.2, .8, .2, 1); }
+.s-routes .rt-viz.rt-ff .pairs .pr .bb .us { transition: width 1600ms cubic-bezier(.2, .8, .2, 1); }
