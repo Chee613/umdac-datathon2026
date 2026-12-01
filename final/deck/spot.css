@@ -1,15 +1,16 @@
-/* "Spot the fake" slide: 8 payment cards, 4 real and 4 ours.
-   Press → once and every card flips its "?" tag to Real / Ours, one after another;
-   ours lift and turn blue, the real ones step back, and the bottom line swaps to the answer.
+/* "Spot the fake" slide: a plain table of 8 payments, 4 real and 4 made by our program.
+   Press → once: row by row, the "?" flips to Real / Ours, our rows fill with blue from left to right,
+   the real rows step back, and the question at the bottom turns into the answer.
    Reveal state = .spot.revealed (set by the presenter script); the printable view always shows the answer. */
 
-.spot { --ease: cubic-bezier(.2, .8, .2, 1); --pop: cubic-bezier(.34, 1.4, .5, 1); --gap: 85ms; }
+.spot { --ease: cubic-bezier(.2, .8, .2, 1); --pop: cubic-bezier(.34, 1.4, .5, 1); --gap: 90ms; }
 
-.spot .sf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 4px; }
-.spot .sf-head h1 { font-size: 58px; margin-top: 10px; }
+.spot .sf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.spot .sf-head h1 { font-size: 60px; }
+.spot .sf-head .lead { margin-top: 12px; font-size: 27px; color: var(--ink-2); }
 
 /* ten-second guessing timer: drains once each time the slide comes on screen */
-.sf-timer { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-bottom: 12px;
+.sf-timer { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-bottom: 10px;
   transition: opacity 320ms var(--ease), translate 320ms var(--ease); }
 .sf-timer span { font-size: 17px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 .sf-timer .bar { width: 280px; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
@@ -17,43 +18,43 @@
 html.present .slot.on .spot .sf-timer .bar i { animation: sfDrain 10s linear 600ms both; }
 @keyframes sfDrain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
-/* the grid of cards */
-.sf-grid { counter-reset: sf; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 22px; flex: 1 1 auto; min-height: 0; }
-.sf-card { counter-increment: sf; position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0;
-  background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 16px 20px 14px; box-shadow: var(--shadow);
-  transition: border-color 420ms var(--ease), box-shadow 520ms var(--ease), opacity 520ms var(--ease), translate 620ms var(--pop);
-  transition-delay: calc(var(--k) * var(--gap)); }
+/* the table */
+.sf-table { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
+  padding: 6px 14px; overflow: hidden; }
+.sf-row { position: relative; display: grid; grid-template-columns: 50px 1fr 1fr 200px 205px 115px 130px; align-items: center; gap: 0 18px;
+  padding: 0 14px; height: 76px; border-top: 1px solid var(--line); isolation: isolate;
+  transition: opacity 480ms var(--ease); transition-delay: calc(var(--k) * var(--gap)); }
+.sf-row.sf-th { height: 54px; border-top: 0; font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.sf-row.sf-th + .sf-row { border-top-color: transparent; }
+.sf-row.sf-th span:last-child { text-align: center; }
 
-.sf-hd { display: flex; align-items: center; gap: 10px; }
-.sf-hd::before { content: counter(sf); flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--navy); color: #fff; font: 700 18px/1 var(--font); }
-.sf-hd .amt { font: 750 25px/1 var(--font); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
-.sf-hd .cur { font: 600 15px/1 var(--mono); color: var(--blue-deep); background: var(--tint); border-radius: 7px; padding: 5px 7px; }
+/* blue fill that sweeps across our rows on reveal */
+.sf-row::before { content: ""; position: absolute; inset: 4px -6px; z-index: -1; border-radius: 14px;
+  background: linear-gradient(90deg, rgba(42, 120, 214, .16), rgba(78, 166, 242, .08)); box-shadow: inset 5px 0 0 var(--blue);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 620ms var(--ease); transition-delay: calc(var(--k) * var(--gap)); }
+.sf-row.sf-th::before { display: none; }
 
-/* the "?" tag flips over to Real / Ours */
-.sf-hd .tag { margin-left: auto; position: relative; width: 84px; height: 34px; perspective: 400px; }
-.sf-hd .tag > span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 99px; backface-visibility: hidden;
-  font: 750 17px/1 var(--font); letter-spacing: .02em;
+.sf-row .n { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff;
+  font: 700 19px/1 var(--font); }
+.sf-row .who, .sf-row .amt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sf-row .who b { font-size: 22px; font-weight: 650; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .01em; }
+.sf-row .amt b { font-size: 25px; font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sf-row small { font-size: 18px; color: var(--ink-3); }
+.sf-row .stops, .sf-row .time { font-size: 22px; color: var(--ink-2); }
+
+/* the "?" flips over to Real / Ours */
+.sf-row .tag { justify-self: center; position: relative; width: 104px; height: 42px; perspective: 400px; }
+.sf-row .tag > span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 99px; backface-visibility: hidden;
+  font: 750 20px/1 var(--font); letter-spacing: .02em;
   transition: transform 560ms var(--pop), opacity 260ms var(--ease); transition-delay: calc(var(--k) * var(--gap)); }
-.sf-hd .tag .q { background: var(--bg); color: var(--ink-3); border: 2px dashed var(--line); font-size: 20px; }
-.sf-hd .tag .a { opacity: 0; transform: rotateX(-90deg); }
-.sf-card.real .tag .a { background: #e6ebf2; color: var(--ink-2); }
-.sf-card.ours .tag .a { background: var(--grad); color: #fff; box-shadow: 0 6px 14px rgba(20, 80, 168, .3); }
-
-.sf-route { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; }
-.sf-route i { font: 500 14.5px/1 var(--mono); font-style: normal; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line);
-  border-radius: 7px; padding: 5px 6px; }
-.sf-route i.hid { border-style: dashed; color: var(--ink-3); padding: 5px 10px; }
-.sf-route .ar { font-weight: 400; font-size: 15px; color: var(--ink-3); }
-
-.sf-txt > span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-.sf-txt pre { margin: 3px 0 0; font: 500 14.5px/1.36 var(--mono); color: var(--ink); white-space: pre; overflow: hidden; }
-
-.sf-ft { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 8px;
-  font-size: 15px; color: var(--ink-3); white-space: nowrap; }
+.sf-row .tag .q { background: var(--bg); color: var(--ink-3); border: 2px dashed var(--line); font-size: 22px; }
+.sf-row .tag .a { opacity: 0; transform: rotateX(-90deg); }
+.sf-row.real .tag .a { background: #e6ebf2; color: var(--ink-2); }
+.sf-row.ours .tag .a { background: var(--grad); color: #fff; box-shadow: 0 6px 14px rgba(20, 80, 168, .3); }
 
 /* bottom line: question, then the answer in the same place */
-.say.sf-say { display: grid; margin-top: 20px; font-size: 28px; padding: 18px 30px; }
+.say.sf-say { display: grid; margin-top: 22px; }
 .sf-say > span { grid-area: 1 / 1; transition: opacity 420ms var(--ease), translate 520ms var(--ease); }
 .sf-say .s2 { opacity: 0; translate: 0 14px; }
 
@@ -61,19 +62,20 @@ html.present .slot.on .spot .sf-timer .bar i { animation: sfDrain 10s linear 600
 .spot.revealed .sf-timer, html:not(.present) .spot .sf-timer { opacity: 0; translate: 0 -8px; }
 .spot.revealed .tag .q, html:not(.present) .spot .tag .q { opacity: 0; transform: rotateX(90deg); }
 .spot.revealed .tag .a, html:not(.present) .spot .tag .a { opacity: 1; transform: rotateX(0); }
-.spot.revealed .sf-card.ours, html:not(.present) .spot .sf-card.ours { border-color: var(--blue); translate: 0 -6px;
-  box-shadow: 0 0 0 5px rgba(42, 120, 214, .14), 0 18px 36px rgba(20, 80, 168, .2); }
-.spot.revealed .sf-card.real, html:not(.present) .spot .sf-card.real { opacity: .72; }
+.spot.revealed .sf-row.ours::before, html:not(.present) .spot .sf-row.ours::before { transform: scaleX(1); }
+.spot.revealed .sf-row.real, html:not(.present) .spot .sf-row.real { opacity: .55; }
 .spot.revealed .sf-say .s1, html:not(.present) .spot .sf-say .s1 { opacity: 0; translate: 0 -14px; transition-delay: 0ms; }
 .spot.revealed .sf-say .s2, html:not(.present) .spot .sf-say .s2 { opacity: 1; translate: 0 0; transition-delay: calc(8 * var(--gap)); }
 
 /* hiding again (← after a reveal) runs all at once, without the stagger */
-.spot:not(.revealed) .sf-card, .spot:not(.revealed) .tag > span { transition-delay: 0ms; }
+.spot:not(.revealed) .sf-row, .spot:not(.revealed) .sf-row::before, .spot:not(.revealed) .tag > span { transition-delay: 0ms; }
 
-/* cards settle in, one after another, each time the slide arrives */
-html.present .slot.on .spot .sf-card { animation: sfIn 640ms var(--ease) backwards; animation-delay: calc(180ms + var(--k) * 55ms); }
-@keyframes sfIn { from { opacity: 0; transform: translateY(22px) scale(.97); } }
+/* rows settle in, one after another, each time the slide arrives */
+html.present .slot.on .spot .sf-row:not(.sf-th) { animation: sfIn 560ms var(--ease) backwards; animation-delay: calc(200ms + var(--k) * 50ms); }
+@keyframes sfIn { from { opacity: 0; transform: translateY(14px); } }
 
 /* reduced motion: fades only */
-html.reduce .spot *, html.reduce .spot *::before { animation: none !important; transform: none !important; translate: none !important;
-  transition-property: opacity, border-color, box-shadow !important; transition-duration: 200ms !important; transition-delay: 0ms !important; }
+html.reduce .spot *, html.reduce .spot *::before { animation: none !important; transition-delay: 0ms !important; transition-duration: 200ms !important; }
+html.reduce .spot .tag > span { transform: none !important; }
+html.reduce .spot .sf-row::before { transform: none; opacity: 0; transition-property: opacity !important; }
+html.reduce .spot.revealed .sf-row.ours::before { opacity: 1; }

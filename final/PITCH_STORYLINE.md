@@ -13,9 +13,9 @@ browser console; `?print=1` shows every slide stacked for a PDF).
 "One program, four parts" (16) and Decision 1–5 (17–21) replace "Three decisions" and "Six choices";
 "4.4 MB of rules" became the appendix (29) together with Onn's "Copy the rules, not the rows";
 "What we haven't solved yet" was removed (its content is now judge question 9 below).
-**Added after that:** slide 25, "Spot the fake": 8 payment cards, 4 real and 4 ours, drawn at random. Let the judges
-guess for 10 seconds (a timer bar drains), then press → once: each card flips to Real or Ours and the answer
-replaces the question. ← hides the answer again; the printable view always shows it.
+**Added after that:** slide 25, "Spot the fake": a plain table of 8 payments (who paid, who got paid, amount, banks on
+the way, time taken), 4 real and 4 ours, drawn at random. Let the judges guess for 10 seconds (a timer bar drains),
+then press → once: row by row the "?" flips to Real or Ours, our rows fill with blue, and the answer replaces the question. ← hides the answer again; the printable view always shows it.
 
 ---
 
@@ -200,10 +200,10 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
 
 > Where are the last points? Our score has four parts, and all four are now close to real data checked against itself. Names and addresses used to be the big gap, 0.19 points; after the version 36 text tuning they lose only 0.02. Altogether we are 0.05 points below the best possible, spread over all four parts, so there is no single big weakness left.
 
-### Slide 25. Four are real. Four are ours. Can you tell?
+### Slide 25. Can you spot the payments our program made up?
 *How well it works · Spot the fake · ~40 s · starts at 14:55*
 
-> Quick game before the numbers. Four of these payments are real ones from Swift’s 10 million; four were written by our program. Take ten seconds: which ones are ours? [Pause, then press → once to reveal.] Ours are numbers 2, 3, 5 and 8. All eight were drawn at random; we only skipped ones too long or too garbled to fit on a card, on both sides. Even the messy parts, like addresses cut off mid-word, odd account formats and a hidden bank shown as three dots, come from rules, not copied rows. The score says the same thing, which is the next slide.
+> Quick game before the numbers. Each row is one money transfer: who paid, who got paid, how much, how many banks it passed through, and how long it took. Four rows are real Swift payments; four were made up by our program. Take ten seconds: which ones are ours? [Pause, then press → once to reveal.] Ours are rows 2, 3, 5 and 8. All eight were drawn at random, with the same rule on both sides: we only kept rows whose names fit on one line. Even the odd parts, like a street name stuck onto a company name or a hidden bank in between, come from rules, not copied rows. The score says the same thing, which is the next slide.
 
 ### Slide 26. It holds up on fresh data, and copies nothing
 *How well it works · The proof · ~45 s · starts at 15:35*
