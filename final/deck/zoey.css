@@ -1,0 +1,175 @@
+/* Layouts from Onn's Grand Finale deck (grand-finale/assets/gf.css: task, architecture, decisions), without his
+   global size overrides, plus Zoey's slide 10 and merged slide 22 styles. Loaded after final.css. */
+
+/* ---------- the task: three big boxes ---------- */
+.task { display: grid; grid-template-columns: 1fr 90px 1.15fr 90px 1fr; align-items: stretch; margin-top: 10px; }
+.task .bx { background: var(--card); border: 1px solid var(--line); border-radius: 30px; padding: 34px 34px 30px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+.task .bx .k { font-size: 19px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.task .bx .v { font-family: var(--font); font-size: 76px; font-weight: 750; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.task .bx h3 { font-family: var(--font); font-size: 32px; line-height: 1.2; }
+.task .bx p { font-size: 26px; line-height: 1.38; color: var(--ink-2); }
+.task .bx.mid { background: var(--grad); border: 0; box-shadow: 0 14px 32px rgba(20,80,168,.28); }
+.task .bx.mid .k { color: #bfe0ff; } .task .bx.mid .v, .task .bx.mid h3 { color: #fff; } .task .bx.mid p { color: #dbe9ff; }
+.task .bx.out .v { color: var(--blue); }
+.task .ar { display: grid; place-items: center; font-size: 54px; color: var(--blue); font-weight: 700; }
+.task .bx ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.task .bx li { font-size: 25px; line-height: 1.3; color: #fff; padding-left: 34px; position: relative; }
+.task .bx li::before { content: "✓"; position: absolute; left: 0; color: #9fe3b8; font-weight: 700; }
+.task .bx li.x::before { content: "✗"; color: #ffb4a6; }
+
+/* ---------- chart image card ---------- */
+.chart { background: #fcfcfb; border: 1px solid var(--line); border-radius: 26px; padding: 18px 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.chart img { display: block; width: 100%; height: auto; }
+.chart .cap { font-size: 20px; color: var(--ink-3); margin-top: 8px; }
+
+/* ---------- architecture diagram ---------- */
+.arch { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 8px; }
+.arch .entry { justify-self: center; display: flex; align-items: center; gap: 22px; background: var(--navy); color: #fff; border-radius: 22px; padding: 18px 34px; box-shadow: var(--shadow); }
+.arch .entry code { font-family: var(--mono); font-size: 32px; color: #9fd3ff; }
+.arch .entry span { font-size: 25px; color: #cfe0f7; }
+.arch .mods { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr 50px 1fr; align-items: stretch; }
+.arch .md { background: var(--card); border: 1px solid var(--line); border-top: 7px solid var(--blue); border-radius: 24px; padding: 22px 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+.arch .md code { font-family: var(--mono); font-size: 23px; font-weight: 600; color: var(--blue-deep); }
+.arch .md h3 { font-family: var(--font); font-size: 30px; line-height: 1.15; }
+.arch .md p { font-size: 23px; line-height: 1.35; color: var(--ink-2); }
+.arch .md .st { margin-top: auto; align-self: flex-start; font-size: 19px; font-weight: 700; color: var(--blue); background: var(--tint); border-radius: 999px; padding: 5px 14px; }
+.arch .md.txt { border-top-color: var(--orange); }
+.arch .md.txt .st { color: #9a3d12; background: var(--orange-2); }
+.arch .ar { display: grid; place-items: center; font-size: 38px; color: var(--blue); font-weight: 700; }
+.arch .refs { display: flex; align-items: center; gap: 22px; background: var(--tint); border: 2px dashed #b9d4f5; border-radius: 22px; padding: 18px 28px; }
+.arch .refs .k { flex: none; font-size: 19px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-deep); }
+.arch .refs p { font-size: 24px; line-height: 1.35; color: var(--ink-2); }
+.arch .refs p b { color: var(--ink); }
+.arch .out { justify-self: center; font-size: 25px; color: var(--ink-2); }
+.arch .out b { color: var(--ink); }
+
+/* ---------- decision slides: problem / choice / why on the left, proof on the right ---------- */
+.dec { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 30px; align-items: stretch; }
+.dec .why3 { display: flex; flex-direction: column; gap: 18px; }
+.dec .row { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px 26px; box-shadow: var(--shadow); display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; }
+.dec .row .t { font-size: 18px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 6px 0; text-align: center; margin-top: 3px; }
+.dec .row p { font-size: 27px; line-height: 1.36; color: var(--ink-2); }
+.dec .row p b { color: var(--ink); }
+.dec .row .bad { background: var(--no-bg); color: var(--no); }
+.dec .row .ch { background: var(--tint); color: var(--blue-deep); }
+.dec .row .wy { background: var(--ok-bg); color: var(--ok); }
+.dec .row.wyr { border: 2px solid #bfe5cc; }
+.dec .viz { display: flex; flex-direction: column; }
+
+/* step order boxes (decision 1) */
+.order { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.order .ln { display: flex; align-items: center; gap: 10px; }
+.order .ln .lb { flex: none; width: 150px; font-size: 21px; font-weight: 700; }
+.order .ln .lb.no { color: var(--no); } .order .ln .lb.ok { color: var(--ok); }
+.order .ln .s { flex: 1; text-align: center; font-size: 21px; line-height: 1.25; border-radius: 14px; padding: 12px 8px; background: var(--tint); color: var(--ink); }
+.order .ln .s.hl { background: var(--blue); color: #fff; font-weight: 650; }
+.order .ln .s.bd { background: var(--no-bg); color: var(--no); font-weight: 650; }
+.order .ln i { flex: none; font-style: normal; font-size: 24px; color: var(--ink-3); }
+.order .res { font-size: 22px; padding-left: 160px; color: var(--ink-2); }
+.order .res b { color: var(--ink); }
+
+/* error bars, lower is better (decision 4, text gap) */
+.errs { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+.errs .e { display: grid; grid-template-columns: 250px 1fr 110px; gap: 16px; align-items: center; }
+.errs .e .nm { font-size: 23px; line-height: 1.2; color: var(--ink); text-align: right; }
+.errs .e .nm small { display: block; font-size: 18px; color: var(--ink-3); }
+.errs .e .tr { position: relative; height: 40px; }
+.errs .e .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 10px 10px 0; background: var(--blue); }
+.errs .e.bad .tr i { background: var(--no); }
+.errs .e.mid .tr i { background: var(--gray); }
+.errs .e.real .tr i { background: var(--orange); }
+.errs .e .vl { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* seat swap (decision 3) */
+.swap { display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; gap: 10px; margin-top: 14px; }
+.swap .side { display: flex; flex-direction: column; gap: 10px; }
+.swap .side .h { font-size: 19px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); text-align: center; }
+.swap .pmt { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--tint); border-radius: 14px; padding: 12px 16px; font-size: 22px; }
+.swap .pmt b { color: var(--ink); } .swap .pmt span { color: var(--ink-3); }
+.swap .pmt em { font-style: normal; font-weight: 700; color: var(--blue); }
+.swap .pmt.hl em { color: var(--orange); }
+.swap .mid { text-align: center; font-size: 44px; color: var(--orange); font-weight: 700; }
+
+/* draw 3, keep closest (decision 5) */
+.pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.pick .c { background: var(--tint); border: 2px solid transparent; border-radius: 16px; padding: 14px 16px; text-align: center; }
+.pick .c code { display: block; font-family: var(--mono); font-size: 21px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick .c span { display: block; font-size: 19px; color: var(--ink-3); margin-top: 6px; }
+.pick .c.win { border-color: var(--ok); background: var(--ok-bg); }
+.pick .c.win span { color: var(--ok); font-weight: 700; }
+
+/* kept / dropped: change in score as left/right bars */
+.delta { display: flex; flex-direction: column; gap: 14px; }
+.delta .d { display: grid; grid-template-columns: 90px 560px 1fr 150px; gap: 20px; align-items: center; }
+.delta .d .v { font-family: var(--font); font-size: 28px; font-weight: 750; color: var(--blue); }
+.delta .d .nm { font-size: 25px; line-height: 1.25; color: var(--ink); }
+.delta .d .tr { position: relative; height: 40px; }
+.delta .d .tr::before { content: ""; position: absolute; left: 40%; top: -8px; bottom: -8px; width: 2px; background: var(--line); }
+.delta .d .tr i { position: absolute; top: 0; bottom: 0; }
+.delta .d.up .tr i { left: 40%; background: var(--ok); border-radius: 0 10px 10px 0; }
+.delta .d.dn .tr i { right: 60%; background: var(--no); border-radius: 10px 0 0 10px; }
+.delta .d.zero .tr i { left: calc(40% - 4px); width: 10px; background: var(--ink-3); border-radius: 5px; }
+.delta .d .g { font-size: 24px; font-weight: 700; text-align: right; white-space: nowrap; }
+.delta .d.up .g, .delta .d.zero .g { color: var(--ok); } .delta .d.dn .g { color: var(--no); }
+.delta .d.dn .v { color: var(--ink-3); }
+.delta .axis { display: grid; grid-template-columns: 90px 560px 1fr 150px; gap: 20px; font-size: 19px; color: var(--ink-3); }
+.delta .axis span:nth-child(3) { padding-left: calc(40% - 14px); }
+
+
+/* decision slides: centre the block, left rows share the height of the right card */
+.slide > .dec { margin-top: auto !important; margin-bottom: auto; }
+.dec .why3 .row { flex: 1; align-items: center; }
+.dec .row .t { margin-top: 0; }
+.dec .viz .pairs { margin-top: 28px !important; }
+
+/* number line labels need room before the caption */
+.mline { margin-bottom: 30px; }
+
+/* ================================================================
+   Zoey (final-deck-zoey): customers slide and the merged "rules, not rows" slide
+   ================================================================ */
+
+/* ---------- slide 10: three habits, each = number + comparison + plain example ---------- */
+.cust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin: 22px 0 26px; flex: 1; }
+.cust .cc { background: var(--card); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow);
+  padding: 28px 30px 26px; display: flex; flex-direction: column; gap: 16px; }
+.cust .cc-h { display: flex; align-items: center; gap: 14px; }
+.cust .cc-h .n { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--grad); color: #fff;
+  font-size: 24px; font-weight: 700; display: grid; place-items: center; }
+.cust .cc-h h3 { font-family: var(--font); font-size: 28px; line-height: 1.15; white-space: nowrap; }
+.cust .cc-big { display: flex; align-items: baseline; gap: 16px; padding: 6px 0 2px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.cust .cc-big b { font-family: var(--font); font-size: 84px; font-weight: 750; line-height: 1; letter-spacing: -0.02em; color: var(--blue); }
+.cust .cc-big span { font-size: 24px; line-height: 1.3; color: var(--ink-2); }
+.cust .cc-big span strong { color: var(--ink); }
+.cust .cmp { display: flex; flex-direction: column; gap: 12px; }
+.cust .cmp .r { display: grid; grid-template-columns: 118px 1fr 74px; align-items: center; gap: 12px; }
+.cust .cmp .r > span { font-size: 21px; font-weight: 600; color: var(--ink-2); }
+.cust .cmp .tr { height: 34px; background: var(--tint); border-radius: 0 10px 10px 0; position: relative; overflow: hidden; }
+.cust .cmp .tr i { position: absolute; left: 0; top: 0; bottom: 0; min-width: 6px; border-radius: 0 10px 10px 0; background: var(--gray); }
+.cust .cmp .tr i.hi { background: var(--blue); }
+.cust .cmp .tr i.real { background: #b9b8b2; }
+.cust .cmp .tr i.old { background: var(--orange); }
+.cust .cmp .r em { font-style: normal; font-size: 23px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.cust .cmp .r.hl em { color: var(--blue); }
+.cust .cap2 { font-size: 20px; line-height: 1.35; color: var(--ink-3); }
+.cust .ex { margin-top: auto; background: var(--tint); border-radius: 18px; padding: 14px 18px; font-size: 22px; line-height: 1.35; color: var(--ink-2); }
+.cust .ex b { color: var(--blue-deep); }
+
+/* ---------- merged slide: in -> program -> out on the left, what is inside the 4.4 MB on the right ---------- */
+.rr { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 30px; margin-top: 18px; flex: 1; align-items: stretch; }
+.rr .flow { display: flex; flex-direction: column; gap: 10px; }
+.rr .flow .bx { background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
+  padding: 18px 26px; display: grid; grid-template-columns: 175px 1fr; align-items: center; gap: 18px; }
+.rr .flow .bx .k { font-size: 17px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); grid-column: 1 / -1; margin-bottom: -10px; }
+.rr .flow .bx .v { white-space: nowrap; font-family: var(--font); font-size: 52px; font-weight: 750; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.rr .flow .bx p { font-size: 23px; line-height: 1.3; color: var(--ink-2); }
+.rr .flow .bx p b { color: var(--ink); }
+.rr .flow .bx.mid { background: var(--grad); border: 0; box-shadow: 0 14px 32px rgba(20,80,168,.28); }
+.rr .flow .bx.mid .k { color: #bfe0ff; } .rr .flow .bx.mid .v { color: #fff; } .rr .flow .bx.mid p { color: #dbe9ff; } .rr .flow .bx.mid p b { color: #fff; }
+.rr .flow .bx.out .v { color: var(--blue); }
+.rr .flow .ar { text-align: center; font-size: 30px; line-height: 1; color: var(--blue); font-weight: 700; }
+.rr .inside { display: flex; flex-direction: column; justify-content: center; }
+.rr .inside h3 { font-family: var(--font); font-size: 28px; margin-bottom: 14px; }
+.rr .inside h3 small { font-family: var(--text); font-size: 21px; font-weight: 500; color: var(--ink-3); margin-left: 8px; }
+.rr .ok3 { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.rr .ok3 span { font-size: 20px; font-weight: 700; color: var(--ok); background: var(--ok-bg); border-radius: 999px; padding: 7px 16px; }
