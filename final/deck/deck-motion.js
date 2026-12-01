@@ -57,7 +57,7 @@
   }
 
   const NUM = /^([~$≈]?)(\d[\d,]*(?:\.\d+)?)(%|×|x|M|K| ?s| ?min| ?MB| ?GB)?$/;
-  const NUM_SKIP = '.n, .pg, .sec, .lb, .climb, aside, .ax';
+  const NUM_SKIP = '.n, .pg, .sec, .lb, .climb, aside, .ax, [data-nocount]';
   function findNumbers(slide) {
     const out = [], tw = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
     for (let t; (t = tw.nextNode());) {

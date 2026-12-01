@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="final.css?v=46">
 <link rel="stylesheet" href="zoey.css?v=1">
 <link rel="stylesheet" href="deck-motion.css?v=2">
+<link rel="stylesheet" href="ablation.css?v=3">
 <script src="../../shared/motion.js"></script>
 </head>
 <body>
@@ -136,33 +137,85 @@
   <aside class="notes">[~20 s] These are the 37 rules we used to reconstruct the dataset, one card for each of the 7 steps. Each was tested on all 10 million real payments. The highlighted rules at the top of each card are the most important ones.</aside>
 </section>
 
-<section class="slide">
+<section class="slide abl">
   <div class="top"><span class="sec">What we found · <i>Which rules matter most?</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
     <div>
       <h1>We turned each rule off, <span class="b">one at a time</span></h1>
-      <p class="lead">Like taking one ingredient out of a recipe and tasting the difference: the longer the bar, the more points we lost.</p>
+      <p class="lead">Like taking one ingredient out of a recipe: watch the score drop.</p>
     </div>
     <img class="f-bot" src="assets/final-switches.png" alt="Builder robot switching off one rule on a control panel while a gauge drops">
   </div>
-  <div class="body" style="align-items:stretch">
-    <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center">
-      <div class="rank">
-        <div class="r"><span class="nm">Which bank pays which bank</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.94</span></div>
-        <div class="r"><span class="nm">Some banks swapped or hidden</span><span class="tr"><i style="width:92.6%"></i></span><span class="vl">0.87</span></div>
-        <div class="r"><span class="nm">How many stops a route has</span><span class="tr"><i style="width:67%"></i></span><span class="vl">0.63</span></div>
-        <div class="r"><span class="nm">Who receives the money</span><span class="tr"><i style="width:44.7%"></i></span><span class="vl">0.42</span></div>
-        <div class="r"><span class="nm">A few big customers</span><span class="tr"><i style="width:39.4%"></i></span><span class="vl">0.37</span></div>
-        <div class="r"><span class="nm">Office hours</span><span class="tr"><i style="width:38.3%"></i></span><span class="vl">0.36</span></div>
-        <div class="r low"><span class="nm">Which currency</span><span class="tr"><i style="width:16%"></i></span><span class="vl">0.15</span></div>
-        <div class="r low"><span class="nm">Names tied to accounts</span><span class="tr"><i style="width:13.8%"></i></span><span class="vl">0.13</span></div>
-        <div class="r low"><span class="nm">Fraud patterns</span><span class="tr"><i style="width:8.5%"></i></span><span class="vl">0.08</span></div>
-        <div class="r noise"><span class="nm">Just luck (different random numbers)</span><span class="tr"><i style="width:1.5%"></i></span><span class="vl">0.01</span></div>
+  <div class="body ab" data-nocount style="align-items:stretch">
+    <div class="card ab-panel">
+      <div class="ab-hd"><span>Rules, in the order the program uses them</span><button class="ab-run" type="button"><b>▶</b> <span>Run the test</span></button></div>
+      <div class="ab-rows">
+        <div class="ab-row" data-i="0" data-v="0.94" style="--w:1.0000">
+          <button class="ab-sw" type="button" aria-pressed="true" aria-label="Rule 1: Which bank pays which bank"><i></i></button>
+          <span class="ab-nm"><b>Which bank pays which bank</b><small>1 · Bank network</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.94</span>
+        </div>
+        <div class="ab-row" data-i="1" data-v="0.63" style="--w:0.6702">
+          <button class="ab-sw" type="button" aria-pressed="true" aria-label="Rule 2: How many stops a route has"><i></i></button>
+          <span class="ab-nm"><b>How many stops a route has</b><small>2 · Bank network</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.63</span>
+        </div>
+        <div class="ab-row" data-i="2" data-v="0.87" style="--w:0.9255">
+          <button class="ab-sw" type="button" aria-pressed="true" aria-label="Rule 3: Some banks swapped or hidden"><i></i></button>
+          <span class="ab-nm"><b>Some banks swapped or hidden</b><small>3 · Bank network</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.87</span>
+        </div>
+        <div class="ab-row" data-i="3" data-v="0.37" style="--w:0.3936">
+          <button class="ab-sw" type="button" aria-pressed="true" aria-label="Rule 4: A few big customers"><i></i></button>
+          <span class="ab-nm"><b>A few big customers</b><small>4 · Customers</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.37</span>
+        </div>
+        <div class="ab-row" data-i="4" data-v="0.36" style="--w:0.3830">
+          <button class="ab-sw" type="button" aria-pressed="true" aria-label="Rule 5: Office hours"><i></i></button>
+          <span class="ab-nm"><b>Office hours</b><small>5 · Time</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.36</span>
+        </div>
+        <div class="ab-row low" data-i="5" data-v="0.15" style="--w:0.1596">
+          <button class="ab-sw" type="button" aria-pressed="true" aria-label="Rule 6: Which currency"><i></i></button>
+          <span class="ab-nm"><b>Which currency</b><small>6 · Currency</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.15</span>
+        </div>
+        <div class="ab-row low" data-i="6" data-v="0.08" style="--w:0.0851">
+          <button class="ab-sw" type="button" aria-pressed="true" aria-label="Rule 7: Fraud patterns"><i></i></button>
+          <span class="ab-nm"><b>Fraud patterns</b><small>7 · Fraud</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.08</span>
+        </div>
+        <div class="ab-row" data-i="7" data-v="0.42" style="--w:0.4468">
+          <button class="ab-sw" type="button" aria-pressed="true" aria-label="Rule 8: Who receives the money"><i></i></button>
+          <span class="ab-nm"><b>Who receives the money</b><small>8 · Names & addresses</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.42</span>
+        </div>
+        <div class="ab-row low" data-i="8" data-v="0.13" style="--w:0.1383">
+          <button class="ab-sw" type="button" aria-pressed="true" aria-label="Rule 9: Names tied to accounts"><i></i></button>
+          <span class="ab-nm"><b>Names tied to accounts</b><small>9 · Names & addresses</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.13</span>
+        </div>
+        <div class="ab-row luck" data-v="0.01" style="--w:0.0106">
+          <span class="ab-dice" aria-hidden="true">±</span>
+          <span class="ab-nm"><b>Just luck</b><small>same rules, different random numbers</small></span>
+          <span class="ab-bar"><i></i></span><span class="ab-vl">0.01</span>
+        </div>
       </div>
+    </div>
+    <div class="card ab-meter">
+      <h3 class="ab-cap">Score with every rule on</h3>
+      <svg class="ab-gauge" viewBox="0 0 600 330" aria-hidden="true">
+        <path class="trk" d="M 60 300 A 240 240 0 0 1 540 300"/>
+        <path class="fil" d="M 60 300 A 240 240 0 0 1 540 300" pathLength="1"/>
+        <g class="ticks"></g>
+        <g class="ndl"><line x1="300" y1="300" x2="300" y2="92"/><circle cx="300" cy="300" r="18"/></g>
+      </svg>
+      <div class="ab-score"><span class="num">99.10</span><span class="dl"></span></div>
+      <p class="ab-note">Version 31, our first test samples. Different random numbers move it by only 0.01.</p>
     </div>
   </div>
   <div class="say">The <b>bank network</b> matters most. Every bar is far bigger than luck (0.01), so these effects are real.</div>
-  <aside class="notes">[~45 s] Which rules matter? We turned each rule off, one at a time, and measured how many points we lost. To check this isn’t luck, we also re-ran the program with different random numbers: that moves the score by only 0.01. The top three are all about the bank network: which bank pays which, swapped or hidden banks, and how many stops a route has. Then who receives the money, big customers and office hours. Fraud scores low only because it is just 0.07% of payments. These numbers were measured on version 31, on our first set of samples.</aside>
+  <aside class="notes">[~50 s] Which rules matter? We turned each rule off, one at a time, and measured how many points we lost. [Click “Run the test”, or press R.] Watch the gauge: switch off which bank pays which bank and we lose almost a full point; the number of stops costs 0.63; swapped or hidden banks 0.87. Customers, office hours, currency, fraud and names each cost less. To check this isn’t luck, we re-ran the program with different random numbers: that moves the score by only 0.01. [The rows sort into a ranking.] The top three are all about the bank network. Fraud scores low only because it is just 0.07% of payments. These numbers were measured on version 31, on our first set of samples, when the full score was 99.10. [To show one rule on its own: click its switch, or press its number, 1 to 9.]</aside>
 </section>
 
 <section class="slide s-routes">
@@ -910,7 +963,7 @@
   });
   const end = (e) => {
     if (!d || e.pointerId !== d.id) return; const q = d; d = null;
-    if (!q.on) { if (e.type === 'pointerup' && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < 10 && !String(getSelection())) go(e.clientX > innerWidth / 2 ? i + 1 : i - 1); return; }
+    if (!q.on) { if (e.target.closest('button')) return; if (e.type === 'pointerup' && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < 10 && !String(getSelection())) go(e.clientX > innerWidth / 2 ? i + 1 : i - 1); return; }
     const v = M.releaseVelocity(q.s), proj = Math.round(-(spring.value + M.project(v)) / innerWidth);
     go(Math.max(q.si - 1, Math.min(q.si + 1, proj)), { velocity: v, dampingRatio: Math.abs(v) >= 600 ? 0.86 : 1 });
   };
@@ -920,6 +973,7 @@
   fit(); go(i);
 })();
 </script>
-<script src="deck-motion.js?v=3"></script>
+<script src="deck-motion.js?v=4"></script>
+<script src="ablation.js?v=2"></script>
 </body>
 </html>
