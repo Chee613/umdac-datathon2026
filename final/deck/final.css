@@ -360,3 +360,6 @@ aside.notes { display: none; }
 .climb .dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--blue); }
 .climb .dot.base { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--gray); }
 .climb .dot.hi { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: var(--orange); }
+
+/* slide 8: each step down is × 1/e */
+.s-routes .pairs .pr .fx.x { font-family: var(--font); font-size: 34px; font-weight: 800; color: var(--orange); }

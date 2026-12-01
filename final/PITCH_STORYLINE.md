@@ -128,7 +128,7 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
 ### Slide 8. Money travels along fixed bank partnerships
 *Finding 1 · The bank network · ~45 s · starts at 3:50*
 
-> Finding one: money doesn’t go to the nearest bank. It travels along fixed partnerships between banks. We store how often each real bank pair is used, as counts, and pick from those. That is the single most important rule. For extra stops, one number does all the work: after each bank there is a 1 in e chance, about 37%, of one more stop, where e is 2.718. So 1 minus 1/e, 63.2%, go direct between two banks, and each longer route is 1/e times rarer than the one before. The grey real bars and the blue bars from this rule are the same. And 5% of payments swap their start or end bank, while 5% of links are hidden as three dots.
+> Finding one: money doesn’t go to the nearest bank. It travels along fixed partnerships between banks. We store how often each real bank pair is used, as counts, and pick from those. That is the single most important rule. For extra stops, one number does all the work: after each bank there is a 1 in e chance, about 37%, of one more stop, where e is 2.718. So 63% go straight between two banks, and each extra bank multiplies by 1/e, about 0.37: 63, then 23, then 8.6, then 3.1 percent. The grey real bars and the blue bars from this rule are the same. And 5% of payments swap their start or end bank, while 5% of links are hidden as three dots.
 
 ### Slide 9. Each bank has its own speed
 *Finding 1 · Bank speed and time taken · ~35 s · starts at 4:35*
