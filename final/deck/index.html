@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="deck-motion.css?v=2">
 <link rel="stylesheet" href="ablation.css?v=4">
 <link rel="stylesheet" href="moments.css?v=1">
+<link rel="stylesheet" href="erule.css?v=6">
 <script src="../../shared/motion.js"></script>
 </head>
 <body>
@@ -248,7 +249,30 @@
       <div class="num"><div class="v">5% + 5%</div><div class="l">of payments <b>swap a start or end bank</b>, and of links are <b>hidden as “…”</b></div></div>
     </div>
   </div>
-  <aside class="notes">[~45 s] Finding one: money doesn’t go to the nearest bank. It travels along fixed partnerships between banks. We store how often each real bank pair is used, as counts, and pick from those. That is the single most important rule. For extra stops, one number does all the work: after each bank there is a 1 in e chance, about 37%, of one more stop, where e is 2.718. So 63% go straight between two banks, and each extra bank multiplies by 1/e, about 0.37: 63, then 23, then 8.6, then 3.1 percent. The grey real bars and the blue bars from this rule are the same. And 5% of payments swap their start or end bank, while 5% of links are hidden as three dots.</aside>
+  <div class="er-pop" role="dialog" aria-label="Why 1/e: 1 million payments split by number of banks">
+    <div class="er-card">
+      <div class="er-top"><div><span class="er-kick">Why 1/e?</span><h2>Each extra bank keeps <span class="b">1/e of the payments</span></h2></div><span class="er-hint">Click or press → to continue</span></div>
+      <div class="er" data-nocount>
+        <div class="viz">
+          <div class="er-hd"><h3>1,000,000 payments</h3><span>each square = 1,000 payments</span></div>
+          <canvas class="er-cv" aria-label="1,000 squares: 632 for 2 banks, 232 for 3 banks, 86 for 4 banks, 31 for 5 banks, 19 for 6 or more"></canvas>
+          <p class="er-cap"></p>
+        </div>
+        <div class="er-steps">
+          <div class="er-row" data-g="0"><i class="sw"></i><span class="nm">2 banks</span><span class="ct">632,000</span><span class="pc">63.2%</span></div>
+          <div class="er-ratio" data-r="1"><span class="ar">↓</span><span class="eq"><b>23.2</b> ÷ <b>63.2</b> = 0.367</span><span class="chip">≈ 1/e</span></div>
+          <div class="er-row" data-g="1"><i class="sw"></i><span class="nm">3 banks</span><span class="ct">232,000</span><span class="pc">23.2%</span></div>
+          <div class="er-ratio" data-r="2"><span class="ar">↓</span><span class="eq"><b>8.6</b> ÷ <b>23.2</b> = 0.371</span><span class="chip">≈ 1/e</span></div>
+          <div class="er-row" data-g="2"><i class="sw"></i><span class="nm">4 banks</span><span class="ct">86,000</span><span class="pc">8.6%</span></div>
+          <div class="er-ratio" data-r="3"><span class="ar">↓</span><span class="eq"><b>3.1</b> ÷ <b>8.6</b> = 0.360</span><span class="chip">≈ 1/e</span></div>
+          <div class="er-row" data-g="3"><i class="sw"></i><span class="nm">5 banks</span><span class="ct">31,000</span><span class="pc">3.1%</span></div>
+          <div class="er-row rest" data-g="4"><i class="sw"></i><span class="nm">6 or more</span><span class="ct">19,000</span><span class="pc">1.9%</span></div>
+          <div class="er-sum"><span class="v">1/e ≈ 0.368</span><p>The <b>same ratio at every step</b>: e = 2.718, so 1 ÷ e ≈ 0.368.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">[Popup first, ~40 s] Take 1 million payments and sort them by how many banks they pass through. 63.2% go straight between two banks; 23.2% pass through three, and 23.2 ÷ 63.2 = 0.367. Four banks: 8.6%, and 8.6 ÷ 23.2 = 0.371. Five banks: 3.1%, and 3.1 ÷ 8.6 = 0.36. Every time about 0.37, which is 1 over e. [Click or → closes the popup; R replays it.] [~45 s] Finding one: money doesn’t go to the nearest bank. It travels along fixed partnerships between banks. We store how often each real bank pair is used, as counts, and pick from those. That is the single most important rule. For extra stops, one number does all the work: after each bank there is a 1 in e chance, about 37%, of one more stop, where e is 2.718. So 63% go straight between two banks, and each extra bank multiplies by 1/e, about 0.37: 63, then 23, then 8.6, then 3.1 percent. The grey real bars and the blue bars from this rule are the same. And 5% of payments swap their start or end bank, while 5% of links are hidden as three dots.</aside>
 </section>
 
 <section class="slide">
@@ -1001,5 +1025,6 @@
 <script src="deck-motion.js?v=4"></script>
 <script src="ablation.js?v=4"></script>
 <script src="moments.js?v=1"></script>
+<script src="erule.js?v=12"></script>
 </body>
 </html>
