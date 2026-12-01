@@ -2,9 +2,9 @@
    About a second after the slide arrives (going forward), 240 payments hop along the route track (the first few
    slowly, one by one, with each bank lighting up as the coin is tossed; then faster and faster): every payment goes
    from bank 1 to bank 2, then at each bank a 1/e ≈ 37% coin decides whether it goes one stop further (5+ is the tail).
-   Each payment then drops into its row, so the blue bars grow live next to the grey real bars. When the last one lands
-   the counter fast-forwards to the 1,000,000 payments of our generator and the bars settle on its exact shares, then
-   two "× 0.37" arrows show each bar is about 1/e of the one before.
+   Each payment then drops into its row, so the blue bars grow live next to the grey real bars. Meanwhile the line under
+   the track works out the maths one row at a time (that row lights up). At the end the bars settle on the exact shares
+   and two "× 0.37" arrows show each bar is 1/e of the one before.
    Arriving backward, or the printable view, shows the finished chart with the arrows at once. */
 (function () {
   const viz = document.querySelector('.rt-viz');
@@ -14,7 +14,23 @@
   const us = [...viz.querySelectorAll('.pairs .pr .us')];
   const FINAL = us.map((b) => ({ w: b.style.width, t: b.textContent }));
   const SCALE = parseFloat(FINAL[0].w) / parseFloat(FINAL[0].t);       // bar width % per percentage point, as drawn
-  const cnt = viz.querySelector('.rt-n'), what = viz.querySelector('.rt-what');
+  const mathBox = viz.querySelector('.rt-math'), prs = [...viz.querySelectorAll('.pairs .pr')];
+
+  /* ---------- the maths line: one step at a time, crossfading; the matching row lights up ---------- */
+  const STEPS = [
+    [0, -1, 'Every payment goes from bank 1 to <b>bank 2</b>.'],
+    [1600, -1, 'At each bank after that: <b>go on</b> <span class="m">1/e = 0.368</span> · <b>stop</b> <span class="m">1 − 1/e = 0.632</span>'],
+    [3700, 0, '<b>2 banks</b>: stop at bank 2 → <span class="m">0.632 = 63.2%</span>'],
+    [5300, 1, '<b>3 banks</b>: go on, then stop → <span class="m">0.368 × 0.632 = 23.3%</span>'],
+    [6900, 2, '<b>4 banks</b>: go on twice, then stop → <span class="m">0.368² × 0.632 = 8.6%</span>'],
+    [8500, 3, '<b>5 or more</b>: go on three times → <span class="m">0.368³ = 5.0%</span>'],
+  ];
+  const SUMMARY = 'Each extra bank multiplies by <span class="m">1/e ≈ 0.37</span>, and the bars land on the real data.';
+  function say(html, row, instant) {
+    prs.forEach((r, i) => r.classList.toggle('hl', i === row));
+    mathBox.querySelectorAll('.rt-eq').forEach((e) => { if (instant) e.remove(); else { e.classList.add('out'); setTimeout(() => e.remove(), 450); } });
+    const e = document.createElement('div'); e.className = 'rt-eq' + (instant ? '' : ' in'); e.innerHTML = html; mathBox.appendChild(e);
+  }
   const layer = document.createElement('div'); layer.className = 'rt-layer'; viz.appendChild(layer);
 
   const scale = () => slide.getBoundingClientRect().width / 1920 || 1;
@@ -95,7 +111,6 @@
     a.onfinish = () => {
       dot.remove(); anims.splice(anims.indexOf(a), 1);
       counts[L - 2]++; landed++;
-      cnt.textContent = landed.toLocaleString('en-US');
       setBars(counts.map((c) => c / landed));
       if (landed === N) timers.push(setTimeout(fastForward, 800));
     };
@@ -103,7 +118,8 @@
   function start() {
     stop(); clearArrows();
     counts = [0, 0, 0, 0]; landed = 0; spawned = 0; rand = rng(2718);
-    cnt.textContent = '0'; what.textContent = 'payments simulated'; setBars([0, 0, 0, 0]);
+    setBars([0, 0, 0, 0]); say('', -1, true);
+    STEPS.forEach(([t, row, html]) => timers.push(setTimeout(() => say(html, row), 1300 + t)));
     timers.push(setTimeout(() => {
       const tick = () => {
         const gap = Math.max(34, Math.round(900 * Math.pow(0.84, spawned)));
@@ -115,20 +131,13 @@
   }
   function fastForward() {
     viz.classList.add('rt-ff');
-    what.textContent = 'payments: our generator’s full run';
-    const t0 = performance.now(), from = landed, to = 1000000, dur = 1700;
-    const step = (now) => {
-      const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
-      cnt.textContent = Math.round(from + (to - from) * e).toLocaleString('en-US');
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    say(SUMMARY, -1);
     finalBars();
     timers.push(setTimeout(() => { viz.classList.remove('rt-ff'); drawArrows(false); }, 1900));
   }
   function done() {
     stop(); finalBars();
-    cnt.textContent = '1,000,000'; what.textContent = 'payments: our generator’s full run';
+    say(SUMMARY, -1, true);
     drawArrows(true);
   }
 
