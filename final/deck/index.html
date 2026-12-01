@@ -5,9 +5,9 @@
 <title>DDoS · Swift Datathon Final Pitch</title>
 <meta name="description" content="Team DDoS final round: we rebuilt Swift's payment data from rules, not copies. Score 99.26, where real data scores 99.31 against itself.">
 <link rel="stylesheet" href="../../preliminary/deck/style.css">
-<link rel="stylesheet" href="final.css?v=37">
+<link rel="stylesheet" href="final.css?v=46">
 <link rel="stylesheet" href="zoey.css?v=1">
-<link rel="stylesheet" href="deck-motion.css?v=1">
+<link rel="stylesheet" href="deck-motion.css?v=2">
 <script src="../../shared/motion.js"></script>
 </head>
 <body>
@@ -26,7 +26,7 @@
         <div class="person"><img src="../../preliminary/deck/assets/zixin.jpg" alt="Wong Zixin"><b>Wong Zixin</b></div>
       </div>
     </div>
-    <div class="bot"><img src="../../preliminary/deck/assets/detective-swift.png" alt="Detective robot inspecting the Swift network with a magnifying glass"></div>
+    <div class="bot"><img src="assets/final-title.png" alt="Builder robot holding a blueprint of rules, with payments flowing between banks on a world map"></div>
   </div>
   <aside class="notes">[~30 s] Hi, we are Team DDoS. In round one we worked out how Swift’s 10 million fake payments were made. In this round we turned those findings into a program that writes 1 million brand-new payments in under 10 minutes, without copying any real ones. Our score is 99.26 out of 100. The best anyone can get is 99.31, because that is what real data scores when you check it against more real data.</aside>
 </section>
@@ -35,7 +35,7 @@
   <div class="top"><span class="sec">Agenda · <i>What we’ll cover</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
     <div><h1>Five parts, <span class="b">in the brief’s order</span></h1></div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-steps.png" alt="Detective robot walking up steps">
+    <img class="f-bot" src="assets/final-agenda.png" alt="Builder robot pointing at a five-row board">
   </div>
   <div class="agenda">
     <div class="ag"><span class="n">1</span><h3>How we worked</h3><p>How we measured “good”, and how a guess becomes a rule</p><span class="pg">Slides 3–4</span></div>
@@ -54,7 +54,7 @@
       <h1>First, we built <span class="b">a ruler</span></h1>
       <p class="lead">Our score asks two things: do the columns <b>look</b> like the real ones, and do they <b>move together</b>? (If you know the country, can you guess the currency?)</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-steps.png" alt="Detective robot measuring">
+    <img class="f-bot" src="assets/final-ruler.png" alt="Builder robot measuring two bars of almost equal height with a ruler">
   </div>
   <div class="grid g3" style="margin-top:30px">
     <div class="num"><div class="v" style="color:var(--ink-3)">81.92</div><div class="l"><b>Basic copy.</b> Each column made on its own, ignoring the others</div></div>
@@ -76,7 +76,7 @@
       <h1>Every rule had to <span class="b">pass a test</span> first</h1>
       <p class="lead">A guess only went into the program after it matched all 10 million real payments.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-puzzled.png" alt="Detective robot puzzling over a question">
+    <img class="f-bot" src="assets/final-test.png" alt="Builder robot checking rule cards at a gate: one passes, one is turned back">
   </div>
   <div class="flow">
     <div class="fs"><span class="n">1</span><h3>Look</h3><p>Count patterns in all 10M payments</p></div>
@@ -105,7 +105,7 @@
       <h1>Every payment goes through <span class="b">7 steps, in order</span></h1>
       <p class="lead">Each step uses what the earlier steps decided, so the columns fit together naturally.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-puzzle.png" alt="Detective robot fitting the last puzzle piece">
+    <img class="f-bot" src="assets/final-pipeline.png" alt="Builder robot at a conveyor belt with seven stations that turn a blank envelope into a finished payment">
   </div>
   <div class="line7">
     <div class="st"><span class="n">1</span><h3>Banks &amp; route</h3><p>Pick a <b>bank pair</b> that really works together, then add stops</p></div>
@@ -143,7 +143,7 @@
       <h1>We turned each rule off, <span class="b">one at a time</span></h1>
       <p class="lead">Like taking one ingredient out of a recipe and tasting the difference: the longer the bar, the more points we lost.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-timer.png" alt="Detective robot timing an experiment">
+    <img class="f-bot" src="assets/final-switches.png" alt="Builder robot switching off one rule on a control panel while a gauge drops">
   </div>
   <div class="body" style="align-items:stretch">
     <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center">
@@ -165,14 +165,14 @@
   <aside class="notes">[~45 s] Which rules matter? We turned each rule off, one at a time, and measured how many points we lost. To check this isn’t luck, we also re-ran the program with different random numbers: that moves the score by only 0.01. The top three are all about the bank network: which bank pays which, swapped or hidden banks, and how many stops a route has. Then who receives the money, big customers and office hours. Fraud scores low only because it is just 0.07% of payments. These numbers were measured on version 31, on our first set of samples.</aside>
 </section>
 
-<section class="slide">
+<section class="slide s-routes">
   <div class="top"><span class="sec">Finding 1 · <i>The bank network</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
     <div>
       <h1>Money travels along <span class="b">fixed bank partnerships</span></h1>
       <p class="lead">After each bank, there is a <b>1/e ≈ 37% chance of one more stop</b>. That one number gets every route length right.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-plane.png" alt="Detective robot with a paper plane">
+    <img class="f-bot" src="assets/final-routes.png" alt="Robot station master beside fixed rail routes between banks, with a coin riding the track">
   </div>
   <div class="body" style="align-items:stretch">
     <div class="viz" style="flex:1.5">
@@ -196,7 +196,10 @@
 
 <section class="slide">
   <div class="top"><span class="sec">Finding 1 · <i>Bank speed and time taken</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
-  <h1 style="font-size:56px">Each bank has <span class="b">its own speed</span></h1>
+  <div class="f-head">
+    <div><h1 style="font-size:56px">Each bank has <span class="b">its own speed</span></h1></div>
+    <img class="f-bot" src="assets/final-speed.png" alt="Builder robot sprinting, with lightning and speed lines behind it">
+  </div>
   <div class="grid g2" style="margin-top:24px">
     <div class="viz">
       <h3>Bank speed groups</h3>
@@ -231,7 +234,7 @@
       <h1>Customers are <span class="b">few, loyal and long-standing</span></h1>
       <p class="lead">Three habits we found in the final round, each checked against the real data.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-money.png" alt="Detective robot holding money">
+    <img class="f-bot" src="assets/final-customers.png" alt="Robot at a bank counter greeting two customers with tall stacks of payments, while others carry one each">
   </div>
   <div class="cust">
     <div class="cc">
@@ -270,7 +273,7 @@
     <div>
       <h1>The <span class="b">first bank</span> sets the currency and the clock</h1>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-coin.png" alt="Detective robot inspecting a coin">
+    <img class="f-bot" src="assets/final-clock.png" alt="Robot receiving a payment stamped with coins from a bank with a big clock">
   </div>
   <div class="grid g3" style="margin-top:26px">
     <div class="viz">
@@ -306,7 +309,10 @@
 
 <section class="slide">
   <div class="top"><span class="sec">Finding 3 · <i>Calendar and hours</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
-  <h1 style="font-size:56px">A <span class="b">13-week calendar</span> in local time</h1>
+  <div class="f-head">
+    <div><h1 style="font-size:56px">A <span class="b">13-week calendar</span> in local time</h1></div>
+    <img class="f-bot" src="assets/final-calendar.png" alt="Builder robot holding up a calendar with a ticked day and pointing at its watch">
+  </div>
   <div class="viz" style="margin-top:24px">
     <h3>Share of payments in each week</h3>
     <div class="vbars wk13">
@@ -335,7 +341,10 @@
 
 <section class="slide">
   <div class="top"><span class="sec">Finding 3 · <i>Amounts and exchange rates</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
-  <h1 style="font-size:56px">How an amount is <span class="b">built and rounded</span></h1>
+  <div class="f-head">
+    <div><h1 style="font-size:56px">How an amount is <span class="b">built and rounded</span></h1></div>
+    <img class="f-bot" src="assets/final-moneyjar.png" alt="Builder robot giving a thumbs up while sitting on a glass jar full of banknotes">
+  </div>
   <div class="viz" style="margin-top:22px">
     <h3>Amount in US dollars, before rounding</h3>
     <div class="formula">
@@ -369,7 +378,7 @@
       <h1>The text looks free, but it <span class="b">follows a template</span></h1>
       <p class="lead">The data itself says it was made with rules, random numbers and a fake-name library called Faker.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-puzzle.png" alt="Detective robot fitting a puzzle piece">
+    <img class="f-bot" src="assets/final-template.png" alt="Builder robot slotting pieces into the blanks of a form template">
   </div>
   <div class="body" style="align-items:stretch">
     <div class="col wide">
@@ -409,7 +418,7 @@
       <h1>Six fraud types, each with <span class="b">its own fingerprint</span></h1>
       <p class="lead">Rare (7 in every 10,000 payments), but each one is easy to spot once you know the pattern.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-money.png" alt="Detective robot holding money">
+    <img class="f-bot" src="assets/final-fraud.png" alt="Builder robot inspecting six different fingerprints with a magnifying glass">
   </div>
   <div class="fr6">
     <div class="card"><h3>Romance scam</h3><p>A person sends 2–8 payments that <b>keep growing</b></p><div class="cnt"><i style="width:220px"></i><span>2,476</span></div></div>
@@ -430,7 +439,7 @@
       <h1>One program, <span class="b">four parts</span>, run in order</h1>
       <p class="lead">Each file owns some of the 7 steps, so a fix in one part can’t quietly break another.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-bot.png" alt="Detective robot">
+    <img class="f-bot" src="assets/final-modules.png" alt="Builder robot snapping four blocks together in order">
   </div>
   <div class="arch">
     <div class="entry"><code>main.py</code><span>called once by the grader, writes <b style="color:#fff">output.csv</b></span></div>
@@ -584,15 +593,16 @@
       <h1>Each version got <span class="b">closer to real data</span></h1>
       <p class="lead">Points below the best possible score. Lower is better.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-steps.png" alt="Detective robot climbing steps">
+    <img class="f-bot" src="assets/final-climb.png" alt="Builder robot climbing steps toward a flag">
   </div>
   <div class="card" style="padding:22px 28px">
     <div class="climb">
       <svg viewBox="0 0 1000 470" preserveAspectRatio="none" aria-label="Points below the best possible score fall from 17.4 for a basic copy to 0.05 for version 37">
-        <line x1="10" y1="378" x2="990" y2="378" stroke="#dce5f0" stroke-width="2"/>
-        <polyline fill="none" stroke="#2a78d6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points="50,40 140,113 230,152 320,179 410,201 500,225 590,242 680,262 770,277 860,279 950,360"/>
-        <g fill="#2a78d6"><circle cx="50" cy="40" r="9" fill="#b9b8b2"/><circle cx="140" cy="113" r="8"/><circle cx="230" cy="152" r="8"/><circle cx="320" cy="179" r="8"/><circle cx="410" cy="201" r="8"/><circle cx="500" cy="225" r="8"/><circle cx="590" cy="242" r="8"/><circle cx="680" cy="262" r="8"/><circle cx="770" cy="277" r="8"/><circle cx="860" cy="279" r="8"/><circle cx="950" cy="360" r="11" fill="#eb6834"/></g>
+        <line x1="10" y1="378" x2="990" y2="378" stroke="#dce5f0" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <polyline fill="none" stroke="#2a78d6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="50,40 140,113 230,152 320,179 410,201 500,225 590,242 680,262 770,277 860,279 950,360"/>
+        
       </svg>
+      <i class="dot base" style="left:5%;top:40px"></i><i class="dot" style="left:14%;top:113px"></i><i class="dot" style="left:23%;top:152px"></i><i class="dot" style="left:32%;top:179px"></i><i class="dot" style="left:41%;top:201px"></i><i class="dot" style="left:50%;top:225px"></i><i class="dot" style="left:59%;top:242px"></i><i class="dot" style="left:68%;top:262px"></i><i class="dot" style="left:77%;top:277px"></i><i class="dot" style="left:86%;top:279px"></i><i class="dot hi" style="left:95%;top:360px"></i>
       <div class="pt" style="left:calc(5% + 62px);top:18px">17.4</div>
       <div class="pt" style="left:14%;top:61px">4.6</div>
       <div class="pt" style="left:23%;top:100px">2.2</div>
@@ -624,7 +634,7 @@
   <div class="top"><span class="sec">How well it works · <i>Final-round changes</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
     <div><h1>Five changes kept, <span class="b">one thrown away</span></h1></div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-puzzled.png" alt="Detective robot puzzled by a result">
+    <img class="f-bot" src="assets/final-sort.png" alt="Builder robot keeping five ticked cards and throwing one away">
   </div>
   <div class="card" style="margin-top:30px;padding:22px 26px">
     <table class="vt vt-tight">
@@ -648,7 +658,7 @@
       <h1>Every part is now <span class="b">close to real data</span></h1>
       <p class="lead">Distance from the real data, so shorter is better. Orange is real data checked against itself.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-coin.png" alt="Detective robot inspecting a coin">
+    <img class="f-bot" src="assets/final-match.png" alt="Builder robot giving a thumbs up next to two almost identical curves">
   </div>
   <div class="pill4" style="margin-top:26px">
     <div class="pm"><h3>Columns look right</h3>
@@ -679,7 +689,7 @@
       <h1>It holds up on fresh data, and <span class="b">copies nothing</span></h1>
       <p class="lead">We built against one real sample and kept a second one aside, never used while building.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-timer.png" alt="Detective robot with a timer">
+    <img class="f-bot" src="assets/final-fresh.png" alt="Builder robot opening a new box of data, with a stopwatch and a shield">
   </div>
   <div class="body" style="align-items:stretch;gap:24px">
     <div class="viz" style="flex:1.15">
@@ -710,7 +720,7 @@
   <div class="top"><span class="sec">Why banks care · <i>What the rules tell us</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
     <div><h1>The strongest rules are <span class="b">real business habits</span></h1></div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-bot.png" alt="Detective robot">
+    <img class="f-bot" src="assets/final-habits.png" alt="Builder robot with a lightbulb, watching two partner banks pass payments">
   </div>
   <div class="ins4">
     <div class="card acc-b">
@@ -755,7 +765,7 @@
       </div>
       <span class="qa">Questions welcome</span>
     </div>
-    <img src="../../preliminary/deck/assets/detective-rest.png" alt="Detective robot resting after the case is solved">
+    <img src="assets/final-done.png" alt="Builder robot relaxing beside a machine that keeps making payments">
   </div>
   <aside class="notes">[~20 s] To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and scored 99.26 where the best possible is 99.31. Bank partnerships matter most, then customers and time. Every change was tested, and we dropped the one that didn’t help. It all fits in 4.4 MB and runs well within the time limit. Thank you, we are happy to take questions.</aside>
 </section>
@@ -767,7 +777,7 @@
       <h1>Copy the <span class="b">rules</span>, not the rows</h1>
       <p class="lead">Like a recipe: learn how one payment is made, then make new ones the same way.</p>
     </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-turtle.png" alt="Detective robot racing a turtle">
+    <img class="f-bot" src="assets/final-blueprint.png" alt="Builder robot holding a blueprint next to a crossed-out photocopier">
   </div>
   <div class="apx">
     <div class="ap-flow">
@@ -789,6 +799,74 @@
   <aside class="notes">[Appendix, if asked] In: 10 million real payments. Out: 1 million new ones that look and behave the same, with no copies. In between sits our program: 4.4 megabytes of rules and counts and no real rows. The biggest parts are fake word lists and counts of how often each bank pair is used, then text templates, currencies and the bank list, plus about 210 KB of actual program; 0.61 MB of the 5 MB limit is still free. Making each column on its own would be easy, but it loses how columns link up; for example, the first bank’s country tells you the currency. So we copy the rules that tie them together.</aside>
 </section>
 
+<script>
+/* Robots stand on the cards: put each .f-bot's feet on the top edge of the highest card
+   in the right-most column, as big as the space above that card allows (max 260px). */
+(function () {
+  const PAD = 76, MAXH = 260, MINH = 200;
+  function isCard(e) {
+    const cs = getComputedStyle(e);
+    const filled = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.backgroundImage !== 'none';
+    return filled && parseFloat(cs.borderTopLeftRadius) >= 14 && e.offsetWidth >= 180 && e.offsetHeight >= 70;
+  }
+  // fraction of the image height below the lowest visible pixel (the ground shadow), so the feet land on the edge
+  function footGap(img) {
+    if (img._gap != null) return img._gap;
+    try {
+      const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const x = c.getContext('2d'); x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data;
+      let y = c.height - 1; scan: for (; y > 0; y--) for (let i = 0; i < c.width; i++) if (d[(y * c.width + i) * 4 + 3] > 40) break scan;
+      img._gap = (c.height - 1 - y) / c.height;
+    } catch (e) { img._gap = 0; }
+    return img._gap;
+  }
+  function perch() {
+    document.querySelectorAll('section.slide img.f-bot').forEach((img) => {
+      if (!img.naturalWidth) return;
+      const s = img.closest('section'), head = img.closest('.f-head'), bar = s.querySelector('.top');
+      const block = head.nextElementSibling;
+      const geo = () => {
+        const S = s.getBoundingClientRect(), k = S.width / 1920;
+        const R = (el) => { const r = el.getBoundingClientRect(); return { l: (r.left - S.left) / k, t: (r.top - S.top) / k, r: (r.right - S.left) / k, b: (r.bottom - S.top) / k }; };
+        const cards = [...s.querySelectorAll('*')].filter((e) => !head.contains(e) && !(bar && bar.contains(e)) && !e.closest('aside') && isCard(e)).map((e) => ({ e, ...R(e) }));
+        if (!cards.length) return null;
+        const maxR = Math.max(...cards.map((c) => c.r));
+        const card = cards.filter((c) => c.r >= maxR - 40).sort((a, b) => a.t - b.t)[0];
+        const kids = [...s.children].filter((e) => e.tagName !== 'ASIDE' && e !== img);
+        return { card, top: bar ? R(bar).b + 10 : 40, bottom: Math.max(...kids.map((e) => R(e).b)) };
+      };
+      let g = geo(); if (!g) return;
+      // not enough room above the card: push the block down into the spare space at the bottom
+      const gap = footGap(img), feet = (h) => g.card.t + h * gap;   // image bottom so the shadow sits on the card edge
+      const short = g.top + MAXH - feet(MAXH);
+      if (short > 0 && block && block.tagName !== 'ASIDE') {
+        const cs = getComputedStyle(block), m = parseFloat(cs.marginTop) || 0;
+        const slack = Math.max(0, 1080 - 30 - g.bottom);
+        // a block that stretches to fill the page can give up height instead, if its content still fits
+        const add = parseFloat(cs.flexGrow) > 0 ? short : Math.min(short, slack);
+        if (add > 0) {
+          block.style.setProperty('margin-top', (m + add) + 'px', 'important');
+          const fits = () => [...block.querySelectorAll('*')].every((e) => e.scrollHeight <= e.clientHeight + 2 || getComputedStyle(e).overflowY === 'visible') && geo().bottom <= 1080 - 24;
+          if (!fits()) block.style.setProperty('margin-top', (m + Math.min(short, slack)) + 'px', 'important');
+          g = geo();
+        }
+      }
+      // heading text the robot must not cover
+      const S = s.getBoundingClientRect(), k = S.width / 1920, txt = [];
+      const tw = document.createTreeWalker(head, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) { if (!tw.currentNode.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(tw.currentNode);
+        for (const q of rg.getClientRects()) txt.push({ l: (q.left - S.left) / k, t: (q.top - S.top) / k, r: (q.right - S.left) / k, b: (q.bottom - S.top) / k }); }
+      const place = (h) => { const w = h * img.naturalWidth / img.naturalHeight, r = Math.min(g.card.r - 24, 1920 - PAD); return { h, l: r - w, t: feet(h) - h, r, b: feet(h) }; };
+      let h = Math.max(MINH, Math.min(MAXH, (g.card.t - g.top) / (1 - gap))), p = place(h);
+      while (h > 150 && txt.some((q) => q.r > p.l + 8 && q.l < p.r && q.b > p.t + 8 && q.t < p.b)) p = place(h -= 10);
+      Object.assign(img.style, { height: p.h + 'px', top: p.t + 'px', left: p.l + 'px', right: 'auto' });
+    });
+  }
+  addEventListener('load', perch);
+  if (document.fonts) document.fonts.ready.then(perch);
+  window.DDperch = perch;
+})();
+</script>
 <script>
 /* slide-show mode, as in ../deck: one slide at a time, scaled to the window.
    Arrow keys / PageUp-PageDown / Space / click / swipe; F = fullscreen; N = speaker notes in the console.
@@ -842,6 +920,6 @@
   fit(); go(i);
 })();
 </script>
-<script src="deck-motion.js?v=2"></script>
+<script src="deck-motion.js?v=3"></script>
 </body>
 </html>

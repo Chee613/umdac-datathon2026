@@ -243,7 +243,7 @@ aside.notes { display: none; }
 .formula .term span { font-size: 20px; color: var(--ink-2); }
 .formula .op { font-family: var(--font); font-size: 40px; font-weight: 750; color: var(--ink-3); }
 .vbars.wk13 { gap: 10px; height: 250px; }
-.vbars.wk13 .vb em { font-size: 19px; }
+.vbars.wk13 .vb em { font-size: 28px; margin-bottom: 8px; }
 .vbars.wk13 .vb span { font-size: 19px; }
 
 /* ---------- rulebook v2: one card per step ---------- */
@@ -320,3 +320,43 @@ aside.notes { display: none; }
 .vt.vt-tight { font-size: 22px; }
 .vt.vt-tight td { padding: 10px 16px; line-height: 1.28; }
 .vt.vt-tight td.v { font-size: 25px; }
+
+/* ---------- tighter page margins (Dec 2026) ---------- */
+.slide { padding: 40px 76px 30px; }
+
+/* ---------- robots stand on the top edge of the card below them ----------
+   The robot leaves the heading row (so the heading no longer reserves 230px) and is placed by
+   perch() in index.html: feet on the top edge of the right-most card. This top/right is only the
+   fallback if the script does not run. */
+.f-head .f-bot { position: absolute; top: 90px; right: 76px; height: 200px; width: auto; margin: 0; z-index: 3; pointer-events: none; }
+
+/* ---------- title sits with its cards: the title + content group is centred on the page ----------
+   Before: title pinned to the top and the cards centred on their own, leaving a wide gap between.
+   Now the free space goes above the title and below the content instead. A bottom .say banner
+   joins the group, 28px under the cards. Slides whose content fills the page are unchanged (auto resolves to 0). */
+.slide > .top:has(+ h1) { margin-bottom: 16px; }
+.slide > .top + .f-head, .slide > .top + h1 { margin-top: auto; }
+.slide.slide > .f-head + :not(aside), .slide.slide > .top + h1 + :not(aside) { margin-top: 36px !important; }
+.slide > :not(aside):not(.top):not(:has(~ :not(aside))) { margin-bottom: auto; }
+.slide.slide > .say { margin-top: 28px !important; }   /* the banner belongs to the group, right under the cards */
+
+/* ---------- slide 8 (routes): bigger bar chart that fills its card; both columns end level ---------- */
+.s-routes .viz { display: flex; flex-direction: column; }
+.s-routes .viz h3 { font-size: 32px; }
+.s-routes .legend { font-size: 23px; }
+.s-routes .viz .pairs { flex: 1; justify-content: space-evenly; gap: 0; margin-top: 8px; }
+.s-routes .pairs .pr { column-gap: 22px; }
+.s-routes .pairs .pr .nm { font-size: 30px; }
+.s-routes .pairs .pr .bb { gap: 8px; }
+.s-routes .pairs .pr .bb div { height: 46px; font-size: 24px; border-radius: 0 10px 10px 0; padding-right: 14px; min-width: 100px; }
+.s-routes .pairs .pr .fx { font-size: 25px; }
+.s-routes .col > .num { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* ---------- slide 10 (customers): cards keep their natural height and sit in the middle with the title ---------- */
+.slide > .cust { flex: none; margin-bottom: 0; }
+.cust .note { margin-top: 6px; }
+
+/* ---------- slide 22 climb chart: dots are HTML so they stay round when the SVG line stretches ---------- */
+.climb .dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--blue); }
+.climb .dot.base { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--gray); }
+.climb .dot.hi { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: var(--orange); }

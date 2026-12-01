@@ -105,18 +105,21 @@
     });
 
     /* the climb chart: line draws, points light up as the line reaches them */
+    /* the line is wiped in left to right at a steady speed, so each dot and label can be timed to the moment
+       the line reaches its x position (works with SVG circles or HTML .dot markers) */
     const climb = slide.querySelector('.climb');
-    if (climb) {
-      const line = climb.querySelector('polyline'), d0 = blockDelay(climb) + 250, dur = 1500;
-      if (line) {
-        const len = line.getTotalLength(); line.style.setProperty('--dm-len', len); line.classList.add('dm-draw');
-        line.style.setProperty('--dm-d', d0 + 'ms'); line.style.setProperty('--dm-dur', dur + 'ms');
-        const xs = line.getAttribute('points').trim().split(/\s+/).map((p) => +p.split(',')[0]);
-        const x0 = xs[0], x1 = xs[xs.length - 1], at = (x) => d0 + dur * (x - x0) / (x1 - x0);
-        climb.querySelectorAll('circle').forEach((c) => { c.classList.add('dm-dot'); c.style.setProperty('--dm-d', at(+c.getAttribute('cx')) + 'ms'); });
-        climb.querySelectorAll('.pt').forEach((p, k) => { p.classList.add('dm-pop'); p.style.setProperty('--dm-d', at(xs[Math.min(k, xs.length - 1)]) + 80 + 'ms'); });
-        climb.querySelectorAll('.ax').forEach((a, k) => { a.classList.add('dm-rise'); a.style.setProperty('--dm-d', d0 + k * 60 + 'ms'); });
-      }
+    const line = climb && climb.querySelector('polyline'), svg = line && line.ownerSVGElement;
+    if (svg) {
+      const d0 = blockDelay(climb) + 250, dur = 1500, vbw = svg.viewBox.baseVal.width || 1000;
+      svg.classList.add('dm-wipe'); svg.style.setProperty('--dm-d', d0 + 'ms'); svg.style.setProperty('--dm-dur', dur + 'ms');
+      const xs = line.getAttribute('points').trim().split(/\s+/).map((p) => +p.split(',')[0] / vbw);   // 0..1 across the chart
+      const at = (f) => d0 + dur * Math.max(0, Math.min(1, f));
+      climb.querySelectorAll('circle, .dot').forEach((c, k) => {
+        const f = c.tagName === 'circle' ? +c.getAttribute('cx') / vbw : xs[Math.min(k, xs.length - 1)];
+        c.classList.add('dm-dot'); c.style.setProperty('--dm-d', at(f) + 'ms');
+      });
+      climb.querySelectorAll('.pt').forEach((p, k) => { p.classList.add('dm-pop'); p.style.setProperty('--dm-d', at(xs[Math.min(k, xs.length - 1)]) + 80 + 'ms'); });
+      climb.querySelectorAll('.ax').forEach((a, k) => { a.classList.add('dm-rise'); a.style.setProperty('--dm-d', d0 + k * 60 + 'ms'); });
     }
     return plan;
   });
@@ -161,5 +164,6 @@
     if (k < 0 || k === cur) return;
     const fwd = k > cur; cur = k; arrive(k, fwd);
   }).observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'] });
-  if (cur >= 0) arrive(cur, true);
+  /* the slide open at page load stays still: the robot-placement script measures the cards on load */
+  if (cur >= 0) arrive(cur, false);
 })();

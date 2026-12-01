@@ -30,9 +30,8 @@ html.present .slide.dm-play .dm-say::after { content: ""; position: absolute; in
   translate: -110% 0; animation: dmSheen 1100ms ease-in-out forwards; animation-delay: calc(var(--dm-d, 0ms) + 520ms); }
 @keyframes dmSheen { to { translate: 110% 0; } }
 
-/* the climb chart: the line draws itself, each version's point pops as the line reaches it */
-html.present .slide.dm-play .dm-draw { stroke-dasharray: var(--dm-len); animation: dmDraw var(--dm-dur, 1500ms) cubic-bezier(.45, .05, .35, 1) backwards; animation-delay: var(--dm-d, 0ms); }
-@keyframes dmDraw { from { stroke-dashoffset: var(--dm-len); } to { stroke-dashoffset: 0; } }
+/* the climb chart: the line is wiped in left to right, each version's dot pops as the line reaches it */
+html.present .slide.dm-play .dm-wipe { animation: dmBarX var(--dm-dur, 1500ms) linear backwards; animation-delay: var(--dm-d, 0ms); }
 html.present .slide.dm-play .dm-dot { transform-box: fill-box; transform-origin: center; animation: dmDot 520ms var(--dm-pop) backwards; animation-delay: var(--dm-d, 0ms); }
 @keyframes dmDot { from { scale: 0; } }
 html.present .slide.dm-play .dm-pop { animation: dmPop 520ms var(--dm-pop) backwards; animation-delay: var(--dm-d, 0ms); }
