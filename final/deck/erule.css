@@ -1,0 +1,60 @@
+/* The 1/e slide (just before the routes slide): 1 million payments as 1,000 squares, split by how many banks each
+   payment passes through. The canvas fills group by group; the list on the right divides each group by the one before. */
+
+.er { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: stretch; }
+.er .viz { display: flex; flex-direction: column; }
+.er .er-hd { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.er .er-hd h3 { font-size: 32px; }
+.er .er-hd span { font-size: 22px; color: var(--ink-3); }
+.er canvas { display: block; width: 100%; height: 540px; margin-top: 10px; }
+.er .er-cap { margin-top: 14px; font-size: 22px; color: var(--ink-2); min-height: 30px; }
+.er .er-cap b { color: var(--ink); }
+
+/* the list: one row per group, a ratio chip between each pair */
+.er-steps { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.er-row { display: grid; grid-template-columns: 30px 1fr auto 120px; align-items: center; gap: 16px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 18px; padding: 14px 22px; box-shadow: var(--shadow); }
+.er-row > * { transition: opacity 380ms ease, translate 380ms ease; }
+.er-row .sw { width: 26px; height: 26px; border-radius: 7px; }
+.er-row .nm { font-size: 27px; font-weight: 650; color: var(--ink); }
+.er-row .ct { font-size: 23px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.er-row .pc { font-family: var(--font); font-size: 36px; font-weight: 750; color: var(--blue); text-align: right; font-variant-numeric: tabular-nums; }
+.er-row.rest { padding: 8px 22px; box-shadow: none; background: transparent; border-style: dashed; }
+.er-row.rest .nm, .er-row.rest .pc { font-size: 22px; color: var(--ink-3); font-weight: 650; }
+
+.er-ratio { display: flex; align-items: center; gap: 14px; padding-left: 26px; font-size: 22px; color: var(--ink-2); }
+.er-ratio > * { transition: opacity 380ms ease, scale 380ms cubic-bezier(.34, 1.45, .55, 1); }
+.er-ratio .ar { font-size: 26px; color: var(--ink-3); width: 20px; text-align: center; }
+.er-ratio .eq { font-variant-numeric: tabular-nums; }
+.er-ratio .eq b { color: var(--ink); }
+.er-ratio .chip { font-weight: 750; color: #9a3d12; background: var(--orange-2); border-radius: 999px; padding: 4px 14px; font-variant-numeric: tabular-nums; }
+.er-ratio.hit .chip { background: var(--orange); color: #fff; }
+
+/* hidden until its moment (only while the animation runs) */
+/* (whole row boxes are hidden, so no empty white card waits on screen) */
+.er-row, .er-sum { transition: opacity 380ms ease, translate 380ms ease; }
+.er.run .er-row:not(.on), .er.run .er-sum:not(.on) { opacity: 0; translate: 0 12px; }
+.er.run .er-ratio:not(.on) > * { opacity: 0; scale: .7; }
+
+/* the summary under the list */
+.er-sum { margin-top: 10px; display: flex; align-items: center; gap: 18px; background: var(--navy); color: #fff; border-radius: 18px; padding: 14px 22px; }
+.er-sum .v { font-family: var(--font); font-size: 40px; font-weight: 750; color: #ffb48f; white-space: nowrap; }
+.er-sum p { font-size: 22px; line-height: 1.35; color: #cfe0f7; }
+.er-sum p b { color: #fff; }
+
+/* ---------- popup over slide 8 (slide-show only; hidden in the printable view) ---------- */
+.er-pop { display: none; position: absolute; inset: 0; z-index: 20; background: rgba(12, 29, 54, .42);
+  align-items: center; justify-content: center; cursor: pointer; }
+.er-pop.open { display: flex; animation: erIn 320ms ease both; }
+.er-pop.closing { animation: erOut 260ms ease both; }
+@keyframes erIn { from { opacity: 0; } }
+@keyframes erOut { to { opacity: 0; } }
+.er-card { width: 1720px; background: var(--bg); border-radius: 30px; padding: 34px 40px 36px; box-shadow: 0 30px 80px rgba(12, 29, 54, .35); }
+.er-pop.open .er-card { animation: erCard 420ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes erCard { from { translate: 0 40px; scale: .97; } }
+.er-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 24px; }
+.er-kick { display: inline-block; font-size: 20px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--orange); border-radius: 999px; padding: 5px 16px; }
+.er-top h2 { font-family: var(--font); font-size: 52px; line-height: 1.1; font-weight: 750; letter-spacing: -0.02em; margin-top: 12px; color: var(--ink); }
+.er-top h2 .b { color: var(--blue); }
+.er-hint { flex: none; font-size: 21px; color: var(--ink-3); padding-bottom: 8px; }
+@media print { .er-pop { display: none !important; } }
