@@ -219,7 +219,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      min-height: 252px;
+      min-height: 220px;
       padding: 18px 20px;
       overflow: hidden;
       border-radius: var(--r);
@@ -246,15 +246,15 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      min-height: 76px;
-      padding: 11px 18px 11px 12px;
+      min-height: 66px;
+      padding: 8px 18px 8px 10px;
       transition: background-color 160ms ease;
     }
     .links a:focus-visible { outline-offset: -3px; border-radius: var(--r); }
     .links div { flex: 1; min-width: 0; }
     .links b { display: block; font-size: 17px; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; }
     .links div span { display: block; font-size: 15px; line-height: 1.35; color: var(--ink-2); overflow-wrap: anywhere; }
-    .tile { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: #FFF; color: var(--deep); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); overflow: hidden; }
+    .tile { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: #FFF; color: var(--deep); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); overflow: hidden; }
     .tile img { width: 44px; height: 44px; object-fit: contain; }
     .tile svg { width: 24px; height: 24px; }
     .tile.face { border-radius: 50%; }
@@ -434,40 +434,38 @@
     </div>
 
     <div class="rest">
-      <h2 class="round"><span>Grand Finale</span><em>Final round</em></h2>
+      <h2 class="round"><span>Grand Finale</span></h2>
       <a class="deck" href="../final/deck/">
         <img src="final-deck.webp" width="1000" height="563" alt="">
         <b>Final pitch deck <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></b>
-        <span>We rebuilt Swift’s payments from rules, not copies: 99.26 out of 100, where the best possible is 99.31.</span>
       </a>
       <ul class="links">
         <li><a href="https://github.com/Chee613/umdac-datathon2026/tree/main/final/generator">
           <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" /></svg></span>
-          <div><b>Generator code</b><span>The Python program that writes 1 million payments</span></div>
+          <div><b>Generator code</b></div>
           <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
         </a></li>
         <li><a href="https://github.com/Chee613/umdac-datathon2026/blob/main/final/PITCH_STORYLINE.md">
           <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></svg></span>
-          <div><b>Pitch script</b><span>Slide by slide, with the facts and judge questions</span></div>
+          <div><b>Pitch script</b></div>
           <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
         </a></li>
       </ul>
 
-      <h2 class="round"><span>Preliminary round</span><em>Round 1</em></h2>
+      <h2 class="round"><span>Preliminary round</span></h2>
       <a class="deck" href="../preliminary/deck/">
         <img src="deck.webp" width="1000" height="472" alt="">
         <b>Preliminary pitch deck <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></b>
-        <span>Reverse engineering the synthetic dataset with 99.5% accuracy.</span>
       </a>
       <ul class="links">
         <li><a href="../preliminary/dashboard/">
           <span class="tile"><img src="dashboard.webp" width="200" height="200" alt=""></span>
-          <div><b>Rules dashboard</b><span>15 pages · 22 of 22 checks passed</span></div>
+          <div><b>Rules dashboard</b></div>
           <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
         </a></li>
         <li><a href="../preliminary/dashboard/appendix.html">
           <span class="tile"><img src="appendix.webp" width="200" height="200" alt=""></span>
-          <div><b>Technical appendix</b><span>Formulas and evidence for every column</span></div>
+          <div><b>Technical appendix</b></div>
           <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
         </a></li>
       </ul>
@@ -475,17 +473,17 @@
       <ul class="links">
         <li><a href="../preliminary/submission/final/DDoS_SlideDeck.pdf" download>
           <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" /><path d="M8 21h8M12 17v4" /></svg></span>
-          <div><b>Slide deck</b><span>20 slides</span></div>
+          <div><b>Slide deck</b></div>
           <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v12M7 12l5 5 5-5" /></svg>
         </a></li>
         <li><a href="../preliminary/submission/final/DDoS_Dashboard.pdf" download>
           <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="5" rx="1.5" /><rect x="13.5" y="11.5" width="7" height="9" rx="1.5" /><rect x="3.5" y="15.5" width="7" height="5" rx="1.5" /></svg></span>
-          <div><b>Dashboard</b><span>15 pages</span></div>
+          <div><b>Dashboard</b></div>
           <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v12M7 12l5 5 5-5" /></svg>
         </a></li>
         <li><a href="../preliminary/submission/final/DDoS_Technical_Appendix.pdf" download>
           <span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M9 13h7M9 17h5" /></svg></span>
-          <div><b>Technical appendix</b><span>15 pages</span></div>
+          <div><b>Technical appendix</b></div>
           <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v12M7 12l5 5 5-5" /></svg>
         </a></li>
       </ul>
@@ -494,7 +492,7 @@
       <ul class="links">
         <li><a href="https://github.com/Chee613">
           <span class="tile face"><img src="cheekeat.webp" width="176" height="176" alt=""></span>
-          <div><b>Tan Chee Keat</b><span>GitHub @Chee613</span></div>
+          <div><b>Tan Chee Keat</b></div>
           <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
         </a></li>
         <li><div class="row">
