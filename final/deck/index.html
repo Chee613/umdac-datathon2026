@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../preliminary/deck/style.css">
 <link rel="stylesheet" href="final.css?v=37">
 <link rel="stylesheet" href="zoey.css?v=1">
+<link rel="stylesheet" href="spot.css?v=1">
 <script src="../../shared/motion.js"></script>
 </head>
 <body>
@@ -671,6 +672,109 @@
   <aside class="notes">[~35 s] Where are the last points? Our score has four parts, and all four are now close to real data checked against itself. Names and addresses used to be the big gap, 0.19 points; after the version 36 text tuning they lose only 0.02. Altogether we are 0.05 points below the best possible, spread over all four parts, so there is no single big weakness left.</aside>
 </section>
 
+<!-- ================================================================ Spot the fake (press → once to reveal) -->
+<section class="slide spot" data-steps="1">
+  <div class="top"><span class="sec">How well it works · <i>Spot the fake</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="sf-head">
+    <h1>Four are real. Four are <span class="b">ours</span>. Can you tell?</h1>
+    <div class="sf-timer" aria-hidden="true"><span>10 seconds</span><div class="bar"><i></i></div></div>
+  </div>
+  <div class="sf-grid">
+      <article class="sf-card real" style="--k:0">
+        <div class="sf-hd"><span class="amt">USD 447.13</span><span class="cur">DKK</span><span class="tag"><span class="q">?</span><span class="a">Real</span></span></div>
+        <div class="sf-route"><i>0044DKK0</i><b class="ar">→</b><i>0031NL20</i><b class="ar">→</b><i>0087FRP0</i></div>
+        <div class="sf-txt"><span>From</span><pre>/DK73004400000000297281
+MORTENSEN &amp; OSTERGAARD APS 835 REBI
+LDVEJ 5861 DENMARK</pre></div>
+        <div class="sf-txt"><span>To</span><pre>//FR04008700000000760678
+YANG  ZHOU  OZUO  FO SHAN JIE  5934
+74 PENG XIAN  CN
+A</pre></div>
+        <div class="sf-ft">01 May 2023 · 18:25 UTC<span>took 43 s</span></div>
+      </article>
+      <article class="sf-card ours" style="--k:1">
+        <div class="sf-hd"><span class="amt">USD 852.32</span><span class="cur">CHF</span><span class="tag"><span class="q">?</span><span class="a">Ours</span></span></div>
+        <div class="sf-route"><i>0182CHZ0</i><b class="ar">→</b><i>0010DEF0</i></div>
+        <div class="sf-txt"><span>From</span><pre>/FI92002600000000346285
+LAUKKANEN CENTRAL</pre></div>
+        <div class="sf-txt"><span>To</span><pre>/DE88001000000000270427
+JANE DUONG LE QUANG DINH 21389 THAN
+H PHO HAI PHONG VN</pre></div>
+        <div class="sf-ft">26 Jun 2023 · 05:06 UTC<span>took 13 s</span></div>
+      </article>
+      <article class="sf-card ours" style="--k:2">
+        <div class="sf-hd"><span class="amt">USD 38.31</span><span class="cur">EUR</span><span class="tag"><span class="q">?</span><span class="a">Ours</span></span></div>
+        <div class="sf-route"><i>0010ALT0</i><b class="ar">→</b><i>0004MCM0</i><b class="ar">→</b><i>0309CHZ0</i></div>
+        <div class="sf-txt"><span>From</span><pre>/AL22001000000000007006
+1/MARA-XYGKAKOY
+3/AL/TRIPOLI</pre></div>
+        <div class="sf-txt"><span>To</span><pre>/CH47030900000000092100
+FENG  ZHOU  HUANG LU  GZUO  LING SH
+I  CHINA</pre></div>
+        <div class="sf-ft">29 Jun 2023 · 20:23 UTC<span>took 24 s</span></div>
+      </article>
+      <article class="sf-card real" style="--k:3">
+        <div class="sf-hd"><span class="amt">USD 9,757.27</span><span class="cur">CHF</span><span class="tag"><span class="q">?</span><span class="a">Real</span></span></div>
+        <div class="sf-route"><i>0309CHZ0</i><b class="ar">→</b><i>0209JPJ0</i><b class="ar">→</b><i>0099CHZ0</i></div>
+        <div class="sf-txt"><span>From</span><pre>/CH17030900000000092361
+KAUFMANN GMBH 79 HASLERSTRASSE 6855
+LUZERN CH</pre></div>
+        <div class="sf-txt"><span>To</span><pre>/CH89009900000000093112
+1/MIRON CHERVONENKO
+2/RUL'OVII 1
+3/UA/SELISHCHE VUGLEDAR</pre></div>
+        <div class="sf-ft">13 May 2023 · 15:29 UTC<span>took 28 s</span></div>
+      </article>
+      <article class="sf-card ours" style="--k:4">
+        <div class="sf-hd"><span class="amt">USD 924.56</span><span class="cur">USD</span><span class="tag"><span class="q">?</span><span class="a">Ours</span></span></div>
+        <div class="sf-route"><i>0155US30</i><b class="ar">→</b><i class="hid">…</i><b class="ar">→</b><i>0023JEH0</i></div>
+        <div class="sf-txt"><span>From</span><pre>/97452VSD2
+BROOKS SONS ALLEN ROA. 10343 LAKE J
+ANET UNITED STATES
+TQVWPMRIN</pre></div>
+        <div class="sf-txt"><span>To</span><pre>/000/U005676G56
+Y YE  CHEN JIE  UZUO  610719 YAN XI
+AN  HONG KONG
+X8P</pre></div>
+        <div class="sf-ft">21 Jun 2023 · 14:02 UTC<span>took 28 min</span></div>
+      </article>
+      <article class="sf-card real" style="--k:5">
+        <div class="sf-hd"><span class="amt">USD 2,198.47</span><span class="cur">EUR</span><span class="tag"><span class="q">?</span><span class="a">Real</span></span></div>
+        <div class="sf-route"><i>0085BEB0</i><b class="ar">→</b><i>0047CHZ0</i><b class="ar">→</b><i>0309CHZ0</i><b class="ar">→</b><i>0098FRP0</i></div>
+        <div class="sf-txt"><span>From</span><pre>/BE93008500000000047235
+MENDES JEANNETTELAAN 6 9769 MELDERS
+LO BE</pre></div>
+        <div class="sf-txt"><span>To</span><pre>/FR50009800000000354488
+JOY MWANGI WOOD TRACE 66 KE
+S THOSE</pre></div>
+        <div class="sf-ft">24 May 2023 · 11:52 UTC<span>took 10 min</span></div>
+      </article>
+      <article class="sf-card real" style="--k:6">
+        <div class="sf-hd"><span class="amt">USD 1,664.70</span><span class="cur">USD</span><span class="tag"><span class="q">?</span><span class="a">Real</span></span></div>
+        <div class="sf-route"><i>0988US30</i><b class="ar">→</b><i>0293DEF0</i><b class="ar">→</b><i>0018MCM0</i></div>
+        <div class="sf-txt"><span>From</span><pre>/0000009.40541
+KENNEDY-WELLS ELLISON CORNERS 037 6
+7422 NORTH KIMBERLY US</pre></div>
+        <div class="sf-txt"><span>To</span><pre>/MC95001800000000675797
+MATA S.COOP. 93 RAMBLA DE EUGENIO Z
+ORRILLA 26566 ASTURIAS SPAIN</pre></div>
+        <div class="sf-ft">28 Jun 2023 · 23:41 UTC<span>took 32 s</span></div>
+      </article>
+      <article class="sf-card ours" style="--k:7">
+        <div class="sf-hd"><span class="amt">USD 683.16</span><span class="cur">AED</span><span class="tag"><span class="q">?</span><span class="a">Ours</span></span></div>
+        <div class="sf-route"><i>0019AEA0</i><b class="ar">→</b><i>0029KWK0</i></div>
+        <div class="sf-txt"><span>From</span><pre>/AE44001900000000001402
+M. TRY 07 BLDY@ LTFY HWRY AE</pre></div>
+        <div class="sf-txt"><span>To</span><pre>/KW36002900000000794660
+TAYLOR DUNN 89034 NUNEZ STREET NORT
+H ANGELICAHAVEN ET</pre></div>
+        <div class="sf-ft">26 May 2023 · 04:31 UTC<span>took 13 s</span></div>
+      </article>
+  </div>
+  <div class="say sf-say"><span class="s1">Real payments from Swift’s 10 million, mixed with payments our program wrote. <b>Which ones are ours?</b></span><span class="s2">Ours are <b>2, 3, 5 and 8</b>. Our scorer can barely tell either: <b>99.26</b>, where real against real is 99.31.</span></div>
+  <aside class="notes">[~40 s] Quick game before the numbers. Four of these payments are real ones from Swift’s 10 million; four were written by our program. Take ten seconds: which ones are ours? [Pause, then press → once to reveal.] Ours are numbers 2, 3, 5 and 8. All eight were drawn at random; we only skipped ones too long or too garbled to fit on a card, on both sides. Even the messy parts, like addresses cut off mid-word, odd account formats and a hidden bank shown as three dots, come from rules, not copied rows. The score says the same thing, which is the next slide.</aside>
+</section>
+
 <section class="slide">
   <div class="top"><span class="sec">How well it works · <i>The proof</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
@@ -804,17 +908,23 @@
   let i = 0;
   const spring = M.createSpring({ onUpdate: (x) => (track.style.transform = `translate3d(${x}px,0,0)`) });
   function fit() { root.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); spring.jump(-i * innerWidth); }
+  /* slides with data-steps reveal in place first: → reveals, ← hides again.
+     Arriving forward starts hidden; arriving backward starts revealed. */
   function go(k, opts) {
+    const from = i;
     i = Math.max(0, Math.min(n - 1, k));
+    if (slides[i].dataset.steps && i !== from) slides[i].classList.toggle('revealed', i < from);
     spring.to(-i * innerWidth, Object.assign({ dampingRatio: 1, response: 0.38 }, opts));
     slots.forEach((s, j) => { s.classList.toggle('on', j === i); s.toggleAttribute('inert', j !== i); });
     history.replaceState(null, '', '#' + (i + 1));
   }
+  const next = () => { const s = slides[i]; if (s.dataset.steps && !s.classList.contains('revealed')) s.classList.add('revealed'); else go(i + 1); };
+  const prev = () => { const s = slides[i]; if (s.dataset.steps && s.classList.contains('revealed')) s.classList.remove('revealed'); else go(i - 1); };
   addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key;
-    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(i + 1); }
-    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(i - 1); }
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); prev(); }
     else if (k === 'Home') go(0); else if (k === 'End') go(n - 1);
     else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
     else if (k === 'n' || k === 'N') { const a = slides[i].querySelector('aside.notes'); console.log(`Slide ${i + 1}: ` + (a ? a.textContent : '')); }
@@ -831,7 +941,7 @@
   });
   const end = (e) => {
     if (!d || e.pointerId !== d.id) return; const q = d; d = null;
-    if (!q.on) { if (e.type === 'pointerup' && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < 10 && !String(getSelection())) go(e.clientX > innerWidth / 2 ? i + 1 : i - 1); return; }
+    if (!q.on) { if (e.type === 'pointerup' && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < 10 && !String(getSelection())) (e.clientX > innerWidth / 2 ? next : prev)(); return; }
     const v = M.releaseVelocity(q.s), proj = Math.round(-(spring.value + M.project(v)) / innerWidth);
     go(Math.max(q.si - 1, Math.min(q.si + 1, proj)), { velocity: v, dampingRatio: Math.abs(v) >= 600 ? 0.86 : 1 });
   };
