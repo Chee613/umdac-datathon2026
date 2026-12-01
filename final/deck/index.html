@@ -213,7 +213,7 @@
     </div>
   </div>
   <div class="say">The <b>bank network</b> matters most. Every bar is far bigger than luck (0.01), so these effects are real.</div>
-  <aside class="notes">[~50 s] Which rules matter? We ran an ablation test: we turned each rule off, one at a time, and measured how many points we lost. [Click “Run the test”, or press R.] Watch the gauge: switch off which bank pays which bank and we lose almost a full point; the number of stops costs 0.63; swapped or hidden banks 0.87. Customers, office hours, currency, fraud and names each cost less. To check this isn’t luck, we re-ran the program with different random numbers: that moves the score by only 0.01. [The rows sort into a ranking.] The top three are all about the bank network. Fraud scores low only because it is just 0.07% of payments. These numbers were measured on version 31, on our first set of samples, when the full score was 99.10. [To show a rule on its own: click its switch, or press its number, 1 to 9. Several can be off at once; then the drops are added up, which is only an estimate, because we measured them one at a time. 0 turns everything back on.]</aside>
+  <aside class="notes">[~50 s] Which rules matter? We ran an ablation test: we turned each rule off, one at a time, and measured how many points we lost. [The test starts by itself about a second after the slide appears; R or the button runs it again.] Watch the gauge: switch off which bank pays which bank and we lose almost a full point; the number of stops costs 0.63; swapped or hidden banks 0.87. Customers, office hours, currency, fraud and names each cost less. To check this isn’t luck, we re-ran the program with different random numbers: that moves the score by only 0.01. [The rows sort into a ranking.] The top three are all about the bank network. Fraud scores low only because it is just 0.07% of payments. These numbers were measured on version 31, on our first set of samples, when the full score was 99.10. [To show a rule on its own: click its switch, or press its number, 1 to 9. Several can be off at once; then the drops are added up, which is only an estimate, because we measured them one at a time. 0 turns everything back on.]</aside>
 </section>
 
 <section class="slide s-routes">
@@ -972,6 +972,6 @@
 })();
 </script>
 <script src="deck-motion.js?v=4"></script>
-<script src="ablation.js?v=3"></script>
+<script src="ablation.js?v=4"></script>
 </body>
 </html>

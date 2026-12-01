@@ -15,7 +15,8 @@ line draws itself and each version's point lights up in turn. Wait for the build
 back (←) shows a slide at rest straight away, so jumping back to answer a question is instant. A thin bar along the
 bottom shows how far through the deck you are.
 
-**Slide 7 (the ablation test) is live:** click **Run the test** (or press **R**). Each rule switches off in turn, the gauge needle drops
+**Slide 7 (the ablation test) is live:** the test starts by itself about a second after the slide appears
+(click **Run the test** or press **R** to run it again). Each rule switches off in turn, the gauge needle drops
 to the score without it, that rule's bar fills with the points lost, and at the end the rows sort into the ranking
 (about 12 s; press R again to skip to the ranking). Click a switch or press its number (1–9) to
 turn that rule off; several can be off at once, and then the gauge shows the drops added up, marked as an estimate
@@ -122,7 +123,7 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
 ### Slide 7. Ablation test: we turned each rule off, one at a time
 *What we found · Which rules matter most? · ~50 s · starts at 3:00*
 
-> Which rules matter? We ran an ablation test: we turned each rule off, one at a time, and measured how many points we lost. [Click “Run the test”, or press R.] Watch the gauge: switch off which bank pays which bank and we lose almost a full point; the number of stops costs 0.63; swapped or hidden banks 0.87. Customers, office hours, currency, fraud and names each cost less. To check this isn’t luck, we re-ran the program with different random numbers: that moves the score by only 0.01. [The rows sort into a ranking.] The top three are all about the bank network. Fraud scores low only because it is just 0.07% of payments. These numbers were measured on version 31, on our first set of samples, when the full score was 99.10. [To show a rule on its own: click its switch, or press its number, 1 to 9. Several can be off at once; then the drops are added up, which is only an estimate, because we measured them one at a time. 0 turns everything back on.]
+> Which rules matter? We ran an ablation test: we turned each rule off, one at a time, and measured how many points we lost. [The test starts by itself about a second after the slide appears; R or the button runs it again.] Watch the gauge: switch off which bank pays which bank and we lose almost a full point; the number of stops costs 0.63; swapped or hidden banks 0.87. Customers, office hours, currency, fraud and names each cost less. To check this isn’t luck, we re-ran the program with different random numbers: that moves the score by only 0.01. [The rows sort into a ranking.] The top three are all about the bank network. Fraud scores low only because it is just 0.07% of payments. These numbers were measured on version 31, on our first set of samples, when the full score was 99.10. [To show a rule on its own: click its switch, or press its number, 1 to 9. Several can be off at once; then the drops are added up, which is only an estimate, because we measured them one at a time. 0 turns everything back on.]
 
 ### Slide 8. Money travels along fixed bank partnerships
 *Finding 1 · The bank network · ~45 s · starts at 3:50*

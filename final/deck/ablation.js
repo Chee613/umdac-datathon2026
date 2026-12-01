@@ -3,7 +3,8 @@
    that rule's bar fills with the points lost, the switch flips back on; at the end the luck row fills and the rows
    sort themselves into the ranking. Clicking a switch, or pressing 1-9, toggles that rule; several can be off at once
    (their drops are added up as an estimate). 0 turns every rule back on.
-   Arriving forward starts fresh; arriving backward, or the printable view, shows the finished ranking at rest.
+   Arriving forward starts fresh and runs the test by itself after ~1.3 s; arriving backward, or the printable view,
+   shows the finished ranking at rest.
    Numbers: version 31 ablation on our first sample set (final/generator/ablation/ablation_ranking.md). */
 (function () {
   const ab = document.querySelector('.ab');
@@ -129,8 +130,11 @@
   if (!root.classList.contains('present')) { finish(true); return; }
   const slots = [...document.querySelectorAll('.stage .slot')], me = slots.indexOf(slide.parentElement);
   let cur = slots.findIndex((s) => s.classList.contains('on'));
-  const onArrive = (from) => { if (from < me) reset(false); else finish(true); };
-  if (cur === me) reset(false); else finish(true);
+  /* arriving forward: start fresh, then run the test by itself once the slide has built in (~1.3 s).
+     Touching a switch or pressing a key before then cancels the automatic run. */
+  const fresh = () => { reset(false); timers.push(setTimeout(run, 1300)); };
+  const onArrive = (from) => { if (from < me) fresh(); else finish(true); };
+  if (cur === me) fresh(); else finish(true);
   new MutationObserver(() => {
     const k = slots.findIndex((s) => s.classList.contains('on'));
     if (k === cur || k < 0) return;
