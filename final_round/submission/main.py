@@ -137,6 +137,7 @@ def __main__() -> None:
     # Station 6B: Text engine startup + volume-stratified fixed ordering account cache + beneficiary profiles
     ts = time.perf_counter()
     text_engine = TextEngine(world, seed=SEED + 99, pool_size=500, raw_pool=1000)
+    text_engine.n_rows_total = N_ROWS
     o_acct_vol = np.bincount(accts["o_acct_id"], minlength=len(accts["o_acct_strs"]))
     o_cache = text_engine.prepare_ordering_account_cache(
         rng,

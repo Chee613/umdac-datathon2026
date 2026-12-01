@@ -22,11 +22,13 @@ from bisect import bisect_right
 import json
 import lzma
 from pathlib import Path
+import os
 import re
 import numpy as np
 from anyascii import anyascii
 
 from .world import World
+from . import text_calib as _TC
 
 _CTRL_CLEAN = re.compile(r"[\r\n\t]+")
 _MULTI_SPACE = re.compile(r"  +")
@@ -149,6 +151,8 @@ def _wrap_mt103_continuous(text: str, tok_str: str, width: int = 35) -> tuple[st
     return out, ("".join(lb_tags) + tok_str) if lb_tags else tok_str
 
 
+ROW_HERD_CANDIDATES = 3  # v36: renders per row for per-row target herding
+
 _FIT_LETTERS = "EANRIOTSLDCHMUBGK"
 
 
@@ -189,6 +193,9 @@ def _fit_editable(chars: list[str], bic_s: str) -> list[bool]:
     return editable
 
 
+MAX_LEN_FIT = 80  # v36: iterations of the length fit (no cap on the length gap)
+
+
 def _fit_char_mix(ad: str, bd: str, bt: str, md: int, tgt: tuple, bic_s: str, salt: int) -> str:
     """v32: swap characters inside the fake name/address words of `bd` until the account's base DETAILS
     has the real account's (length, letters, spaces, digits, punct). TOKENS are unchanged;
@@ -199,14 +206,16 @@ def _fit_char_mix(ad: str, bd: str, bt: str, md: int, tgt: tuple, bic_s: str, sa
     want = {"L": int(tgt[1]), "S": int(tgt[2]), "D": int(tgt[3]), "P": int(tgt[4])}
     chars = list(bd)
     x = salt & 0x7FFFFFFF
-    for _ in range(6):
+    for _ in range(MAX_LEN_FIT):
         full = _render_base_det(ad, "".join(chars), bt, md)
         d_len = t_len - len(full)
-        if d_len == 0 or abs(d_len) > 4:
+        if d_len == 0:
             break
         editable = _fit_editable(chars, bic_s)
         cand = [k for k in range(1, len(chars) - 1) if editable[k] and _char_cls(chars[k]) == "L"
                 and _char_cls(chars[k - 1]) == "L" and _char_cls(chars[k + 1]) == "L"]
+        if not cand:
+            cand = [k for k in range(len(chars)) if editable[k] and _char_cls(chars[k]) in ("L", "D")]
         if not cand:
             break
         x = (x * 1103515245 + 12345) & 0x7FFFFFFF
@@ -1124,6 +1133,152 @@ class TextEngine:
                     sk_items = json.loads(lzma.decompress(bytes(sz["lzma_blob"])))
                     for bi, is_b, _cnt, ctok, p_wn in sk_items:
                         self.o_skel_by_cell.setdefault((int(bi), int(is_b)), []).append((str(ctok), float(p_wn), None))
+
+        # v36: real row-share histograms of ordering text features (gen/text_calib.py bins; counts only)
+        self.o_text_target = None
+        self.b_text_target = None
+        self._row_herds: dict = {}
+        self.n_rows_total = 1_000_000
+        tt_path = ref_dir / "world_text_targets.json"
+        if tt_path.is_file():
+            with open(tt_path, "r", encoding="utf-8") as f_tt:
+                tt = json.load(f_tt)
+            if tt.get("n_bins") == _TC.N_BINS:
+                self.o_text_target = tt["ordering"]
+                self.b_text_target = tt.get("beneficiary")
+
+    def _render_ord_row(self, ad: str, at: str, bd: str, bt: str, md: int, is_b: bool,
+                        u_noise: float, u_pat: float, seed: int) -> tuple[str, str]:
+        """One ordering row exactly as render_ordering_chunk would emit it."""
+        if md < 2:
+            return bd, bt
+        if md >= 10:
+            same_ln = md >= 110
+            p_n = ((md - 110) if same_ln else (md - 10)) * 0.01
+            return self._finalize_unstructured(ad, at, bd, bt, u_noise, p_n, u_pat, seed,
+                                               same_line_noise=same_ln, word_only=True)
+        if md == 3:
+            p_n = 1.0
+        else:
+            p_n = max(0.0, (self.role_cfg["O_B" if is_b else "O_C"]["has_noise_line"] - 0.265) / 0.735)
+        return self._finalize_unstructured(ad, at, bd, bt, u_noise, p_n, u_pat, seed)
+
+    def _acct_feature_dict(self, ad, at, bd, bt, md, is_b, n_draw, rng_c) -> dict:
+        """Expected per-row bin counts of one ordering account (averaged over n_draw noise draws)."""
+        if md < 2:
+            n_draw = 1
+        acc: dict = {}
+        inc = 1.0 / n_draw
+        us = rng_c.random((n_draw, 2)).tolist()
+        sds = rng_c.integers(1, 0x7FFFFFFF, size=n_draw).tolist()
+        for k in range(n_draw):
+            d, t = self._render_ord_row(ad, at, bd, bt, md, is_b, us[k][0], us[k][1], sds[k])
+            for b in _TC.row_bins(d, t):
+                acc[b] = acc.get(b, 0.0) + inc
+        return acc
+
+    def _target_herd_ordering(self, o_acct_strs, ob_list, ot_list, oc_list, o_acct_vol, skel_matched,
+                              acct_det, acct_tok, body_det, body_tok, modes) -> None:
+        """v36 target herding: heavy non-skeleton ordering accounts choose among model candidates so that
+        ALL rows together match the real population histograms of row-level text features (char classes,
+        words, lines, tag counts and tag lengths). The fixed part (skeleton and small accounts) is measured
+        from their own renders, so the heavy accounts absorb the rest of the model's bias."""
+        herd_min, n_cand, n_draw, floor = 15, 24, 3, 200.0
+        vol = o_acct_vol.astype(np.float64)
+        n_rows = float(vol.sum())
+        herd_mask = (o_acct_vol >= herd_min) & (~skel_matched)
+        heavy_ids = np.where(herd_mask)[0]
+        if len(heavy_ids) < 8:
+            return
+        heavy_ids = heavy_ids[np.argsort(-o_acct_vol[heavy_ids], kind="mergesort")]
+        rng_c = np.random.default_rng(20260401 + 3636)
+        bic_list = self.world.bic_list
+        bank_is_iban = self.world.bank_is_iban.tolist()
+
+        # Fixed part: every non-herded account's expected rows
+        F = np.zeros(_TC.N_BINS, dtype=np.float64)
+        for aid in np.where(~herd_mask & (o_acct_vol > 0))[0].tolist():
+            v = float(vol[aid])
+            nd = int(min(n_draw, max(1, o_acct_vol[aid])))
+            fd = self._acct_feature_dict(acct_det[aid], acct_tok[aid], body_det[aid], body_tok[aid],
+                                         int(modes[aid]), bool(ot_list[aid]), nd, rng_c)
+            for b, x in fd.items():
+                F[b] += v * x
+        T_all = [x * n_rows for x in self.o_text_target]
+        T = np.asarray(T_all, dtype=np.float64) - F
+        w = np.asarray(_TC.weight_vector(T_all, floor), dtype=np.float64)
+
+        # Candidates for herded accounts (current text kept as candidate 0)
+        p_perm_noise = 0.265
+        ps = self.pool_size
+        cand_txt: list = []
+        cand_idx: list = []
+        cand_val: list = []
+        for aid in heavy_ids.tolist():
+            bi = ob_list[aid]
+            is_b = bool(ot_list[aid])
+            v = float(vol[aid])
+            txts = [(acct_det[aid], acct_tok[aid], body_det[aid], body_tok[aid], int(modes[aid]))]
+            u_c = rng_c.random((n_cand - 1, 17)).tolist()
+            up_c = rng_c.random(n_cand - 1).tolist()
+            pr_c = rng_c.integers(0, ps, size=(n_cand - 1, 8)).tolist()
+            sd_c = rng_c.integers(1, 0x7FFFFFFF, size=n_cand - 1, dtype=np.int64).tolist()
+            for k in range(n_cand - 1):
+                ad, at, bd, bt, md = self._build_party_base(
+                    role_key="O_B" if is_b else "O_C", addr_cc_id=oc_list[aid], bank_cc_id=oc_list[aid],
+                    is_B=is_b, bic_str=bic_list[bi], acct_body=o_acct_strs[aid][6:],
+                    is_iban=bool(bank_is_iban[bi]), prof_idxs=tuple(pr_c[k]), u_tuple=tuple(u_c[k]),
+                    r_seed_int=sd_c[k])
+                txts.append((ad, at, bd, bt, 3 if (md == 2 and up_c[k] < p_perm_noise) else md))
+            ci_l, cv_l = [], []
+            for (ad, at, bd, bt, md) in txts:
+                fd = self._acct_feature_dict(ad, at, bd, bt, md, is_b, n_draw, rng_c)
+                ci_l.append(np.fromiter(fd.keys(), dtype=np.int64, count=len(fd)))
+                cv_l.append(np.fromiter(fd.values(), dtype=np.float64, count=len(fd)) * v)
+            cand_txt.append(txts)
+            cand_idx.append(ci_l)
+            cand_val.append(cv_l)
+
+        # Greedy herding toward the residual target, then coordinate-descent polishing
+        S = np.zeros(_TC.N_BINS, dtype=np.float64)
+        n_h = len(heavy_ids)
+        V_h = float(vol[heavy_ids].sum())
+        placed = 0.0
+        chosen = [0] * n_h
+        for h in range(n_h):
+            v = float(vol[heavy_ids[h]])
+            frac = (placed + v) / V_h
+            best, best_sc = 0, 1e300
+            for k in range(len(cand_idx[h])):
+                ix = cand_idx[h][k]
+                a = cand_val[h][k]
+                sc = float(np.dot(w[ix], a * (2.0 * (S[ix] - frac * T[ix]) + a)))
+                if sc < best_sc:
+                    best, best_sc = k, sc
+            chosen[h] = best
+            S[cand_idx[h][best]] += cand_val[h][best]
+            placed += v
+        for _ in range(6):
+            n_changed = 0
+            for h in range(n_h):
+                old_k = chosen[h]
+                S[cand_idx[h][old_k]] -= cand_val[h][old_k]
+                best, best_sc = old_k, 1e300
+                for k in range(len(cand_idx[h])):
+                    ix = cand_idx[h][k]
+                    a = cand_val[h][k]
+                    sc = float(np.dot(w[ix], a * (2.0 * (S[ix] - T[ix]) + a)))
+                    if sc < best_sc:
+                        best, best_sc = k, sc
+                chosen[h] = best
+                n_changed += best != old_k
+                S[cand_idx[h][best]] += cand_val[h][best]
+            if n_changed == 0:
+                break
+        for h, aid in enumerate(heavy_ids.tolist()):
+            ad, at, bd, bt, md = cand_txt[h][chosen[h]]
+            acct_det[aid], acct_tok[aid], body_det[aid], body_tok[aid] = ad, at, bd, bt
+            modes[aid] = md
 
     def _make_kw_fallback(self, target_len: int, salt: int) -> str:
         words = self._ow_filler_words
@@ -2086,7 +2241,10 @@ class TextEngine:
         # Draws C=24 independent random model candidates per heavy account and selects the
         # super-sample minimizing Pearson chi^2 / JSD discrepancy across 32 exact 1-unit one-hot
         # feature groups (100% unbiased with IID small accounts vol < 15; ZERO reference-data leakage!).
-        if o_acct_vol is not None:
+        if o_acct_vol is not None and self.o_text_target is not None:
+            self._target_herd_ordering(o_acct_strs, ob_list, ot_list, oc_list, o_acct_vol, skel_matched,
+                                       acct_det, acct_tok, body_det, body_tok, modes)
+        elif o_acct_vol is not None:
             heavy_ids = np.where((o_acct_vol >= 15) & (~skel_matched))[0]
             if len(heavy_ids) >= 8:
                 heavy_ids = heavy_ids[np.argsort(-o_acct_vol[heavy_ids], kind="mergesort")]
@@ -2364,7 +2522,7 @@ class TextEngine:
 
         return arr
 
-    def render_ordering_chunk(
+    def _render_ord_rows(
         self,
         rng: np.random.Generator,
         oa_ids: np.ndarray,
@@ -2424,6 +2582,21 @@ class TextEngine:
                 toks[i] = t
         return dets, toks
 
+    def render_ordering_chunk(self, rng, oa_ids, o_is_B_chunk, o_cache) -> tuple[list[str], list[str]]:
+        """Ordering rows; v36: per-row target herding over n_cand draws of the per-payment noise line."""
+        dets, toks = self._render_ord_rows(rng, oa_ids, o_is_B_chunk, o_cache)
+        n_cand = ROW_HERD_CANDIDATES
+        if self.o_text_target is None or n_cand <= 1:
+            return dets, toks
+        hb = self._row_herd_state("o", self.o_text_target, 6161)
+        m = len(oa_ids)
+        all_d, all_t = list(dets), list(toks)
+        for _k in range(n_cand - 1):
+            d_k, t_k = self._render_ord_rows(hb["rng"], oa_ids, o_is_B_chunk, o_cache)
+            all_d.extend(d_k)
+            all_t.extend(t_k)
+        return self._row_herd_pick(hb, all_d, all_t, m, n_cand)
+
     def render_beneficiary_chunk(
         self,
         rng: np.random.Generator,
@@ -2439,6 +2612,65 @@ class TextEngine:
         u_noise = rng.random(m).tolist()
         u_pat = rng.random(m).tolist()
         seeds = rng.integers(1, 0x7FFFFFFF, size=m, dtype=np.int64).tolist()
+        args = (ba_ids, b_acct_strs, b_acct_bank, b_acct_is_B, b_acct_addr_cc, b_prof_idxs)
+        dets, toks = self._render_ben_rows(*args, u_all, u_noise, u_pat, seeds)
+        n_cand = ROW_HERD_CANDIDATES
+        if self.b_text_target is None or n_cand <= 1:
+            return dets, toks
+        hb = self._row_herd_state("b", self.b_text_target, 5151)
+        c_rng = hb["rng"]
+        all_d, all_t = list(dets), list(toks)
+        for _k in range(n_cand - 1):
+            d_k, t_k = self._render_ben_rows(
+                *args, c_rng.random((m, 17)).tolist(), c_rng.random(m).tolist(), c_rng.random(m).tolist(),
+                c_rng.integers(1, 0x7FFFFFFF, size=m, dtype=np.int64).tolist())
+            all_d.extend(d_k)
+            all_t.extend(t_k)
+        return self._row_herd_pick(hb, all_d, all_t, m, n_cand)
+
+    def _row_herd_state(self, key: str, target: list, salt: int) -> dict:
+        st = self._row_herds.get(key)
+        if st is None:
+            n_tot = float(self.n_rows_total)
+            T_x = np.asarray(target, dtype=np.float64) * n_tot
+            w_x = np.asarray(_TC.weight_vector(T_x.tolist(), 200.0))
+            st = {"T": T_x, "w": w_x, "S": np.zeros(_TC.N_BINS), "done": 0, "N": n_tot,
+                  "rng": np.random.default_rng(20260401 + salt)}
+            self._row_herds[key] = st
+        return st
+
+    def _row_herd_pick(self, hb: dict, all_d: list, all_t: list, m: int, n_cand: int) -> tuple[list, list]:
+        """v36 per-row target herding: all_d/all_t hold n_cand renders of the same m rows (candidate-major);
+        for each row keep the render that moves the running feature histogram closest to the real one."""
+        e_row, e_bin = _TC.bins_long(all_d, all_t)
+        cand_k = e_row // m
+        r_in = e_row % m
+        order = np.argsort(r_in, kind="stable")
+        r_in, cand_k, e_bin = r_in[order], cand_k[order], e_bin[order]
+        bounds = np.searchsorted(r_in, np.arange(0, m + 1))
+        S, T, w = hb["S"], hb["T"], hb["w"]
+        batch = 200
+        pick = np.zeros(m, dtype=np.int64)
+        for r0 in range(0, m, batch):
+            r1 = min(m, r0 + batch)
+            lo, hi = bounds[r0], bounds[r1]
+            bb = e_bin[lo:hi]
+            frac = (hb["done"] + r0 + 0.5 * (r1 - r0)) / hb["N"]
+            vals = w[bb] * (2.0 * (S[bb] - frac * T[bb]) + 1.0)
+            key = cand_k[lo:hi] * (r1 - r0) + (r_in[lo:hi] - r0)
+            sc = np.bincount(key, weights=vals, minlength=n_cand * (r1 - r0)).reshape(n_cand, r1 - r0)
+            best = np.argmin(sc, axis=0)
+            pick[r0:r1] = best
+            keep = cand_k[lo:hi] == best[r_in[lo:hi] - r0]
+            np.add.at(S, bb[keep], 1.0)
+        hb["done"] += m
+        out_d = [all_d[int(k) * m + i] for i, k in enumerate(pick.tolist())]
+        out_t = [all_t[int(k) * m + i] for i, k in enumerate(pick.tolist())]
+        return out_d, out_t
+
+    def _render_ben_rows(self, ba_ids, b_acct_strs, b_acct_bank, b_acct_is_B, b_acct_addr_cc, b_prof_idxs,
+                         u_all, u_noise, u_pat, seeds) -> tuple[list[str], list[str]]:
+        m = len(ba_ids)
         bic_list = self.world.bic_list
         bank_is_iban = self.world.bank_is_iban.tolist()
         bank_cc_list = self.world.bank_cc.tolist()
