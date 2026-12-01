@@ -363,3 +363,22 @@ aside.notes { display: none; }
 
 /* slide 8: each step down is × 1/e */
 .s-routes .pairs .pr .fx.x { font-family: var(--font); font-size: 34px; font-weight: 800; color: var(--orange); }
+
+/* slide 1: big QR code to this deck online, with the UMDAC and Swift logos in the middle; the whole card is a link
+   (also clickable in the PDF). The code is error-correction level H, tested to scan with the logo badge in place. */
+.title-slide .bot { position: relative; }
+.title-slide .bot { place-items: center start; }
+.title-slide .bot > img { width: 64%; max-width: 64%; height: auto; margin-left: 10px; }
+.t-qr { position: absolute; right: 0; top: 50%; translate: 0 -50%; z-index: 2; width: 520px; display: flex; flex-direction: column; align-items: center; gap: 18px;
+  padding: 30px 30px 24px; background: #fff; border-radius: 30px; text-decoration: none;
+  box-shadow: 0 2px 4px rgba(12, 29, 54, .06), 0 22px 50px rgba(12, 29, 54, .16); }
+.t-qr .qrc { position: relative; display: block; width: 460px; height: 460px; }
+.t-qr .qr { display: block; width: 100%; height: 100%; }
+.t-qr .qr path { fill: #0b1b33; stroke: none; }
+.t-qr .badge { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 34%; height: 24%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8%; background: #fff; border-radius: 14px; box-shadow: 0 0 0 5px #fff; }
+.t-qr .badge img { display: block; width: 80%; height: auto; }
+.t-qr .badge img + img { width: 74%; }
+.t-qr .cap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.t-qr .cap b { font-size: 28px; font-weight: 750; color: var(--ink); }
+.t-qr .cap span { font: 500 15.5px/1.2 var(--mono); color: var(--blue-deep); white-space: nowrap; }

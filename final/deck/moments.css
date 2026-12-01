@@ -1,0 +1,30 @@
+/* Three short moments that play when their slide arrives going forward (deck-motion.js adds .dm-play):
+   slide 3  the "how far we got" bar fills while its percentage counts up (bar + count come from deck-motion.js);
+   slide 5  a ring travels the 7 steps in order, lighting each card as it passes, and lands on output.csv;
+   slide 25 the four "✓ Passed" tags stamp in one after another.
+   Nothing here runs in the printable view or with reduced motion. */
+
+/* slide 3: the number inside the progress bar keeps its look */
+.prog b .pv { font-style: normal; }
+
+/* ---------- slide 5: the step ring ---------- */
+.line7 { position: relative; }
+.line7 .st { transition: border-color 260ms ease, box-shadow 320ms ease, translate 360ms cubic-bezier(.34, 1.4, .55, 1); }
+.line7 .st.lit { border-color: var(--blue); translate: 0 -6px; box-shadow: 0 0 0 4px rgba(42, 120, 214, .16), 0 16px 30px rgba(20, 80, 168, .16); }
+.line7 .st.out.lit { box-shadow: 0 0 0 5px rgba(235, 104, 52, .35), 0 18px 34px rgba(12, 29, 54, .3); }
+.line7 .st.lit .n { animation: mmPop 420ms cubic-bezier(.34, 1.6, .55, 1); }
+@keyframes mmPop { 40% { scale: 1.25; } }
+.mm-ring { position: absolute; left: 0; top: 0; z-index: 3; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; pointer-events: none;
+  border: 4px solid var(--orange); box-shadow: 0 0 0 6px rgba(235, 104, 52, .16); opacity: 0;
+  transition: transform 340ms cubic-bezier(.45, .05, .35, 1), opacity 220ms ease; }
+.mm-ring.on { opacity: 1; }
+
+/* ---------- slide 25: "✓ Passed" stamps ---------- */
+html.present .slide.dm-play .chk .t .ok { animation: mmStamp 520ms cubic-bezier(.34, 1.5, .55, 1) backwards; }
+html.present .slide.dm-play .chk .t:nth-child(1) .ok { animation-delay: 1000ms; }
+html.present .slide.dm-play .chk .t:nth-child(2) .ok { animation-delay: 1280ms; }
+html.present .slide.dm-play .chk .t:nth-child(3) .ok { animation-delay: 1560ms; }
+html.present .slide.dm-play .chk .t:nth-child(4) .ok { animation-delay: 1840ms; }
+@keyframes mmStamp { from { opacity: 0; scale: 2.3; rotate: -14deg; } 60% { opacity: 1; } }
+
+html.reduce .mm-ring { display: none; }

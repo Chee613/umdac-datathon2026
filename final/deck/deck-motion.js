@@ -77,7 +77,7 @@
     const plan = { slide, nums: [], timers: [] };
     const h1 = slide.querySelector('h1'); if (h1) { h1.classList.add('dm-rise', 'dm-h'); h1.style.setProperty('--dm-d', T.h1 + 'ms'); }
     slide.querySelectorAll('.lead, .t-score, .team-tag').forEach((el, j) => { el.classList.add('dm-rise'); el.style.setProperty('--dm-d', T.lead + j * 60 + 'ms'); });
-    slide.querySelectorAll('.f-bot, .bot img').forEach((el) => { el.classList.add('dm-bot'); el.style.setProperty('--dm-d', T.bot + 'ms'); });
+    slide.querySelectorAll('.f-bot, .bot > img').forEach((el) => { el.classList.add('dm-bot'); el.style.setProperty('--dm-d', T.bot + 'ms'); });
 
     const blocks = findBlocks(slide);
     const delayOf = new Map();
@@ -88,7 +88,7 @@
     const blockDelay = (el) => { for (let e = el; e && e !== slide; e = e.parentElement) if (delayOf.has(e)) return delayOf.get(e); return T.block0; };
 
     let j = 0;
-    slide.querySelectorAll('.tr > i, .bb > div').forEach((el) => { el.classList.add('dm-barx'); el.style.setProperty('--dm-d', blockDelay(el) + T.bar + Math.min(j++, 14) * T.barStep + 'ms'); });
+    slide.querySelectorAll('.tr > i, .bb > div, .prog > i').forEach((el) => { el.classList.add('dm-barx'); el.style.setProperty('--dm-d', blockDelay(el) + T.bar + Math.min(j++, 14) * T.barStep + 'ms'); });
     j = 0;
     slide.querySelectorAll('.vb > i').forEach((el) => { el.classList.add('dm-bary'); el.style.setProperty('--dm-d', blockDelay(el) + T.bar + Math.min(j++, 14) * 40 + 'ms'); });
 

@@ -13,7 +13,14 @@ browser console; `?print=1` shows every slide stacked for a PDF).
 reading order, bars grow and numbers count up, and the blue takeaway lands last. On the progress chart (slide 22) the
 line draws itself and each version's point lights up in turn. Wait for the build before talking over a chart. Going
 back (←) shows a slide at rest straight away, so jumping back to answer a question is instant. A thin bar along the
-bottom shows how far through the deck you are.
+bottom shows how far through the deck you are. Also: slide 3's "how far we got" bar fills while its 99.7% counts
+up; on slide 5 an orange ring travels the 7 steps in order and lands on output.csv; on slide 25 the four "✓ Passed"
+tags stamp in one after another.
+
+**Slide 1 QR code:** the big QR on the title slide opens this deck online
+(`https://chee613.github.io/umdac-datathon2026/final/deck/`), with the UMDAC and Swift logos in the middle. It is
+error-correction level H and was tested to scan with the logos in place. The whole card is a link, so it is also
+clickable in the PDF (`?print=1`, then print).
 
 **Slide 7 (the ablation test) is live:** the test starts by itself about a second after the slide appears
 (click **Run the test** or press **R** to run it again). Each rule switches off in turn, the gauge needle drops
