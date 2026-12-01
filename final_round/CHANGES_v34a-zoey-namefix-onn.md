@@ -28,7 +28,7 @@ No measured metric got worse.
 - ✅ 1,000,000 rows, correct columns; 0 rows identical to any of the 10M
 - ✅ Deterministic: two runs, same SHA-256 `018633ea…2557`
 - ✅ 112 s on this laptop; submission folder 4.63 MB (< 5 MB)
-- ❌ **Not run in Docker yet** — please run `run_in_docker.ps1` before submitting
+- ✅ **Docker (official image `quay.io/jupyter/scipy-notebook` + AnyAscii, Faker, Geopandas, Polars, Pycountry; Python 3.13, polars 2.2.0, Faker 40.63.0), no network, 16 GB cap:** 67 s, peak 784 MB RAM, 1,000,000 rows × 20 columns, output **byte-identical** to the Windows run (`018633ea…2557`)
 - ❌ `dist/submission.zip` not rebuilt on the branch — build it from `final_round/submission/`
 
 Existing in v34a, unchanged: two account numbers print the same (`76-9314`).
