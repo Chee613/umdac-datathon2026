@@ -10,28 +10,76 @@
 ### Reverse-Engineering 10,000,000 Synthetic Transactions · UMDAC Datathon 2026
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Deploy-success?style=for-the-badge&logo=github)](https://chee613.github.io/umdac-datathon2026/)
-[![Competition](https://img.shields.io/badge/UMDAC%20Datathon-2026%20Preliminary-0b5cff?style=for-the-badge)](https://chee613.github.io/umdac-datathon2026/)
+[![Competition](https://img.shields.io/badge/UMDAC%20Datathon-2026%20Grand%20Finale-0b5cff?style=for-the-badge)](https://chee613.github.io/umdac-datathon2026/)
 [![Team](https://img.shields.io/badge/Team-DDoS-1450a8?style=for-the-badge)](https://github.com/Chee613/umdac-datathon2026)
-[![Validation](https://img.shields.io/badge/Engine%20Match-100%25%20(22%2F22%20Gates)-00b894?style=for-the-badge)]()
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](analysis/)
-[![Engine](https://img.shields.io/badge/Query%20Engine-DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black)](analysis/)
+[![Score](https://img.shields.io/badge/Generator%20Score-99.26%20%2F%20100-00b894?style=for-the-badge)](final/PITCH_STORYLINE.md)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](final/generator/)
 
 <p align="center">
-  <a href="https://chee613.github.io/umdac-datathon2026/"><strong>Explore Landing Portal »</strong></a> •
-  <a href="https://chee613.github.io/umdac-datathon2026/deck/"><strong>Launch Slide Deck »</strong></a> •
-  <a href="https://chee613.github.io/umdac-datathon2026/dashboard/"><strong>Open Executive Dashboard »</strong></a> •
-  <a href="#-official-competition-deliverables"><strong>Download PDFs »</strong></a>
+  <a href="https://chee613.github.io/umdac-datathon2026/"><strong>Landing Portal »</strong></a> •
+  <a href="https://chee613.github.io/umdac-datathon2026/final/deck/"><strong>Final Pitch »</strong></a> •
+  <a href="https://chee613.github.io/umdac-datathon2026/preliminary/deck/"><strong>Preliminary Deck »</strong></a> •
+  <a href="https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/"><strong>Rules Dashboard »</strong></a>
 </p>
 
 </div>
 
 ---
 
-## 🎯 Executive Overview
+## 🎯 Overview
 
-This repository contains **Team DDoS**'s complete reverse-engineering investigation for the **UMDAC Datathon 2026 (Swift Case Study)**. 
+This repository holds **Team DDoS**'s work for the **UMDAC Datathon 2026 (Swift case study)**, in two rounds:
 
-Through rigorous exploratory data analysis, parametric modeling, and empirical hypothesis testing across **10,000,000 synthetic cross-border payments**, we reconstructed the complete **6-step data-generation engine** responsible for synthesizing the competition dataset. Our findings were validated by re-synthesizing a 1,000,000-transaction holdout sample matching 22 out of 22 econometric and distribution gates with 100% precision.
+| Round | Folder | What it is |
+| :--- | :--- | :--- |
+| **Preliminary** | [`preliminary/`](preliminary/) | Reverse-engineering the rules behind 10,000,000 synthetic Swift payments: analysis, 20-slide deck, rules dashboard and PDFs |
+| **Grand Finale** | [`final/`](final/) | A Python generator that rebuilds the data from those rules, plus the final pitch deck |
+
+---
+
+## 🏁 Grand Finale (final round)
+
+We turned the reconstructed rules into a generator that writes **1,000,000 brand-new payments** without copying any
+real record. On our local scorer (Jensen–Shannon distance and Theil's U, the measures named in the brief) it scores
+**99.26 / 100** on the practice sample and **99.31** on a fresh sample it never saw. Two real samples score 99.31
+against each other, so that is the best possible.
+
+| Deliverable | Location | Notes |
+| :--- | :--- | :--- |
+| **Final pitch deck** | [`final/deck/`](final/deck/index.html) · [live](https://chee613.github.io/umdac-datathon2026/final/deck/) | 25 slides in plain language with analogies; arrow keys, F for fullscreen, `?print=1` for PDF |
+| **Pitch storyline** | [`final/PITCH_STORYLINE.md`](final/PITCH_STORYLINE.md) | Verified facts, rubric map, slide-by-slide script, likely judge questions |
+| **Submission (v37)** | [`final/generator/dist/submission.zip`](final/generator/dist/submission.zip) | 4.39 MB unpacked (limit 5 MB); `main.py` with `__main__()` writes `output.csv` |
+| **Generator source** | [`final/generator/submission/`](final/generator/submission/) | 7 steps in causal order: banks and route, customers, time, currency, amount, fraud, names and addresses |
+| **Local scorer** | [`final/generator/scorer/`](final/generator/scorer/) | `score.py`, `score_plus.py`, sample builder and all score reports |
+| **Rule ranking** | [`final/generator/ablation/`](final/generator/ablation/ablation_ranking.md) | Each rule switched off one at a time to measure what it is worth |
+| **Competition documents** | [`final/competition_docs/`](final/competition_docs/) | Final-round case study and finalists' briefing |
+
+**Hard limits, all checked:** 4.39 of 5 MB, about 8 minutes in the official Docker image (limit 60), 0 of our rows
+identical to any of the 10M real rows, the same output on every run.
+
+---
+
+## 🚀 Live Endpoints (GitHub Pages)
+
+| Endpoint | Link | Description |
+| :--- | :--- | :--- |
+| **🌐 Central Portal** | [`/`](https://chee613.github.io/umdac-datathon2026/) | Landing page with links to every deliverable |
+| **🏁 Final Pitch** | [`/final/deck/`](https://chee613.github.io/umdac-datathon2026/final/deck/) | 25-slide Grand Finale presentation |
+| **🖥️ Preliminary Deck** | [`/preliminary/deck/`](https://chee613.github.io/umdac-datathon2026/preliminary/deck/) | 20-slide detective-narrative presentation |
+| **📊 Rules Dashboard** | [`/preliminary/dashboard/`](https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/) | 15-page executive dashboard with charts |
+| **📑 Technical Appendix** | [`/preliminary/dashboard/appendix.html`](https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/appendix.html) | 20-column claim traceability matrix |
+
+---
+
+## 📦 Preliminary Round Deliverables
+
+The preliminary submission PDFs are in [`preliminary/submission/final/`](preliminary/submission/final/):
+
+| Deliverable | File | Limits / Spec | Key Content |
+| :--- | :--- | :--- | :--- |
+| **Slide Deck** | [`DDoS_SlideDeck.pdf`](preliminary/submission/final/DDoS_SlideDeck.pdf) | **Strictly 20 slides** (16:9, 14.7 MB) | 10 hypotheses tested, 6-step payment pipeline, $1/e$ routing law, 1M simulation |
+| **Rules Dashboard** | [`DDoS_Dashboard.pdf`](preliminary/submission/final/DDoS_Dashboard.pdf) | **Strictly 15 pages** (16:9, 2.9 MB) | Categorized rules register, 22 validation gates, distribution charts |
+| **Technical Appendix** | [`DDoS_Technical_Appendix.pdf`](preliminary/submission/final/DDoS_Technical_Appendix.pdf) | **15 pages** (4:3, 2.8 MB) | Mathematical formulations, reproduction pseudocode, data dictionary |
 
 ```mermaid
 flowchart LR
@@ -44,40 +92,15 @@ flowchart LR
 
 ---
 
-## 🚀 Live Interactive Endpoints (GitHub Pages)
-
-The deliverables are deployed and interactive on GitHub Pages:
-
-| Endpoint | Link | Description | Viewport |
-| :--- | :--- | :--- | :--- |
-| **🌐 Central Portal** | [`/`](https://chee613.github.io/umdac-datathon2026/) | Single unified portal with quick links & PDF downloads | Responsive |
-| **🖥️ Pitch Deck** | [`/deck/`](https://chee613.github.io/umdac-datathon2026/deck/) | 20-slide detective-narrative presentation deck | 16:9 Widescreen |
-| **📊 Rules Dashboard** | [`/dashboard/`](https://chee613.github.io/umdac-datathon2026/dashboard/) | 15-page executive dashboard with live charts & sidebar | 16:9 Widescreen |
-| **📑 Technical Appendix** | [`/dashboard/appendix.html`](https://chee613.github.io/umdac-datathon2026/dashboard/appendix.html) | Full 20-column Claim Traceability Matrix & math proofs | 4:3 Document |
-
----
-
-## 📦 Official Competition Deliverables
-
-All submission assets are stored in [`submission/final/`](submission/final/) adhering to preliminary-round constraints:
-
-| Deliverable | File | Limits / Spec | Key Content |
-| :--- | :--- | :--- | :--- |
-| **Slide Deck** | [`DDoS_SlideDeck.pdf`](submission/final/DDoS_SlideDeck.pdf) | **Strictly 20 slides** (16:9, 14.7 MB) | 10 hypotheses tested, 6-step payment pipeline, $1/e$ routing law, 1M simulation cake |
-| **Rules Dashboard** | [`DDoS_Dashboard.pdf`](submission/final/DDoS_Dashboard.pdf) | **Strictly 15 pages** (16:9, 2.9 MB) | Categorized rules register, 22 validation gates, empirical distribution charts |
-| **Technical Appendix** | [`DDoS_Technical_Appendix.pdf`](submission/final/DDoS_Technical_Appendix.pdf) | **15 pages** (4:3, 2.8 MB) | Step-by-step mathematical formulations, reproduction pseudocode, data dictionary |
-
----
-
 ## 💡 Principal Reconstructed Insights
 
 | Feature Group | Reconstructed Business Rule | Real-World Economic Mechanism |
 | :--- | :--- | :--- |
-| **Currencies & FX** | Currency pairs follow strict national-corridor pegging; daily FX rates are generated via deterministic base polynomials with zero mid-day spread volatility. | Fixed treasury FX scheduling where intraday spot rate variance is suppressed for batch settlement. |
-| **Payment Values** | Values follow multi-modal log-normal distributions anchored to wealth tiers ($W_1$ to $W_5$), overlaid with human psychological digit-rounding patterns ($00, 50, 99$). | Retail consumer spend vs. wholesale treasury tranches; Benford's law deviation due to invoice thresholds. |
-| **Routing Behaviour** | Direct vs. Correspondent routing obeys a **$1/e$ optimal stopping threshold** (~36.8% multi-hop), bounded by BIC partner ranking. | Nostro/Vostro account liquidity constraints and SWIFT gpi bilateral clearing SLAs. |
-| **Calendar & Delays** | Cumulative transit latency is governed by cut-off windows ($17:00$ local), weekend freezing, and additive Gamma-distributed bank processing queues. | Operating hours of TARGET2 / Fedwire and non-settlement banking calendar holidays. |
-| **Anomalies & Scams** | 4 distinct anomaly modes identified: romance scam velocity ramp-up, CEO urgent round sums, fat-finger digit shifts, and retyped account typos. | Social engineering exploitation vectors and human data-entry operational errors. |
+| **Currencies & FX** | 93.4% of payments use the first bank's home currency; otherwise EUR and USD are about 11× more likely. Daily FX moves up to ±1.5% a day. | Liquidity is needed in the home currency, with reserve currencies as the fallback. |
+| **Payment Values** | Log-normal amounts by country and bank tier, about 7× larger per company side, then human rounding (62% exact, 22% whole, 16% round steps). | Retail versus corporate payments; people round invoices. |
+| **Routing Behaviour** | Payments follow fixed bank pairs; after each bank there is a **1/e ≈ 37%** chance of one more stop, so 63.2% go direct. | Correspondent (nostro/vostro) relationships decide where money flows. |
+| **Calendar & Delays** | A 13-week calendar in the first bank's time zone, few weekend payments, and time taken = bank delays + link delays + a small wait. | Banks' working hours and processing queues. |
+| **Anomalies & Scams** | Six fraud types (0.07% of rows), each with its own pattern; scam money goes to a shared pool of mule accounts. | Social engineering and data-entry errors. |
 
 ---
 
@@ -85,30 +108,29 @@ All submission assets are stored in [`submission/final/`](submission/final/) adh
 
 ```text
 umdac-datathon2026/
-├── index.html                   # 🌐 GitHub Pages Root Portal
-├── deck/                        # 🎯 Slide Deck Endpoint (/deck/)
-│   ├── index.html               # 20 interactive presentation slides
-│   ├── style.css                # Presentation layout & responsive transitions
-│   └── assets/                  # High-res team photos, detective art & icons
-├── dashboard/                   # 📊 Rules Dashboard Endpoint (/dashboard/)
-│   ├── index.html               # 15 interactive dashboard pages
-│   ├── appendix.html            # Technical Appendix & Traceability Matrix
-│   ├── rules.js                 # Unified rules data registry
-│   ├── style.css                # Base stylesheet & print pagination rules
-│   ├── theme.css                # Sidebar, typography, & card theme
-│   └── theme.js                 # Dynamic page navigation & layout engine
-├── submission/                  # 📦 Submission Deliverables
-│   └── final/                   # Official Preliminary Round PDFs
-│       ├── DDoS_SlideDeck.pdf
-│       ├── DDoS_Dashboard.pdf
-│       └── DDoS_Technical_Appendix.pdf
-├── analysis/                    # 🔬 Python Analytical Pipeline & Verification
-│   ├── charts/                  # 35+ high-resolution verification charts
-│   ├── 00_convert.py .. 37_*.py # Complete analytical & validation suite
-│   └── MASTER_REFINED_RULES_FINAL.md # Master reverse-engineered specification
-├── shared/                      # 🎨 Shared assets, Swift/UMDAC logos & typography
-├── competition_docs/            # 📑 Official competition rules, handbook, & rubrics
-└── COMPETITION_SUMMARY.md       # Comprehensive competition brief & domain guide
+├── index.html                   # 🌐 GitHub Pages root portal
+├── shared/                      # 🎨 Shared logos, tokens and motion script (used by both rounds)
+├── links/                       # 🔗 Team link page
+├── keychain/                    # 🔑 QR keychain model
+├── preliminary/                 # 📁 Preliminary round
+│   ├── deck/                    # 20-slide presentation (/preliminary/deck/)
+│   ├── dashboard/               # 15-page rules dashboard + technical appendix
+│   ├── submission/final/        # Official preliminary PDFs
+│   ├── analysis/                # Python analysis and verification charts
+│   ├── competition_docs/        # Preliminary rules, handbook and rubrics
+│   └── COMPETITION_SUMMARY.md   # Competition brief and domain guide
+└── final/                       # 📁 Grand Finale
+    ├── PITCH_STORYLINE.md       # Pitch script, facts and Q&A
+    ├── deck/                    # 25-slide final pitch (/final/deck/)
+    ├── competition_docs/        # Final-round case study and finalists' briefing
+    └── generator/               # Dataset generator
+        ├── submission/          # main.py, gen/ (7 steps), ref/ (reference tables)
+        ├── dist/submission.zip  # The submitted zip (v37)
+        ├── build_ref/           # Builds ref/ from the 10M rows (aggregate counts only)
+        ├── scorer/              # Local scorer and score reports
+        ├── ablation/            # Rule ranking by switching rules off
+        ├── experiments/         # Notes on v35 (dropped), v36 and v37
+        └── tools/               # Submission checker and Docker runner
 ```
 
 ---
@@ -119,25 +141,30 @@ umdac-datathon2026/
 ```bash
 git clone https://github.com/Chee613/umdac-datathon2026.git
 cd umdac-datathon2026
-pip install duckdb pandas numpy matplotlib seaborn pypdf
+pip install duckdb polars numpy anyascii faker pycountry matplotlib pypdf
+```
+The 10M-row source data goes in `data/` (not committed): `data/payments.parquet`.
+
+### 2. Final round: run, check and score the generator
+```powershell
+# Generate 1,000,000 rows into final/generator/submission/output.csv
+cd final/generator/submission; python -c "import main; main.__main__()"; cd ../../..
+
+# Full checks: zip size, fresh-unzip run, format, zero copied rows, determinism
+python final/generator/tools/check_submission.py --check-determinism
+
+# Score against the real samples (build them once with build_samples.py)
+python final/generator/scorer/build_samples.py
+python final/generator/scorer/score.py --target final/generator/submission/output.csv --name my_run
 ```
 
-### 2. Run Verification Pipeline
+### 3. Preliminary round: verification pipeline and PDFs
 ```powershell
-# Execute the 1M holdout convergence cake simulation
-python analysis/ecosystem/ecosystem_1m_engine.py
-
-# Generate empirical verification charts
-python analysis/37_dashboard_charts_polish.py
-```
-
-### 3. Re-export PDFs via Headless Chrome
-```powershell
-chrome --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 `
-  --print-to-pdf="submission/final/DDoS_SlideDeck.pdf" "file:///$PWD/deck/index.html"
+python preliminary/analysis/ecosystem/ecosystem_1m_engine.py
+python preliminary/analysis/37_dashboard_charts_polish.py
 
 chrome --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 `
-  --print-to-pdf="submission/final/DDoS_Dashboard.pdf" "file:///$PWD/dashboard/index.html"
+  --print-to-pdf="preliminary/submission/final/DDoS_SlideDeck.pdf" "file:///$PWD/preliminary/deck/index.html"
 ```
 
 ---
