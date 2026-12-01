@@ -20,14 +20,7 @@ bottom shows how far through the deck you are.
 to the score without it, that rule's bar fills with the points lost, and at the end the rows sort into the ranking
 (about 12 s; press R again to skip to the ranking). Click a switch or press its number (1–9) to
 turn that rule off; several can be off at once, and then the gauge shows the drops added up, marked as an estimate
-because each drop was measured on its own. 0 turns everything back on. Going back to the slide shows the finished ranking.
-
-**Slide 8 (the 1/e rule) simulates itself:** about a second after it appears, 240 payments hop along the route track
-(bank 1 → bank 2 always, then a 37% chance of each further stop; the first few go slowly, one by one, then faster) and
-drop into their rows, so the blue bars grow live next to the grey real ones. The line under the track works out the
-maths one row at a time, lighting that row: stop 0.632 = 63.2%; 0.368 × 0.632 = 23.3%; 0.368² × 0.632 = 8.6%;
-0.368³ = 5.0%. Then the bars settle on those shares and two orange "× 0.37 = 1/e" arrows draw between the bars. About
-15 seconds in all; going back to the slide shows the finished chart. Reduced-motion settings and `?print=1` show everything still.
+because each drop was measured on its own. 0 turns everything back on. Going back to the slide shows the finished ranking. Reduced-motion settings and `?print=1` show everything still.
 
 **What changed from the 25-slide deck:** slide 10 (customers) redesigned with the same numbers; Onn's
 "One program, four parts" (16) and Decision 1–5 (17–21) replace "Three decisions" and "Six choices";
@@ -135,7 +128,7 @@ back when a question comes up. Rehearse with a timer: slides usually run longer 
 ### Slide 8. Money travels along fixed bank partnerships
 *Finding 1 · The bank network · ~45 s · starts at 3:50*
 
-> Finding one: money doesn’t go to the nearest bank. It travels along fixed partnerships between banks. We store how often each real bank pair is used, as counts, and pick from those. That is the single most important rule. For extra stops, one number does all the work. [The simulator starts by itself.] Watch the payments: every one goes from bank 1 to bank 2, and at each bank after that a coin with a 37% chance decides whether it goes one stop further. after each bank there is a 1 in e chance, about 37%, of one more stop, where e is 2.718. So 1 minus 1/e, 63.2%, go direct between two banks, and each longer route is 1/e times rarer than the one before. Each payment lands in its bar, and the line under the track works out the maths: stop at bank 2, 0.632; go on once then stop, 0.368 times 0.632, 23.3%; twice, 8.6%; three times or more, 5%. The blue bars land on the grey real ones. The arrows show it: each bar is 0.37 times the one before. And 5% of payments swap their start or end bank, while 5% of links are hidden as three dots.
+> Finding one: money doesn’t go to the nearest bank. It travels along fixed partnerships between banks. We store how often each real bank pair is used, as counts, and pick from those. That is the single most important rule. For extra stops, one number does all the work: after each bank there is a 1 in e chance, about 37%, of one more stop, where e is 2.718. So 1 minus 1/e, 63.2%, go direct between two banks, and each longer route is 1/e times rarer than the one before. The grey real bars and the blue bars from this rule are the same. And 5% of payments swap their start or end bank, while 5% of links are hidden as three dots.
 
 ### Slide 9. Each bank has its own speed
 *Finding 1 · Bank speed and time taken · ~35 s · starts at 4:35*

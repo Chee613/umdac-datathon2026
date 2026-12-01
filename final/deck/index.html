@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="zoey.css?v=1">
 <link rel="stylesheet" href="deck-motion.css?v=2">
 <link rel="stylesheet" href="ablation.css?v=4">
-<link rel="stylesheet" href="routes.css?v=4">
 <script src="../../shared/motion.js"></script>
 </head>
 <body>
@@ -227,13 +226,9 @@
     <img class="f-bot" src="assets/final-routes.png" alt="Robot station master beside fixed rail routes between banks, with a coin riding the track">
   </div>
   <div class="body" style="align-items:stretch">
-    <div class="viz rt-viz" style="flex:1.5" data-nomotion data-nocount>
+    <div class="viz" style="flex:1.5">
       <h3>How many banks a payment passes through</h3>
       <div class="legend"><span><i style="background:var(--gray)"></i>Real data</span><span><i style="background:var(--blue)"></i>Our 1/e rule</span></div>
-      <div class="rt" aria-hidden="true">
-        <div class="rt-track"><span class="rt-node" data-k="1"><i>1</i></span><span class="rt-seg"><em>always</em></span><span class="rt-node" data-k="2"><i>2</i></span><span class="rt-seg"><em>37%</em></span><span class="rt-node" data-k="3"><i>3</i></span><span class="rt-seg"><em>37%</em></span><span class="rt-node" data-k="4"><i>4</i></span><span class="rt-seg"><em>37%</em></span><span class="rt-node" data-k="5"><i>5+</i></span></div>
-        <div class="rt-math"></div>
-      </div>
       <div class="pairs">
         <div class="pr" style="grid-template-columns:200px 1fr 250px"><span class="nm">2 banks</span><div class="bb"><div class="rl" style="width:95%">63.2%</div><div class="us" style="width:95%">63.2%</div></div><span class="fx">1 − 1/e</span></div>
         <div class="pr" style="grid-template-columns:200px 1fr 250px"><span class="nm">3 banks</span><div class="bb"><div class="rl" style="width:34.9%">23.2%</div><div class="us" style="width:35%">23.3%</div></div><span class="fx">1/e × (1 − 1/e)</span></div>
@@ -247,7 +242,7 @@
       <div class="num"><div class="v">5% + 5%</div><div class="l">of payments <b>swap a start or end bank</b>, and of links are <b>hidden as “…”</b></div></div>
     </div>
   </div>
-  <aside class="notes">[~45 s] Finding one: money doesn’t go to the nearest bank. It travels along fixed partnerships between banks. We store how often each real bank pair is used, as counts, and pick from those. That is the single most important rule. For extra stops, one number does all the work. [The simulator starts by itself.] Watch the payments: every one goes from bank 1 to bank 2, and at each bank after that a coin with a 37% chance decides whether it goes one stop further. after each bank there is a 1 in e chance, about 37%, of one more stop, where e is 2.718. So 1 minus 1/e, 63.2%, go direct between two banks, and each longer route is 1/e times rarer than the one before. Each payment lands in its bar, and the line under the track works out the maths: stop at bank 2, 0.632; go on once then stop, 0.368 times 0.632, 23.3%; twice, 8.6%; three times or more, 5%. The blue bars land on the grey real ones. The arrows show it: each bar is 0.37 times the one before. And 5% of payments swap their start or end bank, while 5% of links are hidden as three dots.</aside>
+  <aside class="notes">[~45 s] Finding one: money doesn’t go to the nearest bank. It travels along fixed partnerships between banks. We store how often each real bank pair is used, as counts, and pick from those. That is the single most important rule. For extra stops, one number does all the work: after each bank there is a 1 in e chance, about 37%, of one more stop, where e is 2.718. So 1 minus 1/e, 63.2%, go direct between two banks, and each longer route is 1/e times rarer than the one before. The grey real bars and the blue bars from this rule are the same. And 5% of payments swap their start or end bank, while 5% of links are hidden as three dots.</aside>
 </section>
 
 <section class="slide">
@@ -976,8 +971,7 @@
   fit(); go(i);
 })();
 </script>
-<script src="deck-motion.js?v=5"></script>
+<script src="deck-motion.js?v=4"></script>
 <script src="ablation.js?v=4"></script>
-<script src="routes.js?v=4"></script>
 </body>
 </html>
