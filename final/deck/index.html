@@ -47,10 +47,10 @@
   </div>
   <div class="agenda">
     <div class="ag"><span class="n">1</span><h3>How we worked</h3><p>How we measured “good”, and how a guess becomes a rule</p><span class="pg">Slides 3–4</span></div>
-    <div class="ag"><span class="n">2</span><h3>What we found</h3><p>The rules behind the data, and which ones matter most</p><span class="pg">Slides 5–16</span></div>
-    <div class="ag"><span class="n">3</span><h3>How we built it</h3><p>Code design and five decisions</p><span class="pg">Slides 17–22</span></div>
-    <div class="ag"><span class="n">4</span><h3>How well it works</h3><p>Progress, what we kept and dropped, and proof</p><span class="pg">Slides 23–26</span></div>
-    <div class="ag last"><span class="n">5</span><h3>Why banks care</h3><p>What these rules say about real payments</p><span class="pg">Slides 27–28</span></div>
+    <div class="ag"><span class="n">2</span><h3>What we found</h3><p>The rules behind the data, and which ones matter most</p><span class="pg">Slides 5–17</span></div>
+    <div class="ag"><span class="n">3</span><h3>How we built it</h3><p>Code design and five decisions</p><span class="pg">Slides 18–23</span></div>
+    <div class="ag"><span class="n">4</span><h3>How well it works</h3><p>Progress, what we kept and dropped, and proof</p><span class="pg">Slides 24–27</span></div>
+    <div class="ag last"><span class="n">5</span><h3>Why banks care</h3><p>What these rules say about real payments</p><span class="pg">Slides 28–29</span></div>
   </div>
   <aside class="notes">[~15 s] We follow the brief: how we worked, what we found, how we built it, how well it works, and why it matters for banks.</aside>
 </section>
@@ -493,8 +493,13 @@
 </section>
 
 <section class="slide slide-embed" style="padding:0">
-  <iframe class="embed" src="mirror_demo.html" title="The mirror: the same account as customer n and as customer 1,000,000 − n" width="1920" height="1080" style="display:block;width:1920px;height:1080px;border:0"></iframe>
-  <aside class="notes">[~45 s] Same account, same bank, same money. But when an account receives, Swift's program writes the name, address and type of customer 1,000,000 − n, the other end of the customer list. Bend the list into a circle and it's a mirror. We checked it on all 10 million payments: address country matched for 36,298 of 36,298 testable receivers, type for 41,293 of 41,293.</aside>
+  <iframe class="embed" src="mirror_demo.html?start=0" title="The mirror, step 1: on a world map, the sender's and receiver's countries look unrelated" width="1920" height="1080" style="display:block;width:1920px;height:1080px;border:0"></iframe>
+  <aside class="notes">[~25 s] Same account, same bank, same money. Pick any country: an account that sends also receives, but as a receiver its name, address and type belong to a different customer, customer 1,000,000 minus n. On a world map that looks random, sender in one country, receiver in another. Press the arrow to see why.</aside>
+</section>
+
+<section class="slide slide-embed" style="padding:0">
+  <iframe class="embed" src="mirror_demo.html?start=1&amp;active=1" title="The mirror, step 2: bend the customer list into a circle and customer n faces customer 1,000,000 − n" width="1920" height="1080" style="display:block;width:1920px;height:1080px;border:0"></iframe>
+  <aside class="notes">[~25 s] Bend the customer list into a circle and it's a mirror: customer n and customer 1,000,000 minus n sit opposite each other. So when an account receives, Swift writes the name, address and type of its mirror customer. We checked it on all 10 million payments: address country matched for 36,298 of 36,298 testable receivers, and type for 41,293 of 41,293.</aside>
 </section>
 
 <section class="slide">
@@ -1015,6 +1020,13 @@
   frames.forEach((f) => {
     const tell = () => { try { f.contentWindow.postMessage({ type: 'dd-slide-number', n: slideNo(f) }, '*'); } catch (e) {} };
     f.addEventListener('load', tell); tell();
+    const slot = f.closest('.slot') || f.closest('section.slide');
+    if (slot) {
+      const post = (ty) => { try { f.contentWindow.postMessage({ type: ty }, '*'); } catch (e) {} };
+      let was = slot.classList.contains('on'); if (was) post('dd-active');
+      new MutationObserver(() => { const on = slot.classList.contains('on'); if (on === was) return; was = on; post(on ? 'dd-active' : 'dd-inactive'); })
+        .observe(slot, { attributes: true, attributeFilter: ['class'] });
+    }
   });
   addEventListener('message', (e) => {
     if (!e.data || e.data.type !== 'dd-key' || !frames.some((f) => f.contentWindow === e.source)) return;
