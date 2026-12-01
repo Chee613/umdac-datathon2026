@@ -46,10 +46,10 @@
   </div>
   <div class="agenda">
     <div class="ag"><span class="n">1</span><h3>How we worked</h3><p>How we measured “good”, and how a guess becomes a rule</p><span class="pg">Slides 3–4</span></div>
-    <div class="ag"><span class="n">2</span><h3>What we found</h3><p>The rules behind the data, and which ones matter most</p><span class="pg">Slides 5–15</span></div>
-    <div class="ag"><span class="n">3</span><h3>How we built it</h3><p>Code design and five decisions</p><span class="pg">Slides 16–21</span></div>
-    <div class="ag"><span class="n">4</span><h3>How well it works</h3><p>Progress, what we kept and dropped, and proof</p><span class="pg">Slides 22–25</span></div>
-    <div class="ag last"><span class="n">5</span><h3>Why banks care</h3><p>What these rules say about real payments</p><span class="pg">Slides 26–27</span></div>
+    <div class="ag"><span class="n">2</span><h3>What we found</h3><p>The rules behind the data, and which ones matter most</p><span class="pg">Slides 5–16</span></div>
+    <div class="ag"><span class="n">3</span><h3>How we built it</h3><p>Code design and five decisions</p><span class="pg">Slides 17–22</span></div>
+    <div class="ag"><span class="n">4</span><h3>How well it works</h3><p>Progress, what we kept and dropped, and proof</p><span class="pg">Slides 23–26</span></div>
+    <div class="ag last"><span class="n">5</span><h3>Why banks care</h3><p>What these rules say about real payments</p><span class="pg">Slides 27–28</span></div>
   </div>
   <aside class="notes">[~15 s] We follow the brief: how we worked, what we found, how we built it, how well it works, and why it matters for banks.</aside>
 </section>
@@ -454,9 +454,9 @@
       <div class="viz">
         <h3>Who receives the money?</h3>
         
-        <div class="mirror"><div class="who"><b>#123</b><span>sender</span></div><div class="arr">→</div><div class="who"><b>#999,877</b><span>receiver</span></div></div>
+        <div class="mirror"><div class="who"><b>#n</b><span>when it sends</span></div><div class="arr">→</div><div class="who"><b style="white-space:nowrap;font-size:30px;line-height:1.2">#1,000,000 − n</b><span>when it receives</span></div></div>
         <div class="mline"><div class="ln"></div><span class="m0">0</span><span class="m1">1,000,000</span><span class="dot d1"></span><span class="dot d2"></span><span class="arc"></span></div>
-        <p class="cap">Receiver = 1,000,000 − sender’s number. True for <b style="color:var(--ink)">100%</b> of payments</p>
+        <p class="cap">The same account is written as customer <b style="color:var(--ink)">n</b> when it sends, and as customer <b style="color:var(--ink)">1,000,000 − n</b> when it receives.</p>
         <p class="analogy"><span class="al">In plain terms</span>One phone book, read from the front and the back at the same time.</p>
       </div>
       <div class="viz">
@@ -465,7 +465,12 @@
       </div>
     </div>
   </div>
-  <aside class="notes">[~45 s] Finding four: names and addresses. They look free, but they follow a template: an account line, then name and address lines, sometimes numbered 1, 2, 3, and never longer than 35 characters per line, like a real bank payment message. The data’s own disclaimer told us it was made with Faker, a library of fake names by country. The most surprising rule: the receiver is the customer at the mirror position in the same list. Customer 123 pays customer 999,877, every time. We saved Faker’s word lists inside our zip so the text is the same on any computer.</aside>
+  <aside class="notes">[~45 s] Finding four: names and addresses. They look free, but they follow a template: an account line, then name and address lines, sometimes numbered 1, 2, 3, and never longer than 35 characters per line, like a real bank payment message. The data’s own disclaimer told us it was made with Faker, a library of fake names by country. The most surprising rule: the same account is written as customer n when it sends, and as customer 1,000,000 minus n when it receives, the mirror position in the same list. The next slide shows it. We saved Faker’s word lists inside our zip so the text is the same on any computer.</aside>
+</section>
+
+<section class="slide slide-embed" style="padding:0">
+  <iframe class="embed" src="mirror_demo.html" title="The mirror: the same account as customer n and as customer 1,000,000 − n" width="1920" height="1080" style="display:block;width:1920px;height:1080px;border:0"></iframe>
+  <aside class="notes">[~45 s] Same account, same bank, same money. But when an account receives, Swift's program writes the name, address and type of customer 1,000,000 − n, the other end of the customer list. Bend the list into a circle and it's a mirror. We checked it on all 10 million payments: address country matched for 36,298 of 36,298 testable receivers, type for 41,293 of 41,293.</aside>
 </section>
 
 <section class="slide">
@@ -975,6 +980,22 @@
   addEventListener('resize', fit);
   i = Math.max(0, Math.min(n - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
   fit(); go(i);
+})();
+</script>
+<script>
+/* Embedded interactive slides (iframes): keys pressed inside them are forwarded here and handled like keys
+   pressed on the deck, and each one is told its slide number so its own header matches the other slides. */
+(function () {
+  const frames = [...document.querySelectorAll('section.slide iframe.embed')];
+  const slideNo = (f) => [...document.querySelectorAll('section.slide')].indexOf(f.closest('section.slide')) + 1;
+  frames.forEach((f) => {
+    const tell = () => { try { f.contentWindow.postMessage({ type: 'dd-slide-number', n: slideNo(f) }, '*'); } catch (e) {} };
+    f.addEventListener('load', tell); tell();
+  });
+  addEventListener('message', (e) => {
+    if (!e.data || e.data.type !== 'dd-key' || !frames.some((f) => f.contentWindow === e.source)) return;
+    dispatchEvent(new KeyboardEvent('keydown', { key: e.data.key, shiftKey: !!e.data.shiftKey, bubbles: true, cancelable: true }));
+  });
 })();
 </script>
 <script src="deck-motion.js?v=4"></script>
