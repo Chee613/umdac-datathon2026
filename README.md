@@ -46,7 +46,7 @@ against each other, so that is the best possible.
 
 | Deliverable | Location | Notes |
 | :--- | :--- | :--- |
-| **Final pitch deck** | [`final/deck/`](final/deck/index.html) · [live](https://chee613.github.io/umdac-datathon2026/final/deck/) | 29 slides in plain language with analogies and a "spot the fake" game; arrow keys, F for fullscreen, `?print=1` for PDF |
+| **Final pitch deck** | [`final/deck/`](final/deck/index.html) · [live](https://chee613.github.io/umdac-datathon2026/final/deck/) | 28 slides in plain language with analogies; arrow keys, F for fullscreen, `?print=1` for PDF |
 | **Pitch storyline** | [`final/PITCH_STORYLINE.md`](final/PITCH_STORYLINE.md) | Verified facts, rubric map, slide-by-slide script, likely judge questions |
 | **Submission (v37)** | [`final/generator/dist/submission.zip`](final/generator/dist/submission.zip) | 4.39 MB unpacked (limit 5 MB); `main.py` with `__main__()` writes `output.csv` |
 | **Generator source** | [`final/generator/submission/`](final/generator/submission/) | 7 steps in causal order: banks and route, customers, time, currency, amount, fraud, names and addresses |
@@ -64,7 +64,7 @@ identical to any of the 10M real rows, the same output on every run.
 | Endpoint | Link | Description |
 | :--- | :--- | :--- |
 | **🌐 Central Portal** | [`/`](https://chee613.github.io/umdac-datathon2026/) | Landing page with links to every deliverable |
-| **🏁 Final Pitch** | [`/final/deck/`](https://chee613.github.io/umdac-datathon2026/final/deck/) | 29-slide Grand Finale presentation |
+| **🏁 Final Pitch** | [`/final/deck/`](https://chee613.github.io/umdac-datathon2026/final/deck/) | 28-slide Grand Finale presentation |
 | **🖥️ Preliminary Deck** | [`/preliminary/deck/`](https://chee613.github.io/umdac-datathon2026/preliminary/deck/) | 20-slide detective-narrative presentation |
 | **📊 Rules Dashboard** | [`/preliminary/dashboard/`](https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/) | 15-page executive dashboard with charts |
 | **📑 Technical Appendix** | [`/preliminary/dashboard/appendix.html`](https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/appendix.html) | 20-column claim traceability matrix |
@@ -121,7 +121,7 @@ umdac-datathon2026/
 │   └── COMPETITION_SUMMARY.md   # Competition brief and domain guide
 └── final/                       # 📁 Grand Finale
     ├── PITCH_STORYLINE.md       # Pitch script, facts and Q&A
-    ├── deck/                    # 29-slide final pitch (/final/deck/)
+    ├── deck/                    # 28-slide final pitch (/final/deck/)
     ├── competition_docs/        # Final-round case study and finalists' briefing
     └── generator/               # Dataset generator
         ├── submission/          # main.py, gen/ (7 steps), ref/ (reference tables)

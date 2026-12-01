@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="../../preliminary/deck/style.css">
 <link rel="stylesheet" href="final.css?v=37">
 <link rel="stylesheet" href="zoey.css?v=1">
-<link rel="stylesheet" href="spot.css?v=6">
 <script src="../../shared/motion.js"></script>
 </head>
 <body>
@@ -672,44 +671,6 @@
   <aside class="notes">[~35 s] Where are the last points? Our score has four parts, and all four are now close to real data checked against itself. Names and addresses used to be the big gap, 0.19 points; after the version 36 text tuning they lose only 0.02. Altogether we are 0.05 points below the best possible, spread over all four parts, so there is no single big weakness left.</aside>
 </section>
 
-<!-- ================================================================ Spot the fake: lazy fake table, then charts (two presses of → to reveal) -->
-<section class="slide spot" data-steps="2">
-  <div class="top"><span class="sec">How well it works · <i>Spot the fake</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
-  <h1>A lazy fake: <span class="b">what’s wrong</span> with each payment?</h1>
-  <p class="lead lz-lead">We took real payments and shuffled each column on its own. Every value is real; only the combinations are new.</p>
-  <div class="lz-table" role="table" aria-label="Five payments from a lazy fake">
-      <div class="lz-row lz-th" role="row"><span role="columnheader">#</span><span role="columnheader">Sent from</span><span role="columnheader">Received in</span><span role="columnheader">Currency</span><span role="columnheader">Labelled</span><span role="columnheader">Banks used</span><span role="columnheader">Currency changes</span><span role="columnheader">Time</span><span role="columnheader">What’s wrong?</span></div>
-      <div class="lz-row" role="row" style="--k:0">
-        <span class="n" role="cell">1</span><span class="fr" role="cell">France</span><span class="to" role="cell">United States</span><span class="cur" role="cell">Euro</span><span class="lab bad" role="cell">Direct</span><span class="bk bad" role="cell">4</span><span class="cc" role="cell">1</span><span class="tm" role="cell">40 sec</span>
-        <span class="why" role="cell"><i>✕</i><em>Says <b>direct</b>, but went through <b>4 banks</b></em></span>
-      </div>
-      <div class="lz-row" role="row" style="--k:1">
-        <span class="n" role="cell">2</span><span class="fr" role="cell">France</span><span class="to" role="cell">Germany</span><span class="cur" role="cell">Euro</span><span class="lab" role="cell">Direct</span><span class="bk bad" role="cell">2</span><span class="cc bad" role="cell">3</span><span class="tm" role="cell">19 sec</span>
-        <span class="why" role="cell"><i>✕</i><em><b>3 currency changes</b> between just <b>2 banks</b></em></span>
-      </div>
-      <div class="lz-row" role="row" style="--k:2">
-        <span class="n" role="cell">3</span><span class="fr" role="cell">United States</span><span class="to" role="cell">Germany</span><span class="cur" role="cell">US dollar</span><span class="lab" role="cell">Via other banks</span><span class="bk" role="cell">3</span><span class="cc" role="cell">1</span><span class="tm" role="cell">9 min</span>
-        <span class="why ok" role="cell"><i>✓</i><em>Nothing: shuffles get lucky sometimes</em></span>
-      </div>
-      <div class="lz-row" role="row" style="--k:3">
-        <span class="n" role="cell">4</span><span class="fr bad" role="cell">United Kingdom</span><span class="to" role="cell">China</span><span class="cur bad" role="cell">Angolan kwanza</span><span class="lab" role="cell">Direct</span><span class="bk" role="cell">2</span><span class="cc" role="cell">1</span><span class="tm" role="cell">6 min</span>
-        <span class="why" role="cell"><i>✕</i><em>A <b>UK bank</b> paying in <b>Angolan kwanza</b>: never seen in a million real payments</em></span>
-      </div>
-      <div class="lz-row" role="row" style="--k:4">
-        <span class="n" role="cell">5</span><span class="fr" role="cell">Finland</span><span class="to" role="cell">United States</span><span class="cur" role="cell">Euro</span><span class="lab bad" role="cell">Via other banks</span><span class="bk bad" role="cell">2</span><span class="cc" role="cell">1</span><span class="tm" role="cell">18 sec</span>
-        <span class="why" role="cell"><i>✕</i><em>Says <b>via other banks</b>, but used only <b>2 banks</b></em></span>
-      </div>
-  </div>
-  <div class="lz-charts" aria-label="Real, lazy fake and ours, 1 million payments each">
-    <div class="lz-key"><span class="re">Real</span><span class="lz">Lazy fake</span><span class="us">Ours</span><em>1 million payments each</em></div>
-    <div class="lz-panel" style="--p:0"><h3>Payments that break a rule</h3><div class="br re" style="--b:0;--w:0"><span class="nm">Real</span><span class="tr"><i></i><b>0</b></span></div><div class="br lz" style="--b:1;--w:0.8466666666666666"><span class="nm">Lazy fake</span><span class="tr"><i></i><b>50.8%</b></span></div><div class="br us" style="--b:2;--w:0"><span class="nm">Ours</span><span class="tr"><i></i><b>0 of 1M</b></span></div></div>
-    <div class="lz-panel" style="--p:1"><h3>Paid in the sending country’s own currency</h3><div class="br re" style="--b:0;--w:0.934"><span class="nm">Real</span><span class="tr"><i></i><b>93.4%</b></span></div><div class="br lz" style="--b:1;--w:0.14"><span class="nm">Lazy fake</span><span class="tr"><i></i><b>14.0%</b></span></div><div class="br us" style="--b:2;--w:0.934"><span class="nm">Ours</span><span class="tr"><i></i><b>93.4%</b></span></div></div>
-    <div class="lz-panel" style="--p:2"><h3>How much slower 4+ banks are than direct</h3><div class="br re" style="--b:0;--w:0.88"><span class="nm">Real</span><span class="tr"><i></i><b>13×</b></span></div><div class="br lz" style="--b:1;--w:0.06666666666666667"><span class="nm">Lazy fake</span><span class="tr"><i></i><b>1×</b></span></div><div class="br us" style="--b:2;--w:0.8866666666666667"><span class="nm">Ours</span><span class="tr"><i></i><b>13×</b></span></div></div>
-  </div>
-  <div class="say sf-say"><span class="t0">Every value here comes from real payments. <b>Can you see what’s wrong?</b></span><span class="t1">Four of five are impossible. Across a million rows, <b>half the lazy fake breaks a rule</b>. Ours: <b>none</b>.</span><span class="t2">The lazy fake gets every column right but <b>misses the patterns</b>. Ours lands on the real data.</span></div>
-  <aside class="notes">[~45 s] Spotting our rows among real ones is too hard for anyone, even when a generator is bad, because single rows all look normal. So here is the game you can win. This is a lazy fake: we took real payments and shuffled each column on its own, so every value is real. What’s wrong with each row? [Pause, press →.] Row 1 says direct but used 4 banks. Row 2 changes currency 3 times between 2 banks. Row 3 is fine, by luck. Row 4 is a UK bank paying in Angolan kwanza, which never happens in a million real payments. Row 5 says it went via other banks but used only 2. Across a million rows, half of the lazy fake breaks a rule like this; real data breaks none, and so does ours. [Press →.] The same story in patterns: 93% of real payments are in the sending country’s own currency; the lazy fake gets 14%, ours 93%. Real payments through 4 or more banks take 13 times longer than direct ones; in the lazy fake there is no difference; ours, 13 times. Getting each column right is easy. Getting them to fit together is the hard part, and that is what our rules do.</aside>
-</section>
-
 <section class="slide">
   <div class="top"><span class="sec">How well it works · <i>The proof</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
@@ -843,25 +804,17 @@
   let i = 0;
   const spring = M.createSpring({ onUpdate: (x) => (track.style.transform = `translate3d(${x}px,0,0)`) });
   function fit() { root.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); spring.jump(-i * innerWidth); }
-  /* slides with data-steps="N" build in place: each → adds a step (classes st1..stN), ← removes one.
-     Arriving forward starts at step 0; arriving backward starts fully built. */
-  const steps = (s) => +s.dataset.steps || 0, at = (s) => +s.dataset.at || 0;
-  function setStep(s, k) { s.dataset.at = k; for (let j = 1; j <= steps(s); j++) s.classList.toggle('st' + j, j <= k); }
   function go(k, opts) {
-    const from = i;
     i = Math.max(0, Math.min(n - 1, k));
-    if (steps(slides[i]) && i !== from) setStep(slides[i], i < from ? steps(slides[i]) : 0);
     spring.to(-i * innerWidth, Object.assign({ dampingRatio: 1, response: 0.38 }, opts));
     slots.forEach((s, j) => { s.classList.toggle('on', j === i); s.toggleAttribute('inert', j !== i); });
     history.replaceState(null, '', '#' + (i + 1));
   }
-  const next = () => { const s = slides[i]; if (at(s) < steps(s)) setStep(s, at(s) + 1); else go(i + 1); };
-  const prev = () => { const s = slides[i]; if (at(s) > 0) setStep(s, at(s) - 1); else go(i - 1); };
   addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key;
-    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); next(); }
-    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); prev(); }
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(i - 1); }
     else if (k === 'Home') go(0); else if (k === 'End') go(n - 1);
     else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
     else if (k === 'n' || k === 'N') { const a = slides[i].querySelector('aside.notes'); console.log(`Slide ${i + 1}: ` + (a ? a.textContent : '')); }
@@ -878,7 +831,7 @@
   });
   const end = (e) => {
     if (!d || e.pointerId !== d.id) return; const q = d; d = null;
-    if (!q.on) { if (e.type === 'pointerup' && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < 10 && !String(getSelection())) (e.clientX > innerWidth / 2 ? next : prev)(); return; }
+    if (!q.on) { if (e.type === 'pointerup' && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < 10 && !String(getSelection())) go(e.clientX > innerWidth / 2 ? i + 1 : i - 1); return; }
     const v = M.releaseVelocity(q.s), proj = Math.round(-(spring.value + M.project(v)) / innerWidth);
     go(Math.max(q.si - 1, Math.min(q.si + 1, proj)), { velocity: v, dampingRatio: Math.abs(v) >= 600 ? 0.86 : 1 });
   };
