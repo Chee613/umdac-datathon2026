@@ -9,6 +9,12 @@ The slide-by-slide script below is generated from the deck's own headlines and s
 always agree. Present from the deck (arrow keys, F for fullscreen, N prints the current slide's notes to the
 browser console; `?print=1` shows every slide stacked for a PDF).
 
+**Motion:** each slide builds in about a second when you move forward: the headline rises, the cards follow in
+reading order, bars grow and numbers count up, and the blue takeaway lands last. On the progress chart (slide 22) the
+line draws itself and each version's point lights up in turn. Wait for the build before talking over a chart. Going
+back (←) shows a slide at rest straight away, so jumping back to answer a question is instant. A thin bar along the
+bottom shows how far through the deck you are. Reduced-motion settings and `?print=1` show everything still.
+
 **What changed from the 25-slide deck:** slide 10 (customers) redesigned with the same numbers; Onn's
 "One program, four parts" (16) and Decision 1–5 (17–21) replace "Three decisions" and "Six choices";
 "4.4 MB of rules" became the appendix (28) together with Onn's "Copy the rules, not the rows";
