@@ -3,6 +3,7 @@ data/
 *.csv
 __pycache__/
 .tmp/
-submission/*.pdf
-!submission/final/*.pdf
+preliminary/submission/*.pdf
+!preliminary/submission/final/*.pdf
+final/generator/scorer/cache/
 

@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DDoS · Swift Datathon Final Pitch</title>
+<meta name="description" content="Team DDoS final round: we rebuilt Swift's payment data from rules, not copies. Score 99.26, where real data scores 99.31 against itself.">
+<link rel="stylesheet" href="../../preliminary/deck/style.css">
+<link rel="stylesheet" href="final.css?v=37">
+<script src="../../shared/motion.js"></script>
+</head>
+<body>
+
+<!-- ================================================================ Title -->
+<section class="slide title-slide">
+  <div class="top"><span class="sec">UMDAC Datathon 2026 · Swift case study · Final round</span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="t-wrap">
+    <div>
+      <span class="team-tag">Team DDoS</span>
+      <h1 class="t-title">We rebuilt Swift’s payments from <span>rules, not copies</span></h1>
+      <div class="t-score"><span class="big">99.26</span><span class="of">/ 100</span><span class="vs">The best possible is <b>99.31</b>: real data checked against itself</span></div>
+      <div class="people">
+        <div class="person"><img src="../../preliminary/deck/assets/cheekeat.jpg" alt="Tan Chee Keat"><b>Tan Chee Keat</b></div>
+        <div class="person"><img src="../../preliminary/deck/assets/junonn.jpg" alt="Yong Jun Onn"><b>Yong Jun Onn</b></div>
+        <div class="person"><img src="../../preliminary/deck/assets/zixin.jpg" alt="Wong Zixin"><b>Wong Zixin</b></div>
+      </div>
+    </div>
+    <div class="bot"><img src="../../preliminary/deck/assets/detective-swift.png" alt="Detective robot inspecting the Swift network with a magnifying glass"></div>
+  </div>
+  <aside class="notes">[~30 s] Hi, we are Team DDoS. In round one we worked out how Swift’s 10 million fake payments were made. In this round we turned those findings into a program that writes 1 million brand-new payments in under 10 minutes, without copying any real ones. Our score is 99.26 out of 100. The best anyone can get is 99.31, because that is what real data scores when you check it against more real data.</aside>
+</section>
+
+<!-- ================================================================ Agenda -->
+<section class="slide">
+  <div class="top"><span class="sec">Agenda · <i>What we’ll cover</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div><h1>Five parts, <span class="b">in the brief’s order</span></h1></div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-steps.png" alt="Detective robot walking up steps">
+  </div>
+  <div class="agenda">
+    <div class="ag"><span class="n">1</span><h3>How we worked</h3><p>How we measured “good”, and how a guess becomes a rule</p><span class="pg">Slides 3–4</span></div>
+    <div class="ag"><span class="n">2</span><h3>What we found</h3><p>The rules behind the data, and which ones matter most</p><span class="pg">Slides 5–15</span></div>
+    <div class="ag"><span class="n">3</span><h3>How we built it</h3><p>Three decisions, key choices, and what fits in 5 MB</p><span class="pg">Slides 16–18</span></div>
+    <div class="ag"><span class="n">4</span><h3>How well it works</h3><p>Progress, proof, what we kept and dropped, limits</p><span class="pg">Slides 19–23</span></div>
+    <div class="ag last"><span class="n">5</span><h3>Why banks care</h3><p>What these rules say about real payments</p><span class="pg">Slides 24–25</span></div>
+  </div>
+  <aside class="notes">[~15 s] We follow the brief: how we worked, what we found, how we built it, how well it works, and why it matters for banks.</aside>
+</section>
+
+<!-- ================================================================ Yardstick -->
+<section class="slide">
+  <div class="top"><span class="sec">How we worked · <i>Measuring “good”</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>First, we built <span class="b">a ruler</span></h1>
+      <p class="lead">Our score asks two things: do the columns <b>look</b> like the real ones, and do they <b>move together</b>? (If you know the country, can you guess the currency?)</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-steps.png" alt="Detective robot measuring">
+  </div>
+  <div class="grid g3" style="margin-top:30px">
+    <div class="num"><div class="v" style="color:var(--ink-3)">81.92</div><div class="l"><b>Basic copy.</b> Each column made on its own, ignoring the others</div></div>
+    <div class="num" style="background:var(--grad);border:0;box-shadow:0 12px 28px rgba(20,80,168,.25)"><div class="v" style="color:#fff">99.26</div><div class="l" style="color:#fff"><b style="color:#fff">Our program (v36).</b> 1 million new payments</div></div>
+    <div class="num"><div class="v o">99.31</div><div class="l"><b>Best possible.</b> Real data checked against other real data</div></div>
+  </div>
+  <div class="viz" style="margin-top:26px">
+    <h3>How far we got, from a basic copy to the best possible</h3>
+    <div class="prog"><i style="width:99.7%"></i><b>99.7% of the way</b></div>
+    <p class="analogy"><span class="al">In plain terms</span>Two photos of the same crowd never match perfectly. That’s why even real data scores 99.31, not 100.</p>
+  </div>
+  <aside class="notes">[~40 s] Before building anything, we built a ruler. We took two separate million-row slices of the real data and scored one against the other: 99.31. That is the best possible, because even real data doesn’t match itself perfectly. A basic copy, where every column is made on its own, scores 81.92. Ours scores 99.26, which is 99.7% of the way from basic to best: only 0.05 points short. Technically, the score uses the two measures named in the brief: Jensen–Shannon distance for how columns look, and Theil’s U for how columns predict each other. The 81.92 was measured on our first set of samples.</aside>
+</section>
+
+<!-- ================================================================ Method -->
+<section class="slide">
+  <div class="top"><span class="sec">How we worked · <i>From guess to rule</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>Every rule had to <span class="b">pass a test</span> first</h1>
+      <p class="lead">A guess only went into the program after it matched all 10 million real payments.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-puzzled.png" alt="Detective robot puzzling over a question">
+  </div>
+  <div class="flow">
+    <div class="fs"><span class="n">1</span><h3>Look</h3><p>Count patterns in all 10M payments</p></div>
+    <span class="ar">→</span>
+    <div class="fs"><span class="n">2</span><h3>Guess</h3><p>“Each extra stop is a coin flip”</p></div>
+    <span class="ar">→</span>
+    <div class="fs"><span class="n">3</span><h3>Test</h3><p>Does the guess give the real counts?</p></div>
+    <span class="ar">→</span>
+    <div class="fs"><span class="n">4</span><h3>Write the rule</h3><p>As code plus small count tables</p></div>
+    <span class="ar">→</span>
+    <div class="fs"><span class="n">5</span><h3>Make &amp; score</h3><p>Make 1M payments, score them</p></div>
+    <span class="ar">→</span>
+    <div class="fs end"><span class="n">6</span><h3>Keep or drop</h3><p>Keep it only if the score goes up</p></div>
+  </div>
+  <div class="viz" style="margin-top:26px">
+    <h3>Round 1: we tested 10 guesses, and most were wrong</h3>
+    <div class="stack"><div class="s1" style="width:10%">1 right</div><div class="s2" style="width:20%">2 half right</div><div class="s0" style="width:70%">7 wrong, so not used</div></div>
+  </div>
+  <aside class="notes">[~40 s] Our method is a simple loop. Look at the data, make a guess, test the guess against all 10 million payments, and only then write it into the program. Then we make a million payments, score them, and keep the change only if the score goes up. Testing matters: in round one we tested 10 guesses and 7 were wrong. None of those made it into the program.</aside>
+</section>
+
+<!-- ================================================================ Stations -->
+<section class="slide">
+  <div class="top"><span class="sec">What we found · <i>How one payment is made</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>Every payment goes through <span class="b">7 steps, in order</span></h1>
+      <p class="lead">Each step uses what the earlier steps decided, so the columns fit together naturally.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-puzzle.png" alt="Detective robot fitting the last puzzle piece">
+  </div>
+  <div class="line7">
+    <div class="st"><span class="n">1</span><h3>Banks &amp; route</h3><p>Pick a <b>bank pair</b> that really works together, then add stops</p></div>
+    <div class="st"><span class="n">2</span><h3>Customers</h3><p>Pick the sender and receiver from <b>one customer list</b></p></div>
+    <div class="st"><span class="n">3</span><h3>Time</h3><p>Mostly <b>weekdays, in office hours</b> of the first bank</p></div>
+    <div class="st"><span class="n">4</span><h3>Currency</h3><p>Usually the <b>first bank’s own currency</b></p></div>
+    <div class="st"><span class="n">5</span><h3>Amount</h3><p>Bigger for <b>companies</b>, then <b>rounded like people do</b></p></div>
+    <div class="st"><span class="n">6</span><h3>Fraud</h3><p><b>6 fraud types</b>, each with its own pattern</p></div>
+    <div class="st"><span class="n">7</span><h3>Names &amp; addresses</h3><p>Made-up names in each <b>country’s style</b></p></div>
+    <div class="st out"><span class="n">✓</span><h3>output.csv</h3><p><b>1 million payments</b>, 20 columns, in under 10 minutes</p></div>
+  </div>
+  <aside class="notes">[~35 s] Here is the program in one picture. Every payment goes through 7 steps in order: choose the banks and route, then the customers, the time, the currency, the amount, any fraud, and finally the names and addresses. Because each step uses what the earlier ones decided, the columns fit together the way they do in the real data. We never copy a real payment; we copy rules and counts.</aside>
+</section>
+
+<!-- ================================================================ Rulebook -->
+<section class="slide">
+  <div class="top"><span class="sec">What we found · <i>The full rulebook</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <h1 style="font-size:58px">The rules behind the dataset, <span class="b">step by step</span></h1>
+  <div class="rb8">
+    <div class="rc sum"><div class="big">37</div><div class="big2">rules</div><p>used to reconstruct the dataset</p></div>
+    <div class="rc"><div class="hd"><span class="n">1</span><h3>Banks &amp; route</h3></div><ul><li class="k">Real bank pairs</li><li class="k">Stops: 1-in-e coin flip</li><li class="k">5% end banks swapped</li><li class="k">5% links hidden as “…”</li><li>Covered links by bank pair</li><li>Time = bank + link delays</li></ul></div>
+    <div class="rc"><div class="hd"><span class="n">2</span><h3>Customers</h3></div><ul><li class="k">Receiver = 1M − sender</li><li class="k">Top 2,000 senders → 36%</li><li class="k">Repeat payees</li><li class="k">Old customers: short IDs</li><li>~1M customers, one list</li><li>Sender at a home bank</li></ul></div>
+    <div class="rc"><div class="hd"><span class="n">3</span><h3>Time</h3></div><ul><li class="k">Weekdays 18%, weekend 10%</li><li class="k">First bank’s time zone</li><li>13-week calendar</li><li>Busy from 07:00</li><li>No summer time</li></ul></div>
+    <div class="rc"><div class="hd"><span class="n">4</span><h3>Currency</h3></div><ul><li class="k">93.4% home currency</li><li class="k">Else EUR or USD ×11</li><li>Route currencies ×100</li><li>Conversions on the route</li></ul></div>
+    <div class="rc"><div class="hd"><span class="n">5</span><h3>Amount</h3></div><ul><li class="k">×7.4 per company side</li><li class="k">Human rounding</li><li>Base level by country</li><li>×2.7 for a big bank</li><li>Exchange rate ±1.5% a day</li><li>Always 2 decimals</li></ul></div>
+    <div class="rc"><div class="hd"><span class="n">6</span><h3>Fraud</h3></div><ul><li class="k">6 types, 0.07% of rows</li><li class="k">Own amount pattern each</li><li>1,068 shared mule accounts</li><li>Scams keep the end bank</li></ul></div>
+    <div class="rc"><div class="hd"><span class="n">7</span><h3>Names &amp; addresses</h3></div><ul><li class="k">Faker names by country</li><li class="k">16% numbered lines</li><li class="k">Max 35 characters a line</li><li>Sender text fixed</li><li>Receiver text redrawn</li><li>~5% bank code only</li></ul></div>
+  </div>
+  <aside class="notes">[~20 s] These are the 37 rules we used to reconstruct the dataset, one card for each of the 7 steps. Each was tested on all 10 million real payments. The highlighted rules at the top of each card are the most important ones.</aside>
+</section>
+
+<!-- ================================================================ Ablation -->
+<section class="slide">
+  <div class="top"><span class="sec">What we found · <i>Which rules matter most?</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>We turned each rule off, <span class="b">one at a time</span></h1>
+      <p class="lead">Like taking one ingredient out of a recipe and tasting the difference: the longer the bar, the more points we lost.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-timer.png" alt="Detective robot timing an experiment">
+  </div>
+  <div class="body" style="align-items:stretch">
+    <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div class="rank">
+        <div class="r"><span class="nm">Which bank pays which bank</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.94</span></div>
+        <div class="r"><span class="nm">Some banks swapped or hidden</span><span class="tr"><i style="width:92.6%"></i></span><span class="vl">0.87</span></div>
+        <div class="r"><span class="nm">How many stops a route has</span><span class="tr"><i style="width:67%"></i></span><span class="vl">0.63</span></div>
+        <div class="r"><span class="nm">Who receives the money</span><span class="tr"><i style="width:44.7%"></i></span><span class="vl">0.42</span></div>
+        <div class="r"><span class="nm">A few big customers</span><span class="tr"><i style="width:39.4%"></i></span><span class="vl">0.37</span></div>
+        <div class="r"><span class="nm">Office hours</span><span class="tr"><i style="width:38.3%"></i></span><span class="vl">0.36</span></div>
+        <div class="r low"><span class="nm">Which currency</span><span class="tr"><i style="width:16%"></i></span><span class="vl">0.15</span></div>
+        <div class="r low"><span class="nm">Names tied to accounts</span><span class="tr"><i style="width:13.8%"></i></span><span class="vl">0.13</span></div>
+        <div class="r low"><span class="nm">Fraud patterns</span><span class="tr"><i style="width:8.5%"></i></span><span class="vl">0.08</span></div>
+        <div class="r noise"><span class="nm">Just luck (different random numbers)</span><span class="tr"><i style="width:1.5%"></i></span><span class="vl">0.01</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="say">The <b>bank network</b> matters most. Every bar is far bigger than luck (0.01), so these effects are real.</div>
+  <aside class="notes">[~45 s] Which rules matter? We turned each rule off, one at a time, and measured how many points we lost. To check this isn’t luck, we also re-ran the program with different random numbers: that moves the score by only 0.01. The top three are all about the bank network: which bank pays which, swapped or hidden banks, and how many stops a route has. Then who receives the money, big customers and office hours. Fraud scores low only because it is just 0.07% of payments. These numbers were measured on version 31, on our first set of samples.</aside>
+</section>
+
+<!-- ================================================================ Network -->
+<section class="slide">
+  <div class="top"><span class="sec">Finding 1 · <i>The bank network</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>Money travels along <span class="b">fixed bank partnerships</span></h1>
+      <p class="lead">After each bank, there is a <b>1/e ≈ 37% chance of one more stop</b>. That one number gets every route length right.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-plane.png" alt="Detective robot with a paper plane">
+  </div>
+  <div class="body" style="align-items:stretch">
+    <div class="viz" style="flex:1.5">
+      <h3>How many banks a payment passes through</h3>
+      <div class="legend"><span><i style="background:var(--gray)"></i>Real data</span><span><i style="background:var(--blue)"></i>Our 1/e rule</span></div>
+      <div class="pairs">
+        <div class="pr" style="grid-template-columns:200px 1fr 250px"><span class="nm">2 banks</span><div class="bb"><div class="rl" style="width:95%">63.2%</div><div class="us" style="width:95%">63.2%</div></div><span class="fx">1 − 1/e</span></div>
+        <div class="pr" style="grid-template-columns:200px 1fr 250px"><span class="nm">3 banks</span><div class="bb"><div class="rl" style="width:34.9%">23.2%</div><div class="us" style="width:35%">23.3%</div></div><span class="fx">1/e × (1 − 1/e)</span></div>
+        <div class="pr" style="grid-template-columns:200px 1fr 250px"><span class="nm">4 banks</span><div class="bb"><div class="rl" style="width:12.9%">8.6%</div><div class="us" style="width:12.9%">8.6%</div></div><span class="fx">(1/e)² × (1 − 1/e)</span></div>
+        <div class="pr" style="grid-template-columns:200px 1fr 250px"><span class="nm">5 or more</span><div class="bb"><div class="rl" style="width:7.5%">5.0%</div><div class="us" style="width:7.5%">5.0%</div></div><span class="fx">(1/e)³</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="num"><div class="v">1/e ≈ 37%</div><div class="l">chance of <b>one more stop</b> after each bank. Like a bus that, at every stop, has a 37% chance of going one stop further.</div></div>
+      <div class="num"><div class="v">#1 rule</div><div class="l"><b>Which bank pays which bank</b>: shuffling it loses the most points, 0.94</div></div>
+      <div class="num"><div class="v">5% + 5%</div><div class="l">of payments <b>swap a start or end bank</b>, and of links are <b>hidden as “…”</b></div></div>
+    </div>
+  </div>
+  <aside class="notes">[~45 s] Finding one: money doesn’t go to the nearest bank. It travels along fixed partnerships between banks. We store how often each real bank pair is used, as counts, and pick from those. That is the single most important rule. For extra stops, one number does all the work: after each bank there is a 1 in e chance, about 37%, of one more stop, where e is 2.718. So 1 minus 1/e, 63.2%, go direct between two banks, and each longer route is 1/e times rarer than the one before. The grey real bars and the blue bars from this rule are the same. And 5% of payments swap their start or end bank, while 5% of links are hidden as three dots.</aside>
+</section>
+
+<!-- ================================================================ Backup A: banks, speed & duration -->
+<section class="slide">
+  <div class="top"><span class="sec">Finding 1 · <i>Bank speed and time taken</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <h1 style="font-size:56px">Each bank has <span class="b">its own speed</span></h1>
+  <div class="grid g2" style="margin-top:24px">
+    <div class="viz">
+      <h3>Bank speed groups</h3>
+      <p class="cap">Share of banks, and their typical delay</p>
+      <div class="stack"><div class="s1" style="width:29%">29% instant</div><div class="s2" style="width:23%">23% medium</div><div class="s0" style="width:48%">48% slow</div></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>~1 second</span><span><i style="background:var(--sky)"></i>~13–15 seconds (busy hubs)</span><span><i style="background:#dfe7f2"></i>often ~30 minutes</span></div>
+    </div>
+    <div class="viz">
+      <h3>Special “Covered” links</h3>
+      <p class="cap">Some bank pairs settle through an extra cover payment</p>
+      <div class="stack"><div class="so" style="width:3.5%"></div><div class="s0" style="width:96.5%">~3.5% of non-direct bank pairs are Covered</div></div>
+      <p class="cap">Mostly around <b style="color:var(--ink)">~15 fast hub banks</b>, and they carry about 2× more traffic</p>
+    </div>
+  </div>
+  <div class="viz" style="margin-top:22px">
+    <h3>Time taken, in seconds</h3>
+    <div class="formula">
+      <div class="term"><b>Bank delays</b><span>one per bank on the route</span></div><span class="op">+</span>
+      <div class="term"><b>Link delays</b><span>0–10 min, Covered links only</span></div><span class="op">+</span>
+      <div class="term"><b>Small wait</b><span>random, about 10 s</span></div><span class="op">=</span>
+      <div class="term" style="background:var(--grad)"><b style="color:#fff">TOTAL_DURATION</b><span style="color:#dbe9ff">matches real data to the second</span></div>
+    </div>
+    <p class="analogy"><span class="al">In plain terms</span>Like a parcel: every sorting centre adds its own handling time, and a few express links add a fixed transfer time.</p>
+  </div>
+  <aside class="notes">[~35 s] Every bank has a fixed speed: 29% are instant, about a second; 23% are medium, 13 to 15 seconds, and these are the busy hubs; 48% are slow, often around half an hour. Some bank pairs use special Covered links: about 3.5% of non-direct pairs, mostly around 15 fast hub banks, with about twice the traffic. Total time is the sum of each bank’s delay, plus fixed delays on Covered links, plus a small random wait of about 10 seconds. We estimated each bank’s delay from the real data.</aside>
+</section>
+
+<!-- ================================================================ Customers -->
+<section class="slide">
+  <div class="top"><span class="sec">Finding 2 · <i>The customers</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>Customers are <span class="b">few, loyal and long-standing</span></h1>
+      <p class="lead">Three habits we found in the final round, each checked against the real data.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-money.png" alt="Detective robot holding money">
+  </div>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="viz">
+      <h3>A few big senders</h3>
+      <p class="cap">Top 2,000 of about 150,000 sending accounts</p>
+      <div class="stack"><div class="s1" style="width:36%">36%</div><div class="s0" style="width:64%">everyone else</div></div>
+      <p class="cap">of all payments come from those 2,000 accounts</p>
+    </div>
+    <div class="viz">
+      <h3>They pay the same people again</h3>
+      <p class="cap">Payments to a payee the sender uses more than once</p>
+      <div class="pairs" style="gap:10px">
+        <div class="pr" style="grid-template-columns:150px 1fr"><span class="nm" style="font-size:22px">Real</span><div class="bb"><div class="rl" style="width:97%">9.7%</div></div></div>
+        <div class="pr" style="grid-template-columns:150px 1fr"><span class="nm" style="font-size:22px">Before</span><div class="bb"><div class="rl" style="width:69%;background:var(--orange);color:#fff">6.9%</div></div></div>
+        <div class="pr" style="grid-template-columns:150px 1fr"><span class="nm" style="font-size:22px">Now</span><div class="bb"><div class="us" style="width:95%">9.5%</div></div></div>
+      </div>
+    </div>
+    <div class="viz">
+      <h3>Old customers do the most</h3>
+      <p class="cap">Like club numbers: early members got short ones, and they are the most active</p>
+      <div class="stack"><div class="s1" style="width:28%">28%</div><div class="s0" style="width:72%">of accounts</div></div>
+      <div class="stack" style="margin-top:10px"><div class="s1" style="width:86%">86% of payments</div><div class="s0" style="width:14%"></div></div>
+    </div>
+  </div>
+  <div class="say">Salaries and supplier bills repeat, and long-standing customers move most of the money.</div>
+  <aside class="notes">[~50 s] Finding two is about customers. First, a few senders do most of the work: the top 2,000 of about 150,000 sending accounts make 36% of payments. Second, people pay the same payees again. In real data, 9.7% of payments go to a payee the sender uses repeatedly; our older version had only 6.9%. We now send about 17% of a sender’s repeat payments to the same bank back to their usual payee, like salaries or rent, and reach 9.5%. Third, in some banks long-standing customers have shorter account numbers, and they are the busiest: in one bank they are 28% of accounts but make 86% of payments.</aside>
+</section>
+
+<!-- ================================================================ Money & time -->
+<section class="slide">
+  <div class="top"><span class="sec">Finding 3 · <i>Money and time</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>The <span class="b">first bank</span> sets the currency and the clock</h1>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-coin.png" alt="Detective robot inspecting a coin">
+  </div>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="viz">
+      <h3>Currency</h3>
+      <p class="cap">Paid in the first bank’s own currency</p>
+      <div class="stack"><div class="s1" style="width:93.4%">93.4% own currency</div><div class="so" style="width:6.6%"></div></div>
+      <p class="cap">The rest: mostly <b style="color:var(--ink)">EUR or USD</b>, about 11× more likely than other currencies</p>
+    </div>
+    <div class="viz">
+      <h3>Day of the week</h3>
+      <p class="cap">Share of payments (local time)</p>
+      <div class="vbars">
+        <div class="vb"><em>19%</em><i style="height:100%"></i><span>Mon</span></div>
+        <div class="vb"><em>17%</em><i style="height:89%"></i><span>Tue</span></div>
+        <div class="vb"><em>17%</em><i style="height:89%"></i><span>Wed</span></div>
+        <div class="vb"><em>18%</em><i style="height:95%"></i><span>Thu</span></div>
+        <div class="vb"><em>19%</em><i style="height:100%"></i><span>Fri</span></div>
+        <div class="vb lo"><em>3.5%</em><i style="height:18%"></i><span>Sat</span></div>
+        <div class="vb lo"><em>6.5%</em><i style="height:34%"></i><span>Sun</span></div>
+      </div>
+    </div>
+    <div class="viz">
+      <h3>Rounding</h3>
+      <p class="cap">How people write amounts</p>
+      <div class="stack"><div class="s1" style="width:62.2%">62% exact</div><div class="s2" style="width:21.6%">22%</div><div class="s3" style="width:16.2%">16%</div></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>exact (12.37)</span><span><i style="background:var(--sky)"></i>whole (12)</span><span><i style="background:#9cc2ee"></i>round (500)</span></div>
+      <p class="cap">Companies send about <b style="color:var(--ink)">7×</b> more than people</p>
+    </div>
+  </div>
+  <div class="say">For banks: cash is needed in the <b>first bank’s currency, on its working days</b>, with EUR and USD as backup.</div>
+  <aside class="notes">[~45 s] Finding three: the first bank on the route sets both the currency and the clock. 93.4% of payments use that bank’s own currency, and when they don’t, euros and dollars are about 11 times more likely than anything else. Payments follow that bank’s working week: about 18% each weekday, but only 3.5% on Saturday and 6.5% on Sunday. Amounts are bigger when a company is involved, about 7 times per company side, and then people round them: 62% stay exact, 22% become whole numbers, and 16% snap to round numbers like 500.</aside>
+</section>
+
+<!-- ================================================================ Backup B: calendar & hours -->
+<section class="slide">
+  <div class="top"><span class="sec">Finding 3 · <i>Calendar and hours</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <h1 style="font-size:56px">A <span class="b">13-week calendar</span> in local time</h1>
+  <div class="viz" style="margin-top:24px">
+    <h3>Share of payments in each week</h3>
+    <div class="vbars wk13">
+      <div class="vb"><em>7.5%</em><i style="height:62.5%"></i><span>W1</span></div>
+      <div class="vb"><em>5%</em><i style="height:41.7%"></i><span>W2</span></div>
+      <div class="vb"><em>5%</em><i style="height:41.7%"></i><span>W3</span></div>
+      <div class="vb"><em>8.5%</em><i style="height:70.8%"></i><span>W4</span></div>
+      <div class="vb"><em>8.5%</em><i style="height:70.8%"></i><span>W5</span></div>
+      <div class="vb"><em>7.5%</em><i style="height:62.5%"></i><span>W6</span></div>
+      <div class="vb"><em>8.5%</em><i style="height:70.8%"></i><span>W7</span></div>
+      <div class="vb"><em>12%</em><i style="height:100%"></i><span>W8</span></div>
+      <div class="vb"><em>9.5%</em><i style="height:79.2%"></i><span>W9</span></div>
+      <div class="vb"><em>5%</em><i style="height:41.7%"></i><span>W10</span></div>
+      <div class="vb"><em>6%</em><i style="height:50%"></i><span>W11</span></div>
+      <div class="vb"><em>7.5%</em><i style="height:62.5%"></i><span>W12</span></div>
+      <div class="vb"><em>9.5%</em><i style="height:79.2%"></i><span>W13</span></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="k">Hours</span><h3>A jump at 07:00</h3><p>Six hour curves: weekday, Saturday and Sunday, each for companies and for people.</p></div>
+    <div class="card"><span class="k">Time zone</span><h3>The first bank’s clock</h3><p>January offsets, no summer time. For example Australia +11, India +5.5, Iran +3.5.</p></div>
+    <div class="card"><span class="k">Seconds</span><h3>Random within the hour</h3><p>Then converted to one UTC timestamp (EPOCH_SECONDS).</p></div>
+  </div>
+  <aside class="notes">[~35 s] The data covers 13 weeks, and each week has its own weight, from 5% to 12%. Within a day, activity jumps at 7 in the morning, with six different hour curves: weekdays, Saturday and Sunday, for companies and for people. The local time is the first bank’s, using January time-zone offsets with no summer time, for example Australia plus 11 hours and India plus five and a half. Then it is converted to a single UTC timestamp.</aside>
+</section>
+
+<!-- ================================================================ Backup C: amounts & exchange rates -->
+<section class="slide">
+  <div class="top"><span class="sec">Finding 3 · <i>Amounts and exchange rates</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <h1 style="font-size:56px">How an amount is <span class="b">built and rounded</span></h1>
+  <div class="viz" style="margin-top:22px">
+    <h3>Amount in US dollars, before rounding</h3>
+    <div class="formula">
+      <div class="term"><b>Country base</b><span>each sending country</span></div><span class="op">×</span>
+      <div class="term"><b>×2.7</b><span>big (high-tier) bank</span></div><span class="op">×</span>
+      <div class="term"><b>×7.4</b><span>sender is a company</span></div><span class="op">×</span>
+      <div class="term"><b>×7.4</b><span>receiver is a company</span></div><span class="op">×</span>
+      <div class="term"><b>Random spread</b><span>log-normal</span></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="viz">
+      <h3>Rounding, in the local currency</h3>
+      <div class="stack"><div class="s1" style="width:62.2%">62.2% exact</div><div class="s2" style="width:21.6%">21.6%</div><div class="so" style="width:16.2%">16.2%</div></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>exact cents</span><span><i style="background:var(--sky)"></i>whole number</span><span><i style="background:var(--orange)"></i>round steps</span></div>
+      <p class="cap">Round steps: 1 or 5 (5.8%), 1 digit (4.6%), 2 digits (2.6%), 1/2.5/5/7.5 (2.1%), 3 digits (1.1%)</p>
+    </div>
+    <div class="viz">
+      <h3>Exchange rates</h3>
+      <p class="cap">Each currency moves up to <b style="color:var(--ink)">±1.5% per day</b>, changing exactly at midnight UTC. Even pegged currencies drift.</p>
+      <p class="cap" style="margin-top:12px">USD amount = local amount ÷ that day’s rate. Every currency uses <b style="color:var(--ink)">2 decimals</b>, even yen.</p>
+    </div>
+  </div>
+  <aside class="notes">[~35 s] An amount starts from a base level for the sending country, then gets bigger for a high-tier bank, about 2.7 times, and for each side that is a company, about 7.4 times each, with a random spread on top. It is converted into the local currency and rounded the way people do: 62% keep exact cents, 22% become whole numbers, and 16% snap to round steps like 500 or 2,500. Exchange rates move by up to 1.5% a day, changing exactly at midnight UTC, and every currency uses two decimals, even the yen.</aside>
+</section>
+
+<!-- ================================================================ Text -->
+<section class="slide">
+  <div class="top"><span class="sec">Finding 4 · <i>Names and addresses</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>The text looks free, but it <span class="b">follows a template</span></h1>
+      <p class="lead">The data itself says it was made with rules, random numbers and a fake-name library called Faker.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-puzzle.png" alt="Detective robot fitting a puzzle piece">
+  </div>
+  <div class="body" style="align-items:stretch">
+    <div class="col wide">
+      <div class="msg"><span class="a">/DE00 1234 5678 9012 3456 78</span>
+<span class="n">1/</span>ANNA SCHMIDT
+<span class="n">2/</span>HAUPTSTRASSE 12 10115
+<span class="n">3/</span>DE/BERLIN</div>
+      <p class="cap" style="font-size:20px;color:var(--ink-3);margin-top:8px">Made-up example in the same layout as the data</p>
+      <div class="callouts" style="margin-top:14px">
+        <div class="c1"><i>1</i><span><b>Account line</b>, then name and address lines</span></div>
+        <div class="c2"><i>2</i><span><b>Numbered lines</b> (1/, 2/, 3/) in 16% of senders</span></div>
+        <div class="c3"><i>3</i><span>Every line <b>at most 35 characters</b>, like real bank messages</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="viz">
+        <h3>Who receives the money?</h3>
+        
+        <div class="mirror"><div class="who"><b>#123</b><span>sender</span></div><div class="arr">→</div><div class="who"><b>#999,877</b><span>receiver</span></div></div>
+        <div class="mline"><div class="ln"></div><span class="m0">0</span><span class="m1">1,000,000</span><span class="dot d1"></span><span class="dot d2"></span><span class="arc"></span></div>
+        <p class="cap">Receiver = 1,000,000 − sender’s number. True for <b style="color:var(--ink)">100%</b> of payments</p>
+        <p class="analogy"><span class="al">In plain terms</span>One phone book, read from the front and the back at the same time.</p>
+      </div>
+      <div class="viz">
+        <h3>Same text on every computer</h3>
+        <p class="cap">Faker’s word lists are saved inside our zip</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">[~45 s] Finding four: names and addresses. They look free, but they follow a template: an account line, then name and address lines, sometimes numbered 1, 2, 3, and never longer than 35 characters per line, like a real bank payment message. The data’s own disclaimer told us it was made with Faker, a library of fake names by country. The most surprising rule: the receiver is the customer at the mirror position in the same list. Customer 123 pays customer 999,877, every time. We saved Faker’s word lists inside our zip so the text is the same on any computer.</aside>
+</section>
+
+<!-- ================================================================ Fraud -->
+<section class="slide">
+  <div class="top"><span class="sec">Finding 5 · <i>Fraud and mistakes</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>Six fraud types, each with <span class="b">its own fingerprint</span></h1>
+      <p class="lead">Rare (7 in every 10,000 payments), but each one is easy to spot once you know the pattern.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-money.png" alt="Detective robot holding money">
+  </div>
+  <div class="fr6">
+    <div class="card"><h3>Romance scam</h3><p>A person sends 2–8 payments that <b>keep growing</b></p><div class="cnt"><i style="width:220px"></i><span>2,476</span></div></div>
+    <div class="card"><h3>Fat-finger mistake</h3><p>A normal amount with the <b>decimal point in the wrong place</b></p><div class="cnt"><i style="width:172px"></i><span>1,940</span></div></div>
+    <div class="card"><h3>CEO scam</h3><p>Only companies; amounts near <b>$331, $21k or $5.5M</b></p><div class="cnt"><i style="width:84px"></i><span>945</span></div></div>
+    <div class="card"><h3>Duplicate payment</h3><p>The <b>same payment 2–5 times</b> within 2 hours</p><div class="cnt"><i style="width:60px"></i><span>679</span></div></div>
+    <div class="card"><h3>Account swap scam</h3><p>A normal amount sent to a <b>brand-new payee</b></p><div class="cnt"><i style="width:58px"></i><span>649</span></div></div>
+    <div class="card"><h3>Customer recall</h3><p>A label on ordinary payments, about <b>3 in 100,000</b></p><div class="cnt"><i style="width:28px"></i><span>317</span></div></div>
+  </div>
+  <p class="cap" style="font-size:21px;color:var(--ink-3);margin-top:14px">Counts per 10 million payments. Scams send money to a shared group of “mule” accounts.</p>
+  <aside class="notes">[~40 s] Finding five: fraud and mistakes. There are six types, and together they are only 7 in every 10,000 payments, but each has a clear fingerprint. Romance scams are a person sending payments that keep getting bigger. Fat-finger mistakes put the decimal point in the wrong place. CEO scams come only from companies, at three typical amounts. Duplicates are the same payment repeated within two hours. Account swap scams are a normal payment to a brand-new payee. The scam money goes to a shared group of mule accounts. We make each one with its own recipe, at the real rate.</aside>
+</section>
+
+<!-- ================================================================ Decisions -->
+<section class="slide">
+  <div class="top"><span class="sec">How we built it · <i>Three decisions</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>Three decisions, and <span class="b">why we made them</span></h1>
+      <p class="lead">Each started with a pattern in the data, a first attempt that didn’t work, and a fix we tested.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-puzzled.png" alt="Detective robot thinking">
+  </div>
+  <div class="story3">
+    <div class="sty">
+      <h3>Which bank comes first?</h3>
+      <div class="sp"><span class="t saw">Saw</span><p>5% of payments start or end at a different bank than the route</p></div>
+      <div class="sp"><span class="t try">Tried</span><p>Pick sender and receiver banks, then swap</p></div>
+      <div class="sp"><span class="t bad">Problem</span><p>About 10% of special bank links broke</p></div>
+      <div class="sp"><span class="t fix">Fix</span><p>Pick the route’s bank pair first, swap the ends after</p></div>
+      <div class="res">Bank links: 351,460 vs 348,633 real</div>
+    </div>
+    <div class="sty">
+      <h3>Who gets short account numbers?</h3>
+      <div class="sp"><span class="t saw">Saw</span><p>Too few 5-digit account numbers in some banks</p></div>
+      <div class="sp"><span class="t try">Tried</span><p>Shorten each bank’s real share of accounts, at random</p></div>
+      <div class="sp"><span class="t bad">Problem</span><p>Receivers fixed, senders 5× worse (0.011 → 0.055)</p></div>
+      <div class="sp"><span class="t fix">Fix</span><p>Short numbers go to the busiest customers, senders and receivers set apart</p></div>
+      <div class="res">Both at real-data level: 0.002 and 0.003</div>
+    </div>
+    <div class="sty">
+      <h3>How to add repeat payees?</h3>
+      <div class="sp"><span class="t saw">Saw</span><p>Real senders reuse payees more: 9.7% vs our 6.9%</p></div>
+      <div class="sp"><span class="t try">Idea</span><p>Redirect payments to payees a sender already used</p></div>
+      <div class="sp"><span class="t bad">Problem</span><p>Would change how much each receiver gets, which already matched</p></div>
+      <div class="sp"><span class="t fix">Fix</span><p>Swap payees between two rows, like swapping two guests’ seats: every table keeps its count</p></div>
+      <div class="res">9.5% vs 9.7% real, totals unchanged</div>
+    </div>
+  </div>
+  <aside class="notes">[~60 s] Three decisions show how we worked. First, bank order. 5% of payments start or end at a different bank than their route. Our first version picked sender and receiver banks and then swapped them, which broke about 10% of the special Covered bank links. Picking the route’s bank pair first and swapping the ends afterwards fixed it, and the number of different bank links now matches real data. Second, short account numbers. Some banks had too few short account numbers, so we shortened each bank’s real share of accounts at random. Receivers got fixed, but senders got five times worse. Looking closer, short numbers belong to the busiest, oldest customers, and as senders a bank gives them to everyone or no one. Giving them to the busiest accounts, with separate sender and receiver targets, put both at real-data level. Third, repeat payees. Simply redirecting payments to known payees would change how much each receiver gets, which already matched. So we swap payees between two rows instead, and every total stays the same.</aside>
+</section>
+
+<!-- ================================================================ Design decisions -->
+<section class="slide">
+  <div class="top"><span class="sec">How we built it · <i>Key choices</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div><h1>Six choices that <span class="b">made it work</span></h1></div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-bot.png" alt="Detective robot">
+  </div>
+  <div class="six">
+    <div class="card acc-b"><span class="k">1 · Right order</span><h3>Route first, then swaps</h3><p>Doing it the other way round broke about 10% of the special bank links.</p></div>
+    <div class="card acc-b"><span class="k">2 · Counts, not copies</span><h3>Store “how often”, never “who”</h3><p>Bank-pair counts and word lists. No real name, address or payment.</p></div>
+    <div class="card acc-b"><span class="k">3 · Sample like real data</span><h3>Draw 1M the way a sample is drawn</h3><p>Like dealing cards without putting them back, so the number of different bank links matches: 351,460 vs 348,633.</p></div>
+    <div class="card acc-o"><span class="k">4 · Same on every computer</span><h3>Word lists saved in the zip</h3><p>A newer Faker version can’t change our output.</p></div>
+    <div class="card acc-o"><span class="k">5 · Fast</span><h3>All at once, in big tables</h3><p>The million rows are built together and written in chunks: under 10 minutes on a laptop.</p></div>
+    <div class="card acc-o"><span class="k">6 · Fix without breaking</span><h3>Swap, don’t add</h3><p>Swap seats, don’t add chairs: rows trade receivers, so each account keeps its total.</p></div>
+  </div>
+  <aside class="notes">[~45 s] Six choices made this work. One: do things in the right order, route first and swaps after; the other order broke about 10% of the special bank links. Two: store counts, not copies: how often each bank pair is used and which words exist, never who. Three: draw the million payments the way a real sample would be drawn, so the number of different bank links matches the real data almost exactly. Four: we saved the word lists inside the zip so the output can’t change with library versions. Five: everything is built at once in big tables, which keeps it under 10 minutes even with the text tuning. Six: when we fix one thing, we swap values between rows so we don’t break what already matched.</aside>
+</section>
+
+<!-- ================================================================ Zip contents -->
+<section class="slide">
+  <div class="top"><span class="sec">How we built it · <i>What’s inside the 5 MB</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>4.4 MB of <span class="b">rules and counts</span>, no copies</h1>
+      <p class="lead">Everything in our submission, by size (MB). The limit is 5 MB.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-turtle.png" alt="Detective robot racing a turtle">
+  </div>
+  <div class="body" style="align-items:stretch">
+    <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div class="rank">
+        <div class="r"><span class="nm">Fake word lists, by country</span><span class="tr"><i style="width:100%"></i></span><span class="vl">1.29</span></div>
+        <div class="r"><span class="nm">How often each bank pair is used</span><span class="tr"><i style="width:91.9%"></i></span><span class="vl">1.18</span></div>
+        <div class="r"><span class="nm">Text templates and lengths</span><span class="tr"><i style="width:60.8%"></i></span><span class="vl">0.78</span></div>
+        <div class="r low"><span class="nm">Currencies, account formats, exchange rates</span><span class="tr"><i style="width:44.1%"></i></span><span class="vl">0.57</span></div>
+        <div class="r"><span class="nm">Bank list: 8,739 banks and their speed</span><span class="tr"><i style="width:26%"></i></span><span class="vl">0.33</span></div>
+        <div class="r low"><span class="nm">The program itself (6 Python files)</span><span class="tr"><i style="width:16.7%"></i></span><span class="vl">0.21</span></div>
+        <div class="r low"><span class="nm">Real text summary counts (v36)</span><span class="tr"><i style="width:2.1%"></i></span><span class="vl">0.03</span></div>
+      </div>
+      <div class="prog" style="margin-top:28px"><i style="width:87.9%"></i><b>4.39 MB used</b><span>5 MB limit</span></div>
+    </div>
+  </div>
+  <aside class="notes">[~25 s] This is everything in our zip. The biggest parts are fake word lists and counts of how often each bank pair is used. Then text templates, currencies and the bank list, plus about 210 KB of actual program and 27 KB of summary counts for tuning text. In total 4.39 MB, under the 5 MB limit. It describes the data without containing any of it.</aside>
+</section>
+
+<!-- ================================================================ Climb -->
+<section class="slide">
+  <div class="top"><span class="sec">How well it works · <i>Step by step</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>Each version got <span class="b">closer to real data</span></h1>
+      <p class="lead">How many points we were below the best possible score. Lower is better.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-steps.png" alt="Detective robot climbing steps">
+  </div>
+  <div class="card" style="margin-top:26px;padding:22px 28px">
+    <div class="climb">
+      <svg viewBox="0 0 1000 470" preserveAspectRatio="none" aria-label="Points below the best possible score fall from 17.4 for a basic copy to 0.05 for version 36">
+        <line x1="10" y1="378" x2="990" y2="378" stroke="#dce5f0" stroke-width="2"/>
+        <polyline fill="none" stroke="#2a78d6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" points="50,40 140,113 230,152 320,179 410,201 500,225 590,242 680,262 770,277 860,279 950,360"/>
+        <g fill="#2a78d6"><circle cx="50" cy="40" r="9" fill="#b9b8b2"/><circle cx="140" cy="113" r="8"/><circle cx="230" cy="152" r="8"/><circle cx="320" cy="179" r="8"/><circle cx="410" cy="201" r="8"/><circle cx="500" cy="225" r="8"/><circle cx="590" cy="242" r="8"/><circle cx="680" cy="262" r="8"/><circle cx="770" cy="277" r="8"/><circle cx="860" cy="279" r="8"/><circle cx="950" cy="360" r="11" fill="#eb6834"/></g>
+      </svg>
+      <div class="pt" style="left:calc(5% + 62px);top:18px">17.4</div>
+      <div class="pt" style="left:14%;top:61px">4.6</div>
+      <div class="pt" style="left:23%;top:100px">2.2</div>
+      <div class="pt" style="left:32%;top:127px">1.4</div>
+      <div class="pt" style="left:41%;top:149px">0.92</div>
+      <div class="pt" style="left:50%;top:173px">0.59</div>
+      <div class="pt" style="left:59%;top:190px">0.43</div>
+      <div class="pt" style="left:68%;top:210px">0.30</div>
+      <div class="pt" style="left:77%;top:225px">0.23</div>
+      <div class="pt" style="left:86%;top:227px">0.22</div>
+      <div class="pt hi" style="left:95%;top:308px">0.05</div>
+      <div class="ax" style="left:5%;width:130px;margin-left:-65px;font-size:19px"><b>Basic</b>copy</div>
+      <div class="ax" style="left:14%;width:130px;margin-left:-65px;font-size:19px"><b>v1</b>all 7 steps</div>
+      <div class="ax" style="left:23%;width:130px;margin-left:-65px;font-size:19px"><b>v2</b>network</div>
+      <div class="ax" style="left:32%;width:130px;margin-left:-65px;font-size:19px"><b>v3</b>right order</div>
+      <div class="ax" style="left:41%;width:130px;margin-left:-65px;font-size:19px"><b>v4</b>templates</div>
+      <div class="ax" style="left:50%;width:130px;margin-left:-65px;font-size:19px"><b>v12</b>country fixes</div>
+      <div class="ax" style="left:59%;width:130px;margin-left:-65px;font-size:19px"><b>v14</b>name lengths</div>
+      <div class="ax" style="left:68%;width:130px;margin-left:-65px;font-size:19px"><b>v24</b>sample draws</div>
+      <div class="ax" style="left:77%;width:130px;margin-left:-65px;font-size:19px"><b>v28</b>round 1 end</div>
+      <div class="ax" style="left:86%;width:130px;margin-left:-65px;font-size:19px"><b>v34</b>final round</div>
+      <div class="ax" style="left:95%;width:130px;margin-left:-65px;font-size:19px"><b>v36</b>text tuning</div>
+    </div>
+  </div>
+  <aside class="notes">[~35 s] This is how we got here. The line shows how far below the best possible score we were. The basic copy was 17.4 points away. Version 1, with all 7 steps, was 4.6 away. Getting the bank network and the order right took us close to 1. Many small fixes to names and addresses brought us to 0.22 by version 34. Version 36 tuned the text to real summary counts and closed most of the rest: now only 0.05 points away. The vertical axis is a log scale so the later steps are visible. Points up to v28 were measured on our first set of samples.</aside>
+</section>
+
+<!-- ================================================================ Final round changes -->
+<section class="slide">
+  <div class="top"><span class="sec">How well it works · <i>Final-round changes</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div><h1>Five changes kept, <span class="b">one thrown away</span></h1></div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-puzzled.png" alt="Detective robot puzzled by a result">
+  </div>
+  <div class="card" style="margin-top:30px;padding:22px 26px">
+    <table class="vt vt-tight">
+      <tr><th style="width:11%">Version</th><th style="width:40%">What we changed</th><th>What happened</th><th style="width:15%;text-align:right">Points</th></tr>
+      <tr><td class="v">v32</td><td><b>Big senders’ names</b> get the real mix of letters, spaces and digits</td><td>Their names appear in many payments, so this fixes a lot at once</td><td class="g">+0.011 ✓ kept</td></tr>
+      <tr><td class="v">v33</td><td><b>Repeat payees</b> and <b>old customers’ short account numbers</b></td><td>Both now match real data</td><td class="g">+0.014 ✓ kept</td></tr>
+      <tr><td class="v">v34</td><td><b>No blank lines</b> in names and addresses</td><td>0.7% of our texts had one, and real data has none</td><td class="g">+0.004 ✓ kept</td></tr>
+      <tr class="bad"><td class="v">v35</td><td><b>Copy real address layouts</b> for each country</td><td>The layouts got better, but the details inside got worse</td><td class="g">−0.10 ✗ dropped</td></tr>
+      <tr><td class="v">v36</td><td><b>Tune names and addresses</b> to real summary counts</td><td>Like trying on 3 sizes and keeping the best fit: each row is drawn 3 times, the closest to real is kept. Text gap: 0.0101 → 0.0033</td><td class="g">+0.17 ✓ kept</td></tr>
+      <tr><td class="v">v37</td><td><b>Real name order</b> and <b>real letter mix</b> in names and addresses</td><td>Surname-first names gone (5.5% → 0%, real 0.05%). Letter-mix gap almost halved</td><td class="g">±0.00 ✓ kept</td></tr>
+    </table>
+  </div>
+  <div class="say">We submit <b>v37</b>. If it scores worse, it doesn’t ship, however good the idea sounds.</div>
+  <aside class="notes">[~45 s] In the final round we tried six changes and kept five. Real letter mixes for big senders’ names, repeat payees and old customers’ account numbers, and removing blank lines. The biggest was version 36: we tune names and addresses to real summary counts, such as how long they are and how many words and digits they have. Each row is drawn three times and we keep the version that brings the whole file closest to those counts. That added 0.17 points. Version 37 then fixed name order, removing surname-first names that real data almost never has, and brought the letter mix of names closer to real; the main score stayed the same, and our extra checks rose from 99.19 to 99.22. The counts come from 2 million real rows that are not in either test sample, and they hold no actual names. One idea, copying real address layouts, made things worse and was dropped. Gains for v32 to v34 were measured on our first set of samples; v35 and v36 on the current one.</aside>
+</section>
+
+<!-- ================================================================ Gap -->
+<section class="slide">
+  <div class="top"><span class="sec">How well it works · <i>What’s left</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>Every part is now <span class="b">close to real data</span></h1>
+      <p class="lead">Distance from the real data, so shorter is better. Orange is real data checked against itself.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-coin.png" alt="Detective robot inspecting a coin">
+  </div>
+  <div class="pill4" style="margin-top:26px">
+    <div class="pm"><h3>Columns look right</h3>
+      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0097</span></div>
+      <div class="row re"><span>Real</span><span class="tr"><i style="width:94.1%"></i></span><span class="vl">0.0092</span></div>
+      <p class="verdict ok">✓ Close: 0.02 points lost</p></div>
+    <div class="pm"><h3>Columns move together</h3>
+      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0006</span></div>
+      <div class="row re"><span>Real</span><span class="tr"><i style="width:49.2%"></i></span><span class="vl">0.0003</span></div>
+      <p class="verdict ok">✓ Both tiny: 0.01 points lost</p></div>
+    <div class="pm"><h3>Bank network</h3>
+      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0232</span></div>
+      <div class="row re"><span>Real</span><span class="tr"><i style="width:98.4%"></i></span><span class="vl">0.0229</span></div>
+      <p class="verdict ok">✓ Same as real data</p></div>
+    <div class="pm"><h3>Names &amp; addresses</h3>
+      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0033</span></div>
+      <div class="row re"><span>Real</span><span class="tr"><i style="width:75.2%"></i></span><span class="vl">0.0025</span></div>
+      <p class="verdict ok">✓ Close now: 0.02 points lost (was 0.19)</p></div>
+  </div>
+  <div class="say">Total gap: just <b>0.05 points</b>. What’s left: receivers’ name lengths are fixed per account, and our ruler is our best guess at the official formula.</div>
+  <aside class="notes">[~35 s] Where are the last points? Our score has four parts, and all four are now close to real data checked against itself. Names and addresses used to be the big gap, 0.19 points; after the version 36 text tuning they lose only 0.02. Altogether we are 0.05 points below the best possible, spread over all four parts, so there is no single big weakness left.</aside>
+</section>
+
+<!-- ================================================================ Evidence -->
+<section class="slide">
+  <div class="top"><span class="sec">How well it works · <i>The proof</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>It holds up on fresh data, and <span class="b">copies nothing</span></h1>
+      <p class="lead">We built against one real sample and kept a second one aside, never used while building.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-timer.png" alt="Detective robot with a timer">
+  </div>
+  <div class="body" style="align-items:stretch;gap:24px">
+    <div class="viz" style="flex:1.15">
+      <h3>Our score, out of 100</h3>
+      <div class="pairs" style="gap:14px;margin-top:18px">
+        <div class="pr" style="grid-template-columns:300px 1fr"><span class="nm">Practice sample</span><div class="bb"><div class="us" style="width:90%;height:44px;font-size:24px">99.26</div></div></div>
+        <div class="pr" style="grid-template-columns:300px 1fr"><span class="nm">Fresh sample</span><div class="bb"><div class="us" style="width:93.6%;height:44px;font-size:24px">99.31</div></div></div>
+        <div class="pr" style="grid-template-columns:300px 1fr"><span class="nm">Best possible</span><div class="bb"><div class="rl" style="width:93.6%;height:44px;font-size:24px;background:var(--orange);color:#fff">99.31</div></div></div>
+      </div>
+      <p class="cap">Bars run from 98.0 to 99.4. Different random numbers move the score by only about 0.01.</p>
+      <div class="grid g2" style="margin-top:18px;gap:16px">
+        <div class="num" style="padding:16px 20px"><div class="v lb" style="font-size:44px">[__._]</div><div class="l" style="font-size:21px">Official leaderboard, submission 1</div></div>
+        <div class="num" style="padding:16px 20px"><div class="v lb" style="font-size:44px">[__._]</div><div class="l" style="font-size:21px">Official leaderboard, submission 2</div></div>
+      </div>
+    </div>
+    <div class="chk" style="flex:1;grid-template-columns:repeat(2,1fr);gap:16px">
+      <div class="t"><span class="k">Copied payments</span><div class="v">0 <small>of 10M</small></div><span class="ok">✓ Passed</span></div>
+      <div class="t"><span class="k">Repeatable</span><div class="v">Same file</div><p>Every run gives exactly the same output</p><span class="ok">✓ Passed</span></div>
+      <div class="t"><span class="k">Size</span><div class="v">4.4 <small>of 5 MB</small></div><span class="ok">✓ Passed</span></div>
+      <div class="t"><span class="k">Time</span><div class="v">~9 <small>of 60 min</small></div><p>Official Docker image</p><span class="ok">✓ Passed</span></div>
+      <div class="t" style="grid-column:span 2"><span class="k">No test data used for tuning</span><p style="font-size:24px">Text tuning uses summary counts from <b style="color:var(--ink)">2 million real rows kept apart</b> from both test samples, with no names or payments stored.</p></div>
+    </div>
+  </div>
+  <aside class="notes">[~45 s] Here is the proof. We built against one real sample, where we score 99.26. A second, separate sample was never used while building, and there we score 99.31, the same as real data checked against real data, so we are not memorising the practice sample. Different random numbers move the score by about 0.01. On the right: none of our payments matches any of the 10 million real ones, every run gives exactly the same file, even when Python’s internal hashing changes, the zip is 4.4 of 5 MB, and it runs in about 9 of the 60 minutes in the official image. The counts used to tune the text come from 2 million real rows kept apart from both test samples. With extra checks of our own, such as how accounts link up, the score is 99.22. [Fill in the official leaderboard scores for submissions 1 and 2.]</aside>
+</section>
+
+<!-- ================================================================ Limits -->
+<section class="slide">
+  <div class="top"><span class="sec">How well it works · <i>Honest limits</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div><h1>What we <span class="b">haven’t solved yet</span></h1></div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-rest.png" alt="Detective robot resting">
+  </div>
+  <div class="grid g2" style="margin-top:30px">
+    <div class="card acc-o"><span class="k">The last 0.05 points</span><h3>Spread thinly over all four parts</h3><p>The biggest piece: a receiver’s name length is fixed per account, so tuning each payment can’t move it.</p></div>
+    <div class="card acc-o"><span class="k">Our ruler</span><h3>The official formula is secret</h3><p>We use the same measures, but the weights are our guess. The fresh-sample check gives us confidence.</p></div>
+    <div class="card acc-b"><span class="k">An idea that failed</span><h3>Copying real address layouts</h3><p>Right shape, wrong details: −0.10 points. We dropped it.</p></div>
+    <div class="card acc-b"><span class="k">The cost of tuning</span><h3>Slower, but well within the limit</h3><p>Drawing each row 3 times takes longer: about 9 of the 60 minutes in the official Docker image.</p></div>
+  </div>
+  <aside class="notes">[~30 s] Honest limits. We are 0.05 points from the best possible, spread over all four parts; the biggest piece is that a receiver’s name length is fixed per account, so tuning each payment can’t change it. Our ruler is our own: the official formula isn’t published, so we use the same measures with our own weights. One idea failed and we dropped it. And tuning the text has a cost: drawing each row three times makes the run slower, about 9 of the 60 minutes in the official image.</aside>
+</section>
+
+<!-- ================================================================ Why banks care -->
+<section class="slide">
+  <div class="top"><span class="sec">Why banks care · <i>What the rules tell us</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div><h1>The strongest rules are <span class="b">real business habits</span></h1></div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-bot.png" alt="Detective robot">
+  </div>
+  <div class="ins4">
+    <div class="card acc-b">
+      <span class="k">Partnerships</span>
+      <div class="fact">#1 <small>rule</small></div>
+      <h3>Money flows through fixed partner banks</h3>
+      <p class="so"><b>So:</b> busy partner routes carry the most value, and an outage at a hub spreads along them.</p>
+    </div>
+    <div class="card acc-b">
+      <span class="k">Currency</span>
+      <div class="fact">93.4%</div>
+      <h3>paid in the first bank’s currency</h3>
+      <p class="so"><b>So:</b> cash is needed in the home currency, with EUR and USD as the backup.</p>
+    </div>
+    <div class="card acc-b">
+      <span class="k">Loyalty</span>
+      <div class="fact">36% <small>of payments</small></div>
+      <h3>from 2,000 accounts that reuse payees</h3>
+      <p class="so"><b>So:</b> regular flows can be forecast, and a sudden new payee is a warning sign.</p>
+    </div>
+    <div class="card acc-o">
+      <span class="k">Fraud</span>
+      <div class="fact">1,068 <small>accounts</small></div>
+      <h3>receive all scam money, from many victims</h3>
+      <p class="so"><b>So:</b> watching who receives catches scam rings that watching each sender misses.</p>
+    </div>
+  </div>
+  <div class="say">The rules that score highest are the ones that copy <b>how real banks and customers behave</b>.</div>
+  <aside class="notes">[~45 s] What do these rules tell a bank? First, money flows through fixed partner banks, which is our strongest rule: the busy partner routes carry the most value, and an outage at a hub bank spreads along exactly those routes. Second, 93.4% of payments use the first bank’s own currency, so cash has to be ready in the home currency, with euros and dollars as the backup. Third, a small group of loyal customers sends a large share of payments and reuses the same payees: regular flows can be forecast, and a sudden new payee stands out, which is how account-swap scams look. Fourth, all scam money in the data lands in one shared pool of 1,068 mule accounts. Watching who receives money catches these rings, even when each victim’s payment looks normal on its own.</aside>
+</section>
+
+<!-- ================================================================ Close -->
+<section class="slide">
+  <div class="top"><span class="sec">Summary · <i>Thank you</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="close-wrap">
+    <div>
+      <h1>Tested rules, <span class="b">not copied data</span></h1>
+      <div class="list">
+        <div><i>1</i><span><b>99.26</b>, where the best possible is <b>99.31</b></span></div>
+        <div><i>2</i><span><b>Bank partnerships</b> matter most, then customers and time</span></div>
+        <div><i>3</i><span><b>Every change tested</b>: five kept, one dropped</span></div>
+        <div><i>4</i><span><b>No copies</b>, 4.4 MB, within the time limit</span></div>
+      </div>
+      <span class="qa">Questions welcome</span>
+    </div>
+    <img src="../../preliminary/deck/assets/detective-rest.png" alt="Detective robot resting after the case is solved">
+  </div>
+  <aside class="notes">[~20 s] To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and scored 99.26 where the best possible is 99.31. Bank partnerships matter most, then customers and time. Every change was tested, and we dropped the one that didn’t help. It all fits in 4.4 MB and runs well within the time limit. Thank you, we are happy to take questions.</aside>
+</section>
+
+<script>
+/* slide-show mode, as in ../deck: one slide at a time, scaled to the window.
+   Arrow keys / PageUp-PageDown / Space / click / swipe; F = fullscreen; N = speaker notes in the console.
+   ?print=1 shows the stacked pages instead. */
+(function () {
+  if (new URLSearchParams(location.search).has('print') || !window.DD || !DD.motion) return;
+  const root = document.documentElement, M = DD.motion;
+  root.classList.add('present'); if (M.prefersReduced()) root.classList.add('reduce');
+  const slides = [...document.querySelectorAll('.slide')], n = slides.length;
+  const stage = document.createElement('main'); stage.className = 'stage';
+  const track = document.createElement('div'); track.className = 'track'; stage.appendChild(track);
+  const slots = slides.map((s) => { const d = document.createElement('div'); d.className = 'slot'; d.appendChild(s); track.appendChild(d); return d; });
+  document.body.prepend(stage);
+  let i = 0;
+  const spring = M.createSpring({ onUpdate: (x) => (track.style.transform = `translate3d(${x}px,0,0)`) });
+  function fit() { root.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); spring.jump(-i * innerWidth); }
+  function go(k, opts) {
+    i = Math.max(0, Math.min(n - 1, k));
+    spring.to(-i * innerWidth, Object.assign({ dampingRatio: 1, response: 0.38 }, opts));
+    slots.forEach((s, j) => { s.classList.toggle('on', j === i); s.toggleAttribute('inert', j !== i); });
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(i - 1); }
+    else if (k === 'Home') go(0); else if (k === 'End') go(n - 1);
+    else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
+    else if (k === 'n' || k === 'N') { const a = slides[i].querySelector('aside.notes'); console.log(`Slide ${i + 1}: ` + (a ? a.textContent : '')); }
+  });
+  let d = null;
+  stage.addEventListener('pointerdown', (e) => { if (e.button === 0) d = { id: e.pointerId, x0: e.clientX, y0: e.clientY, start: spring.value, si: i, s: [{ x: e.clientX, t: e.timeStamp }], on: false }; });
+  stage.addEventListener('pointermove', (e) => {
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x0;
+    if (!d.on) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - d.y0)) return; d.on = true; stage.setPointerCapture(e.pointerId); spring.stop(); d.start = spring.value; d.x0 = e.clientX; }
+    let x = d.start + (e.clientX - d.x0); const min = -(n - 1) * innerWidth;
+    if (x > 0) x = M.rubberband(x, innerWidth); if (x < min) x = min - M.rubberband(min - x, innerWidth);
+    spring.jump(x); d.s.push({ x: e.clientX, t: e.timeStamp }); if (d.s.length > 10) d.s.shift();
+  });
+  const end = (e) => {
+    if (!d || e.pointerId !== d.id) return; const q = d; d = null;
+    if (!q.on) { if (e.type === 'pointerup' && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < 10 && !String(getSelection())) go(e.clientX > innerWidth / 2 ? i + 1 : i - 1); return; }
+    const v = M.releaseVelocity(q.s), proj = Math.round(-(spring.value + M.project(v)) / innerWidth);
+    go(Math.max(q.si - 1, Math.min(q.si + 1, proj)), { velocity: v, dampingRatio: Math.abs(v) >= 600 ? 0.86 : 1 });
+  };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  addEventListener('resize', fit);
+  i = Math.max(0, Math.min(n - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  fit(); go(i);
+})();
+</script>
+</body>
+</html>
