@@ -364,8 +364,7 @@ aside.notes { display: none; }
 /* slide 8: each step down is × 1/e */
 .s-routes .pairs .pr .fx.x { font-family: var(--font); font-size: 34px; font-weight: 800; color: var(--orange); }
 
-/* slide 1: big QR code to this deck online, with the UMDAC and Swift logos in the middle; the whole card is a link
-   (also clickable in the PDF). Error-correction level H, tested to scan with the logo badge in place.
+/* slide 1: big QR code to this deck online; the whole card is a link (also clickable in the PDF).
    The robot (map cut away) stands beside the card; both sit on the same baseline as the team photos. */
 .title-slide .bot { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: flex-end; gap: 28px; padding-bottom: 118px; }
 .title-slide .bot > img { flex: 0 0 auto; width: 390px; max-width: none; height: auto; margin: 0 0 4px 0; }
@@ -375,10 +374,6 @@ aside.notes { display: none; }
 .t-qr .qrc { position: relative; display: block; width: 440px; height: 440px; }
 .t-qr .qr { display: block; width: 100%; height: 100%; }
 .t-qr .qr path { fill: #0b1b33; stroke: none; }
-.t-qr .badge { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 31%; height: 21%; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 7%; padding: 4% 3%; box-sizing: border-box; background: #fff; border-radius: 12px; }
-.t-qr .badge img { display: block; width: 86%; height: auto; }
-.t-qr .badge img + img { width: 80%; }
 .t-qr .cap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .t-qr .cap b { font-size: 27px; font-weight: 750; color: var(--ink); }
 .t-qr .cap span { font: 500 15.5px/1.2 var(--mono); color: var(--blue-deep); white-space: nowrap; }

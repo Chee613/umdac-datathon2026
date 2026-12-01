@@ -18,8 +18,7 @@ up; on slide 5 an orange ring travels the 7 steps in order and lands on output.c
 tags stamp in one after another.
 
 **Slide 1 QR code:** the big QR on the title slide opens this deck online
-(`https://chee613.github.io/umdac-datathon2026/final/deck/`), with the UMDAC and Swift logos in the middle. It is
-error-correction level H and was tested to scan with the logos in place. The whole card is a link, so it is also
+(`https://chee613.github.io/umdac-datathon2026/final/deck/`). The whole card is a link, so it is also
 clickable in the PDF (`?print=1`, then print).
 
 **Slide 7 (the ablation test) is live:** the test starts by itself about a second after the slide appears
