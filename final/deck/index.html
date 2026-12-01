@@ -39,9 +39,9 @@
   <div class="agenda">
     <div class="ag"><span class="n">1</span><h3>How we worked</h3><p>How we measured “good”, and how a guess becomes a rule</p><span class="pg">Slides 3–4</span></div>
     <div class="ag"><span class="n">2</span><h3>What we found</h3><p>The rules behind the data, and which ones matter most</p><span class="pg">Slides 5–15</span></div>
-    <div class="ag"><span class="n">3</span><h3>How we built it</h3><p>Code design, five decisions, and what fits in 5 MB</p><span class="pg">Slides 16–22</span></div>
-    <div class="ag"><span class="n">4</span><h3>How well it works</h3><p>Progress, what we kept and dropped, and proof</p><span class="pg">Slides 23–26</span></div>
-    <div class="ag last"><span class="n">5</span><h3>Why banks care</h3><p>What these rules say about real payments</p><span class="pg">Slides 27–28</span></div>
+    <div class="ag"><span class="n">3</span><h3>How we built it</h3><p>Code design and five decisions</p><span class="pg">Slides 16–21</span></div>
+    <div class="ag"><span class="n">4</span><h3>How well it works</h3><p>Progress, what we kept and dropped, and proof</p><span class="pg">Slides 22–25</span></div>
+    <div class="ag last"><span class="n">5</span><h3>Why banks care</h3><p>What these rules say about real payments</p><span class="pg">Slides 26–27</span></div>
   </div>
   <aside class="notes">[~15 s] We follow the brief: how we worked, what we found, how we built it, how well it works, and why it matters for banks.</aside>
 </section>
@@ -234,35 +234,29 @@
   </div>
   <div class="cust">
     <div class="cc">
-      <div class="cc-h"><span class="n">1</span><h3>A few big senders</h3></div>
       <div class="cc-big"><b>36%</b><span>of all payments come from just <strong>2,000 accounts</strong></span></div>
       <div class="cmp">
         <div class="r"><span>Accounts</span><div class="tr"><i style="width:1.3%"></i></div><em>1.3%</em></div>
         <div class="r hl"><span>Payments</span><div class="tr"><i class="hi" style="width:36%"></i></div><em>36%</em></div>
       </div>
-      <p class="cap2">The top 2,000 of about 150,000 sending accounts</p>
-      <div class="ex"><b>Like</b> a payroll company: one account, salaries to many people every month.</div>
+      <div class="note"><span class="st">★</span><p>The top 2,000 of about 150,000 sending accounts</p></div>
     </div>
     <div class="cc">
-      <div class="cc-h"><span class="n">2</span><h3>They pay the same people again</h3></div>
       <div class="cc-big"><b>9.7%</b><span>of payments go to a payee the sender <strong>uses again</strong></span></div>
       <div class="cmp">
         <div class="r"><span>Real</span><div class="tr"><i class="real" style="width:97%"></i></div><em>9.7%</em></div>
         <div class="r"><span>Before</span><div class="tr"><i class="old" style="width:69%"></i></div><em>6.9%</em></div>
         <div class="r hl"><span>Now</span><div class="tr"><i class="hi" style="width:95%"></i></div><em>9.5%</em></div>
       </div>
-      <p class="cap2">Share of payments to a repeat payee; bars run from 0 to 10%</p>
-      <div class="ex"><b>Like</b> rent or a supplier bill: the same payee, again and again.</div>
+      <div class="note"><span class="st">★</span><p>Share of payments to a repeat payee; bars run from 0 to 10%</p></div>
     </div>
     <div class="cc">
-      <div class="cc-h"><span class="n">3</span><h3>Old customers do the most</h3></div>
       <div class="cc-big"><b>86%</b><span>of payments come from the <strong>oldest 28%</strong> of accounts</span></div>
       <div class="cmp">
         <div class="r"><span>Accounts</span><div class="tr"><i style="width:28%"></i></div><em>28%</em></div>
         <div class="r hl"><span>Payments</span><div class="tr"><i class="hi" style="width:86%"></i></div><em>86%</em></div>
       </div>
-      <p class="cap2">In one bank; old customers have shorter account numbers</p>
-      <div class="ex"><b>Like</b> club numbers: early members got short ones, and still come most often.</div>
+      <div class="note"><span class="st">★</span><p>In one bank; old customers have shorter account numbers</p></div>
     </div>
   </div>
   <div class="say">Salaries and supplier bills repeat, and long-standing customers move most of the money.</div>
@@ -583,42 +577,6 @@
 </section>
 
 <section class="slide">
-  <div class="top"><span class="sec">How we built it · <i>Rules, not rows</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
-  <div class="f-head">
-    <div>
-      <h1>Copy the <span class="b">rules</span>, not the rows</h1>
-      <p class="lead">Like a recipe: learn how one payment is made, then make new ones the same way.</p>
-    </div>
-    <img class="f-bot" src="../../preliminary/deck/assets/detective-turtle.png" alt="Detective robot racing a turtle">
-  </div>
-  <div class="rr">
-    <div class="flow">
-      <div class="bx"><span class="k">In</span><div class="v">10M</div><p><b>real payments</b>: 20 columns, 13 weeks, 8,739 banks</p></div>
-      <div class="ar">↓</div>
-      <div class="bx mid"><span class="k">Our program</span><div class="v">4.4 MB</div><p><b>rules and counts</b>, no real rows inside</p></div>
-      <div class="ar">↓</div>
-      <div class="bx out"><span class="k">Out</span><div class="v">1M</div><p><b>brand-new payments</b> that look and behave like real ones</p></div>
-    </div>
-    <div class="card inside">
-      <h3>What’s inside the 4.4 MB <small>size in MB, limit 5 MB</small></h3>
-      <div class="rank">
-        <div class="r"><span class="nm">Fake word lists, by country</span><span class="tr"><i style="width:100%"></i></span><span class="vl">1.29</span></div>
-        <div class="r"><span class="nm">How often each bank pair is used</span><span class="tr"><i style="width:91.9%"></i></span><span class="vl">1.18</span></div>
-        <div class="r"><span class="nm">Text templates and lengths</span><span class="tr"><i style="width:60.8%"></i></span><span class="vl">0.78</span></div>
-        <div class="r low"><span class="nm">Currencies, account formats, exchange rates</span><span class="tr"><i style="width:44.1%"></i></span><span class="vl">0.57</span></div>
-        <div class="r"><span class="nm">Bank list: 8,739 banks and their speed</span><span class="tr"><i style="width:26%"></i></span><span class="vl">0.33</span></div>
-        <div class="r low"><span class="nm">The program itself (6 Python files)</span><span class="tr"><i style="width:16.7%"></i></span><span class="vl">0.21</span></div>
-        <div class="r low"><span class="nm">Real text summary counts (v36)</span><span class="tr"><i style="width:2.1%"></i></span><span class="vl">0.03</span></div>
-      </div>
-      <div class="prog" style="margin-top:24px"><i style="width:87.9%"></i><b>4.39 MB used</b><span>5 MB limit</span></div>
-      <div class="ok3"><span>✓ No real rows</span><span>✓ Runs offline, under 60 min</span><span>✓ Same file every run</span></div>
-    </div>
-  </div>
-  <div class="say">Making each column on its own is easy, but it <b>loses how columns link up</b>. So we copy the rules that tie them together.</div>
-  <aside class="notes">[~40 s] Here is the idea behind the whole program. In: 10 million real payments. Out: 1 million new ones that look and behave the same, with no copies. In between sits our program: 4.4 megabytes of rules and counts and no real rows. The biggest parts are fake word lists and counts of how often each bank pair is used, then text templates, currencies and the bank list, plus about 210 KB of actual program. Making each column on its own would be easy, but it loses how columns link up; for example, the first bank’s country tells you the currency. So we copy the rules that tie them together.</aside>
-</section>
-
-<section class="slide">
   <div class="top"><span class="sec">How well it works · <i>Step by step</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
     <div>
@@ -670,12 +628,12 @@
   <div class="card" style="margin-top:30px;padding:22px 26px">
     <table class="vt vt-tight">
       <tr><th style="width:11%">Version</th><th style="width:40%">What we changed</th><th>What happened</th><th style="width:15%;text-align:right">Points</th></tr>
-      <tr><td class="v">v32</td><td>Real <b>letter mix</b> in big senders’ names</td><td>Their names appear in many payments, so this fixes a lot at once</td><td class="g">+0.011 ✓ kept</td></tr>
-      <tr><td class="v">v33</td><td><b>Repeat payees</b> and <b>short account numbers</b></td><td>Both now match real data</td><td class="g">+0.014 ✓ kept</td></tr>
-      <tr><td class="v">v34</td><td><b>No blank lines</b> in names and addresses</td><td>0.7% of our texts had one, and real data has none</td><td class="g">+0.004 ✓ kept</td></tr>
-      <tr class="bad"><td class="v">v35</td><td>Copy real <b>address layouts</b> per country</td><td>The layouts got better, but the details inside got worse</td><td class="g">−0.10 ✗ dropped</td></tr>
-      <tr><td class="v">v36</td><td><b>Tune text</b> to real counts (<b>draw 3, keep best</b>)</td><td>Like trying on 3 sizes and keeping the best fit: each row is drawn 3 times, the closest to real is kept. Text gap: 0.0101 → 0.0033</td><td class="g">+0.17 ✓ kept</td></tr>
-      <tr><td class="v">v37</td><td>Real <b>name order</b>, real <b>letter mix</b></td><td>Surname-first names gone (5.5% → 0%, real 0.05%). Letter-mix gap almost halved</td><td class="g">±0.00 ✓ kept</td></tr>
+      <tr><td class="v">v32</td><td><b>Real letter mix in big senders’ names</b></td><td>Their names appear in many payments, so this fixes a lot at once</td><td class="g">+0.011 ✓ kept</td></tr>
+      <tr><td class="v">v33</td><td><b>Repeat payees and short account numbers</b></td><td>Both now match real data</td><td class="g">+0.014 ✓ kept</td></tr>
+      <tr><td class="v">v34</td><td><b>No blank lines in names and addresses</b></td><td>0.7% of our texts had one, and real data has none</td><td class="g">+0.004 ✓ kept</td></tr>
+      <tr class="bad"><td class="v">v35</td><td><b>Copy real address layouts per country</b></td><td>The layouts got better, but the details inside got worse</td><td class="g">−0.10 ✗ dropped</td></tr>
+      <tr><td class="v">v36</td><td><b>Tune text to real counts (draw 3, keep best)</b></td><td>Like trying on 3 sizes and keeping the best fit: each row is drawn 3 times, the closest to real is kept. Text gap: 0.0101 → 0.0033</td><td class="g">+0.17 ✓ kept</td></tr>
+      <tr><td class="v">v37</td><td><b>Real name order, real letter mix</b></td><td>Surname-first names gone (5.5% → 0%, real 0.05%). Letter-mix gap almost halved</td><td class="g">±0.00 ✓ kept</td></tr>
     </table>
   </div>
   <div class="say">We submit <b>v37</b>. If it scores worse, it doesn’t ship, however good the idea sounds.</div>
@@ -799,6 +757,35 @@
     <img src="../../preliminary/deck/assets/detective-rest.png" alt="Detective robot resting after the case is solved">
   </div>
   <aside class="notes">[~20 s] To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and scored 99.26 where the best possible is 99.31. Bank partnerships matter most, then customers and time. Every change was tested, and we dropped the one that didn’t help. It all fits in 4.4 MB and runs well within the time limit. Thank you, we are happy to take questions.</aside>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="sec">Appendix · <i>What’s inside the 5 MB</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="f-head">
+    <div>
+      <h1>Copy the <span class="b">rules</span>, not the rows</h1>
+      <p class="lead">Like a recipe: learn how one payment is made, then make new ones the same way.</p>
+    </div>
+    <img class="f-bot" src="../../preliminary/deck/assets/detective-turtle.png" alt="Detective robot racing a turtle">
+  </div>
+  <div class="apx">
+    <div class="ap-flow">
+      <div class="bx"><span class="k">In</span><div class="v">10M</div><p><b>real payments</b><br>20 columns, 13 weeks, 8,739 banks</p></div>
+      <div class="ar">→</div>
+      <div class="bx mid"><span class="k">Our program</span><div class="v">4.4 MB</div><p><b>rules and counts</b><br>no real rows inside</p></div>
+      <div class="ar">→</div>
+      <div class="bx out"><span class="k">Out</span><div class="v">1M</div><p><b>brand-new payments</b><br>look and behave like real ones</p></div>
+    </div>
+    <div class="card mb">
+      <div class="mb-h"><h3>What’s inside the 4.4 MB</h3><span>Size in MB · limit 5 MB</span></div>
+      <div class="mb-bar"><i style="width:25.8%;background:#1450a8">1.29</i><i style="width:23.6%;background:#2a78d6">1.18</i><i style="width:15.6%;background:#5b9be6">0.78</i><i style="width:11.4%;background:#8fbcf0">0.57</i><i style="width:6.6%;background:#b9d4f5">0.33</i><i style="width:4.2%;background:#eb6834"></i><i style="width:0.6%;background:#f6b393"></i><i class="free" style="width:12.2%">0.61 free</i></div>
+      <div class="mb-scale"><span>0</span><span>4.39 MB used</span><span>5 MB limit</span></div>
+      <div class="mb-leg"><div><span style="background:#1450a8"></span>Fake word lists, by country<b>1.29</b></div><div><span style="background:#2a78d6"></span>How often each bank pair is used<b>1.18</b></div><div><span style="background:#5b9be6"></span>Text templates and lengths<b>0.78</b></div><div><span style="background:#8fbcf0"></span>Currencies, account formats, exchange rates<b>0.57</b></div><div><span style="background:#b9d4f5"></span>Bank list: 8,739 banks and their speed<b>0.33</b></div><div><span style="background:#eb6834"></span>The program itself (6 Python files)<b>0.21</b></div><div><span style="background:#f6b393"></span>Real text summary counts (v36)<b>0.03</b></div></div>
+      <div class="ok3"><span>✓ No real rows</span><span>✓ Runs offline, under 60 min</span><span>✓ Same file every run</span></div>
+    </div>
+  </div>
+  <div class="say">Making each column on its own is easy, but it <b>loses how columns link up</b>. So we copy the rules that tie them together.</div>
+  <aside class="notes">[Appendix, if asked] In: 10 million real payments. Out: 1 million new ones that look and behave the same, with no copies. In between sits our program: 4.4 megabytes of rules and counts and no real rows. The biggest parts are fake word lists and counts of how often each bank pair is used, then text templates, currencies and the bank list, plus about 210 KB of actual program; 0.61 MB of the 5 MB limit is still free. Making each column on its own would be easy, but it loses how columns link up; for example, the first bank’s country tells you the currency. So we copy the rules that tie them together.</aside>
 </section>
 
 <script>
