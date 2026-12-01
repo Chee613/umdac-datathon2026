@@ -1,7 +1,8 @@
 /* Slide 7: the rule switch-off test, live.
    "Run the test" (button or R key) switches each rule off in turn: the gauge needle drops, the score counts down,
    that rule's bar fills with the points lost, the switch flips back on; at the end the luck row fills and the rows
-   sort themselves into the ranking. Clicking a switch, or pressing 1-9, turns that single rule off (again to turn it on).
+   sort themselves into the ranking. Clicking a switch, or pressing 1-9, toggles that rule; several can be off at once
+   (their drops are added up as an estimate). 0 turns every rule back on.
    Arriving forward starts fresh; arriving backward, or the printable view, shows the finished ranking at rest.
    Numbers: version 31 ablation on our first sample set (final/generator/ablation/ablation_ranking.md). */
 (function () {
@@ -44,23 +45,22 @@
     raf = requestAnimationFrame(step);
   }
 
-  /* ---------- one rule off / all on ---------- */
-  let offRow = null;
-  function turnOff(r, instant) {
-    rows.forEach((x) => { x.classList.toggle('off', x === r); x.querySelector('.ab-sw').setAttribute('aria-pressed', x !== r); });
-    offRow = r;
-    if (r) {
-      r.classList.add('done');
-      ab.classList.add('has-off');
-      cap.textContent = `Score with “${name(r)}” off`;
-      dl.textContent = '−' + val(r).toFixed(2);
-      setScore(BASE - val(r), instant);
-    } else {
-      ab.classList.remove('has-off');
-      cap.textContent = 'Score with every rule on';
-      setScore(BASE, instant);
-    }
+  /* ---------- which rules are off ----------
+     One rule off: its measured drop. Several off: we only measured one at a time, so the drops are added up
+     and the caption says it is an estimate. Below 98.0 the needle rests on the stop; the number keeps going. */
+  const offs = new Set();
+  function render(instant) {
+    rows.forEach((x) => { const off = offs.has(x); x.classList.toggle('off', off); x.querySelector('.ab-sw').setAttribute('aria-pressed', !off); if (off) x.classList.add('done'); });
+    const lost = [...offs].reduce((s, x) => s + val(x), 0);
+    ab.classList.toggle('has-off', offs.size > 0);
+    if (offs.size === 0) cap.textContent = 'Score with every rule on';
+    else if (offs.size === 1) cap.textContent = `Score with “${name([...offs][0])}” off`;
+    else cap.textContent = `Estimated score with ${offs.size} rules off (drops added up)`;
+    if (offs.size) dl.textContent = '−' + lost.toFixed(2);
+    setScore(BASE - lost, instant);
   }
+  function turnOff(r, instant) { offs.clear(); if (r) offs.add(r); render(instant); }   // only this rule off (null: all on)
+  function toggle(r) { if (offs.has(r)) offs.delete(r); else offs.add(r); render(false); }
 
   /* ---------- ranking: rows glide into order (FLIP) ---------- */
   function sortRows(instant) {
@@ -115,12 +115,12 @@
 
   /* ---------- controls ---------- */
   runBtn.addEventListener('click', run);
-  rows.forEach((r) => r.querySelector('.ab-sw').addEventListener('click', () => { stop(); ab.classList.remove('ready'); turnOff(offRow === r ? null : r); }));
+  rows.forEach((r) => r.querySelector('.ab-sw').addEventListener('click', () => { stop(); ab.classList.remove('ready'); toggle(r); }));
   const active = () => { const slot = slide.parentElement; return !slot.classList.contains('slot') || slot.classList.contains('on'); };
   addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || !active()) return;
     if (e.key === 'r' || e.key === 'R') { e.preventDefault(); run(); }
-    else if (/^[1-9]$/.test(e.key)) { const r = rows.find((x) => x.dataset.i == +e.key - 1); if (r) { stop(); ab.classList.remove('ready'); turnOff(offRow === r ? null : r); } }
+    else if (/^[1-9]$/.test(e.key)) { const r = rows.find((x) => x.dataset.i == +e.key - 1); if (r) { stop(); ab.classList.remove('ready'); toggle(r); } }
     else if (e.key === '0') { stop(); turnOff(null); }
   });
 

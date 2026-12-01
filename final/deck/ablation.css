@@ -2,7 +2,7 @@
 
 .abl .ab { gap: 24px; }
 .ab-panel { flex: 1.62; display: flex; flex-direction: column; padding: 18px 28px 16px; }
-.ab-meter { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 22px 28px 20px; }
+.ab-meter { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px 28px 24px; }
 
 /* ---------- panel header and run button ---------- */
 .ab-hd { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 6px; }
@@ -76,7 +76,6 @@
 .ab-score .dl { font: 800 34px/1 var(--font); color: #fff; background: var(--no); border-radius: 12px; padding: 8px 14px;
   opacity: 0; scale: .6; transition: opacity 220ms ease, scale 420ms cubic-bezier(.34, 1.6, .55, 1); }
 .ab.has-off .ab-score .dl { opacity: 1; scale: 1; }
-.ab-note { margin-top: auto; padding-top: 14px; font-size: 18px; line-height: 1.35; color: var(--ink-3); text-align: center; }
 
 /* jump straight to a state without animating (going back to the slide, printing) */
 .ab.instant *, .ab.instant *::before { transition: none !important; }
