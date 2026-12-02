@@ -1,7 +1,7 @@
 """The UMDAC keychain as solids, same construction as the reWatt keychain.
 Each function returns {part name: (colour, Manifold)}, lying flat as printed (logo side up)."""
 import math
-from shapely.geometry import Point, Polygon
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from shapely import affinity as af
 from shapes import qr_poly, text, logo, rrect, solid, union
@@ -17,11 +17,11 @@ BLEND = dict(angle=55.0, period=2.2, min_w=0.42)     # degrees from horizontal, 
 
 
 def _kc_outline():
-    """Rounded square + corner loop (top left seen from the logo side)."""
-    w = KC["w"]; cx, cy = -w/2 - 1.2, w/2 + 1.2
-    neck = unary_union([Point(cx, cy).buffer(5.6, quad_segs=32),
-                        Point(-w/2 + 5.0, w/2 - 5.0).buffer(5.0, quad_segs=32)]).convex_hull
-    return rrect(w, w, KC["r"]).union(neck).difference(Point(cx, cy).buffer(2.7, quad_segs=32))
+    """Rounded square + loop at the top centre."""
+    w = KC["w"]; cx, cy = 0.0, w/2 + 3.4
+    neck = unary_union([Point(cx, cy).buffer(5.6, quad_segs=32), box(-9.0, w/2 - 3.0, 9.0, w/2)]).convex_hull
+    body = rrect(w, w, KC["r"]).union(neck).buffer(1.5, quad_segs=16).buffer(-1.5, quad_segs=16)   # round the joins
+    return body.difference(Point(cx, cy).buffer(2.7, quad_segs=32))
 
 
 def _kc_inner():
