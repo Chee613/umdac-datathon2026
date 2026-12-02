@@ -1,11 +1,11 @@
-# Generator changelog (v37 → v47)
+# Generator changelog (v37 → v49)
 
 Team DDoS · UMDAC Datathon 2026 Grand Finale · Swift synthetic payment generator.
 
 Every version below was run end to end (1,000,000 rows) and scored with our local scorer
 (`final/generator/scorer/score.py`) against two disjoint real samples: **A** (used while building) and **B**
 (held out). A change was kept only if it helped on both. Source for each version is in
-`final/generator/experiments/v38_text/` … `v47_text/`; ZIPs are in `final/generator/dist/`.
+`final/generator/experiments/v38_text/` … `v47_text/`, `v49_acctgraph/`; ZIPs are in `final/generator/dist/`.
 
 ## Summary
 
@@ -22,8 +22,9 @@ Every version below was run end to end (1,000,000 rows) and scored with our loca
 | v44 | One-cent payments (50.9 per 1M real) | 99.277 / 99.334 | same | 0.00954 / 0.00925 | ✔ |
 | v45 | Rounding-tier shift toward round amounts | 99.278 / 99.335 | same | 0.00950 / 0.00920 | ✔ |
 | v46 | Unstructured `<other_words>` length tail extended | 99.279 / 99.335 | 0.00271 / 0.00263 | same | ✔ |
-| **v47** | **Ordering herding down to 6-row accounts** | **99.286 / 99.341** | **0.00243 / 0.00238** | **0.00950 / 0.00920** | **✔ final** |
+| v47 | Ordering herding down to 6-row accounts | 99.286 / 99.341 | 0.00243 / 0.00238 | 0.00950 / 0.00920 | ✔ |
 | v48 | One-off bank-pair rate (graph) | noise only | — | — | ✘ |
+| **v49** | **Account graph (both-role customers, small-pays-small) + Arabic/Japanese/Hebrew transliteration** | **99.287 / 99.341** | **0.00238 / 0.00233** | **0.00952 / 0.00923** | **✔ candidate** |
 | *Real B vs A* | *Two real samples compared* | *99.31* | *0.00258* | *0.00943* | |
 
 Text and distribution columns are distances (lower is better). Theil's U MAE stayed at 0.00060–0.00065 and the
@@ -34,6 +35,26 @@ Leaderboard: v37e scored **95.89** (Graph 88.1 · Distributions 97.5 · Text 99.
 been uploaded.
 
 ## Details
+
+### v49 — account graph + transliteration (candidate)
+Graph is the leaderboard's weakest pillar (88.1), yet score.py's bank-graph checks already match real data, so v49
+targets the graph of **accounts** (who pays whom), which none of our scorers measured closely. New checker:
+`final/generator/scorer/acct_graph_check.py`. Calibration targets come from a 1M-row sample in neither A nor B.
+- **Both-role customers**: which senders also receive now follows the real chance by volume (26% of one-payment
+  senders, ~100% of 8+), and they are paired with receivers by volume rank, so busy senders are busy receivers.
+  Correlation of log sent / log received for the same account 0.19 → 0.82 (real 0.82); received payments going
+  to accounts that also send 34% → 58% (real 60%).
+- **Station 2A, small pays small**: one-payment senders pay one-payment receivers slightly more often (real 37.6% vs
+  31.2% for the busiest senders; v47 flat 34%). A volume-preserving reshuffle inside each receiver bank and type.
+  Connected pieces of the account graph 15,948 → 21,908 (real 21,676 / 21,879); component-size JSD
+  0.038 → 0.006 (real noise 0.004). Pair multiplicity 0.0119 → 0.0102 (A), 0.0106 → 0.0087 (B; noise 0.0085).
+- **Transliteration**: Swift's text keeps characters anyascii drops. Arabic `ى` is `~` (`MWS~`), Japanese `々` is `"`
+  (`ZUO "MU`), and Hebrew alef/ayin/bet are `A`, `` ` ``, `B` (v47 wrote `'`, `'`, `V`: 1,823 apostrophes per
+  300k Israeli rows vs 28 real). Pools are rewritten when they load (`ref/world_translit_fix.json`, 20 KB, for
+  Hebrew). DETAILS character mix 0.0112 / 0.0108 → 0.0093 / 0.0088 (A), and the text pillar improves on A and B.
+- Score.py's own pillars are unchanged or better on both samples; 0 rows identical to the 10M; same runtime and
+  memory as v47. Tried and dropped (repeat payees to light receivers, narrower business sender volumes, a
+  punctuation tilt): see `final/generator/experiments/v49_acctgraph/NOTES.md`.
 
 ### v37e — grader fixes (output unchanged)
 - `main.py` adds its own folder to `sys.path`, so `gen/` imports however the grader loads `main.py`.
