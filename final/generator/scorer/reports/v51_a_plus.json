@@ -1,0 +1,65 @@
+{
+  "name": "v51_a",
+  "target": "C:\\Users\\Chee\\Documents\\umdac-datathon2026\\final\\generator\\experiments\\out\\v51.csv",
+  "friend_score_100": 99.30736116519321,
+  "extended_score_100": 99.34102496631093,
+  "friend_pillars": {
+    "dist_jsd_mean": 0.009250363997459174,
+    "text_jsd_mean": 0.002390739670759021,
+    "theils_u_20x20_mae": 0.0004597924627888926,
+    "theils_u_20x20_max": 0.007343620972431852,
+    "theils_u_ext_mae": 0.000244053717833961,
+    "graph_dist_mean": 0.022771043282024242
+  },
+  "extra_checks": [
+    {
+      "check": "sender_degree",
+      "value": 0.01244612003668001,
+      "noise_floor": 0.009878512414548776,
+      "excess": 0.002567607622131233
+    },
+    {
+      "check": "receiver_degree",
+      "value": 0.01386139448925165,
+      "noise_floor": 0.004997142149985735,
+      "excess": 0.008864252339265915
+    },
+    {
+      "check": "pair_multiplicity",
+      "value": 0.011744724470322331,
+      "noise_floor": 0.008470035194844152,
+      "excess": 0.0032746892754781792
+    },
+    {
+      "check": "receivers_per_sender",
+      "value": 0.008639065806768667,
+      "noise_floor": 0.0035784389994307424,
+      "excess": 0.005060626807337924
+    },
+    {
+      "check": "ORDERING_DETAILS_char_mix",
+      "value": 0.009036804095226832,
+      "noise_floor": 0.0011755478033458361,
+      "excess": 0.007861256291880996
+    },
+    {
+      "check": "BENEFICIARY_DETAILS_char_mix",
+      "value": 0.007787628225256521,
+      "noise_floor": 0.0011750472454658087,
+      "excess": 0.006612580979790713
+    },
+    {
+      "check": "accounts_in_both_roles",
+      "value": 0.0028923073855158243,
+      "noise_floor": 0.00043093265612637044,
+      "excess": 0.002461374729389454
+    }
+  ],
+  "extra_mean_excess": 0.005243198292182059,
+  "both_roles_share": {
+    "real": 0.49982996712697786,
+    "generated": 0.49693765974146203
+  },
+  "identical_rows_vs_full_data": null,
+  "runtime_s": 99.0
+}
