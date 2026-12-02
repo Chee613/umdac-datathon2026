@@ -1,0 +1,735 @@
+"""Stations 2 & 4 v2: Exact CSR+residual-tail endpoint graph, per-bank calibrated heavy-tail accounts,
+exact mirrored beneficiary addr_cc, swaps, Geometric(1/e) routes, Covered, conversions, and durations."""
+
+from __future__ import annotations
+
+import math
+import numpy as np
+from .world import World
+
+
+def generate_route_endpoints(world: World, rng: np.random.Generator, n: int) -> tuple[np.ndarray, np.ndarray]:
+    """Generate true causal route endpoints (h1, hl) via exact Multivariate Hypergeometric 1-in-10
+    thinning of the 10M h1 + CSR edge graph + exact residual tail with collision-free swaps."""
+    h1_int = np.rint(world.h1_cnt).astype(np.int64)
+    if int(h1_int.sum()) >= n:
+        h1_counts = rng.multivariate_hypergeometric(h1_int, n)
+        h1 = np.repeat(np.arange(world.n_banks, dtype=np.int32), h1_counts)
+        rng.shuffle(h1)
+    else:
+        h1 = rng.choice(world.n_banks, size=n, p=world.h1_probs).astype(np.int32)
+    hl = np.empty(n, dtype=np.int32)
+
+    order = np.argsort(h1, kind="mergesort")
+    h1_sorted = h1[order]
+    counts = np.bincount(h1_sorted, minlength=world.n_banks)
+    offsets = np.zeros(world.n_banks + 1, dtype=np.int64)
+    np.cumsum(counts, out=offsets[1:])
+
+    u_tail = rng.random(n)
+    is_tail_sorted = u_tail < world.ep_p_tail[h1_sorted]
+
+    # Collect all tail rows by h1 country for fast vectorized residual-tail sampling!
+    tail_rids_by_occ: list[list[np.ndarray]] = [[] for _ in range(world.n_cc)]
+    swap_rng = np.random.default_rng(20260401 + 404)
+
+    for bi in range(world.n_banks):
+        lo = int(offsets[bi])
+        hi = int(offsets[bi + 1])
+        cnt = hi - lo
+        if cnt == 0:
+            continue
+
+        e_start = int(world.ep_indptr[bi])
+        e_end = int(world.ep_indptr[bi + 1])
+        row_ids = order[lo:hi]
+
+        if e_end > e_start:
+            t_mask = is_tail_sorted[lo:hi]
+            n_csr = cnt - int(t_mask.sum())
+            if n_csr > 0:
+                cols = world.ep_col[e_start:e_end]
+                ws = world.ep_w[e_start:e_end]
+                ws_int = np.rint(ws).astype(np.int64)
+                w_tot = int(ws_int.sum())
+                if n_csr < w_tot:
+                    e_cnts = swap_rng.multivariate_hypergeometric(ws_int, n_csr)
+                    chosen = np.repeat(cols, e_cnts).astype(np.int32)
+                    swap_rng.shuffle(chosen)
+                elif n_csr == w_tot:
+                    chosen = np.repeat(cols, ws_int).astype(np.int32)
+                    swap_rng.shuffle(chosen)
+                else:
+                    cdf = np.cumsum(ws)
+                    cdf /= cdf[-1]
+                    chosen = cols[np.searchsorted(cdf, swap_rng.random(n_csr), side="right").clip(0, len(cols) - 1)]
+                hl[row_ids[~t_mask]] = chosen
+            tail_rids = row_ids[t_mask]
+        else:
+            tail_rids = row_ids
+
+        if len(tail_rids) > 0:
+            tail_rids_by_occ[int(world.bank_cc[bi])].append(tail_rids)
+
+    # Sample residual-tail edges from exact residual corridor matrix + residual hl bank counts!
+    tail_rids_by_bcc: list[list[np.ndarray]] = [[] for _ in range(world.n_cc)]
+    for occ in range(world.n_cc):
+        if not tail_rids_by_occ[occ]:
+            continue
+        rids = np.concatenate(tail_rids_by_occ[occ])
+        bccs = rng.choice(world.n_cc, size=len(rids), p=world.cc_corr_tail_probs[occ])
+        b_ord = np.argsort(bccs, kind="mergesort")
+        bcc_s = bccs[b_ord]
+        r_s = rids[b_ord]
+        bc_cnts = np.bincount(bcc_s, minlength=world.n_cc)
+        bc_off = np.zeros(world.n_cc + 1, dtype=np.int64)
+        np.cumsum(bc_cnts, out=bc_off[1:])
+        for bcc in range(world.n_cc):
+            blo, bhi = int(bc_off[bcc]), int(bc_off[bcc + 1])
+            if bhi > blo:
+                tail_rids_by_bcc[bcc].append(r_s[blo:bhi])
+
+    for bcc in range(world.n_cc):
+        if not tail_rids_by_bcc[bcc]:
+            continue
+        rids = np.concatenate(tail_rids_by_bcc[bcc])
+        bks = world.cc_ben_tail_banks[bcc]
+        if len(bks) == 1:
+            hl[rids] = bks[0]
+        else:
+            drawn = rng.choice(bks, size=len(rids), p=world.cc_ben_tail_probs[bcc]).astype(np.int32)
+            # Marginal-preserving pairwise swap using dedicated swap_rng (zero shift to main rng stream!)
+            if len(rids) >= 3:
+                h1_sub = h1[rids]
+                n_sub = len(rids)
+                for p_it in range(18):
+                    bad = world.has_ep_edge(h1_sub, drawn)
+                    keys = (h1_sub.astype(np.uint32) << 16) | drawn.astype(np.uint32)
+                    if p_it >= 3:
+                        ord_k = np.argsort(keys, kind="mergesort")
+                        ks = keys[ord_k]
+                        dup_s = np.zeros(n_sub, dtype=bool)
+                        dup_s[1:] = ks[1:] == ks[:-1]
+                        bad[ord_k[dup_s]] = True
+                    coll_pos = np.where(bad)[0]
+                    nc = len(coll_pos)
+                    if nc == 0:
+                        break
+                    partners = swap_rng.integers(0, n_sub, size=nc)
+                    ok = (partners != coll_pos) & (~world.has_ep_edge(h1_sub[coll_pos], drawn[partners])) & (~world.has_ep_edge(h1_sub[partners], drawn[coll_pos]))
+                    for ci_p, pi_p in zip(coll_pos[ok].tolist(), partners[ok].tolist()):
+                        if ci_p != pi_p:
+                            tmp = drawn[ci_p]
+                            drawn[ci_p] = drawn[pi_p]
+                            drawn[pi_p] = tmp
+            hl[rids] = drawn
+
+    return h1, hl
+
+
+def generate_party_types(
+    world: World, rng: np.random.Generator, o_bank: np.ndarray, b_bank: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Generate (o_is_B, b_is_B) respecting bank-level B/C rates and country party-pair PMF."""
+    n = len(o_bank)
+    o_cc = world.bank_cc[o_bank]
+    o_is_B = rng.random(n) < world.o_biz_rate[o_bank]
+
+    pp = world.cc_pp[o_cc]
+    p_bb_given_ob = pp[:, 0] / np.maximum(pp[:, 0] + pp[:, 1], 1e-9)
+    p_bb_given_oc = pp[:, 2] / np.maximum(pp[:, 2] + pp[:, 3], 1e-9)
+    p_b_base = np.where(o_is_B, p_bb_given_ob, p_bb_given_oc)
+
+    eps = 1e-4
+    rb = np.clip(world.b_biz_rate[b_bank], eps, 1.0 - eps)
+    glob_b = 0.28817
+    logit_base = np.log(np.clip(p_b_base, eps, 1.0 - eps) / (1.0 - np.clip(p_b_base, eps, 1.0 - eps)))
+    logit_shift = 1.00 * (np.log(rb / (1.0 - rb)) - math.log(glob_b / (1.0 - glob_b)))
+    p_b_final = 1.0 / (1.0 + np.exp(-(logit_base + logit_shift)))
+    b_is_B = rng.random(n) < p_b_final
+    return o_is_B, b_is_B
+
+
+def _assign_bank_cell_accounts(
+    rng: np.random.Generator,
+    cnt: int,
+    n_uniq_tgt: int,
+    f1_tgt: float,
+    max_tgt: int,
+    sigma: float,
+    top2_tgt: int = 0,
+    top3_tgt: int = 0,
+) -> tuple[np.ndarray, int]:
+    """Assign `cnt` rows to `k` local account ids [0..k-1] matching (n_uniq_tgt, f1_tgt, top1/2/3)."""
+    if cnt <= 1 or n_uniq_tgt <= 1:
+        return np.zeros(cnt, dtype=np.int32), 1
+    k = max(1, min(cnt, n_uniq_tgt))
+    if k >= cnt:
+        arr = np.arange(cnt, dtype=np.int32)
+        rng.shuffle(arr)
+        return arr, cnt
+
+    min_ones = max(0, 2 * k - cnt)
+    max_ones = k - 1
+    n_ones = int(round(f1_tgt * k))
+    n_ones = max(min_ones, min(max_ones, n_ones))
+    m_rep = k - n_ones
+    rem_extra = cnt - n_ones - 2 * m_rep
+
+    counts = np.empty(k, dtype=np.int32)
+    counts[:m_rep] = 2
+    if n_ones > 0:
+        counts[m_rep:] = 1
+
+    if rem_extra > 0:
+        if m_rep == 1:
+            counts[0] += rem_extra
+        else:
+            extra_left = rem_extra
+            anchored = 0
+            for slot_i, tgt_v in enumerate((max_tgt, top2_tgt, top3_tgt)):
+                if slot_i >= m_rep or extra_left <= 0:
+                    break
+                if tgt_v >= 6:
+                    jitter = float(rng.uniform(0.92, 1.08))
+                    a_ext = min(extra_left, max(0, int(round(tgt_v * jitter)) - 2))
+                    counts[slot_i] += a_ext
+                    extra_left -= a_ext
+                    anchored += 1
+            if extra_left > 0:
+                rem_slots = m_rep - anchored
+                if rem_slots <= 0:
+                    counts[0] += extra_left
+                elif rem_slots == 1:
+                    counts[anchored] += extra_left
+                else:
+                    z = np.clip(rng.normal(0.0, sigma, size=rem_slots), -4.0, 5.2)
+                    w = np.exp(z)
+                    w /= w.sum()
+                    draws = rng.multinomial(extra_left, w)
+                    counts[anchored:m_rep] += draws.astype(np.int32)
+
+    local_ids = np.repeat(np.arange(k, dtype=np.int32), counts)
+    rng.shuffle(local_ids)
+    return local_ids, k
+
+
+def generate_accounts(
+    world: World,
+    rng: np.random.Generator,
+    o_bank: np.ndarray,
+    b_bank: np.ndarray,
+    o_is_B: np.ndarray,
+    b_is_B: np.ndarray,
+) -> dict[str, np.ndarray | list[str]]:
+    """Build exact per-bank calibrated heavy-tail ordering & beneficiary accounts + mirrored addr_cc."""
+    n = len(o_bank)
+
+    # --- A. ORDERING ACCOUNTS (keyed by o_bank * 2 + o_is_B) ---
+    o_cell = o_bank.astype(np.int32) * 2 + o_is_B.astype(np.int32)
+    o_ord = np.argsort(o_cell, kind="mergesort")
+    o_counts = np.bincount(o_cell[o_ord], minlength=world.n_banks * 2)
+    o_offsets = np.zeros(world.n_banks * 2 + 1, dtype=np.int64)
+    np.cumsum(o_counts, out=o_offsets[1:])
+
+    o_acct_id = np.empty(n, dtype=np.int32)
+    o_acct_strs: list[str] = []
+    o_acct_bank: list[int] = []
+    o_acct_is_B: list[int] = []
+    o_acct_cc: list[int] = []
+
+    cid_rng = np.random.default_rng(20260401 + 808)
+    used_cid = np.zeros(1_000_000, dtype=bool)
+    block_perm: dict[int, list] = {}
+
+    def sender_cid(ci: int) -> int:
+        if ci not in block_perm:
+            lo_b, hi_b = int(world.sender_cid_block[ci, 0]), int(world.sender_cid_block[ci, 1])
+            block_perm[ci] = [cid_rng.permutation(np.arange(lo_b, hi_b + 1)), 0]
+        perm_b, pos = block_perm[ci]
+        while pos < len(perm_b) and used_cid[perm_b[pos]]:
+            pos += 1
+        if pos >= len(perm_b):
+            c = int(np.flatnonzero(~used_cid)[0])
+        else:
+            c = int(perm_b[pos])
+            pos += 1
+        block_perm[ci][1] = pos
+        used_cid[c] = True
+        return c
+
+    recv_perm = cid_rng.permutation(1_000_000)
+    next_rcid_pos = 0
+
+    def receiver_cid() -> int:
+        nonlocal next_rcid_pos
+        while used_cid[recv_perm[next_rcid_pos]]:
+            next_rcid_pos += 1
+        c = int(recv_perm[next_rcid_pos])
+        used_cid[c] = True
+        return c
+
+    for cell_i in range(world.n_banks * 2):
+        lo, hi = int(o_offsets[cell_i]), int(o_offsets[cell_i + 1])
+        cnt = hi - lo
+        if cnt == 0:
+            continue
+        bi = cell_i // 2
+        is_b = cell_i % 2
+        ci = int(world.bank_cc[bi])
+
+        u_tgt = int(world.o_uniq_1m[bi, is_b])
+        if u_tgt <= 0:
+            u_tgt = max(1, int(round(cnt * (0.35 if is_b else 0.55))))
+        f1_tgt = float(world.o_f1_1m[bi, is_b])
+        mx_tgt = int(world.o_max_1m[bi, is_b])
+        ot2_tgt = int(world.o_top2_1m[bi, is_b])
+        ot3_tgt = int(world.o_top3_1m[bi, is_b])
+        sig = 1.32 if is_b else 0.94
+
+        local_ids, k = _assign_bank_cell_accounts(rng, cnt, u_tgt, f1_tgt, mx_tgt, sig, ot2_tgt, ot3_tgt)
+        base_aid = len(o_acct_strs)
+        o_acct_id[o_ord[lo:hi]] = base_aid + local_ids
+        for _ in range(k):
+            o_acct_strs.append(world.format_account(bi, sender_cid(ci)))
+            o_acct_bank.append(bi)
+            o_acct_is_B.append(is_b)
+            o_acct_cc.append(ci)
+
+    # --- B. BENEFICIARY ACCOUNTS (preserve exact calibrated receiver degree + degree-preserving both-role reuse!) ---
+    b_cell = b_bank.astype(np.int32) * 2 + b_is_B.astype(np.int32)
+    b_ord = np.argsort(b_cell, kind="mergesort")
+    b_counts = np.bincount(b_cell[b_ord], minlength=world.n_banks * 2)
+    b_offsets = np.zeros(world.n_banks * 2 + 1, dtype=np.int64)
+    np.cumsum(b_counts, out=b_offsets[1:])
+
+    b_acct_id = np.empty(n, dtype=np.int32)
+    b_acct_bank: list[int] = []
+    b_acct_is_B: list[int] = []
+    b_acct_addr_cc: list[int] = []
+
+    for cell_i in range(world.n_banks * 2):
+        lo, hi = int(b_offsets[cell_i]), int(b_offsets[cell_i + 1])
+        cnt = hi - lo
+        if cnt == 0:
+            continue
+        bi = cell_i // 2
+        is_b = cell_i % 2
+        ci = int(world.bank_cc[bi])
+
+        u_tgt = int(world.b_uniq_1m[bi, is_b])
+        if u_tgt <= 0:
+            u_tgt = max(1, int(round(cnt * 0.72)))
+        f1_tgt = float(world.b_f1_1m[bi, is_b])
+        mx_tgt = int(world.b_max_1m[bi, is_b])
+        t2_tgt = int(world.b_top2_1m[bi, is_b])
+        t3_tgt = int(world.b_top3_1m[bi, is_b])
+        sig = 1.70 if is_b else 1.50
+
+        local_ids, k = _assign_bank_cell_accounts(rng, cnt, u_tgt, f1_tgt, mx_tgt, sig, t2_tgt, t3_tgt)
+        base_bid = len(b_acct_bank)
+        b_acct_id[b_ord[lo:hi]] = base_bid + local_ids
+        # Draw exact B/C-separated mirrored address countries for these k accounts!
+        mir_p = world.b_mirror_probs_B[ci] if is_b else world.b_mirror_probs_C[ci]
+        addr_ccs = rng.choice(world.n_cc, size=k, p=mir_p)
+        b_acct_bank.extend([bi] * k)
+        b_acct_is_B.extend([is_b] * k)
+        b_acct_addr_cc.extend(addr_ccs.tolist())
+
+    # Degree-preserving 1-to-1 same-bank sender<->receiver string reuse (~50% senders also receive; ~60% receiver tx shared)
+    n_o_acct = len(o_acct_strs)
+    n_b_acct = len(b_acct_bank)
+    b_acct_strs: list[str] = [""] * n_b_acct
+    o_vol = np.bincount(o_acct_id, minlength=n_o_acct).astype(np.float64)
+    b_vol = np.bincount(b_acct_id, minlength=n_b_acct).astype(np.float64)
+    send_rows_bank = np.bincount(o_bank, minlength=world.n_banks).astype(np.float64)
+    ben_rows_bank = np.bincount(b_bank, minlength=world.n_banks).astype(np.float64)
+
+    o_bank_arr = np.array(o_acct_bank, dtype=np.int32)
+    b_bank_arr = np.array(b_acct_bank, dtype=np.int32)
+    o_by_bank = np.argsort(o_bank_arr, kind="mergesort")
+    o_bk_cnt = np.bincount(o_bank_arr[o_by_bank], minlength=world.n_banks)
+    o_bk_off = np.zeros(world.n_banks + 1, dtype=np.int64)
+    np.cumsum(o_bk_cnt, out=o_bk_off[1:])
+
+    b_by_bank = np.argsort(b_bank_arr, kind="mergesort")
+    b_bk_cnt = np.bincount(b_bank_arr[b_by_bank], minlength=world.n_banks)
+    b_bk_off = np.zeros(world.n_banks + 1, dtype=np.int64)
+    np.cumsum(b_bk_cnt, out=b_bk_off[1:])
+
+    acct_rng = np.random.default_rng(20260401 + 707)
+    for bi in range(world.n_banks):
+        s_ids = o_by_bank[int(o_bk_off[bi]) : int(o_bk_off[bi + 1])]
+        r_ids = b_by_bank[int(b_bk_off[bi]) : int(b_bk_off[bi + 1])]
+        ns_b, nr_b = len(s_ids), len(r_ids)
+        if ns_b > 0 and nr_b > 0:
+            p_sr = 0.505 * min(1.0, 16.0 * send_rows_bank[bi] / max(ben_rows_bank[bi], 1.0))
+            n_pick = min(ns_b, nr_b, int(acct_rng.binomial(ns_b, p_sr)))
+            if n_pick > 0:
+                ws = np.maximum((o_vol[s_ids] ** 1.1) * acct_rng.gamma(1.0, 1.0, size=ns_b), 1e-12)
+                ws /= ws.sum()
+                wb = np.maximum((b_vol[r_ids] ** 0.72) * acct_rng.gamma(1.0, 1.0, size=nr_b), 1e-12)
+                wb /= wb.sum()
+                s_pick = s_ids[acct_rng.choice(ns_b, size=n_pick, replace=False, p=ws)]
+                r_pick = r_ids[acct_rng.choice(nr_b, size=n_pick, replace=False, p=wb)]
+                for ri_idx, si_idx in zip(r_pick.tolist(), s_pick.tolist()):
+                    b_acct_strs[ri_idx] = o_acct_strs[si_idx]
+
+    for b_idx in range(n_b_acct):
+        if not b_acct_strs[b_idx]:
+            b_acct_strs[b_idx] = world.format_account(b_acct_bank[b_idx], receiver_cid())
+
+    return {
+        "o_acct_id": o_acct_id,
+        "o_acct_strs": o_acct_strs,
+        "o_acct_bank": np.array(o_acct_bank, dtype=np.int32),
+        "o_acct_is_B": np.array(o_acct_is_B, dtype=np.uint8),
+        "o_acct_cc": np.array(o_acct_cc, dtype=np.int32),
+        "b_acct_id": b_acct_id,
+        "b_acct_strs": b_acct_strs,
+        "b_acct_bank": np.array(b_acct_bank, dtype=np.int32),
+        "b_acct_is_B": np.array(b_acct_is_B, dtype=np.uint8),
+        "b_acct_addr_cc": np.array(b_acct_addr_cc, dtype=np.int32),
+    }
+
+
+def generate_routes(
+    world: World,
+    rng: np.random.Generator,
+    h1: np.ndarray,
+    hl: np.ndarray,
+) -> dict[str, np.ndarray | list[str]]:
+    """Station 4 v3: From true causal (h1, hl) -> 5% start/end swaps to (o_bank, b_bank),
+    Geometric(1/e) visible hops, 5%/5% '...' masking, exact Covered classification & delays,
+    visible conversions, and floor(sum + Gamma(2,5)) durations."""
+    n = len(h1)
+    rc = world.cal_anom["routing_and_currency"]
+    p_start_sw = float(rc["start_swap_prob"])
+    p_end_sw = float(rc["end_swap_prob"])
+    p_ext = float(rc["extra_visible_hop_prob"])
+    p_mask = float(rc["link_mask_prob"])
+    p_mask_ext = float(rc["mask_extension_prob"])
+
+    # Produce (o_bank, b_bank) from true route (h1, hl) via 5% start/end swaps!
+    start_sw = rng.random(n) < p_start_sw
+    end_sw = rng.random(n) < p_end_sw
+
+    o_bank = h1.copy()
+    n_ss = int(start_sw.sum())
+    if n_ss > 0:
+        repl = rng.choice(world.n_banks, size=n_ss, p=world.ord_probs).astype(np.int32)
+        same = repl == h1[start_sw]
+        if same.any():
+            repl[same] = (repl[same] + 1) % world.n_banks
+        o_bank[start_sw] = repl
+
+    b_bank = hl.copy()
+    n_es = int(end_sw.sum())
+    if n_es > 0:
+        repl = rng.choice(world.n_banks, size=n_es, p=world.ord_probs).astype(np.int32)
+        same = repl == hl[end_sw]
+        if same.any():
+            repl[same] = (repl[same] + 1) % world.n_banks
+        b_bank[end_sw] = repl
+
+    extra_hops = rng.geometric(1.0 - p_ext, size=n) - 1
+    vis_k = np.minimum(2 + extra_hops, 18).astype(np.int32)
+
+    is_direct = vis_k == 2
+    pair_is_cov = world.lookup_tx_covered(h1, hl)
+    tx_type_id = np.where(is_direct, 0, np.where(pair_is_cov, 2, 1)).astype(np.int8)
+
+    total_mid = int(np.sum(vis_k - 2))
+    mid_int = np.rint(world.mid_cnt).astype(np.int64)
+    if total_mid > 0 and int(mid_int.sum()) >= total_mid:
+        mid_counts = rng.multivariate_hypergeometric(mid_int, total_mid)
+        mid_pool = np.repeat(np.arange(world.n_banks, dtype=np.int32), mid_counts)
+        rng.shuffle(mid_pool)
+    else:
+        mid_pool = rng.choice(world.n_banks, size=total_mid, p=world.mid_probs).astype(np.int32)
+
+    n_links_arr = vis_k - 1
+    total_links = int(np.sum(n_links_arr))
+    link_masked = rng.random(total_links) < p_mask
+    n_masked = int(link_masked.sum())
+    link_dots = np.zeros(total_links, dtype=np.int8)
+    if n_masked > 0:
+        link_dots[link_masked] = np.minimum(rng.geometric(1.0 - p_mask_ext, size=n_masked), 4).astype(np.int8)
+
+    bic_list = world.bic_list
+    home_ccy = world.bank_home_ccy_id
+    bank_delay = world.bank_delay_s
+
+    conv_cnt = np.zeros(n, dtype=np.int32)
+    has_gap = np.zeros(n, dtype=bool)
+    dur_sum = (bank_delay[h1] + bank_delay[hl]).astype(np.float64)
+
+    hop_ccys_padded = np.full((n, 6), -1, dtype=np.int32)
+    hop_ccys_padded[:, 0] = home_ccy[h1]
+    hop_ccys_padded[:, 1] = home_ccy[hl]
+
+    link_off = np.zeros(n + 1, dtype=np.int64)
+    np.cumsum(n_links_arr, out=link_off[1:])
+    mid_off = np.zeros(n + 1, dtype=np.int64)
+    np.cumsum(vis_k - 2, out=mid_off[1:])
+
+    m2 = vis_k == 2
+    idx2 = np.where(m2)[0]
+    lo2 = link_off[idx2]
+    dots2 = link_dots[lo2]
+    has_gap[idx2] = dots2 > 0
+    conv_cnt[idx2] = (home_ccy[h1[idx2]] != home_ccy[hl[idx2]]).astype(np.int32)
+    # Direct pairs add Covered/hidden edge delay regardless of '...' masking!
+    dur_sum[idx2] += world.lookup_cov_edge_delay(h1[idx2], hl[idx2])
+
+    paths: list[str] = [""] * n
+    h1_s = world.bic_arr[h1]
+    hl_s = world.bic_arr[hl]
+    for ii in idx2:
+        d2 = int(link_dots[link_off[ii]])
+        if d2 == 0:
+            paths[ii] = f"{h1_s[ii]};{hl_s[ii]}"
+        elif d2 == 1:
+            paths[ii] = f"{h1_s[ii]};...;{hl_s[ii]}"
+        else:
+            paths[ii] = f"{h1_s[ii]};" + ";".join(["..."] * d2) + f";{hl_s[ii]}"
+
+    idx3 = np.where(~m2)[0]
+    adj_row_list: list[int] = []
+    adj_u_list: list[int] = []
+    adj_v_list: list[int] = []
+
+    for ii in idx3:
+        k = int(vis_k[ii])
+        mo = int(mid_off[ii])
+        lo = int(link_off[ii])
+        u0 = int(h1[ii])
+        ul = int(hl[ii])
+
+        vis = [u0]
+        prev = u0
+        for j in range(k - 2):
+            mb = int(mid_pool[mo + j])
+            if mb == prev:
+                mb = int(mid_pool[(mo + j + 17) % total_mid])
+                if mb == prev:
+                    mb = (mb + 1) % world.n_banks
+            vis.append(mb)
+            dur_sum[ii] += float(bank_delay[mb])
+            if j < 4:
+                hop_ccys_padded[ii, j + 2] = int(home_ccy[mb])
+            prev = mb
+        if ul == prev and k >= 3:
+            alt = int(mid_pool[(mo + 31) % total_mid])
+            if alt != ul and alt != vis[-2]:
+                vis[-1] = alt
+            else:
+                vis[-1] = (vis[-1] + 1) % world.n_banks
+                if vis[-1] == vis[-2]:
+                    vis[-1] = (vis[-1] + 1) % world.n_banks
+        vis.append(ul)
+
+        cc_cnt = 0
+        gap_f = False
+        parts = [bic_list[vis[0]]]
+        for j in range(k - 1):
+            a_b = vis[j]
+            b_b = vis[j + 1]
+            if home_ccy[a_b] != home_ccy[b_b]:
+                cc_cnt += 1
+            d_cnt = int(link_dots[lo + j])
+            if d_cnt > 0:
+                gap_f = True
+                for _ in range(d_cnt):
+                    parts.append("...")
+            adj_row_list.append(int(ii))
+            adj_u_list.append(a_b)
+            adj_v_list.append(b_b)
+            parts.append(bic_list[b_b])
+
+        conv_cnt[ii] = cc_cnt
+        has_gap[ii] = gap_f
+        paths[ii] = ";".join(parts)
+
+    if adj_row_list:
+        ar = np.array(adj_row_list, dtype=np.int32)
+        au = np.array(adj_u_list, dtype=np.int32)
+        av = np.array(adj_v_list, dtype=np.int32)
+        ed = world.lookup_cov_edge_delay(au, av)
+        nz = ed > 0
+        if nz.any():
+            np.add.at(dur_sum, ar[nz], ed[nz])
+
+    noise_s = rng.gamma(2.0, 5.0, size=n)
+    total_duration = np.maximum(2, np.floor(dur_sum + noise_s)).astype(np.int64)
+
+    return {
+        "o_bank": o_bank,
+        "b_bank": b_bank,
+        "h1": h1,
+        "hl": hl,
+        "vis_k": vis_k,
+        "has_gap": has_gap,
+        "tx_type_id": tx_type_id,
+        "conv_cnt": conv_cnt,
+        "total_duration": total_duration,
+        "paths": paths,
+        "hop_ccys_padded": hop_ccys_padded,
+    }
+
+
+def add_repeat_payees(
+    o_acct_id: np.ndarray,
+    b_acct_id: np.ndarray,
+    b_bank: np.ndarray,
+    b_is_B: np.ndarray,
+    eligible: np.ndarray,
+    seed: int,
+    p_repeat: float = 0.17,
+) -> np.ndarray:
+    """v33 Station 2B: repeat payees (salaries, rent, regular suppliers).
+
+    When a sender pays the same receiver bank (and party type) again, with probability `p_repeat` the
+    payment goes back to the sender's first payee there. To leave every receiver's total volume unchanged,
+    the switch is an exchange: the row takes the payee from another sender's row of that payee, which in
+    turn takes this row's old payee. Bank, party type, amount and route of every row stay as they were.
+    Calibrated on real data: rows in sender-receiver pairs of size 1 / 2-4 / 5-19 / 20+ go from
+    93.1 / 4.6 / 1.6 / 0.6% to 90.5 / 6.8 / 2.0 / 0.7% (real 90.3 / 6.8 / 2.2 / 0.7%).
+    Fraud rows (eligible=False) are never touched.
+    """
+    rng = np.random.default_rng(seed)
+    n = len(b_acct_id)
+    b = b_acct_id.astype(np.int64).copy()
+    o = o_acct_id.astype(np.int64)
+    rows = np.flatnonzero(eligible)
+
+    # payee -> its eligible rows, with O(1) removal
+    order = rows[np.argsort(b[rows], kind="stable")]
+    rows_of: dict[int, list[int]] = {}
+    pos = np.full(n, -1, dtype=np.int64)
+    if len(order):
+        cut = np.flatnonzero(np.diff(b[order])) + 1
+        for grp in np.split(order, cut):
+            lst = grp.tolist()
+            rows_of[int(b[grp[0]])] = lst
+            pos[grp] = np.arange(len(lst))
+
+    def _rm(a: int, r: int) -> None:
+        lst = rows_of[a]
+        i_ = int(pos[r])
+        last = lst[-1]
+        lst[i_] = last
+        pos[last] = i_
+        lst.pop()
+        pos[r] = -1
+
+    def _add(a: int, r: int) -> None:
+        lst = rows_of.setdefault(a, [])
+        pos[r] = len(lst)
+        lst.append(r)
+
+    cell = b_bank.astype(np.int64) * 2 + b_is_B.astype(np.int64)
+    key = o[rows] * 1_000_000 + cell[rows]
+    srt = np.argsort(key, kind="stable")
+    so = rows[srt]
+    cut = np.flatnonzero(np.diff(key[srt])) + 1
+    u = rng.random(n)
+    kpick = rng.integers(0, 1 << 30, size=n)
+    for grp in np.split(so, cut):
+        if len(grp) < 2:
+            continue
+        g = grp.tolist()
+        j = g[0]
+        for t in range(1, len(g)):
+            i = g[t]
+            if u[i] >= p_repeat:
+                continue
+            aj, ai = int(b[j]), int(b[i])
+            if aj == ai:
+                continue
+            cands = rows_of.get(aj, [])
+            s = o[i]
+            k = -1
+            for tr in range(4):
+                if not cands:
+                    break
+                c = cands[(int(kpick[i]) + tr * 7919) % len(cands)]
+                if o[c] != s and c != j:
+                    k = c
+                    break
+            if k < 0:
+                continue
+            _rm(aj, k)
+            _rm(ai, i)
+            b[i] = aj
+            b[k] = ai
+            _add(aj, i)
+            _add(ai, k)
+    return b.astype(b_acct_id.dtype)
+
+
+def rebalance_short_accounts(world: World, accts: dict, o_vol: np.ndarray, b_vol: np.ndarray) -> int:
+    """v33 Station 2C: in the 255 banks that print the leading account number unpadded, the one-digit-shorter
+    numbers belong to low-numbered (older, busier) customers. Real data, per bank: the share of payments SENT
+    from short accounts (often 100%) and the share RECEIVED by short accounts (~70%). Per bank, accounts are
+    taken busiest-first into the short form whenever that moves both shares closer to their real targets;
+    every other account gets the full-length form. An account used in both roles keeps one identical string.
+    Returns the number of account strings changed."""
+    o_strs: list[str] = accts["o_acct_strs"]
+    b_strs: list[str] = accts["b_acct_strs"]
+    vo: dict[str, int] = {}
+    vb: dict[str, int] = {}
+    bank_of: dict[str, int] = {}
+    for strs, banks, v, dst in ((o_strs, accts["o_acct_bank"], o_vol, vo), (b_strs, accts["b_acct_bank"], b_vol, vb)):
+        for s, bk, n in zip(strs, banks.tolist(), v.tolist()):
+            dst[s] = dst.get(s, 0) + int(n)
+            bank_of.setdefault(s, int(bk))
+    by_bank: dict[int, list[str]] = {}
+    for s, bk in bank_of.items():
+        mx = int(world.acct_run_max[bk])
+        if mx > 1 and world.bank_mask_slots[bk] and world.bank_mask_slots[bk][0] == 0:
+            by_bank.setdefault(bk, []).append(s)
+    taken = set(bank_of)
+    remap: dict[str, str] = {}
+    for bk, lst in by_bank.items():
+        mask = world.bank_masks[bk]
+        run = 0
+        while run < len(mask) and mask[run] == "#":
+            run += 1
+        full_len = 6 + int(world.acct_run_max[bk]) + len(mask) - run
+        tot_o = sum(vo.get(s, 0) for s in lst)
+        tot_b = sum(vb.get(s, 0) for s in lst)
+        t_o = float(world.acct_p_short_rows_o[bk]) * tot_o
+        t_b = float(world.acct_p_short_rows_b[bk]) * tot_b
+        w_o = 1.0 / max(tot_o, 1)
+        w_b = 1.0 / max(tot_b, 1)
+        lst.sort(key=lambda s: (-max(vo.get(s, 0) * w_o, vb.get(s, 0) * w_b), s))
+        c_o = c_b = 0.0
+        want_short = set()
+        for s in lst:
+            a_o, a_b = vo.get(s, 0), vb.get(s, 0)
+            before = abs(c_o - t_o) * w_o + abs(c_b - t_b) * w_b
+            after = abs(c_o + a_o - t_o) * w_o + abs(c_b + a_b - t_b) * w_b
+            if after < before:
+                want_short.add(s)
+                c_o += a_o
+                c_b += a_b
+        for s in lst:
+            is_short = len(s) == full_len - 1
+            h = sum(ord(c) * (i + 7) for i, c in enumerate(s))
+            if s in want_short and not is_short:
+                new = s[:6] + s[7:]
+                if new[6] == "0":
+                    new = new[:6] + str(1 + h % 9) + new[7:]
+            elif s not in want_short and is_short:
+                new = s[:6] + str(1 + h % 9) + s[6:]
+            else:
+                continue
+            if new in taken:
+                continue  # never merge two customers into one account
+            taken.add(new)
+            remap[s] = new
+    if remap:
+        accts["o_acct_strs"] = [remap.get(s, s) for s in o_strs]
+        accts["b_acct_strs"] = [remap.get(s, s) for s in b_strs]
+    return len(remap)
