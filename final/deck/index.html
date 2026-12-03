@@ -538,37 +538,38 @@
   <div class="top"><span class="sec">Finding 5 · <i>How anomalies are made</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
     <div>
-      <h1>Not all anomalies are <span class="b">generated the same way</span></h1>
-      <p class="lead">A normal payment is drawn one at a time. A romance scam is built as a whole sequence — and the data shows it.</p>
+      <h1>Not all payments are <span class="b">generated the same way</span></h1>
+      <p class="lead">A normal payment is generated on its own. A romance scam is generated as one connected series.</p>
     </div>
     <img class="f-bot" src="assets/final-fraud.png" alt="Builder robot inspecting six different fingerprints with a magnifying glass">
   </div>
-  <div class="grid g2" style="margin-top:16px;gap:24px;align-items:stretch">
+  <div class="grid g2" style="margin-top:20px;gap:28px;align-items:stretch">
     <div class="viz">
-      <h3>An ordinary payment · made one at a time</h3>
-      <p class="cap">Each payment is drawn on its own — its own sender, receiver, amount and route. Nothing ties one payment to the next.</p>
-      <p class="analogy"><span class="al">In plain terms</span>Roll the dice once, write one payment, move on.</p>
-    </div>
-    <div class="viz">
-      <h3>A romance scam · the whole sequence is built together</h3>
-      <div style="display:flex;align-items:flex-end;gap:12px;height:120px;margin:12px 0 4px">
-        <div style="flex:1;height:13%;background:var(--sky);border-radius:5px"></div>
-        <div style="flex:1;height:20%;background:var(--sky);border-radius:5px"></div>
-        <div style="flex:1;height:30%;background:var(--blue);border-radius:5px"></div>
-        <div style="flex:1;height:45%;background:var(--blue);border-radius:5px"></div>
-        <div style="flex:1;height:67%;background:var(--orange);border-radius:5px"></div>
-        <div style="flex:1;height:100%;background:var(--orange);border-radius:5px"></div>
+      <h3>Normal payments</h3>
+      <p class="cap" style="color:var(--ink-3);margin-top:-2px">Payment-level generation</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin:18px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:10px;background:#eef3fa;font-size:23px"><span style="color:var(--ink-3)">Payment · A → M</span><b style="color:var(--ink)">$420</b></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:10px;background:#eef3fa;font-size:23px"><span style="color:var(--ink-3)">Payment · B → K</span><b style="color:var(--ink)">$1,300</b></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:10px;background:#eef3fa;font-size:23px"><span style="color:var(--ink-3)">Payment · C → T</span><b style="color:var(--ink)">$85</b></div>
       </div>
-      <p class="cap">One victim, <b style="color:var(--ink)">2–8 payments</b> to one new payee, each about <b style="color:var(--ink)">×1.5</b> the last (illustrative).</p>
+      <div style="font-weight:800;font-size:26px;color:var(--blue);margin-top:8px">Generate individual payments.</div>
+    </div>
+    <div class="viz">
+      <h3>Romance scam</h3>
+      <p class="cap" style="color:var(--ink-3);margin-top:-2px">Customer-level generation</p>
+      <p class="cap" style="margin-top:10px">One victim, paid again and again:</p>
+      <div style="display:flex;align-items:flex-end;gap:16px;height:132px;margin:8px 0 2px">
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span style="font-weight:700;font-size:20px;margin-bottom:4px;color:var(--sky)">$100</span><div style="width:100%;height:30%;background:var(--sky);border-radius:5px 5px 0 0"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span style="font-weight:700;font-size:20px;margin-bottom:4px;color:var(--blue)">$150</span><div style="width:100%;height:44%;background:var(--blue);border-radius:5px 5px 0 0"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span style="font-weight:700;font-size:20px;margin-bottom:4px;color:var(--blue)">$225</span><div style="width:100%;height:67%;background:var(--blue);border-radius:5px 5px 0 0"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span style="font-weight:700;font-size:20px;margin-bottom:4px;color:var(--orange)">$337.50</span><div style="width:100%;height:100%;background:var(--orange);border-radius:5px 5px 0 0"></div></div>
+      </div>
+      <div style="text-align:center;margin:8px 0 2px"><span style="display:inline-block;padding:5px 16px;border-radius:16px;background:#fde7dc;color:#9a3d12;font-weight:700;font-size:21px">~50% growth each time</span></div>
+      <p class="cap" style="color:var(--ink-3)">Illustrative amounts.</p>
+      <div style="font-weight:800;font-size:26px;color:var(--orange);margin-top:8px">Generate the whole series together.</div>
     </div>
   </div>
-  <div class="chk" style="grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px">
-    <div class="t"><span class="k">Victims</span><div class="v">500</div><p>each one a built sequence</p></div>
-    <div class="t"><span class="k">Have no other payments</span><div class="v">68.8%</div><p>purpose-made, not added to a real customer</p></div>
-    <div class="t"><span class="k">Sender bank swapped</span><div class="v">0 / 2,476</div><p>vs ~5% in normal payments</p></div>
-    <div class="t"><span class="k">Round amounts</span><div class="v">1.3%</div><p>vs 38.6% of normal USD payments</p></div>
-  </div>
-  <div class="say">Swift generates the <b>whole sequence</b>, not just individual payments.</div>
+  <div class="say">The payments themselves are <b>connected</b>.</div>
   <aside class="notes">[~40 s] Finding five: fraud and mistakes. There are six types, and together they are only 7 in every 10,000 payments, but each has a clear fingerprint. Romance scams are a person sending payments that keep getting bigger. Fat-finger mistakes put the decimal point in the wrong place. CEO scams come only from companies, at three typical amounts. Duplicates are the same payment repeated within two hours. Account swap scams are a normal payment to a brand-new payee. The scam money goes to a shared group of mule accounts. We make each one with its own recipe, at the real rate.</aside>
 </section>
 
@@ -860,36 +861,32 @@
 <section class="slide">
   <div class="top"><span class="sec">Why banks care · <i>What the rules tell us</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
-    <div><h1>The strongest rules are <span class="b">real business habits</span></h1></div>
+    <div><h1>What can banks <span class="b">learn from these patterns?</span></h1></div>
     <img class="f-bot" src="assets/final-habits.png" alt="Builder robot with a lightbulb, watching two partner banks pass payments">
   </div>
   <div class="ins4">
     <div class="card acc-b">
-      <span class="k">Network risk</span>
-      <div class="fact">#1 <small>rule</small></div>
-      <h3>Money flows through fixed partner banks</h3>
-      <p class="so"><b>So:</b> busy partner routes carry the most value, and an outage at a hub spreads along them. <b style="color:var(--ink)">Bank could:</b> map concentration risk and stress-test hub failures.</p>
+      <span class="k">01 · Network risk</span>
+      <p class="cap" style="color:var(--ink-3);margin:4px 0 10px">Finding: bank partnerships</p>
+      <h3 style="font-size:27px">Identify routes at risk when a bank goes down.</h3>
     </div>
     <div class="card acc-b">
-      <span class="k">Liquidity planning</span>
-      <div class="fact">93.4%</div>
-      <h3>paid in the first bank’s currency</h3>
-      <p class="so"><b>So:</b> liquidity must sit in the home currency, with EUR and USD as the backup. <b style="color:var(--ink)">Bank could:</b> pre-position currency by corridor.</p>
+      <span class="k">02 · Liquidity planning</span>
+      <p class="cap" style="color:var(--ink-3);margin:4px 0 10px">Finding: 93.4% use the first bank’s home currency</p>
+      <h3 style="font-size:27px">Prepare the currencies customers need.</h3>
     </div>
     <div class="card acc-b">
-      <span class="k">Customer activity</span>
-      <div class="fact">36% <small>of payments</small></div>
-      <h3>from 2,000 accounts that reuse the same payees</h3>
-      <p class="so"><b>So:</b> regular flows are forecastable, and a sudden new payee stands out. <b style="color:var(--ink)">Bank could:</b> baseline normal payee patterns to flag the odd one.</p>
+      <span class="k">03 · Customer behaviour</span>
+      <p class="cap" style="color:var(--ink-3);margin:4px 0 10px">Finding: customers often reuse payees</p>
+      <h3 style="font-size:27px">Spot unusual payments to new payees.</h3>
     </div>
     <div class="card acc-o">
-      <span class="k">Shared mule accounts</span>
-      <div class="fact">1,068 <small>accounts</small></div>
-      <h3>receive all scam money, from many victims</h3>
-      <p class="so"><b>So:</b> watching who receives catches rings that watching each sender misses. <b style="color:var(--ink)">Bank could:</b> monitor beneficiary accounts shared across victims.</p>
+      <span class="k">04 · Fraud detection</span>
+      <p class="cap" style="color:var(--ink-3);margin:4px 0 10px">Finding: different victims, shared mule accounts</p>
+      <h3 style="font-size:27px">Trace suspicious payments back to common receivers.</h3>
     </div>
   </div>
-  <div class="say" style="font-size:22px">These patterns are measured in Swift’s <b>synthetic</b> data. The banking actions are <b>potential</b> real-world uses — not yet validated on real payment traffic.</div>
+  <div class="say" style="font-size:22px">Potential banking applications based on patterns observed in <b>synthetic</b> data.</div>
   <aside class="notes">[~45 s] What do these rules tell a bank? First, money flows through fixed partner banks, which is our strongest rule: the busy partner routes carry the most value, and an outage at a hub bank spreads along exactly those routes. Second, 93.4% of payments use the first bank’s own currency, so cash has to be ready in the home currency, with euros and dollars as the backup. Third, a small group of loyal customers sends a large share of payments and reuses the same payees: regular flows can be forecast, and a sudden new payee stands out, which is how account-swap scams look. Fourth, all scam money in the data lands in one shared pool of 1,068 mule accounts. Watching who receives money catches these rings, even when each victim’s payment looks normal on its own.</aside>
 </section>
 
