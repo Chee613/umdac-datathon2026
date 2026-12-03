@@ -1,0 +1,12 @@
+[gen] Station 0 loaded world (8,739 banks, 229 countries) in 0.28s
+[gen] Station 4 routes, swaps, Covered & durations in 15.44s
+[gen] Station 2 party types & accounts (149,350 O-accts, 415,681 B-accts) in 8.35s
+[gen] Station 1 & 5 timestamps & currencies in 4.26s
+[gen] Station 3/6A/7 amounts, FX & anomalies in 1.64s
+[gen] Station 2A receiver assortativity in 2.49s
+[gen] Station 2B repeat payees in 9.71s
+[gen] Station 2D reciprocal pairs (1,259 swaps) in 9.51s
+[gen] Station 2C short account numbers (5,958 re-lengthened) in 1.36s
+[gen] Station 6C beneficiary profile herding (15,302 heavy accounts, 14,308 changed) in 104.39s
+[gen] Station 6B text pools & ordering cache ready in 320.30s
+[gen] Streamed 1,000,000 rows -> C:\Users\Chee\Documents\umdac-datathon2026\final\generator\experiments\v56_lb\output.csv (471.4 MB) in 351.40s (total 724.75s)

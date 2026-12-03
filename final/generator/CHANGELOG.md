@@ -1,11 +1,11 @@
-# Generator changelog (v37 → v49)
+# Generator changelog (v37 → v56)
 
 Team DDoS · UMDAC Datathon 2026 Grand Finale · Swift synthetic payment generator.
 
 Every version below was run end to end (1,000,000 rows) and scored with our local scorer
 (`final/generator/scorer/score.py`) against two disjoint real samples: **A** (used while building) and **B**
 (held out). A change was kept only if it helped on both. Source for each version is in
-`final/generator/experiments/v38_text/` … `v47_text/`, `v49_acctgraph/`; ZIPs are in `final/generator/dist/`.
+`final/generator/experiments/v38_text/` … `v47_text/`, `v49_acctgraph/`, `v50_dist/`, `v51_all/`, `v52/`, `v53/`, `v54/`, `v55/`, `v56_lb/`; ZIPs are in `final/generator/dist/`.
 
 ## Summary
 
@@ -24,17 +24,51 @@ Every version below was run end to end (1,000,000 rows) and scored with our loca
 | v46 | Unstructured `<other_words>` length tail extended | 99.279 / 99.335 | 0.00271 / 0.00263 | same | ✔ |
 | v47 | Ordering herding down to 6-row accounts | 99.286 / 99.341 | 0.00243 / 0.00238 | 0.00950 / 0.00920 | ✔ |
 | v48 | One-off bank-pair rate (graph) | noise only | — | — | ✘ |
-| **v49** | **Account graph (both-role customers, small-pays-small) + Arabic/Japanese/Hebrew transliteration** | **99.287 / 99.341** | **0.00238 / 0.00233** | **0.00952 / 0.00923** | **✔ candidate** |
+| **v49** | **Account graph (both-role customers, small-pays-small) + Arabic/Japanese/Hebrew transliteration** | **99.287 / 99.341** | **0.00238 / 0.00233** | **0.00952 / 0.00923** | **✔** |
+| **v50** | **CURRENCY_CODE IPF, USD_AMOUNT shift, mule route recompute, Indirect conv swap, ordering tail + short accts** | **99.299 / 99.35** | **0.00238 / 0.00234** | **0.00927 / 0.00899** | **✔** |
+| **v51** | **Cross-bank reciprocal pairs, corridor sparsity, IBAN/details & text upgrades** | **99.31 / 99.35** | **0.00239 / 0.00232** | **0.00925 / 0.00904** | **✔** |
+| **v52** | **Endpoint clustering, per-role cell deg & k=2..8 repeat bijection, stratified anom/biz guard, char mix & heavy ln herd** | **99.32 / 99.35** | **0.00234 / 0.00231** | **0.00922 / 0.00895** | **✔** |
+| **v53** | **8M text targets, residual char tilt, multi-bank B accts, degree/both-role balance & stratified anom** | **99.33 / 99.35** | **0.00219 / 0.00215** | **0.00917 / 0.00890** | **✔** |
+| **v54** | **Both-role curve + `j_scale` (`n_recv=414,357`), B `fn_only`/street `<other_words>`, O char tilt (`score_plus 99.38`)** | **99.32 / 99.35** | **0.00219 / 0.00211** | **0.00919 / 0.00894** | **✔ candidate** |
+| **v56** (`v56_lb`) | **v53 + CSV format like the original (empty `ANOMALY_TYPE` unquoted, CRLF), trailing-empty-line rule, ≤1 comma, digits kept in their own runs** | **99.32 / 99.35** | **0.00223 / 0.00219** | **0.00917 / 0.00890** | **✔ final candidate** |
 | *Real B vs A* | *Two real samples compared* | *99.31* | *0.00258* | *0.00943* | |
 
 Text and distribution columns are distances (lower is better). Theil's U MAE stayed at 0.00060–0.00065 and the
 graph distance at 0.0232–0.0233 / 0.0203–0.0205 (A / B; real B vs A 0.0223) throughout, apart from run-to-run
 noise (real B vs A Theil's U MAE is 0.00031, so that pillar still has a gap we could not close).
 
-Leaderboard: v37e scored **95.89** (Graph 88.1 · Distributions 97.5 · Text 99.2). The later versions have not
-been uploaded.
+Leaderboard (weights Graph 20% · Distributions 64% · Text 16%): v37e scored **95.89** (Graph 88.1 · Distributions 97.5 ·
+Text 99.2); v53 scored **95.96** (Graph 88.3 · Distributions 97.5 · Text 99.2), 5th of 11. Local gains no longer
+show on the leaderboard, so v56 targets text defects our scorer does not measure (wide audit: mean text distance
+0.0113 → 0.0102); see `experiments/v56_lb/NOTES.md`.
 
 ## Details
+
+### v54 — Both-role curve + `j_scale`, B `fn_only`/street `<other_words>` grammar & O-side char tilt (candidate)
+Builds on `v53` (full details in `final/generator/experiments/v54/NOTES.md`):
+- **Account graph & both-role balance (`gen/parties_route.py`)**: Calibrated `P_SEND_BOTH`, `P_RECV_BOTH`, `BOTH_N_SCALE = 1.175`, `BOTH_RANK_NOISE = 0.365`, `j_scale` (`1.0182` B / `1.0115` C), `REPEAT_P = 0.0720`, and `shares_1send` (`{8:0.0325..2:0.1610}`). `n_recv` moves `412,183 -> 414,357` (real A `414,097` / B `414,431`), `accounts_in_both_roles` hits `49.9%` vs `50.0%` (`0.00508 -> 0.00106`), `both_vol_corr = 0.8249` (real `0.8231`), `rdeg_w` drops `0.01370 -> 0.01219`, `rdeg_u` drops `0.0081 -> 0.0075`, and `in_distinct` drops `0.0101 -> 0.0090`. `score_plus.py` extended score rises to **`99.38 / 100`** (`extra mean excess` **`0.0048 -> 0.0039`**).
+- **Text grammar & char tilt (`gen/text_engine.py`, `ref/world_char_tilt.json`)**: Shifted `0.0065` from `fn_ln` to `fn_only` on Beneficiary accounts (`B_bg` `0.03350 -> 0.03196`), conditioned `<other_words>` mid/tail placement on house-number presence (`BENEFICIARY_TOKENS.tag_len[street]` `0.00612/0.00644 -> 0.00471/0.00501`, below `0.00489` noise floor on A; `O_bg` `0.03133 -> 0.03013`), and applied step-2 Ordering char tilt (`ORDERING_DETAILS A-Z0-9 JSD` `0.00580 -> 0.00394`; `score_plus` `O/B_DETAILS_char_mix` `0.00688/0.00634 -> 0.00586/0.00577`; `score.py B` Text JSD `0.00215 -> 0.00211`).
+- **Verification**: Package `final/generator/dist/submission_v54.zip` (`4,509,827 B` uncompressed, 23 entries, `NOTES.md` excluded, `0` strong duplicates vs 10M); offline Linux Docker PASS exit `0` (`640.80s` internal, `1477.8 MB` peak RSS, `472.3 MB` `output.csv`).
+
+### v53 — 8M text targets, residual char tilt, multi-bank B accts, degree/both-role balance & stratified anomalies
+Builds on `v52` (full details in `final/generator/experiments/v53/NOTES.md`):
+- **8M text & alphanumeric mix**: Rebuilt `world_text_targets.json` across 8M non-A/B rows, updated `world_char_tilt.json` using residual `A-Z0-9` adjustments (`DETAILS_char_mix` `0.0080/0.0076 -> 0.0069/0.0063`), fixed `_make_len_tails` double-`<` concatenation (`BENEFICIARY_DETAILS.tag_count` `0.00106/0.00116 -> 0.00047/0.00070`), calibrated IBAN `has_acct` & `B_B`/non-IBAN `B_C` noise lines, and refined pre-street `<other_words>` placement (`t2_mid12`). Text JSD drops to **`0.00219 / 0.00215`** (A / B).
+- **Accounts, multi-bank & bank graph**: Added Jensen-compensated cell `u_eff`, tuned per-role cell degree knobs (`ORDERING_ACCOUNT.tx_per_acct` `0.01115/0.01175 -> 0.00919/0.00923`, `BENEFICIARY_ACCOUNT.tx_per_acct` `0.00742/0.00802 -> 0.00631/0.00731`), `BOTH_N_SCALE = 1.139` (`wcc_size` `0.0057 -> 0.0042`), non-IBAN multi-bank `BENEFICIARY_ACCOUNT` clusters (`3,155` accts, `multi_type=0`), isolated-RNG tail self-loop swaps (`257` rows / `111` edges vs v52 `287/135`; `ep_clust lc_JSD` `0.02963 / 0.03199`), and `vis_k >= 4` conversion adjustment (`CURRENCY_CONVERSION_COUNT` `0.00286/0.00258 -> 0.00260/0.00220`).
+- **Stratified anomalies**: Variance-reduced `_strat_pick` on `(vk2, dur<=100, ln_usd_raw)` cuts `USD_AMOUNT` KS to **`0.00134 (A) / 0.00089 (B)`** (`log10_W1 = 0.00171 / 0.00163`).
+- **Checks on `v53` (`submission_v53.zip`, `4,509,600 B` uncompressed, 0 strong duplicates vs 10M)**:
+  - Windows isolated run (`PYTHONHASHSEED=12345`): `402.43s`, `938.3 MB` peak RSS, `472.3 MB` CSV, SHA-256 `15ba5acddb29fbae49d5547dbe62fa2013de8771e6a682e9d60dcdeed0e32ff3`.
+  - Linux Docker `--network none` (`umdac-swift-eval:latest`): PASS exit `0`, `431.49s` internal (`439.97s` wall), `1468.1 MB` peak RSS, `472.3 MB` CSV, matching deterministic counts.
+  - `score.py` A / B: `99.33 / 99.35`; `score_plus.py` A: `99.36 / 100` (`extra mean excess = 0.0048`).
+
+### v52 — endpoint clustering, degree calibration, stratified anomalies, heavy last-name herding & biz tail guard
+Builds on `v50` and `v51` (full details in `final/generator/experiments/v50_dist/NOTES.md`, `v51_all/NOTES.md`, and `v52/NOTES.md`):
+- **Endpoint clustering & account graph**: Added `_cluster_tail_swaps` within `(occ, bcc)` (`ep_clust` avg `0.4958 -> 0.5196`, `lc_JSD` `0.0643 -> 0.0424`), per-role `O_B/O_C` and `B_B/B_C` degree calibration, and within-`(b_bank, b_is_B)` 1-sender repeat bijection for `k=2..8` (`recv_k1_n2_n3_n5`: `0.05/0.02/0.01 -> 0.16/0.09/0.04`, real `0.17/0.10/0.05-0.06`; `in_distinct` `0.0221 -> 0.0121`). Bank graph distance improves to `0.02225 / 0.02044` (A / B, matching real noise `0.02225`).
+- **Amounts & anomalies**: Adjusted `ROUND_SHIFT["plain_integer"]` to `-0.0076`; isolated `anom_sel_rng` / `anom_amt_rng`, set `n_ff_b = 0.78`, `mule_pool = 200`, `p_rom_hc = 0.958`, Hamilton-stratified `ROMANCE_SCAM` blocks, and stratified Normal-quantile anomaly amounts (`ff_ks`, `a0`, `CEO` GMM). Theil's U 20x20 MAE is `0.00047 / 0.00047` (max `0.0077 / 0.0093`).
+- **Text & character mix**: Updated `world_char_tilt.json`, expanded `_FIT_LETTERS`, emitted `","`/`"."` (`35%/65%`) in `_fit_char_mix` (`DETAILS_char_mix` `0.0090/0.0078 -> 0.0080/0.0076`), added heavy beneficiary `last_name` herding (`vol >= 15`), and guarded rare business lengths (`L >= 49` only when global budget `T_all >= 1.2 * vol`, dropping `tag_len[business]` `0.01553 -> 0.00988` A / `0.00918` B).
+- **Checks on `v52` (`submission_v52.zip`, `4,497,232 B` uncompressed, 0 strong duplicates vs 10M)**:
+  - Windows isolated run (`PYTHONHASHSEED=12345`): `511.71s`, `781.7 MB` peak RSS, `472.3 MB` CSV, SHA-256 `3fa8e0c83a792092613b742a79c2c653ad1b6d3eb962989779e4f3b4379c4e09`.
+  - Linux Docker `--network none` (`umdac-swift-eval:latest`, `3.495 GiB` local WSL2 VM): PASS exit `0`, `1484.9 MB` peak RSS, `472.3 MB` CSV (`4844.29s` internal on throttled overnight VM).
+  - `score.py` A / B: `99.32 / 99.35`; `score_plus.py` A: `99.36 / 100` (`extra mean excess = 0.0046`, down from `0.0052` in v51 and `0.0060` in v50).
 
 ### v49 — account graph + transliteration (candidate)
 Graph is the leaderboard's weakest pillar (88.1), yet score.py's bank-graph checks already match real data, so v49
