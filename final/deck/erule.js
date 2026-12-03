@@ -5,8 +5,8 @@
    2. The squares fly into five bars, one per group, so the sizes can be compared.
    3. The division, three times: an orange copy of the bigger bar slides onto the next bar and shrinks by 1/e (× 0.368);
       it lands on that bar's top. A large "23.2 ÷ 63.2 = 0.37" shows above, and the list on the right ticks the step.
-   Arriving on slide 8 going forward opens the popup and plays it (about 18 s). One click, or one "next" key
-   (→, Space, PageDown, Enter), closes it without changing slide; the next press moves on as usual. R replays.
+   The slide's own build plays first. One "next" press (→, Space, PageDown, Enter) then opens the popup and plays
+   it (about 18 s); the next press closes it without changing slide; the next press moves on. A click closes it too. R replays.
    Going back to slide 8, reduced motion and the printable view never show the popup. */
 (function () {
   const er = document.querySelector('.er-pop .er');
@@ -298,11 +298,13 @@
   /* a window resize (e.g. going full screen) re-matches the canvas resolution */
   addEventListener('resize', () => { if (pop.classList.contains('open') && size()) draw(); });
 
-  /* open when slide 8 arrives going forward (deck-motion.js adds .dm-play); close at once when leaving */
+  /* The slide's own build plays first. The popup waits for one extra "next" press before it opens.
+     Arriving on, or leaving, slide 8 resets that and keeps the popup closed. */
+  let shown = false;
   let was = slide.classList.contains('dm-play');
   new MutationObserver(() => {
     const now = slide.classList.contains('dm-play');
-    if (now && !was) open(); else if (!now && was) close(true);
+    if (now !== was) { shown = false; close(true); }
     was = now;
   }).observe(slide, { attributes: true, attributeFilter: ['class'] });
 
@@ -316,7 +318,9 @@
   const active = () => { const slot = slide.parentElement; return !slot.classList.contains('slot') || slot.classList.contains('on'); };
   addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || !active()) return;
-    if (e.key === 'r' || e.key === 'R') { e.preventDefault(); e.stopImmediatePropagation(); if (isOpen()) play(); else open(); return; }
-    if (isOpen() && ['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); close(); }
+    const isNext = ['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key);
+    if (e.key === 'r' || e.key === 'R') { e.preventDefault(); e.stopImmediatePropagation(); if (isOpen()) play(); else { open(); shown = true; } return; }
+    if (isOpen() && isNext) { e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
+    if (!shown && isNext) { e.preventDefault(); e.stopImmediatePropagation(); open(); shown = true; return; }
   }, true);
 })();
