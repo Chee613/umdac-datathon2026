@@ -1,4 +1,4 @@
-# Generator changelog (v37 → v56)
+# Generator changelog (v37 → v57)
 
 Team DDoS · UMDAC Datathon 2026 Grand Finale · Swift synthetic payment generator.
 
@@ -31,6 +31,7 @@ Every version below was run end to end (1,000,000 rows) and scored with our loca
 | **v53** | **8M text targets, residual char tilt, multi-bank B accts, degree/both-role balance & stratified anom** | **99.33 / 99.35** | **0.00219 / 0.00215** | **0.00917 / 0.00890** | **✔** |
 | **v54** | **Both-role curve + `j_scale` (`n_recv=414,357`), B `fn_only`/street `<other_words>`, O char tilt (`score_plus 99.38`)** | **99.32 / 99.35** | **0.00219 / 0.00211** | **0.00919 / 0.00894** | **✔ candidate** |
 | **v56** (`v56_lb`) | **v53 + CSV format like the original (empty `ANOMALY_TYPE` unquoted, CRLF), trailing-empty-line rule, ≤1 comma, digits kept in their own runs** | **99.32 / 99.35** | **0.00223 / 0.00219** | **0.00917 / 0.00890** | **✔ final candidate** |
+| **v57** | **v56 + busiest 20,000 accounts take the real busiest account numbers (Station 2E)** | **99.31 / 99.34** | **0.00226 / 0.00223** | **0.00944 / 0.00917** | **✔ submitted (final)** |
 | *Real B vs A* | *Two real samples compared* | *99.31* | *0.00258* | *0.00943* | |
 
 Text and distribution columns are distances (lower is better). Theil's U MAE stayed at 0.00060–0.00065 and the
@@ -38,7 +39,8 @@ graph distance at 0.0232–0.0233 / 0.0203–0.0205 (A / B; real B vs A 0.0223) 
 noise (real B vs A Theil's U MAE is 0.00031, so that pillar still has a gap we could not close).
 
 Leaderboard (weights Graph 20% · Distributions 64% · Text 16%): v37e scored **95.89** (Graph 88.1 · Distributions 97.5 ·
-Text 99.2); v53 scored **95.96** (Graph 88.3 · Distributions 97.5 · Text 99.2), 5th of 11. Local gains no longer
+Text 99.2); v53 scored **95.96** (Graph 88.3 · Distributions 97.5 · Text 99.2), 5th of 10; the final submission, v57,
+scored **95.95** (same three parts). v57 Docker: 1,784.5 s internal on a busy laptop, 1,452 MB peak RSS. Local gains no longer
 show on the leaderboard, so v56 targets text defects our scorer does not measure (wide audit: mean text distance
 0.0113 → 0.0102); see `experiments/v56_lb/NOTES.md`.
 
