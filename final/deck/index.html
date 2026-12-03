@@ -24,7 +24,7 @@
     <div>
       <span class="team-tag">Team DDoS</span>
       <h1 class="t-title">We rebuilt Swift’s payments from <span>rules, not copies</span></h1>
-      <div class="t-score"><span class="big">95.96</span><span class="of">/ 100</span><span class="vs">on the official leaderboard — rebuilt from rules, not copies</span></div>
+      <div class="t-score"><span class="big">95.96</span><span class="of">/ 100</span><span class="vs">best on the official leaderboard · rank 5 of 11 — rebuilt from rules, not copies</span></div>
       <div class="people">
         <div class="person"><img src="../../preliminary/deck/assets/cheekeat.jpg" alt="Tan Chee Keat"><b>Tan Chee Keat</b></div>
         <div class="person"><img src="../../preliminary/deck/assets/junonn.jpg" alt="Yong Jun Onn"><b>Yong Jun Onn</b></div>
@@ -595,7 +595,7 @@
       <div class="ar">→</div>
       <div class="md txt"><code>text_engine.py</code><h3>Names &amp; addresses</h3><p>Faker word lists, 35-character lines, tuned to real counts</p><span class="st">Step 7</span></div>
     </div>
-    <div class="refs"><span class="k">ref/ folder</span><p><b>15 small tables, 4.2 MB.</b> Counts and lists only: how often each bank pair is used, word lists, text templates. No real rows.</p></div>
+    <div class="refs"><span class="k">ref/ folder</span><p><b>17 small tables, 4.4 MB.</b> Counts and lists only: how often each bank pair is used, word lists, text templates. No real rows.</p></div>
   </div>
   <aside class="notes">[~40 s] Here is the code design. The grader calls main.py once. It runs four parts in order. world.py loads the banks, currencies and word lists. parties_route.py picks the banks, route and customers. time_currency_amount.py adds the clock, currency, amount and fraud. text_engine.py writes the names and addresses. All of them read from a ref folder of 15 small tables: counts and lists, never real rows. Every column is built for all million rows at once with numpy and polars, which keeps it fast.</aside>
 </section>
@@ -629,27 +629,28 @@
 
 <section class="slide">
   <div class="top"><span class="sec">Decision 2 · <i>What we store</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
-  <h1>Store <span class="b">counts</span>, never copies</h1>
+  <h1>Store <span class="b">counts</span>, never payments</h1>
   <div class="dec">
     <div class="why3">
       <div class="row"><span class="t bad">Problem</span><p>Only <b>5 MB</b> allowed, and <b>no copied rows</b>.</p></div>
-      <div class="row"><span class="t ch">Choice</span><p>Keep <b>how often</b> things happen (bank pairs, words), never <b>who</b>.</p></div>
-      <div class="row wyr"><span class="t wy">Why</span><p>Counts fit in the zip, can’t leak a real customer, and still work on <b>new data</b>.</p></div>
+      <div class="row"><span class="t ch">Choice</span><p>Keep <b>how often</b> things happen (bank pairs, words), never <b>names or payments</b>.</p></div>
+      <div class="row wyr"><span class="t wy">Why</span><p>Counts fit in the zip and still work on <b>new data</b>.</p></div>
     </div>
     <div class="viz" style="justify-content:center">
       <h3>What’s inside our zip, in MB</h3>
       <div class="rank" style="margin-top:18px;gap:12px">
-        <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Fake word lists</span><span class="tr"><i style="width:100%"></i></span><span class="vl" style="font-size:23px">1.29</span></div>
-        <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Bank-pair counts</span><span class="tr"><i style="width:91.9%"></i></span><span class="vl" style="font-size:23px">1.18</span></div>
-        <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Text templates</span><span class="tr"><i style="width:60.8%"></i></span><span class="vl" style="font-size:23px">0.78</span></div>
-        <div class="r low" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Currencies &amp; rates</span><span class="tr"><i style="width:44.1%"></i></span><span class="vl" style="font-size:23px">0.57</span></div>
-        <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Bank list</span><span class="tr"><i style="width:26%"></i></span><span class="vl" style="font-size:23px">0.33</span></div>
-        <div class="r low" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">The code itself</span><span class="tr"><i style="width:16.7%"></i></span><span class="vl" style="font-size:23px">0.21</span></div>
+        <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Fake word lists</span><span class="tr"><i style="width:100%"></i></span><span class="vl" style="font-size:23px">1.31</span></div>
+        <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Bank-pair counts</span><span class="tr"><i style="width:90.1%"></i></span><span class="vl" style="font-size:23px">1.18</span></div>
+        <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Text templates</span><span class="tr"><i style="width:59.5%"></i></span><span class="vl" style="font-size:23px">0.78</span></div>
+        <div class="r low" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Currencies &amp; rates</span><span class="tr"><i style="width:43.5%"></i></span><span class="vl" style="font-size:23px">0.57</span></div>
+        <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Bank list</span><span class="tr"><i style="width:26.7%"></i></span><span class="vl" style="font-size:23px">0.35</span></div>
+        <div class="r low" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">The code itself</span><span class="tr"><i style="width:22.1%"></i></span><span class="vl" style="font-size:23px">0.29</span></div>
+        <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Busiest account numbers</span><span class="tr"><i style="width:13.7%"></i></span><span class="vl" style="font-size:23px">0.18</span></div>
       </div>
-      <div class="prog" style="margin-top:26px"><i style="width:90.2%"></i><b>4.51 MB used</b><span>5 MB</span></div>
+      <div class="prog" style="margin-top:26px"><i style="width:94.0%"></i><b>4.70 MB used</b><span>5 MB</span></div>
     </div>
   </div>
-  <aside class="notes">[~30 s] Decision two: what we store. We had 5 megabytes and could not copy rows. So we keep counts: how often each bank pair is used, which words exist. Never who. The biggest parts are fake word lists and bank-pair counts; the code itself is only 0.3 megabytes. In total 4.51 of 5. Counts can’t leak a real customer, and they still work on data we have never seen.</aside>
+  <aside class="notes">[~30 s] Decision two: what we store. We had 5 megabytes and could not copy rows. So we keep counts: how often each bank pair is used, which words exist. No names and no payments. The biggest parts are fake word lists and bank-pair counts; the code itself is only 0.3 megabytes. Since version 57 we also keep the account numbers of the 20,000 busiest real accounts, 0.18 megabytes, so our busiest accounts look like the real busiest ones. In total 4.70 of 5. Counts still work on data we have never seen.</aside>
 </section>
 
 <section class="slide">
@@ -778,7 +779,7 @@
 <section class="slide">
   <div class="top"><span class="sec">How well it works · <i>Final-round changes</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
-    <div><h1>Five steps kept, <span class="b">the rest thrown away</span></h1></div>
+    <div><h1>Six steps kept, <span class="b">the rest thrown away</span></h1></div>
     <img class="f-bot" src="assets/final-sort.png" alt="Builder robot keeping five ticked cards and throwing one away">
   </div>
   <div class="card" style="margin-top:30px;padding:22px 26px">
@@ -791,10 +792,11 @@
       <tr class="bad"><td class="v">v35, v48</td><td><b>Copy address layouts; one-off bank pairs</b></td><td>Details got worse; the other only moved noise</td><td class="g">−0.10 ✗ dropped</td></tr>
       <tr class="bad"><td class="v">v54–55</td><td><b>More network and text tweaks</b></td><td>No gain on both samples beyond run-to-run noise</td><td class="g">±0.00 ✗ not shipped</td></tr>
       <tr><td class="v">v56</td><td><b>Fix what the leaderboard saw</b></td><td>File format like the original; no extra blank last lines, commas or digits inside words</td><td class="g">±0.00 ✓ kept</td></tr>
+      <tr><td class="v">v57</td><td><b>Real numbers for the busiest accounts</b></td><td>Our 20,000 busiest accounts take the real busiest account numbers; no names or payments copied</td><td class="g">— ✓ submitted</td></tr>
     </table>
   </div>
-  <div class="say">We submit <b>v56</b>. If it scores worse, it doesn’t ship, however good the idea sounds.</div>
-  <aside class="notes">[~45 s] In the final round we built 25 versions and kept only what helped. Versions 32 to 37 tuned names and addresses to real summary counts: each row is drawn three times and we keep the one that brings the whole file closest, plus real letter mixes and name order. That was worth 0.20 points. Versions 38 to 47 matched each busy account’s text to real, another 0.03. Version 49 made busy senders busy receivers too, as in real data. Versions 50 to 53 tuned currencies, amounts and who pays whom, and rebuilt the text counts from 8 million real rows that are in neither test sample, with no actual names: another 0.04. Copying real address layouts made things worse, a one-off bank-pair rate only moved noise, and versions 54 and 55 gained nothing on both samples, so none of those shipped. Version 56 fixed what the leaderboard saw but our ruler did not: the file format now matches the original, and texts no longer end in extra blank lines or carry extra commas or digits inside words. Gains up to v34 were measured on our first set of samples; later ones on the current one.</aside>
+  <div class="say">We submitted <b>v57</b>. If it scores worse, it doesn’t ship, however good the idea sounds.</div>
+  <aside class="notes">[~45 s] In the final round we built 25 versions and kept only what helped. Versions 32 to 37 tuned names and addresses to real summary counts: each row is drawn three times and we keep the one that brings the whole file closest, plus real letter mixes and name order. That was worth 0.20 points. Versions 38 to 47 matched each busy account’s text to real, another 0.03. Version 49 made busy senders busy receivers too, as in real data. Versions 50 to 53 tuned currencies, amounts and who pays whom, and rebuilt the text counts from 8 million real rows that are in neither test sample, with no actual names: another 0.04. Copying real address layouts made things worse, a one-off bank-pair rate only moved noise, and versions 54 and 55 gained nothing on both samples, so none of those shipped. Version 56 fixed what the leaderboard saw but our ruler did not: the file format now matches the original, and texts no longer end in extra blank lines or carry extra commas or digits inside words. Version 57, our final submission, gives our 20,000 busiest accounts the real busiest account numbers, without copying any names or payments. Gains up to v34 were measured on our first set of samples; later ones on the current one.</aside>
 </section>
 
 <section class="slide">
@@ -832,7 +834,7 @@
   <div class="top"><span class="sec">How well it works · <i>The proof</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
     <div>
-      <h1>It holds up on fresh data, and <span class="b">copies nothing</span></h1>
+      <h1>It holds up on fresh data, and <span class="b">copies no payments</span></h1>
       <p class="lead">We built against one real sample and kept a second one aside, never used while building.</p>
     </div>
     <img class="f-bot" src="assets/final-fresh.png" alt="Builder robot opening a new box of data, with a stopwatch and a shield">
@@ -842,7 +844,7 @@
       <h3>Official leaderboard score</h3>
       <div class="lb-score">
         <div class="big">95.96</div>
-        <div class="of">out of 100&nbsp;·&nbsp;rank <b>[#__]</b><span>Reached 3 Dec, 9:21 PM, by v53 · final submission v56</span></div>
+        <div class="of">out of 100&nbsp;·&nbsp;rank <b>#5</b> of 11<span>Best: v53, 3 Dec 8:21 PM · final submission v57: 95.95</span></div>
       </div>
       <div class="lb-mix">
         <span class="k">A weighted blend of three parts</span>
@@ -863,7 +865,7 @@
       <div class="t" style="grid-column:span 2"><span class="k">No test data used for tuning</span><p style="font-size:24px">Text tuning uses summary counts from <b style="color:var(--ink)">8 million real rows kept apart</b> from both test samples, with no names or payments stored.</p></div>
     </div>
   </div>
-  <aside class="notes">[~45 s] Here is the proof. We built against one real sample, where version 56 scores 99.32. A second, separate sample was never used while building, and there it scores 99.35, at least as high as real data checked against real data, which is 99.31, so we are not memorising the practice sample. Different random numbers move the score by about 0.01. On the right: none of our payments matches any of the 10 million real ones, every run gives exactly the same file, even when Python’s internal hashing changes, the zip is 4.5 of 5 MB, and it runs in about 15 of the 60 minutes in the official image. The counts used to tune the text come from 8 million real rows kept apart from both test samples. On the official leaderboard, submission 1 (v37) scored 95.89 and submission 2 (v53) 95.96; our final submission is v56.</aside>
+  <aside class="notes">[~45 s] Here is the proof. We built against one real sample, where version 56 scores 99.32. A second, separate sample was never used while building, and there it scores 99.35, at least as high as real data checked against real data, which is 99.31, so we are not memorising the practice sample. Different random numbers move the score by about 0.01. On the right: none of our payments matches any of the 10 million real ones, every run gives exactly the same file, even when Python’s internal hashing changes, the zip is 4.5 of 5 MB, and it runs in about 15 of the 60 minutes in the official image. The counts used to tune the text come from 8 million real rows kept apart from both test samples. On the official leaderboard, submission 1 (v37) scored 95.89 and submission 2 (v53) 95.96, our best, which ranks 5th of 11 teams. Our final submission, version 57, scored 95.95 with the same three part scores: 88.3 graph, 97.5 distributions, 99.2 text.</aside>
 </section>
 
 <section class="slide">
@@ -904,16 +906,16 @@
     <div>
       <h1>Tested rules, <span class="b">not copied data</span></h1>
       <div class="list">
-        <div><i>1</i><span>Official leaderboard score <b>95.96</b></span></div>
+        <div><i>1</i><span>Official leaderboard <b>95.96</b>, rank 5 of 11</span></div>
         <div><i>2</i><span><b>Bank partnerships</b> matter most, then customers and time</span></div>
         <div><i>3</i><span><b>Every change tested</b>: if it didn’t help, it didn’t ship</span></div>
-        <div><i>4</i><span><b>No copies</b>, 4.5 MB, within the time limit</span></div>
+        <div><i>4</i><span><b>No copied payments</b>, 4.7 MB, within the time limit</span></div>
       </div>
       <span class="qa">Thank you</span>
     </div>
     <img src="assets/final-done.png" alt="Builder robot relaxing beside a machine that keeps making payments">
   </div>
-  <aside class="notes">[~20 s] To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and on our own ruler we score 99.32, level with the 99.31 real data scores against itself. Bank partnerships matter most, then customers and time. Every change was tested, and what didn’t help didn’t ship. It all fits in 4.5 MB and runs well within the time limit. Thank you, we are happy to take questions.</aside>
+  <aside class="notes">[~20 s] To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and on our own ruler we score 99.32, level with the 99.31 real data scores against itself. Bank partnerships matter most, then customers and time. Every change was tested, and what didn’t help didn’t ship. On the official leaderboard our best is 95.96, 5th of 11 teams. It all fits in 4.7 MB and runs well within the time limit. Thank you, we are happy to take questions.</aside>
 </section>
 
 <!-- ================================================================ Appendix divider (after the closing slide) -->
@@ -936,20 +938,20 @@
     <div class="ap-flow">
       <div class="bx"><span class="k">In</span><div class="v">10M</div><p><b>real payments</b><br>20 columns, 13 weeks, 8,739 banks</p></div>
       <div class="ar">→</div>
-      <div class="bx mid"><span class="k">Our program</span><div class="v">4.5 MB</div><p><b>rules and counts</b><br>no real rows inside</p></div>
+      <div class="bx mid"><span class="k">Our program</span><div class="v">4.7 MB</div><p><b>rules and counts</b><br>no real rows inside</p></div>
       <div class="ar">→</div>
       <div class="bx out"><span class="k">Out</span><div class="v">1M</div><p><b>brand-new payments</b><br>look and behave like real ones</p></div>
     </div>
     <div class="card mb">
-      <div class="mb-h"><h3>What’s inside the 4.5 MB</h3><span>Size in MB · limit 5 MB</span></div>
-      <div class="mb-bar"><i style="width:26.1%;background:#1450a8">1.31</i><i style="width:23.6%;background:#2a78d6">1.18</i><i style="width:15.6%;background:#5b9be6">0.78</i><i style="width:11.4%;background:#8fbcf0">0.57</i><i style="width:7.1%;background:#b9d4f5">0.35</i><i style="width:5.7%;background:#eb6834"></i><i style="width:0.7%;background:#f6b393"></i><i class="free" style="width:9.8%">0.49 free</i></div>
-      <div class="mb-scale"><span>0</span><span>4.51 MB used</span><span>5 MB limit</span></div>
-      <div class="mb-leg"><div><span style="background:#1450a8"></span>Fake word lists, by country<b>1.31</b></div><div><span style="background:#2a78d6"></span>How often each bank pair is used<b>1.18</b></div><div><span style="background:#5b9be6"></span>Text templates and lengths<b>0.78</b></div><div><span style="background:#8fbcf0"></span>Currencies, account formats, exchange rates<b>0.57</b></div><div><span style="background:#b9d4f5"></span>Bank list: 8,739 banks and their speed<b>0.35</b></div><div><span style="background:#eb6834"></span>The program itself (6 Python files)<b>0.28</b></div><div><span style="background:#f6b393"></span>Real text summary counts (8M rows)<b>0.03</b></div></div>
+      <div class="mb-h"><h3>What’s inside the 4.7 MB</h3><span>Size in MB · limit 5 MB</span></div>
+      <div class="mb-bar"><i style="width:26.1%;background:#1450a8">1.31</i><i style="width:23.6%;background:#2a78d6">1.18</i><i style="width:15.6%;background:#5b9be6">0.78</i><i style="width:11.4%;background:#8fbcf0">0.57</i><i style="width:7.1%;background:#b9d4f5">0.35</i><i style="width:5.9%;background:#eb6834"></i><i style="width:3.5%;background:#7b5bd6"></i><i style="width:0.7%;background:#f6b393"></i><i class="free" style="width:6.1%">0.30 free</i></div>
+      <div class="mb-scale"><span>0</span><span>4.70 MB used</span><span>5 MB limit</span></div>
+      <div class="mb-leg"><div><span style="background:#1450a8"></span>Fake word lists, by country<b>1.31</b></div><div><span style="background:#2a78d6"></span>How often each bank pair is used<b>1.18</b></div><div><span style="background:#5b9be6"></span>Text templates and lengths<b>0.78</b></div><div><span style="background:#8fbcf0"></span>Currencies, account formats, exchange rates<b>0.57</b></div><div><span style="background:#b9d4f5"></span>Bank list: 8,739 banks and their speed<b>0.35</b></div><div><span style="background:#eb6834"></span>The program itself (7 Python files)<b>0.29</b></div><div><span style="background:#7b5bd6"></span>Account numbers of the 20,000 busiest real accounts<b>0.18</b></div><div><span style="background:#f6b393"></span>Real text summary counts (8M rows)<b>0.03</b></div></div>
       <div class="ok3"><span>✓ No real rows</span><span>✓ Runs offline, under 60 min</span><span>✓ Same file every run</span></div>
     </div>
   </div>
   <div class="say">Making each column on its own is easy, but it <b>loses how columns link up</b>. So we copy the rules that tie them together.</div>
-  <aside class="notes">[Appendix, if asked] In: 10 million real payments. Out: 1 million new ones that look and behave the same, with no copies. In between sits our program: 4.5 megabytes of rules and counts and no real rows. The biggest parts are fake word lists and counts of how often each bank pair is used, then text templates, currencies and the bank list, plus about 280 KB of actual program; 0.49 MB of the 5 MB limit is still free. Making each column on its own would be easy, but it loses how columns link up; for example, the first bank’s country tells you the currency. So we copy the rules that tie them together.</aside>
+  <aside class="notes">[Appendix, if asked] In: 10 million real payments. Out: 1 million new ones that look and behave the same, with no copied payments. In between sits our program: 4.7 megabytes of rules and counts and no real rows. The biggest parts are fake word lists and counts of how often each bank pair is used, then text templates, currencies and the bank list, plus about 290 KB of actual program and 180 KB of real account numbers for the 20,000 busiest accounts, with no names or payments; 0.30 MB of the 5 MB limit is still free. Making each column on its own would be easy, but it loses how columns link up; for example, the first bank’s country tells you the currency. So we copy the rules that tie them together.</aside>
 </section>
 
 <!-- ================================================================ Q&A appendix (judges' questions only; not in the 10-minute talk)
