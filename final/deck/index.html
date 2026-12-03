@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>DDoS · Swift Datathon Final Pitch</title>
-<meta name="description" content="Team DDoS final round: we rebuilt Swift's payment data from rules, not copies. Score 99.26, where real data scores 99.31 against itself.">
+<link rel="icon" type="image/png" href="../../shared/assets/umdac-favicon.png">
+<meta name="description" content="Team DDoS final round: we rebuilt Swift's payment data from rules, not copies. Score 99.32 on our own ruler, level with the 99.31 real data scores against itself.">
 <link rel="stylesheet" href="../../preliminary/deck/style.css">
 <link rel="stylesheet" href="final.css?v=56">
 <link rel="stylesheet" href="zoey.css?v=1">
@@ -37,7 +38,7 @@
       </a>
     </div>
   </div>
-  <aside class="notes">[~30 s] Hi, we are Team DDoS. In round one we worked out how Swift’s 10 million fake payments were made. In this round we turned those findings into a program that writes 1 million brand-new payments in under 10 minutes, without copying any real ones. Our score is 99.26 out of 100. The best anyone can get is 99.31, because that is what real data scores when you check it against more real data.</aside>
+  <aside class="notes">[~30 s] Hi, we are Team DDoS. In round one we worked out how Swift’s 10 million fake payments were made. In this round we turned those findings into a program that writes 1 million brand-new payments in about 15 minutes, without copying any real ones. On our own ruler we score 99.32 out of 100. Real data checked against more real data scores 99.31, so we are level with real data.</aside>
 </section>
 
 <section class="slide">
@@ -89,7 +90,7 @@
   </div>
   <div class="say" style="margin-top:22px">Make a change. Test it. Keep it if it works.</div>
   <p class="cap" style="text-align:center;color:var(--ink-3);margin-top:12px">Internal development scorer — separate from the official leaderboard.</p>
-  <aside class="notes">[~40 s] Before building anything, we built a ruler. We took two separate million-row slices of the real data and scored one against the other: 99.31. That is the best possible, because even real data doesn’t match itself perfectly. A basic copy, where every column is made on its own, scores 81.92. Ours scores 99.26, which is 99.7% of the way from basic to best: only 0.05 points short. Technically, the score uses the two measures named in the brief: Jensen–Shannon distance for how columns look, and Theil’s U for how columns predict each other. The 81.92 was measured on our first set of samples.</aside>
+  <aside class="notes">[~40 s] Before building anything, we built a ruler. We took two separate million-row slices of the real data and scored one against the other: 99.31. That is the best possible, because even real data doesn’t match itself perfectly. A basic copy, where every column is made on its own, scores 81.92. Ours, version 56, scores 99.32: the whole way from basic to best, level with real data. Technically, the score uses the two measures named in the brief: Jensen–Shannon distance for how columns look, and Theil’s U for how columns predict each other. The 81.92 was measured on our first set of samples.</aside>
 </section>
 
 <section class="slide">
@@ -138,7 +139,7 @@
     <div class="st"><span class="n">5</span><h3>Amount</h3><p>Bigger for <b>companies</b>, then <b>rounded like people do</b></p></div>
     <div class="st"><span class="n">6</span><h3>Fraud</h3><p><b>6 fraud types</b>, each with its own pattern</p></div>
     <div class="st"><span class="n">7</span><h3>Names &amp; addresses</h3><p>Made-up names in each <b>country’s style</b></p></div>
-    <div class="st out"><span class="n">✓</span><h3>output.csv</h3><p><b>1 million payments</b>, 20 columns, in under 10 minutes</p></div>
+    <div class="st out"><span class="n">✓</span><h3>output.csv</h3><p><b>1 million payments</b>, 20 columns, in about 15 minutes</p></div>
   </div>
   <aside class="notes">[~35 s] Here is the program in one picture. Every payment goes through 7 steps in order: choose the banks and route, then the customers, the time, the currency, the amount, any fraud, and finally the names and addresses. Because each step uses what the earlier ones decided, the columns fit together the way they do in the real data. We never copy a real payment; we copy rules and counts.</aside>
 </section>
@@ -645,10 +646,10 @@
         <div class="r" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">Bank list</span><span class="tr"><i style="width:26%"></i></span><span class="vl" style="font-size:23px">0.33</span></div>
         <div class="r low" style="grid-template-columns:300px 1fr 70px"><span class="nm" style="font-size:23px">The code itself</span><span class="tr"><i style="width:16.7%"></i></span><span class="vl" style="font-size:23px">0.21</span></div>
       </div>
-      <div class="prog" style="margin-top:26px"><i style="width:87.9%"></i><b>4.39 MB used</b><span>5 MB</span></div>
+      <div class="prog" style="margin-top:26px"><i style="width:90.2%"></i><b>4.51 MB used</b><span>5 MB</span></div>
     </div>
   </div>
-  <aside class="notes">[~30 s] Decision two: what we store. We had 5 megabytes and could not copy rows. So we keep counts: how often each bank pair is used, which words exist. Never who. The biggest parts are fake word lists and bank-pair counts; the code itself is only 0.2 megabytes. In total 4.39 of 5. Counts can’t leak a real customer, and they still work on data we have never seen.</aside>
+  <aside class="notes">[~30 s] Decision two: what we store. We had 5 megabytes and could not copy rows. So we keep counts: how often each bank pair is used, which words exist. Never who. The biggest parts are fake word lists and bank-pair counts; the code itself is only 0.3 megabytes. In total 4.51 of 5. Counts can’t leak a real customer, and they still work on data we have never seen.</aside>
 </section>
 
 <section class="slide">
@@ -707,7 +708,7 @@
     <div class="why3">
       <div class="row"><span class="t bad">Problem</span><p>Each name looked fine, but the <b>whole file</b> was off: lengths, words, digits.</p></div>
       <div class="row"><span class="t ch">Choice</span><p>Make <b>3 versions</b> of each row’s text. Keep the one that moves the file <b>closest to real counts</b>.</p></div>
-      <div class="row wyr"><span class="t wy">Why</span><p>Counts come from <b>2M real rows kept apart</b> from our test samples. No names stored.</p></div>
+      <div class="row wyr"><span class="t wy">Why</span><p>Counts come from <b>8M real rows kept apart</b> from our test samples. No names stored.</p></div>
     </div>
     <div class="viz">
       <h3>Like trying on 3 sizes</h3>
@@ -719,13 +720,13 @@
       <h3 style="margin-top:26px;font-size:26px">Text gap to real data (lower is better)</h3>
       <div class="errs" style="margin-top:12px">
         <div class="e mid"><span class="nm">Before (v34)</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0101</span></div>
-        <div class="e"><span class="nm">Now (v37)</span><span class="tr"><i style="width:33.6%"></i></span><span class="vl">0.0034</span></div>
+        <div class="e"><span class="nm">Now (v56)</span><span class="tr"><i style="width:21.8%"></i></span><span class="vl">0.0022</span></div>
         <div class="e real"><span class="nm">Real vs real</span><span class="tr"><i style="width:24.8%"></i></span><span class="vl">0.0025</span></div>
       </div>
       <p class="cap" style="font-size:22px;margin-top:14px">Our biggest single gain in the final round: <b style="color:var(--ok)">+0.17 points</b></p>
     </div>
   </div>
-  <aside class="notes">[~45 s] Decision five: tuning the text. Each name looked fine on its own, but over the whole file the lengths, word counts and digits were off. Text was our biggest gap. So we make three versions of each row’s text and keep the one that brings the whole file closest to real summary counts, like trying on three sizes. The counts come from 2 million real rows kept apart from our test samples, and no names are stored. The text gap fell from 0.0101 to 0.0034, close to real data’s 0.0025. That was worth 0.17 points.</aside>
+  <aside class="notes">[~45 s] Decision five: tuning the text. Each name looked fine on its own, but over the whole file the lengths, word counts and digits were off. Text was our biggest gap. So we make three versions of each row’s text and keep the one that brings the whole file closest to real summary counts, like trying on three sizes. The counts come from 8 million real rows kept apart from our test samples, and no names are stored. Version 36 cut the text gap from 0.0101 to 0.0034, worth 0.17 points; later versions brought it to 0.0022, level with real data’s 0.0025.</aside>
 </section>
 
 <section class="slide">
@@ -739,58 +740,61 @@
   </div>
   <div class="card" style="padding:22px 28px">
     <div class="climb">
-      <svg viewBox="0 0 1000 470" preserveAspectRatio="none" aria-label="Points below the best possible score fall from 17.4 for a basic copy to 0.05 for version 37">
+      <svg viewBox="0 0 1000 470" preserveAspectRatio="none" aria-label="Points below the best possible score fall from 17.4 for a basic copy to 0.05 for version 37 and 0 for version 56">
         <line x1="10" y1="378" x2="990" y2="378" stroke="#dce5f0" stroke-width="2" vector-effect="non-scaling-stroke"/>
-        <polyline fill="none" stroke="#2a78d6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="50,40 140,113 230,152 320,179 410,201 500,225 590,242 680,262 770,277 860,279 950,360"/>
+        <polyline fill="none" stroke="#2a78d6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="50,40 132,113 214,152 295,179 377,201 459,225 541,242 623,262 705,277 786,279 868,360 950,378"/>
         
       </svg>
-      <i class="dot base" style="left:5%;top:40px"></i><i class="dot" style="left:14%;top:113px"></i><i class="dot" style="left:23%;top:152px"></i><i class="dot" style="left:32%;top:179px"></i><i class="dot" style="left:41%;top:201px"></i><i class="dot" style="left:50%;top:225px"></i><i class="dot" style="left:59%;top:242px"></i><i class="dot" style="left:68%;top:262px"></i><i class="dot" style="left:77%;top:277px"></i><i class="dot" style="left:86%;top:279px"></i><i class="dot hi" style="left:95%;top:360px"></i>
+      <i class="dot base" style="left:5%;top:40px"></i><i class="dot" style="left:13.18%;top:113px"></i><i class="dot" style="left:21.36%;top:152px"></i><i class="dot" style="left:29.55%;top:179px"></i><i class="dot" style="left:37.73%;top:201px"></i><i class="dot" style="left:45.91%;top:225px"></i><i class="dot" style="left:54.09%;top:242px"></i><i class="dot" style="left:62.27%;top:262px"></i><i class="dot" style="left:70.45%;top:277px"></i><i class="dot" style="left:78.64%;top:279px"></i><i class="dot" style="left:86.82%;top:360px"></i><i class="dot hi" style="left:95%;top:378px"></i>
       <div class="pt" style="left:calc(5% + 62px);top:18px">17.4</div>
-      <div class="pt" style="left:14%;top:61px">4.6</div>
-      <div class="pt" style="left:23%;top:100px">2.2</div>
-      <div class="pt" style="left:32%;top:127px">1.4</div>
-      <div class="pt" style="left:41%;top:149px">0.92</div>
-      <div class="pt" style="left:50%;top:173px">0.59</div>
-      <div class="pt" style="left:59%;top:190px">0.43</div>
-      <div class="pt" style="left:68%;top:210px">0.30</div>
-      <div class="pt" style="left:77%;top:225px">0.23</div>
-      <div class="pt" style="left:86%;top:227px">0.22</div>
-      <div class="pt hi" style="left:95%;top:308px">0.05</div>
+      <div class="pt" style="left:13.18%;top:61px">4.6</div>
+      <div class="pt" style="left:21.36%;top:100px">2.2</div>
+      <div class="pt" style="left:29.55%;top:127px">1.4</div>
+      <div class="pt" style="left:37.73%;top:149px">0.92</div>
+      <div class="pt" style="left:45.91%;top:173px">0.59</div>
+      <div class="pt" style="left:54.09%;top:190px">0.43</div>
+      <div class="pt" style="left:62.27%;top:210px">0.30</div>
+      <div class="pt" style="left:70.45%;top:225px">0.23</div>
+      <div class="pt" style="left:78.64%;top:227px">0.22</div>
+      <div class="pt" style="left:86.82%;top:308px">0.05</div>
+      <div class="pt hi" style="left:95%;top:326px">0.00</div>
       <div class="ax" style="left:5%"><b>Basic</b>copy</div>
-      <div class="ax" style="left:14%"><b>v1</b>all 7 steps</div>
-      <div class="ax" style="left:23%"><b>v2</b>network</div>
-      <div class="ax" style="left:32%"><b>v3</b>right order</div>
-      <div class="ax" style="left:41%"><b>v4</b>templates</div>
-      <div class="ax" style="left:50%"><b>v12</b>countries</div>
-      <div class="ax" style="left:59%"><b>v14</b>name lengths</div>
-      <div class="ax" style="left:68%"><b>v24</b>sampling</div>
-      <div class="ax" style="left:77%"><b>v28</b>round 1 end</div>
-      <div class="ax" style="left:86%"><b>v34</b>final round</div>
-      <div class="ax" style="left:95%"><b>v37</b>final</div>
+      <div class="ax" style="left:13.18%"><b>v1</b>all 7 steps</div>
+      <div class="ax" style="left:21.36%"><b>v2</b>network</div>
+      <div class="ax" style="left:29.55%"><b>v3</b>right order</div>
+      <div class="ax" style="left:37.73%"><b>v4</b>templates</div>
+      <div class="ax" style="left:45.91%"><b>v12</b>countries</div>
+      <div class="ax" style="left:54.09%"><b>v14</b>name lengths</div>
+      <div class="ax" style="left:62.27%"><b>v24</b>sampling</div>
+      <div class="ax" style="left:70.45%"><b>v28</b>round 1 end</div>
+      <div class="ax" style="left:78.64%"><b>v34</b>final round</div>
+      <div class="ax" style="left:86.82%"><b>v37</b>text tuning</div>
+      <div class="ax" style="left:95%"><b>v56</b>final</div>
     </div>
   </div>
-  <aside class="notes">[~30 s] This is how we got here. The line shows how far we were below the best possible score. The basic copy was 17.4 points away. Version 1, with all 7 steps, was 4.6 away. Getting the bank network and the order right took us to about 1. Many small text fixes brought us to 0.22, and the text tuning plus the name-order fix in version 37 closed most of the rest: 0.05 points away. The scale is logarithmic so the late steps are visible. Points up to v28 were measured on our first sample set.</aside>
+  <aside class="notes">[~30 s] This is how we got here. The line shows how far we were below the best possible score. The basic copy was 17.4 points away. Version 1, with all 7 steps, was 4.6 away. Getting the bank network and the order right took us to about 1. Many small text fixes brought us to 0.22, the text tuning plus the name-order fix in version 37 closed most of the rest, to 0.05 points, and versions 38 to 56 closed the last of it: version 56 is level with real data. The scale is logarithmic so the late steps are visible. Points up to v28 were measured on our first sample set.</aside>
 </section>
 
 <section class="slide">
   <div class="top"><span class="sec">How well it works · <i>Final-round changes</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
-    <div><h1>Five changes kept, <span class="b">one thrown away</span></h1></div>
+    <div><h1>Five steps kept, <span class="b">the rest thrown away</span></h1></div>
     <img class="f-bot" src="assets/final-sort.png" alt="Builder robot keeping five ticked cards and throwing one away">
   </div>
   <div class="card" style="margin-top:30px;padding:22px 26px">
     <table class="vt vt-tight">
       <tr><th style="width:11%">Version</th><th style="width:40%">What we changed</th><th>What happened</th><th style="width:15%;text-align:right">Points</th></tr>
-      <tr><td class="v">v32</td><td><b>Real letter mix in big senders’ names</b></td><td>Their names appear in many payments, so this fixes a lot at once</td><td class="g">+0.011 ✓ kept</td></tr>
-      <tr><td class="v">v33</td><td><b>Repeat payees and short account numbers</b></td><td>Both now match real data</td><td class="g">+0.014 ✓ kept</td></tr>
-      <tr><td class="v">v34</td><td><b>No blank lines in names and addresses</b></td><td>0.7% of our texts had one, and real data has none</td><td class="g">+0.004 ✓ kept</td></tr>
-      <tr class="bad"><td class="v">v35</td><td><b>Copy real address layouts per country</b></td><td>The layouts got better, but the details inside got worse</td><td class="g">−0.10 ✗ dropped</td></tr>
-      <tr><td class="v">v36</td><td><b>Tune text to real counts (draw 3, keep best)</b></td><td>Like trying on 3 sizes and keeping the best fit: each row is drawn 3 times, the closest to real is kept. Text gap: 0.0101 → 0.0033</td><td class="g">+0.17 ✓ kept</td></tr>
-      <tr><td class="v">v37</td><td><b>Real name order, real letter mix</b></td><td>Surname-first names gone (5.5% → 0%, real 0.05%). Letter-mix gap almost halved</td><td class="g">±0.00 ✓ kept</td></tr>
+      <tr><td class="v">v32–37</td><td><b>Tune text to real counts (draw 3, keep best)</b></td><td>Plus real letter mix and name order. Text gap: 0.0101 → 0.0034</td><td class="g">+0.20 ✓ kept</td></tr>
+      <tr><td class="v">v38–47</td><td><b>Match each busy account’s text to real</b></td><td>Text gap: 0.0034 → 0.0024</td><td class="g">+0.03 ✓ kept</td></tr>
+      <tr><td class="v">v49</td><td><b>Busy senders are also busy receivers</b></td><td>Link between what an account sends and receives: 0.19 → 0.82 (real 0.82)</td><td class="g">±0.00 ✓ kept</td></tr>
+      <tr><td class="v">v50–53</td><td><b>Currencies, amounts and who pays whom</b></td><td>Text counts now from 8M real rows kept apart</td><td class="g">+0.04 ✓ kept</td></tr>
+      <tr class="bad"><td class="v">v35, v48</td><td><b>Copy address layouts; one-off bank pairs</b></td><td>Details got worse; the other only moved noise</td><td class="g">−0.10 ✗ dropped</td></tr>
+      <tr class="bad"><td class="v">v54–55</td><td><b>More network and text tweaks</b></td><td>No gain on both samples beyond run-to-run noise</td><td class="g">±0.00 ✗ not shipped</td></tr>
+      <tr><td class="v">v56</td><td><b>Fix what the leaderboard saw</b></td><td>File format like the original; no extra blank last lines, commas or digits inside words</td><td class="g">±0.00 ✓ kept</td></tr>
     </table>
   </div>
-  <div class="say">We submit <b>v37</b>. If it scores worse, it doesn’t ship, however good the idea sounds.</div>
-  <aside class="notes">[~45 s] In the final round we tried six changes and kept five. Real letter mixes for big senders’ names, repeat payees and old customers’ account numbers, and removing blank lines. The biggest was version 36: we tune names and addresses to real summary counts, such as how long they are and how many words and digits they have. Each row is drawn three times and we keep the version that brings the whole file closest to those counts. That added 0.17 points. Version 37 then fixed name order, removing surname-first names that real data almost never has, and brought the letter mix of names closer to real; the main score stayed the same, and our extra checks rose from 99.19 to 99.22. The counts come from 2 million real rows that are not in either test sample, and they hold no actual names. One idea, copying real address layouts, made things worse and was dropped. Gains for v32 to v34 were measured on our first set of samples; v35 and v36 on the current one.</aside>
+  <div class="say">We submit <b>v56</b>. If it scores worse, it doesn’t ship, however good the idea sounds.</div>
+  <aside class="notes">[~45 s] In the final round we built 25 versions and kept only what helped. Versions 32 to 37 tuned names and addresses to real summary counts: each row is drawn three times and we keep the one that brings the whole file closest, plus real letter mixes and name order. That was worth 0.20 points. Versions 38 to 47 matched each busy account’s text to real, another 0.03. Version 49 made busy senders busy receivers too, as in real data. Versions 50 to 53 tuned currencies, amounts and who pays whom, and rebuilt the text counts from 8 million real rows that are in neither test sample, with no actual names: another 0.04. Copying real address layouts made things worse, a one-off bank-pair rate only moved noise, and versions 54 and 55 gained nothing on both samples, so none of those shipped. Version 56 fixed what the leaderboard saw but our ruler did not: the file format now matches the original, and texts no longer end in extra blank lines or carry extra commas or digits inside words. Gains up to v34 were measured on our first set of samples; later ones on the current one.</aside>
 </section>
 
 <section class="slide">
@@ -804,24 +808,24 @@
   </div>
   <div class="pill4" style="margin-top:26px">
     <div class="pm"><h3>Columns look right</h3>
-      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0097</span></div>
-      <div class="row re"><span>Real</span><span class="tr"><i style="width:94.1%"></i></span><span class="vl">0.0092</span></div>
-      <p class="verdict ok">✓ Close: 0.02 points lost</p></div>
+      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0092</span></div>
+      <div class="row re"><span>Real</span><span class="tr"><i style="width:99.9%"></i></span><span class="vl">0.0092</span></div>
+      <p class="verdict ok">✓ Same as real data</p></div>
     <div class="pm"><h3>Columns move together</h3>
-      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0006</span></div>
-      <div class="row re"><span>Real</span><span class="tr"><i style="width:49.2%"></i></span><span class="vl">0.0003</span></div>
+      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0005</span></div>
+      <div class="row re"><span>Real</span><span class="tr"><i style="width:57.0%"></i></span><span class="vl">0.0003</span></div>
       <p class="verdict ok">✓ Both tiny: 0.01 points lost</p></div>
     <div class="pm"><h3>Bank network</h3>
-      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0232</span></div>
-      <div class="row re"><span>Real</span><span class="tr"><i style="width:98.4%"></i></span><span class="vl">0.0229</span></div>
+      <div class="row us"><span>Ours</span><span class="tr"><i style="width:96.0%"></i></span><span class="vl">0.0219</span></div>
+      <div class="row re"><span>Real</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0228</span></div>
       <p class="verdict ok">✓ Same as real data</p></div>
     <div class="pm"><h3>Names &amp; addresses</h3>
-      <div class="row us"><span>Ours</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0033</span></div>
-      <div class="row re"><span>Real</span><span class="tr"><i style="width:75.2%"></i></span><span class="vl">0.0025</span></div>
-      <p class="verdict ok">✓ Close now: 0.02 points lost (was 0.19)</p></div>
+      <div class="row us"><span>Ours</span><span class="tr"><i style="width:89.6%"></i></span><span class="vl">0.0022</span></div>
+      <div class="row re"><span>Real</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.0025</span></div>
+      <p class="verdict ok">✓ Same as real data (was 0.19 points lost)</p></div>
   </div>
-  <div class="say">Total gap: just <b>0.05 points</b>. What’s left: receivers’ name lengths are fixed per account, and our ruler is our best guess at the official formula.</div>
-  <aside class="notes">[~35 s] Where are the last points? Our score has four parts, and all four are now close to real data checked against itself. Names and addresses used to be the big gap, 0.19 points; after the version 36 text tuning they lose only 0.02. Altogether we are 0.05 points below the best possible, spread over all four parts, so there is no single big weakness left.</aside>
+  <div class="say">On our ruler, v56 is <b>level with real data</b> (99.32 vs 99.31). But the official Graph score (88.3) shows a gap our ruler can’t see.</div>
+  <aside class="notes">[~35 s] Where are the last points? Our score has four parts, and all four are now close to real data checked against itself. Names and addresses used to be the big gap, 0.19 points; now they match real data, and so do the columns and the bank network. Only how columns move together is still 0.01 points behind. Altogether version 56 scores 99.32 against real data’s 99.31, so on our ruler there is nothing left. The official leaderboard disagrees on one part: its graph score is 88.3, so it checks the network in a way our ruler does not, and that is where the remaining points are.</aside>
 </section>
 
 <section class="slide">
@@ -838,7 +842,7 @@
       <h3>Official leaderboard score</h3>
       <div class="lb-score">
         <div class="big">95.96</div>
-        <div class="of">out of 100&nbsp;·&nbsp;rank <b>[#__]</b><span>Reached 3 Dec, 9:21 PM</span></div>
+        <div class="of">out of 100&nbsp;·&nbsp;rank <b>[#__]</b><span>Reached 3 Dec, 9:21 PM, by v53 · final submission v56</span></div>
       </div>
       <div class="lb-mix">
         <span class="k">A weighted blend of three parts</span>
@@ -854,12 +858,12 @@
     <div class="chk" style="flex:1;grid-template-columns:repeat(2,1fr);gap:16px">
       <div class="t"><span class="k">Copied payments</span><div class="v">0 <small>of 10M</small></div><span class="ok">✓ Passed</span></div>
       <div class="t"><span class="k">Repeatable</span><div class="v">Same file</div><p>Every run gives exactly the same output</p><span class="ok">✓ Passed</span></div>
-      <div class="t"><span class="k">Size</span><div class="v">4.4 <small>of 5 MB</small></div><span class="ok">✓ Passed</span></div>
-      <div class="t"><span class="k">Time</span><div class="v">~9 <small>of 60 min</small></div><p>Official Docker image</p><span class="ok">✓ Passed</span></div>
-      <div class="t" style="grid-column:span 2"><span class="k">No test data used for tuning</span><p style="font-size:24px">Text tuning uses summary counts from <b style="color:var(--ink)">2 million real rows kept apart</b> from both test samples, with no names or payments stored.</p></div>
+      <div class="t"><span class="k">Size</span><div class="v">4.5 <small>of 5 MB</small></div><span class="ok">✓ Passed</span></div>
+      <div class="t"><span class="k">Time</span><div class="v">~15 <small>of 60 min</small></div><p>Official Docker image</p><span class="ok">✓ Passed</span></div>
+      <div class="t" style="grid-column:span 2"><span class="k">No test data used for tuning</span><p style="font-size:24px">Text tuning uses summary counts from <b style="color:var(--ink)">8 million real rows kept apart</b> from both test samples, with no names or payments stored.</p></div>
     </div>
   </div>
-  <aside class="notes">[~45 s] Here is the proof. We built against one real sample, where we score 99.26. A second, separate sample was never used while building, and there we score 99.31, the same as real data checked against real data, so we are not memorising the practice sample. Different random numbers move the score by about 0.01. On the right: none of our payments matches any of the 10 million real ones, every run gives exactly the same file, even when Python’s internal hashing changes, the zip is 4.4 of 5 MB, and it runs in about 9 of the 60 minutes in the official image. The counts used to tune the text come from 2 million real rows kept apart from both test samples. With extra checks of our own, such as how accounts link up, the score is 99.22. [Fill in the official leaderboard scores for submissions 1 and 2.]</aside>
+  <aside class="notes">[~45 s] Here is the proof. We built against one real sample, where version 56 scores 99.32. A second, separate sample was never used while building, and there it scores 99.35, at least as high as real data checked against real data, which is 99.31, so we are not memorising the practice sample. Different random numbers move the score by about 0.01. On the right: none of our payments matches any of the 10 million real ones, every run gives exactly the same file, even when Python’s internal hashing changes, the zip is 4.5 of 5 MB, and it runs in about 15 of the 60 minutes in the official image. The counts used to tune the text come from 8 million real rows kept apart from both test samples. On the official leaderboard, submission 1 (v37) scored 95.89 and submission 2 (v53) 95.96; our final submission is v56.</aside>
 </section>
 
 <section class="slide">
@@ -902,14 +906,14 @@
       <div class="list">
         <div><i>1</i><span>Official leaderboard score <b>95.96</b></span></div>
         <div><i>2</i><span><b>Bank partnerships</b> matter most, then customers and time</span></div>
-        <div><i>3</i><span><b>Every change tested</b>: five kept, one dropped</span></div>
-        <div><i>4</i><span><b>No copies</b>, 4.4 MB, within the time limit</span></div>
+        <div><i>3</i><span><b>Every change tested</b>: if it didn’t help, it didn’t ship</span></div>
+        <div><i>4</i><span><b>No copies</b>, 4.5 MB, within the time limit</span></div>
       </div>
       <span class="qa">Thank you</span>
     </div>
     <img src="assets/final-done.png" alt="Builder robot relaxing beside a machine that keeps making payments">
   </div>
-  <aside class="notes">[~20 s] To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and scored 99.26 where the best possible is 99.31. Bank partnerships matter most, then customers and time. Every change was tested, and we dropped the one that didn’t help. It all fits in 4.4 MB and runs well within the time limit. Thank you, we are happy to take questions.</aside>
+  <aside class="notes">[~20 s] To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and on our own ruler we score 99.32, level with the 99.31 real data scores against itself. Bank partnerships matter most, then customers and time. Every change was tested, and what didn’t help didn’t ship. It all fits in 4.5 MB and runs well within the time limit. Thank you, we are happy to take questions.</aside>
 </section>
 
 <!-- ================================================================ Appendix divider (after the closing slide) -->
@@ -932,20 +936,20 @@
     <div class="ap-flow">
       <div class="bx"><span class="k">In</span><div class="v">10M</div><p><b>real payments</b><br>20 columns, 13 weeks, 8,739 banks</p></div>
       <div class="ar">→</div>
-      <div class="bx mid"><span class="k">Our program</span><div class="v">4.4 MB</div><p><b>rules and counts</b><br>no real rows inside</p></div>
+      <div class="bx mid"><span class="k">Our program</span><div class="v">4.5 MB</div><p><b>rules and counts</b><br>no real rows inside</p></div>
       <div class="ar">→</div>
       <div class="bx out"><span class="k">Out</span><div class="v">1M</div><p><b>brand-new payments</b><br>look and behave like real ones</p></div>
     </div>
     <div class="card mb">
-      <div class="mb-h"><h3>What’s inside the 4.4 MB</h3><span>Size in MB · limit 5 MB</span></div>
-      <div class="mb-bar"><i style="width:25.8%;background:#1450a8">1.29</i><i style="width:23.6%;background:#2a78d6">1.18</i><i style="width:15.6%;background:#5b9be6">0.78</i><i style="width:11.4%;background:#8fbcf0">0.57</i><i style="width:6.6%;background:#b9d4f5">0.33</i><i style="width:4.2%;background:#eb6834"></i><i style="width:0.6%;background:#f6b393"></i><i class="free" style="width:12.2%">0.61 free</i></div>
-      <div class="mb-scale"><span>0</span><span>4.39 MB used</span><span>5 MB limit</span></div>
-      <div class="mb-leg"><div><span style="background:#1450a8"></span>Fake word lists, by country<b>1.29</b></div><div><span style="background:#2a78d6"></span>How often each bank pair is used<b>1.18</b></div><div><span style="background:#5b9be6"></span>Text templates and lengths<b>0.78</b></div><div><span style="background:#8fbcf0"></span>Currencies, account formats, exchange rates<b>0.57</b></div><div><span style="background:#b9d4f5"></span>Bank list: 8,739 banks and their speed<b>0.33</b></div><div><span style="background:#eb6834"></span>The program itself (6 Python files)<b>0.21</b></div><div><span style="background:#f6b393"></span>Real text summary counts (v36)<b>0.03</b></div></div>
+      <div class="mb-h"><h3>What’s inside the 4.5 MB</h3><span>Size in MB · limit 5 MB</span></div>
+      <div class="mb-bar"><i style="width:26.1%;background:#1450a8">1.31</i><i style="width:23.6%;background:#2a78d6">1.18</i><i style="width:15.6%;background:#5b9be6">0.78</i><i style="width:11.4%;background:#8fbcf0">0.57</i><i style="width:7.1%;background:#b9d4f5">0.35</i><i style="width:5.7%;background:#eb6834"></i><i style="width:0.7%;background:#f6b393"></i><i class="free" style="width:9.8%">0.49 free</i></div>
+      <div class="mb-scale"><span>0</span><span>4.51 MB used</span><span>5 MB limit</span></div>
+      <div class="mb-leg"><div><span style="background:#1450a8"></span>Fake word lists, by country<b>1.31</b></div><div><span style="background:#2a78d6"></span>How often each bank pair is used<b>1.18</b></div><div><span style="background:#5b9be6"></span>Text templates and lengths<b>0.78</b></div><div><span style="background:#8fbcf0"></span>Currencies, account formats, exchange rates<b>0.57</b></div><div><span style="background:#b9d4f5"></span>Bank list: 8,739 banks and their speed<b>0.35</b></div><div><span style="background:#eb6834"></span>The program itself (6 Python files)<b>0.28</b></div><div><span style="background:#f6b393"></span>Real text summary counts (8M rows)<b>0.03</b></div></div>
       <div class="ok3"><span>✓ No real rows</span><span>✓ Runs offline, under 60 min</span><span>✓ Same file every run</span></div>
     </div>
   </div>
   <div class="say">Making each column on its own is easy, but it <b>loses how columns link up</b>. So we copy the rules that tie them together.</div>
-  <aside class="notes">[Appendix, if asked] In: 10 million real payments. Out: 1 million new ones that look and behave the same, with no copies. In between sits our program: 4.4 megabytes of rules and counts and no real rows. The biggest parts are fake word lists and counts of how often each bank pair is used, then text templates, currencies and the bank list, plus about 210 KB of actual program; 0.61 MB of the 5 MB limit is still free. Making each column on its own would be easy, but it loses how columns link up; for example, the first bank’s country tells you the currency. So we copy the rules that tie them together.</aside>
+  <aside class="notes">[Appendix, if asked] In: 10 million real payments. Out: 1 million new ones that look and behave the same, with no copies. In between sits our program: 4.5 megabytes of rules and counts and no real rows. The biggest parts are fake word lists and counts of how often each bank pair is used, then text templates, currencies and the bank list, plus about 280 KB of actual program; 0.49 MB of the 5 MB limit is still free. Making each column on its own would be easy, but it loses how columns link up; for example, the first bank’s country tells you the currency. So we copy the rules that tie them together.</aside>
 </section>
 
 <!-- ================================================================ Q&A appendix (judges' questions only; not in the 10-minute talk)
