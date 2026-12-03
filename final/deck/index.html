@@ -22,7 +22,7 @@
     <div>
       <span class="team-tag">Team DDoS</span>
       <h1 class="t-title">We rebuilt Swift’s payments from <span>rules, not copies</span></h1>
-      <div class="t-score"><span class="big">99.26</span><span class="of">/ 100</span><span class="vs">The best possible is <b>99.31</b>: real data checked against itself</span></div>
+      <div class="t-score"><span class="big">95.96</span><span class="of">/ 100</span><span class="vs">on the official leaderboard — rebuilt from rules, not copies</span></div>
       <div class="people">
         <div class="person"><img src="../../preliminary/deck/assets/cheekeat.jpg" alt="Tan Chee Keat"><b>Tan Chee Keat</b></div>
         <div class="person"><img src="../../preliminary/deck/assets/junonn.jpg" alt="Yong Jun Onn"><b>Yong Jun Onn</b></div>
@@ -47,10 +47,10 @@
   </div>
   <div class="agenda">
     <div class="ag"><span class="n">1</span><h3>How we worked</h3><p>How we measured “good”, and how a guess becomes a rule</p><span class="pg">Slides 3–4</span></div>
-    <div class="ag"><span class="n">2</span><h3>What we found</h3><p>The rules behind the data, and which ones matter most</p><span class="pg">Slides 5–16</span></div>
-    <div class="ag"><span class="n">3</span><h3>How we built it</h3><p>Code design and five decisions</p><span class="pg">Slides 17–22</span></div>
-    <div class="ag"><span class="n">4</span><h3>How well it works</h3><p>Progress, what we kept and dropped, and proof</p><span class="pg">Slides 23–26</span></div>
-    <div class="ag last"><span class="n">5</span><h3>Why banks care</h3><p>What these rules say about real payments</p><span class="pg">Slides 27–28</span></div>
+    <div class="ag"><span class="n">2</span><h3>What we found</h3><p>The rules behind the data, and which ones matter most</p><span class="pg">Slides 5–17</span></div>
+    <div class="ag"><span class="n">3</span><h3>How we built it</h3><p>Code design and five decisions</p><span class="pg">Slides 18–23</span></div>
+    <div class="ag"><span class="n">4</span><h3>How well it works</h3><p>Progress, what we kept and dropped, and proof</p><span class="pg">Slides 24–27</span></div>
+    <div class="ag last"><span class="n">5</span><h3>Why banks care</h3><p>What these rules say about real payments</p><span class="pg">Slides 28–29</span></div>
   </div>
   <aside class="notes">[~15 s] We follow the brief: how we worked, what we found, how we built it, how well it works, and why it matters for banks.</aside>
 </section>
@@ -64,16 +64,30 @@
     </div>
     <img class="f-bot" src="assets/final-ruler.png" alt="Builder robot measuring two bars of almost equal height with a ruler">
   </div>
-  <div class="grid g3" style="margin-top:30px">
-    <div class="num"><div class="v" style="color:var(--ink-3)">81.92</div><div class="l"><b>Basic copy.</b> Each column made on its own, ignoring the others</div></div>
-    <div class="num" style="background:var(--grad);border:0;box-shadow:0 12px 28px rgba(20,80,168,.25)"><div class="v" style="color:#fff">99.26</div><div class="l" style="color:#fff"><b style="color:#fff">Our program (v36).</b> 1 million new payments</div></div>
-    <div class="num"><div class="v o">99.31</div><div class="l"><b>Best possible.</b> Real data checked against other real data</div></div>
+  <div class="grid g2" style="margin-top:24px;gap:28px;align-items:stretch">
+    <div class="viz">
+      <h3>Do the columns look right?</h3>
+      <div class="legend" style="margin:4px 0 14px"><span><i style="background:var(--gray)"></i>Original data</span><span><i style="background:var(--blue)"></i>Generated data</span></div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-around;gap:20px;height:150px;padding:0 8px">
+        <div style="display:flex;align-items:flex-end;gap:6px;height:100%"><div style="width:26px;height:72%;background:var(--gray);border-radius:4px 4px 0 0"></div><div style="width:26px;height:68%;background:var(--blue);border-radius:4px 4px 0 0"></div></div>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:100%"><div style="width:26px;height:100%;background:var(--gray);border-radius:4px 4px 0 0"></div><div style="width:26px;height:94%;background:var(--blue);border-radius:4px 4px 0 0"></div></div>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:100%"><div style="width:26px;height:46%;background:var(--gray);border-radius:4px 4px 0 0"></div><div style="width:26px;height:50%;background:var(--blue);border-radius:4px 4px 0 0"></div></div>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:100%"><div style="width:26px;height:80%;background:var(--gray);border-radius:4px 4px 0 0"></div><div style="width:26px;height:76%;background:var(--blue);border-radius:4px 4px 0 0"></div></div>
+      </div>
+      <p class="cap" style="margin-top:14px"><b style="color:var(--ink)">Jensen–Shannon distance</b> — compare the distributions.<br><span style="color:var(--ink-3)">Illustrative example.</span></p>
+    </div>
+    <div class="viz">
+      <h3>Do the columns work together?</h3>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px 0 14px">
+        <div style="padding:14px 26px;border-radius:12px;background:#eef3fa;font-size:26px">First bank: <b style="color:var(--ink)">Malaysia</b></div>
+        <div style="font-size:34px;color:var(--orange);line-height:0.8">↓</div>
+        <div style="padding:14px 26px;border-radius:12px;background:#eef3fa;font-size:26px">Most likely currency: <b style="color:var(--blue)">MYR</b></div>
+      </div>
+      <p class="cap" style="margin-top:6px"><b style="color:var(--ink)">Theil's U</b> — compare relationships between columns.<br><span style="color:var(--ink-3)">Illustrative example.</span></p>
+    </div>
   </div>
-  <div class="viz" style="margin-top:26px">
-    <h3>How far we got, from a basic copy to the best possible</h3>
-    <div class="prog"><i style="width:99.7%"></i><b><em class="pv">99.7%</em> of the way</b></div>
-    <p class="analogy"><span class="al">In plain terms</span>Two photos of the same crowd never match perfectly. That’s why even real data scores 99.31, not 100.</p>
-  </div>
+  <div class="say" style="margin-top:22px">Make a change. Test it. Keep it if it works.</div>
+  <p class="cap" style="text-align:center;color:var(--ink-3);margin-top:12px">Internal development scorer — separate from the official leaderboard.</p>
   <aside class="notes">[~40 s] Before building anything, we built a ruler. We took two separate million-row slices of the real data and scored one against the other: 99.31. That is the best possible, because even real data doesn’t match itself perfectly. A basic copy, where every column is made on its own, scores 81.92. Ours scores 99.26, which is 99.7% of the way from basic to best: only 0.05 points short. Technically, the score uses the two measures named in the brief: Jensen–Shannon distance for how columns look, and Theil’s U for how columns predict each other. The 81.92 was measured on our first set of samples.</aside>
 </section>
 
@@ -423,30 +437,42 @@
 <section class="slide">
   <div class="top"><span class="sec">Finding 3 · <i>Amounts and exchange rates</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
-    <div><h1 style="font-size:56px">How an amount is <span class="b">built and rounded</span></h1></div>
+    <div><h1 style="font-size:44px">How an amount is <span class="b">built and rounded</span></h1></div>
     <img class="f-bot" src="assets/final-moneyjar.png" alt="Builder robot giving a thumbs up while sitting on a glass jar full of banknotes">
   </div>
-  <div class="viz" style="margin-top:22px">
-    <h3>Amount in US dollars, before rounding</h3>
+  <div class="viz" style="margin-top:8px">
+    <h3>Step 1 · Build the amount in US dollars</h3>
     <div class="formula">
       <div class="term"><b>Country base</b><span>each sending country</span></div><span class="op">×</span>
-      <div class="term"><b>×2.7</b><span>big (high-tier) bank</span></div><span class="op">×</span>
+      <div class="term"><b>×2.7</b><span>if a high-tier bank</span></div><span class="op">×</span>
       <div class="term"><b>×7.4</b><span>sender is a company</span></div><span class="op">×</span>
       <div class="term"><b>×7.4</b><span>receiver is a company</span></div><span class="op">×</span>
       <div class="term"><b>Random spread</b><span>log-normal</span></div>
     </div>
   </div>
-  <div class="grid g2" style="margin-top:22px">
+  <div class="viz" style="margin-top:8px">
+    <h3>Step 2 · Set in local currency, round, convert back&nbsp;&nbsp;<span style="font-weight:400;color:var(--ink-3);font-size:19px">— example at 1 USD = RM 4.50 (illustrative)</span></h3>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px">
+      <div style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--blue)">$112.37</div><div style="font-size:17px;color:var(--ink-3)">USD base</div></div>
+      <span style="font-size:21px;color:var(--ink-3)">→&nbsp;×4.50&nbsp;→</span>
+      <div style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--ink)">RM 505.67</div><div style="font-size:17px;color:var(--ink-3)">local amount</div></div>
+      <span style="font-size:21px;color:var(--ink-3)">→&nbsp;round&nbsp;→</span>
+      <div style="text-align:center"><div style="font-size:54px;font-weight:800;color:var(--orange);line-height:1">RM 500</div><div style="font-size:17px;color:var(--ink-3)">people pay round numbers</div></div>
+      <span style="font-size:21px;color:var(--ink-3)">→&nbsp;÷4.50&nbsp;→</span>
+      <div style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--blue)">$111.11</div><div style="font-size:17px;color:var(--ink-3)">stored in USD</div></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:8px">
     <div class="viz">
-      <h3>Rounding, in the local currency</h3>
+      <h3>Step 3 · How often amounts are rounded</h3>
       <div class="stack"><div class="s1" style="width:62.2%">62.2% exact</div><div class="s2" style="width:21.6%">21.6%</div><div class="so" style="width:16.2%">16.2%</div></div>
       <div class="legend"><span><i style="background:var(--blue)"></i>exact cents</span><span><i style="background:var(--sky)"></i>whole number</span><span><i style="background:var(--orange)"></i>round steps</span></div>
       <p class="cap">Round steps: 1 or 5 (5.8%), 1 digit (4.6%), 2 digits (2.6%), 1/2.5/5/7.5 (2.1%), 3 digits (1.1%)</p>
     </div>
     <div class="viz">
-      <h3>Exchange rates</h3>
-      <p class="cap">Each currency moves up to <b style="color:var(--ink)">±1.5% per day</b>, changing exactly at midnight UTC. Even pegged currencies drift.</p>
-      <p class="cap" style="margin-top:12px">USD amount = local amount ÷ that day’s rate. Every currency uses <b style="color:var(--ink)">2 decimals</b>, even yen.</p>
+      <h3>Step 4 · Exchange rates we recovered</h3>
+      <p class="cap">Read straight off the round local amounts (1,000 / 5,000 / 10,000 × the day's rate) — recovered for 11 currencies over 90–92 days.</p>
+      <p class="cap" style="margin-top:10px">Each rate moves <b style="color:var(--ink)">±1.5% per day</b> (uniform), switching exactly at <b style="color:var(--ink)">midnight UTC</b> — <b style="color:var(--ink)">849 / 849</b> near-midnight checks agree. Even pegged currencies drift.</p>
     </div>
   </div>
   <aside class="notes">[~35 s] An amount starts from a base level for the sending country, then gets bigger for a high-tier bank, about 2.7 times, and for each side that is a company, about 7.4 times each, with a random spread on top. It is converted into the local currency and rounded the way people do: 62% keep exact cents, 22% become whole numbers, and 16% snap to round steps like 500 or 2,500. Exchange rates move by up to 1.5% a day, changing exactly at midnight UTC, and every currency uses two decimals, even the yen.</aside>
@@ -493,28 +519,57 @@
 </section>
 
 <section class="slide slide-embed" style="padding:0">
-  <iframe class="embed" src="mirror_demo.html" title="The mirror: the same account as customer n and as customer 1,000,000 − n" width="1920" height="1080" style="display:block;width:1920px;height:1080px;border:0"></iframe>
-  <aside class="notes">[~45 s] Same account, same bank, same money. But when an account receives, Swift's program writes the name, address and type of customer 1,000,000 − n, the other end of the customer list. Bend the list into a circle and it's a mirror. We checked it on all 10 million payments: address country matched for 36,298 of 36,298 testable receivers, type for 41,293 of 41,293.</aside>
+  <iframe class="embed" src="mirror_demo.html?start=0" title="The mirror, step 1: on a world map, the sender's and receiver's countries look unrelated" width="1920" height="1080" style="display:block;width:1920px;height:1080px;border:0"></iframe>
+  <aside class="notes">[~25 s] Same account, same bank, same money. Pick any country: an account that sends also receives, but as a receiver its name, address and type belong to a different customer, customer 1,000,000 minus n. On a world map that looks random, sender in one country, receiver in another. Press the arrow to see why.</aside>
+</section>
+
+<section class="slide slide-embed" style="padding:0;position:relative">
+  <iframe class="embed" src="mirror_demo.html?start=1&amp;active=1" title="The mirror, step 2: bend the customer list into a circle and customer n faces customer 1,000,000 − n" width="1920" height="1080" style="display:block;width:1920px;height:1080px;border:0"></iframe>
+  <div class="mirror-evidence" style="position:absolute;left:0;right:0;bottom:0;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 30px;padding:16px 26px 22px;background:linear-gradient(to top,rgba(255,255,255,0.97) 62%,rgba(255,255,255,0));font-size:22px;color:var(--ink-3)">
+    <span><b style="color:var(--blue);font-size:27px">36,298 / 36,298</b> address countries matched</span>
+    <span><b style="color:var(--blue);font-size:27px">41,293 / 41,293</b> customer types matched</span>
+    <span><b style="color:var(--orange);font-size:27px">100%</b> of testable cases</span>
+    <span style="width:100%;text-align:center;color:var(--ink);font-weight:700;font-size:25px;margin-top:2px">Same account. Same bank. Only the customer profile changes.</span>
+  </div>
+  <aside class="notes">[~25 s] Bend the customer list into a circle and it's a mirror: customer n and customer 1,000,000 minus n sit opposite each other. So when an account receives, Swift writes the name, address and type of its mirror customer. We checked it on all 10 million payments: address country matched for 36,298 of 36,298 testable receivers, and type for 41,293 of 41,293.</aside>
 </section>
 
 <section class="slide">
-  <div class="top"><span class="sec">Finding 5 · <i>Fraud and mistakes</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="top"><span class="sec">Finding 5 · <i>How anomalies are made</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
     <div>
-      <h1>Six fraud types, each with <span class="b">its own fingerprint</span></h1>
-      <p class="lead">Rare (7 in every 10,000 payments), but each one is easy to spot once you know the pattern.</p>
+      <h1>Not all payments are <span class="b">generated the same way</span></h1>
+      <p class="lead">A normal payment is generated on its own. A romance scam is generated as one connected series.</p>
     </div>
     <img class="f-bot" src="assets/final-fraud.png" alt="Builder robot inspecting six different fingerprints with a magnifying glass">
   </div>
-  <div class="fr6">
-    <div class="card"><h3>Romance scam</h3><p>A person sends 2–8 payments that <b>keep growing</b></p><div class="cnt"><i style="width:220px"></i><span>2,476</span></div></div>
-    <div class="card"><h3>Fat-finger mistake</h3><p>A normal amount with the <b>decimal point in the wrong place</b></p><div class="cnt"><i style="width:172px"></i><span>1,940</span></div></div>
-    <div class="card"><h3>CEO scam</h3><p>Only companies; amounts near <b>$331, $21k or $5.5M</b></p><div class="cnt"><i style="width:84px"></i><span>945</span></div></div>
-    <div class="card"><h3>Duplicate payment</h3><p>The <b>same payment 2–5 times</b> within 2 hours</p><div class="cnt"><i style="width:60px"></i><span>679</span></div></div>
-    <div class="card"><h3>Account swap scam</h3><p>A normal amount sent to a <b>brand-new payee</b></p><div class="cnt"><i style="width:58px"></i><span>649</span></div></div>
-    <div class="card"><h3>Customer recall</h3><p>A label on ordinary payments, about <b>3 in 100,000</b></p><div class="cnt"><i style="width:28px"></i><span>317</span></div></div>
+  <div class="grid g2" style="margin-top:20px;gap:28px;align-items:stretch">
+    <div class="viz">
+      <h3>Normal payments</h3>
+      <p class="cap" style="color:var(--ink-3);margin-top:-2px">Payment-level generation</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin:18px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:10px;background:#eef3fa;font-size:23px"><span style="color:var(--ink-3)">Payment · A → M</span><b style="color:var(--ink)">$420</b></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:10px;background:#eef3fa;font-size:23px"><span style="color:var(--ink-3)">Payment · B → K</span><b style="color:var(--ink)">$1,300</b></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-radius:10px;background:#eef3fa;font-size:23px"><span style="color:var(--ink-3)">Payment · C → T</span><b style="color:var(--ink)">$85</b></div>
+      </div>
+      <div style="font-weight:800;font-size:26px;color:var(--blue);margin-top:8px">Generate individual payments.</div>
+    </div>
+    <div class="viz">
+      <h3>Romance scam</h3>
+      <p class="cap" style="color:var(--ink-3);margin-top:-2px">Customer-level generation</p>
+      <p class="cap" style="margin-top:10px">One victim, paid again and again:</p>
+      <div style="display:flex;align-items:flex-end;gap:16px;height:132px;margin:8px 0 2px">
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span style="font-weight:700;font-size:20px;margin-bottom:4px;color:var(--sky)">$100</span><div style="width:100%;height:30%;background:var(--sky);border-radius:5px 5px 0 0"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span style="font-weight:700;font-size:20px;margin-bottom:4px;color:var(--blue)">$150</span><div style="width:100%;height:44%;background:var(--blue);border-radius:5px 5px 0 0"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span style="font-weight:700;font-size:20px;margin-bottom:4px;color:var(--blue)">$225</span><div style="width:100%;height:67%;background:var(--blue);border-radius:5px 5px 0 0"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span style="font-weight:700;font-size:20px;margin-bottom:4px;color:var(--orange)">$337.50</span><div style="width:100%;height:100%;background:var(--orange);border-radius:5px 5px 0 0"></div></div>
+      </div>
+      <div style="text-align:center;margin:8px 0 2px"><span style="display:inline-block;padding:5px 16px;border-radius:16px;background:#fde7dc;color:#9a3d12;font-weight:700;font-size:21px">~50% growth each time</span></div>
+      <p class="cap" style="color:var(--ink-3)">Illustrative amounts.</p>
+      <div style="font-weight:800;font-size:26px;color:var(--orange);margin-top:8px">Generate the whole series together.</div>
+    </div>
   </div>
-  <p class="cap" style="font-size:21px;color:var(--ink-3);margin-top:14px">Counts per 10 million payments. Scams send money to a shared group of “mule” accounts.</p>
+  <div class="say">The payments themselves are <b>connected</b>.</div>
   <aside class="notes">[~40 s] Finding five: fraud and mistakes. There are six types, and together they are only 7 in every 10,000 payments, but each has a clear fingerprint. Romance scams are a person sending payments that keep getting bigger. Fat-finger mistakes put the decimal point in the wrong place. CEO scams come only from companies, at three typical amounts. Duplicates are the same payment repeated within two hours. Account swap scams are a normal payment to a brand-new payee. The scam money goes to a shared group of mule accounts. We make each one with its own recipe, at the real rate.</aside>
 </section>
 
@@ -779,17 +834,18 @@
   </div>
   <div class="body" style="align-items:stretch;gap:24px">
     <div class="viz" style="flex:1.15">
-      <h3>Our score, out of 100</h3>
-      <div class="pairs" style="gap:14px;margin-top:18px">
-        <div class="pr" style="grid-template-columns:300px 1fr"><span class="nm">Practice sample</span><div class="bb"><div class="us" style="width:90%;height:44px;font-size:24px">99.26</div></div></div>
-        <div class="pr" style="grid-template-columns:300px 1fr"><span class="nm">Fresh sample</span><div class="bb"><div class="us" style="width:93.6%;height:44px;font-size:24px">99.31</div></div></div>
-        <div class="pr" style="grid-template-columns:300px 1fr"><span class="nm">Best possible</span><div class="bb"><div class="rl" style="width:93.6%;height:44px;font-size:24px;background:var(--orange);color:#fff">99.31</div></div></div>
+      <h3>Official leaderboard score</h3>
+      <div style="display:flex;align-items:baseline;gap:16px;margin:10px 0 10px">
+        <div style="font-size:74px;font-weight:800;color:var(--blue);line-height:1">95.96</div>
+        <div style="font-size:23px;color:var(--ink-3)">out of 100&nbsp;·&nbsp;rank <b style="color:var(--ink)">[#__]</b> <span style="font-size:18px">(as of 3 Dec)</span></div>
       </div>
-      <p class="cap">Bars run from 98.0 to 99.4. Different random numbers move the score by only about 0.01.</p>
-      <div class="grid g2" style="margin-top:18px;gap:16px">
-        <div class="num" style="padding:16px 20px"><div class="v lb" style="font-size:44px">[__._]</div><div class="l" style="font-size:21px">Official leaderboard, submission 1</div></div>
-        <div class="num" style="padding:16px 20px"><div class="v lb" style="font-size:44px">[__._]</div><div class="l" style="font-size:21px">Official leaderboard, submission 2</div></div>
+      <p class="cap">Reached 3 Dec, 9:21 PM. The score is a weighted blend of three parts:</p>
+      <div class="grid g2" style="grid-template-columns:repeat(3,1fr);margin-top:12px;gap:14px">
+        <div class="num" style="padding:16px 18px"><div class="v" style="font-size:40px">97.5</div><div class="l" style="font-size:20px">Feature value<br>distributions&nbsp;·&nbsp;<b>64%</b></div></div>
+        <div class="num" style="padding:16px 18px"><div class="v" style="font-size:40px">88.3</div><div class="l" style="font-size:20px">Graph<br>properties&nbsp;·&nbsp;<b>20%</b></div></div>
+        <div class="num" style="padding:16px 18px"><div class="v" style="font-size:40px">99.2</div><div class="l" style="font-size:20px">Text generation<br>quality&nbsp;·&nbsp;<b>16%</b></div></div>
       </div>
+      <p class="cap" style="margin-top:14px">Held-out check (our own ruler, <b style="color:var(--ink)">not</b> the official metric): a fresh sample we never used while building scores as close to real as two real samples do.</p>
     </div>
     <div class="chk" style="flex:1;grid-template-columns:repeat(2,1fr);gap:16px">
       <div class="t"><span class="k">Copied payments</span><div class="v">0 <small>of 10M</small></div><span class="ok">✓ Passed</span></div>
@@ -805,36 +861,32 @@
 <section class="slide">
   <div class="top"><span class="sec">Why banks care · <i>What the rules tell us</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
   <div class="f-head">
-    <div><h1>The strongest rules are <span class="b">real business habits</span></h1></div>
+    <div><h1>What can banks <span class="b">learn from these patterns?</span></h1></div>
     <img class="f-bot" src="assets/final-habits.png" alt="Builder robot with a lightbulb, watching two partner banks pass payments">
   </div>
   <div class="ins4">
     <div class="card acc-b">
-      <span class="k">Partnerships</span>
-      <div class="fact">#1 <small>rule</small></div>
-      <h3>Money flows through fixed partner banks</h3>
-      <p class="so"><b>So:</b> busy partner routes carry the most value, and an outage at a hub spreads along them.</p>
+      <span class="k">01 · Network risk</span>
+      <p class="cap" style="color:var(--ink-3);margin:4px 0 10px">Finding: bank partnerships</p>
+      <h3 style="font-size:27px">Identify routes at risk when a bank goes down.</h3>
     </div>
     <div class="card acc-b">
-      <span class="k">Currency</span>
-      <div class="fact">93.4%</div>
-      <h3>paid in the first bank’s currency</h3>
-      <p class="so"><b>So:</b> cash is needed in the home currency, with EUR and USD as the backup.</p>
+      <span class="k">02 · Liquidity planning</span>
+      <p class="cap" style="color:var(--ink-3);margin:4px 0 10px">Finding: 93.4% use the first bank’s home currency</p>
+      <h3 style="font-size:27px">Prepare the currencies customers need.</h3>
     </div>
     <div class="card acc-b">
-      <span class="k">Loyalty</span>
-      <div class="fact">36% <small>of payments</small></div>
-      <h3>from 2,000 accounts that reuse payees</h3>
-      <p class="so"><b>So:</b> regular flows can be forecast, and a sudden new payee is a warning sign.</p>
+      <span class="k">03 · Customer behaviour</span>
+      <p class="cap" style="color:var(--ink-3);margin:4px 0 10px">Finding: customers often reuse payees</p>
+      <h3 style="font-size:27px">Spot unusual payments to new payees.</h3>
     </div>
     <div class="card acc-o">
-      <span class="k">Fraud</span>
-      <div class="fact">1,068 <small>accounts</small></div>
-      <h3>receive all scam money, from many victims</h3>
-      <p class="so"><b>So:</b> watching who receives catches scam rings that watching each sender misses.</p>
+      <span class="k">04 · Fraud detection</span>
+      <p class="cap" style="color:var(--ink-3);margin:4px 0 10px">Finding: different victims, shared mule accounts</p>
+      <h3 style="font-size:27px">Trace suspicious payments back to common receivers.</h3>
     </div>
   </div>
-  <div class="say">The rules that score highest are the ones that copy <b>how real banks and customers behave</b>.</div>
+  <div class="say" style="font-size:22px">Potential banking applications based on patterns observed in <b>synthetic</b> data.</div>
   <aside class="notes">[~45 s] What do these rules tell a bank? First, money flows through fixed partner banks, which is our strongest rule: the busy partner routes carry the most value, and an outage at a hub bank spreads along exactly those routes. Second, 93.4% of payments use the first bank’s own currency, so cash has to be ready in the home currency, with euros and dollars as the backup. Third, a small group of loyal customers sends a large share of payments and reuses the same payees: regular flows can be forecast, and a sudden new payee stands out, which is how account-swap scams look. Fourth, all scam money in the data lands in one shared pool of 1,068 mule accounts. Watching who receives money catches these rings, even when each victim’s payment looks normal on its own.</aside>
 </section>
 
@@ -844,7 +896,7 @@
     <div>
       <h1>Tested rules, <span class="b">not copied data</span></h1>
       <div class="list">
-        <div><i>1</i><span><b>99.26</b>, where the best possible is <b>99.31</b></span></div>
+        <div><i>1</i><span>Official leaderboard score <b>95.96</b></span></div>
         <div><i>2</i><span><b>Bank partnerships</b> matter most, then customers and time</span></div>
         <div><i>3</i><span><b>Every change tested</b>: five kept, one dropped</span></div>
         <div><i>4</i><span><b>No copies</b>, 4.4 MB, within the time limit</span></div>
@@ -1015,6 +1067,13 @@
   frames.forEach((f) => {
     const tell = () => { try { f.contentWindow.postMessage({ type: 'dd-slide-number', n: slideNo(f) }, '*'); } catch (e) {} };
     f.addEventListener('load', tell); tell();
+    const slot = f.closest('.slot') || f.closest('section.slide');
+    if (slot) {
+      const post = (ty) => { try { f.contentWindow.postMessage({ type: ty }, '*'); } catch (e) {} };
+      let was = slot.classList.contains('on'); if (was) post('dd-active');
+      new MutationObserver(() => { const on = slot.classList.contains('on'); if (on === was) return; was = on; post(on ? 'dd-active' : 'dd-inactive'); })
+        .observe(slot, { attributes: true, attributeFilter: ['class'] });
+    }
   });
   addEventListener('message', (e) => {
     if (!e.data || e.data.type !== 'dd-key' || !frames.some((f) => f.contentWindow === e.source)) return;

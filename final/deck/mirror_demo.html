@@ -361,6 +361,10 @@ document.getElementById('prev').onclick=()=>go(step-1);
    which moves to the next/previous slide. The demo's own two steps use the on-screen ← / Next buttons.
    Opened on its own (no parent), the keys still step through the demo. */
 const inDeck = window.parent !== window;
+const _Q = new URLSearchParams(location.search);
+const START = Math.max(0, Math.min(1, +_Q.get('start') || 0));
+const ACTIVE = _Q.has('active') ? Math.max(0, Math.min(1, +_Q.get('active') || 1)) : null;
+if (inDeck) { const _c = document.querySelector('.ctrl'); if (_c) _c.style.display = 'none'; }
 const DECK_KEYS = new Set(['ArrowLeft','ArrowRight',' ','PageUp','PageDown','Home','End','f','F','n','N']);
 addEventListener('keydown',e=>{
   if(e.target===slider && (e.key==='ArrowLeft'||e.key==='ArrowRight')) return;
@@ -374,10 +378,13 @@ addEventListener('keydown',e=>{
   if(e.key==='f'||e.key==='F'){ try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(_){} }});
 /* the deck tells the demo which slide number it is, so the header matches the other slides */
 addEventListener('message',e=>{
-  if(e.source!==window.parent || !e.data || e.data.type!=='dd-slide-number') return;
-  document.getElementById('slno').textContent=String(e.data.n).padStart(2,'0'); });
+  if(e.source!==window.parent || !e.data) return;
+  if(e.data.type==='dd-slide-number'){ document.getElementById('slno').textContent=String(e.data.n).padStart(2,'0'); return; }
+  if(e.data.type==='dd-active' && ACTIVE!=null){ go(0,true); requestAnimationFrame(()=>go(ACTIVE)); return; }
+  if(e.data.type==='dd-inactive' && ACTIVE!=null){ go(ACTIVE,true); return; }
+});
 
-pick('CH'); n=92500; slider.value=n; update(); go(0,true);
+pick('CH'); n=92500; slider.value=n; update(); go(START,true);
 }
 </script>
 </body>
