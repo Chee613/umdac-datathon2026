@@ -5,12 +5,13 @@
 <title>DDoS · Swift Datathon Final Pitch</title>
 <meta name="description" content="Team DDoS final round: we rebuilt Swift's payment data from rules, not copies. Score 99.26, where real data scores 99.31 against itself.">
 <link rel="stylesheet" href="../../preliminary/deck/style.css">
-<link rel="stylesheet" href="final.css?v=54">
+<link rel="stylesheet" href="final.css?v=56">
 <link rel="stylesheet" href="zoey.css?v=1">
 <link rel="stylesheet" href="deck-motion.css?v=2">
 <link rel="stylesheet" href="ablation.css?v=4">
 <link rel="stylesheet" href="moments.css?v=1">
 <link rel="stylesheet" href="erule.css?v=6">
+<link rel="stylesheet" href="appendix.css?v=9">
 <script src="../../shared/motion.js"></script>
 </head>
 <body>
@@ -833,19 +834,22 @@
     <img class="f-bot" src="assets/final-fresh.png" alt="Builder robot opening a new box of data, with a stopwatch and a shield">
   </div>
   <div class="body" style="align-items:stretch;gap:24px">
-    <div class="viz" style="flex:1.15">
+    <div class="viz lb-card" style="flex:1.15">
       <h3>Official leaderboard score</h3>
-      <div style="display:flex;align-items:baseline;gap:16px;margin:10px 0 10px">
-        <div style="font-size:74px;font-weight:800;color:var(--blue);line-height:1">95.96</div>
-        <div style="font-size:23px;color:var(--ink-3)">out of 100&nbsp;·&nbsp;rank <b style="color:var(--ink)">[#__]</b> <span style="font-size:18px">(as of 3 Dec)</span></div>
+      <div class="lb-score">
+        <div class="big">95.96</div>
+        <div class="of">out of 100&nbsp;·&nbsp;rank <b>[#__]</b><span>Reached 3 Dec, 9:21 PM</span></div>
       </div>
-      <p class="cap">Reached 3 Dec, 9:21 PM. The score is a weighted blend of three parts:</p>
-      <div class="grid g2" style="grid-template-columns:repeat(3,1fr);margin-top:12px;gap:14px">
-        <div class="num" style="padding:16px 18px"><div class="v" style="font-size:40px">97.5</div><div class="l" style="font-size:20px">Feature value<br>distributions&nbsp;·&nbsp;<b>64%</b></div></div>
-        <div class="num" style="padding:16px 18px"><div class="v" style="font-size:40px">88.3</div><div class="l" style="font-size:20px">Graph<br>properties&nbsp;·&nbsp;<b>20%</b></div></div>
-        <div class="num" style="padding:16px 18px"><div class="v" style="font-size:40px">99.2</div><div class="l" style="font-size:20px">Text generation<br>quality&nbsp;·&nbsp;<b>16%</b></div></div>
+      <div class="lb-mix">
+        <span class="k">A weighted blend of three parts</span>
+        <div class="lb-w"><i class="w1" style="width:64%">64%</i><i class="w2" style="width:20%">20%</i><i class="w3" style="width:16%">16%</i></div>
       </div>
-      <p class="cap" style="margin-top:14px">Held-out check (our own ruler, <b style="color:var(--ink)">not</b> the official metric): a fresh sample we never used while building scores as close to real as two real samples do.</p>
+      <div class="lb-parts">
+        <div class="p1"><b>97.5</b><span>Feature value distributions</span><em>64% of score</em></div>
+        <div class="p2"><b>88.3</b><span>Graph properties</span><em>20% of score</em></div>
+        <div class="p3"><b>99.2</b><span>Text generation quality</span><em>16% of score</em></div>
+      </div>
+      <div class="lb-held"><b>Held-out check</b> (our own ruler, <b>not</b> the official metric): a fresh sample we never used while building scores as close to real as two real samples do.</div>
     </div>
     <div class="chk" style="flex:1;grid-template-columns:repeat(2,1fr);gap:16px">
       <div class="t"><span class="k">Copied payments</span><div class="v">0 <small>of 10M</small></div><span class="ok">✓ Passed</span></div>
@@ -886,7 +890,7 @@
       <h3 style="font-size:27px">Trace suspicious payments back to common receivers.</h3>
     </div>
   </div>
-  <div class="say" style="font-size:22px">Potential banking applications based on patterns observed in <b>synthetic</b> data.</div>
+  <div class="say">Potential banking applications based on patterns observed in <b>synthetic</b> data.</div>
   <aside class="notes">[~45 s] What do these rules tell a bank? First, money flows through fixed partner banks, which is our strongest rule: the busy partner routes carry the most value, and an outage at a hub bank spreads along exactly those routes. Second, 93.4% of payments use the first bank’s own currency, so cash has to be ready in the home currency, with euros and dollars as the backup. Third, a small group of loyal customers sends a large share of payments and reuses the same payees: regular flows can be forecast, and a sudden new payee stands out, which is how account-swap scams look. Fourth, all scam money in the data lands in one shared pool of 1,068 mule accounts. Watching who receives money catches these rings, even when each victim’s payment looks normal on its own.</aside>
 </section>
 
@@ -901,11 +905,18 @@
         <div><i>3</i><span><b>Every change tested</b>: five kept, one dropped</span></div>
         <div><i>4</i><span><b>No copies</b>, 4.4 MB, within the time limit</span></div>
       </div>
-      <span class="qa">Questions welcome</span>
+      <span class="qa">Thank you</span>
     </div>
     <img src="assets/final-done.png" alt="Builder robot relaxing beside a machine that keeps making payments">
   </div>
   <aside class="notes">[~20 s] To sum up: we rebuilt Swift’s payments from tested rules, not copied data, and scored 99.26 where the best possible is 99.31. Bank partnerships matter most, then customers and time. Every change was tested, and we dropped the one that didn’t help. It all fits in 4.4 MB and runs well within the time limit. Thank you, we are happy to take questions.</aside>
+</section>
+
+<!-- ================================================================ Appendix divider (after the closing slide) -->
+<section class="slide apx-divider">
+  <div class="top"><span class="sec">Appendix</span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span></div>
+  <div class="apx-word"><h2>Appendix</h2><span></span></div>
+  <aside class="notes">[Appendix] Extra pages for questions only. Not part of the 10-minute talk.</aside>
 </section>
 
 <section class="slide">
@@ -935,6 +946,229 @@
   </div>
   <div class="say">Making each column on its own is easy, but it <b>loses how columns link up</b>. So we copy the rules that tie them together.</div>
   <aside class="notes">[Appendix, if asked] In: 10 million real payments. Out: 1 million new ones that look and behave the same, with no copies. In between sits our program: 4.4 megabytes of rules and counts and no real rows. The biggest parts are fake word lists and counts of how often each bank pair is used, then text templates, currencies and the bank list, plus about 210 KB of actual program; 0.61 MB of the 5 MB limit is still free. Making each column on its own would be easy, but it loses how columns link up; for example, the first bank’s country tells you the currency. So we copy the rules that tie them together.</aside>
+</section>
+
+<!-- ================================================================ Q&A appendix (judges' questions only; not in the 10-minute talk)
+     One idea per page. Every number is re-computed by final/deck/evidence/appendix_checks.py (output: appendix_checks.json / .log). -->
+
+<!-- ---------------------------------------------------------------- Contents -->
+<section class="slide qa-apx">
+  <div class="top"><span class="sec">Appendix · <i>Contents</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span>
+    <div class="src">Source: <b>final/deck/evidence/</b>appendix_checks.py re-computes the numbers from the 10M payments · APPENDIX_CHANGELOG.md</div></div>
+  <h1>Appendix: <span class="b">answers to likely questions</span></h1>
+  <p class="lead">Extra pages for questions. They are not part of the 10-minute talk. One page per topic.</p>
+  <div class="toc">
+    <div class="tc"><span class="nn">Topic 1</span><h3>Ablation test</h3><p>Which rules matter most? We turned rules off one at a time.</p><span class="pg">Page 32</span></div>
+    <div class="tc"><span class="nn">Topic 2</span><h3>Amount multipliers</h3><p>Why ×7.4 for a business, and ×2.7 for some banks?</p><span class="pg">Page 33</span></div>
+    <div class="tc"><span class="nn">Topic 3</span><h3>Exchange rates</h3><p>How we found rates that the data never gave us.</p><span class="pg">Page 34</span></div>
+    <div class="tc"><span class="nn">Topic 4</span><h3>Mirror rule</h3><p>Why a receiver’s profile comes from the other end of the customer list.</p><span class="pg">Page 35</span></div>
+    <div class="tc"><span class="nn">Topic 5</span><h3>Anomaly levels</h3><p>Why some fraud changes one payment and some builds a series.</p><span class="pg">Page 36</span></div>
+  </div>
+  <div class="keyrow">
+    <div><span class="ev obs">Seen in data</span><p>Counted in the 10 million real payments.</p></div>
+    <div><span class="ev inf">Our explanation</span><p>What we think Swift’s program does. Not proven.</p></div>
+    <div><span class="ev gen">In our program</span><p>What our generator actually does.</p></div>
+    <div><span class="ev lim">Limits</span><p>What we could not check or prove.</p></div>
+  </div>
+  <aside class="notes">[Q&amp;A] These pages are for questions only. Five topics: the ablation test, amount multipliers, exchange rates, the mirror rule and anomaly levels. Every page marks what we saw in the data, what we think Swift’s program does, and what our program does.</aside>
+</section>
+
+<!-- ---------------------------------------------------------------- Ablation test -->
+<section class="slide qa-apx">
+  <div class="top"><span class="sec">Appendix · <i>Ablation test</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span>
+    <div class="src">Source: <b>final/generator/ablation/</b>ablation_ranking.md · ablation_ranking.json · scripts/make_ablation_copy.py · scripts/shuffle_text.py · scripts/run_all.sh · reports/abl_*.json</div></div>
+  <h1>Which rules matter most, <span class="b">and how we tested it</span></h1>
+  <div class="ax-row" style="grid-template-columns:1.45fr 1fr">
+    <div class="viz">
+      <h3>Score drop when one rule is turned off <span class="ev obs">Measured</span></h3>
+      <div class="hb cmp">
+        <div class="r top"><span class="nm">Which banks pay each other</span><span class="tr"><i style="width:100%"></i></span><span class="vl">0.94</span></div>
+        <div class="r top"><span class="nm">Bank swaps and hidden links</span><span class="tr"><i style="width:92.6%"></i></span><span class="vl">0.87</span></div>
+        <div class="r top"><span class="nm">Number of banks in the route</span><span class="tr"><i style="width:67%"></i></span><span class="vl">0.63</span></div>
+        <div class="r "><span class="nm">Where receivers live</span><span class="tr"><i style="width:44.7%"></i></span><span class="vl">0.42</span></div>
+        <div class="r "><span class="nm">How busy each customer is</span><span class="tr"><i style="width:39.4%"></i></span><span class="vl">0.37</span></div>
+        <div class="r "><span class="nm">Office hours</span><span class="tr"><i style="width:38.3%"></i></span><span class="vl">0.36</span></div>
+        <div class="r "><span class="nm">Currency</span><span class="tr"><i style="width:16%"></i></span><span class="vl">0.15</span></div>
+        <div class="r "><span class="nm">Name and address text</span><span class="tr"><i style="width:13.8%"></i></span><span class="vl">0.13</span></div>
+        <div class="r "><span class="nm">Fraud patterns</span><span class="tr"><i style="width:8.5%"></i></span><span class="vl">0.08</span></div>
+        <div class="r noise"><span class="nm">Random noise (seed change)</span><span class="tr"><i style="width:1.4%"></i></span><span class="vl">0.01</span></div>
+      </div>
+    </div>
+    <div class="ax-col">
+      <div class="viz"><h3>How we tested</h3>
+        <div class="rows3 stp cmp">
+          <div class="pm3"><span class="t">1</span><span><b>All rules on:</b> score 99.10 / 100</span></div>
+          <div class="pm3"><span class="t">2</span><span><b>Turn off one rule</b>, swap in a simple version</span></div>
+          <div class="pm3"><span class="t">3</span><span><b>Make 1M payments</b>, score against 1M real</span></div>
+          <div class="pm3"><span class="t">4</span><span><b>Drop</b> = 99.10 − new score</span></div>
+        </div></div>
+      <div class="viz"><h3>Keep in mind <span class="ev lim">Limits</span></h3>
+        <ul class="lims cmp">
+          <li>Our own scorer, one setup (v31, sample A, one seed).</li>
+          <li>The drops do not add up: rules work together.</li>
+        </ul></div>
+    </div>
+  </div>
+  <div class="say">The top 3 are all about the <b>bank network</b>. Each is at least 48× bigger than random noise (0.013).</div>
+  <aside class="notes">[Q&amp;A] We switched off one rule at a time, kept everything else the same, made a million payments and scored them against a million real ones (sample A). Each replacement keeps the totals and only breaks the link: bank pairs = receiver banks shuffled, swaps and masking = none, route length = same average with a Poisson shape, receiver profiles = address is the bank's own country, customer activity = spread evenly over accounts, office hours = any day and hour, currency and name/address pairs shuffled, fraud = none. Which banks pay each other costs 0.94, swaps and hidden links 0.87, route length 0.63: all bank network, 48 to 72 times the seed noise of 0.013. Fraud is low only because it is 0.07% of rows. Our scorer weights: 30% column shapes, 30% links between columns, 25% text, 15% bank network.</aside>
+</section>
+
+<!-- ---------------------------------------------------------------- Amount multipliers -->
+<section class="slide qa-apx">
+  <div class="top"><span class="sec">Appendix · <i>Amount multipliers</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span>
+    <div class="src">Source: <b>final/deck/evidence/</b>appendix_checks.py (amount) · appendix_checks.json · <b>submission/</b>gen/time_currency_amount.py · <b>build_ref/</b>build_world_ref.py (amount tier)</div></div>
+  <h1>Why ×7.4 for a business <span class="b">and ×2.7 for some banks</span></h1>
+  <div class="viz">
+    <h3>Amount = <span class="ev inf">Our explanation</span></h3>
+    <div class="formula cmp">
+      <div class="term base"><b>Country base</b><span>typical size in that country</span></div><span class="op">×</span>
+      <div class="term"><b>2.7</b><span>if the bank is in the higher group</span></div><span class="op">×</span>
+      <div class="term"><b>7.4</b><span>for each business side</span></div><span class="op">×</span>
+      <div class="term base"><b>Random</b><span>a wide spread</span></div>
+    </div>
+    <p class="cap"><span class="ev gen">In our program</span> the same formula on a log scale (+1.0 higher group, +2.0 per business side), then rounded in the payment currency.</p>
+  </div>
+  <div class="ax-row c2" style="margin-top:24px">
+    <div class="viz">
+      <h3>×7.4 per business side <span class="ev obs">Seen in data</span></h3>
+      <p class="tx" style="margin-top:8px">Same bank, only the customer type changes (vs Consumer → Consumer):</p>
+      <div class="nums3">
+        <div><div class="bign">×7.36</div><p>Business → Consumer</p></div>
+        <div><div class="bign">×7.38</div><p>Consumer → Business</p></div>
+        <div class="hl"><div class="bign">×54.5</div><p>Business → Business<br>≈ 7.4 × 7.4</p></div>
+      </div>
+      <p class="cap">Typical payment: $463 between consumers, $22,888 between businesses.</p>
+    </div>
+    <div class="viz">
+      <h3>×2.7 for the higher bank group <span class="ev obs">Seen in data</span></h3>
+      <div style="position:relative;margin-top:40px">
+        <div class="hist" style="height:170px" data-nocount><i class="lo" style="height:0%"></i><i class="lo" style="height:0%"></i><i class="lo" style="height:1.4%"></i><i class="lo" style="height:10.6%"></i><i class="lo" style="height:97.4%"></i><i class="lo" style="height:100%"></i><i class="lo" style="height:10.8%"></i><i class="lo" style="height:1.4%"></i><i class="lo" style="height:0%"></i><i class="lo" style="height:0%"></i><i style="height:0%"></i><i style="height:0%"></i><i style="height:2%"></i><i style="height:13%"></i><i style="height:92.1%"></i><i style="height:95.7%"></i><i style="height:9.8%"></i><i style="height:1.4%"></i><i style="height:0%"></i><i style="height:0%"></i></div>
+        <span class="hmark" style="left:25%"><b>lower group</b></span><span class="hmark" style="left:75%"><b>higher group</b></span>
+      </div>
+      <div class="hax"><span style="left:25%">0</span><span style="left:75%">+1.0 (log) = ×2.7</span></div>
+      <p class="cap">Banks counted by average amount vs their country’s lower group. Gap 0.997, between 0.95 and 1.03 in all 36 countries. What decides a bank’s group is unknown.</p>
+    </div>
+  </div>
+  <aside class="notes">[Q&amp;A] Amount equals a country base, times 2.7 if the bank is in the higher group, times 7.4 per business side, times a wide random spread. Raw medians: $463 consumer to consumer, $3,119 and $3,229 with one business, $22,888 between businesses; raw ratios mix countries and banks. Inside the same sending bank, one business side adds exactly 2.00 on the log scale either side (×7.36, ×7.38; 2,850 and 2,131 banks), two add 4.00 (×54.5; 2,570 banks). Bank groups: each country's banks split into two groups 0.997 apart (SD 0.023, 36 countries, 2,139 banks with ≥300 payments); other cut-offs give 1.00 to 1.04. Not explained by bank size (r = 0.00) or business share (r = 0.04). Our program stores a group flag per bank: 4,281 of 8,739 banks are higher; banks with under 5 payments get a coin flip.</aside>
+</section>
+
+<!-- ---------------------------------------------------------------- Exchange rates -->
+<section class="slide qa-apx">
+  <div class="top"><span class="sec">Appendix · <i>Exchange rates</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span>
+    <div class="src">Source: <b>final/deck/evidence/</b>appendix_checks.py (fx) · appendix_checks.json · <b>preliminary/analysis/</b>35_check_ecosystem_more.py (D5) · <b>submission/</b>ref/world_fx.npz</div></div>
+  <h1>Finding exchange rates <span class="b">that were never given</span></h1>
+  <p class="lead">People type round amounts in their own currency, so the same USD values repeat all day.</p>
+  <div class="ax-row c3">
+    <div class="viz">
+      <h3>Repeats give the rate <span class="ev obs">Seen in data</span></h3>
+      <table class="kv cmp">
+        <tr><th>USD, 20 Jun 2023</th><th class="n">Times</th><th class="n">Means</th></tr>
+        <tr class="hl"><td>$1,148.13</td><td class="n">1,424</td><td class="n"><b>€1,000</b></td></tr>
+        <tr class="hl"><td>$11,481.32</td><td class="n">1,224</td><td class="n"><b>€10,000</b></td></tr>
+        <tr><td>$5,740.66</td><td class="n">810</td><td class="n">€5,000</td></tr>
+        <tr><td>$114,813.20</td><td class="n">492</td><td class="n">€100,000</td></tr>
+      </table>
+      <div class="evc hero" style="margin-top:16px;padding:16px 22px"><div class="bign md">1.148132</div><p>US dollars per euro</p></div>
+    </div>
+    <div class="viz">
+      <h3>Rounding is in local money <span class="ev inf">Example</span></h3>
+      <div class="vchain">
+        <div class="k"><b>$112.37</b><span>starting amount</span></div><span class="a">↓</span>
+        <div class="k"><b>RM505.67</b><span>in ringgit (RM4.50 = $1)</span></div><span class="a">↓</span>
+        <div class="k hl"><b>RM500</b><span>rounded in ringgit</span></div><span class="a">↓</span>
+        <div class="k"><b>$111.11</b><span>back in US dollars</span></div>
+      </div>
+      <p class="cap">Only 1.148132 turns 38% of that day’s euro payments into whole euros, as our rounding rules predict.</p>
+    </div>
+    <div class="viz">
+      <h3>How the rate behaves <span class="ev obs">Seen in data</span></h3>
+      <div class="stat"><div class="bign">±1.5%</div><p>largest daily move; <b>every size equally likely</b>, not a bell curve</p></div>
+      <div class="stat"><div class="bign">846 <small>/ 846</small></div><p>payments near midnight use their own day’s rate: it <b>changes at 00:00 UTC</b></p></div>
+    </div>
+  </div>
+  <div class="evc okb" style="margin-top:24px;flex-direction:row;align-items:center;gap:20px;padding:18px 26px"><span class="k" style="white-space:nowrap">In our program</span><p>One rate per currency per UTC day (155 currencies × 93 days). Start in USD → ÷ rate → round in local money → × same rate → USD.</p></div>
+  <aside class="notes">[Q&amp;A] There is no rate table, but round amounts in the payment currency repeat: on 20 June 2023, $1,148.13 appears 1,424 times and $11,481.32 1,224 times, that is €1,000 and €10,000 at 1.148132 (out of 65,337 EUR payments that day). Method: group by currency and UTC day, find the most repeated USD amounts, check their ratios fit 1:5:10:100, read the digits from the biggest one, choose the decimal place, confirm that USD ÷ rate gives clean local amounts. Decimal place: at 1.148132, 38.3% of amounts become whole euros (our rounding mix predicts 37.8%); at a tenth, 87% of whole amounts end in 0 (fake roundness); at ten times, only 19.1% stay clean. Rounding example: $112.37 is RM505.67, a person writes RM500, and that comes back as $111.11. Daily changes: 1,082 across 12 currencies, spread 0.868% vs 0.866% for a flat ±1.5% law; flat test p = 0.20, bell-curve test p = 0.00001; largest 1.52% because of cent rounding. Midnight: 846 of 846 €100,000 payments within an hour of midnight carry their own UTC day’s rate, with each day’s rate taken only from 02:00–22:00 payments; 30 April (partial first day) left out. The original extractor script is no longer in the repo; appendix_checks.py re-derives the method.</aside>
+</section>
+
+<!-- ---------------------------------------------------------------- Mirror rule -->
+<section class="slide qa-apx">
+  <div class="top"><span class="sec">Appendix · <i>Mirror rule</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span>
+    <div class="src">Source: <b>final/deck/evidence/</b>appendix_checks.py (mirror) · <b>preliminary/analysis/</b>34_check_ecosystem_claims.py (C1) · 35_check_ecosystem_more.py (D4) · <b>submission/</b>gen/parties_route.py</div></div>
+  <h1>The mirror rule: <span class="b">receivers show customer 1,000,000 − n</span></h1>
+  <div class="ax-row c2">
+    <div class="viz">
+      <h3>Accounts hide a customer number n <span class="ev inf">Example</span></h3>
+      <div class="acct cmp" data-nocount><span>_FAKE_</span><b class="c1">CH</b><b class="c2">59</b><b class="c3">0082</b><b class="c4">00000000092500</b></div>
+      <div class="acct-k cmp"><span class="c1">country</span><span class="c2">check digits</span><span class="c3">bank</span><span class="c4">n = <b>92,500</b></span></div>
+      <p class="cap">Check digits = remainder of n ÷ 97, in 100% of IBAN accounts. Sending customers sit in one list of 1,000,000 numbers, in country blocks from A to Z.</p>
+    </div>
+    <div class="viz">
+      <h3>Which formula is right? <span class="ev obs">Seen in data</span></h3>
+      <table class="kv cmp">
+        <tr><th>Profile comes from</th><th class="n">Country right</th><th class="n">Type right</th></tr>
+        <tr class="bad"><td>999,999 − n</td><td class="n">99.97%</td><td class="n">59.0%</td></tr>
+        <tr class="hl"><td>1,000,000 − n</td><td class="n"><b>100%</b></td><td class="n"><b>100%</b></td></tr>
+        <tr><td>n (no mirror)</td><td class="n">–</td><td class="n">53.0%</td></tr>
+      </table>
+      <p class="cap">36,298 of 36,298 countries and 41,293 of 41,293 types right, among receivers we could check.</p>
+    </div>
+  </div>
+  <div class="viz" style="margin-top:24px">
+    <h3>Same Swiss account, two profiles <span class="ev inf">Example</span></h3>
+    <div class="ax-row" style="grid-template-columns:1.3fr 1fr;align-items:center">
+      <div class="clist cmp" data-nocount>
+        <div class="bar" style="background:linear-gradient(90deg,var(--blue) 0%,#bcd6f6 50%,var(--orange) 100%)"></div>
+        <div class="pin s" style="left:9.25%"><b>92,500</b></div>
+        <div class="pin r" style="left:90.75%"><b>907,500</b></div>
+        <span class="tk" style="left:0;transform:none">0</span><span class="tk" style="left:50%">500,000</span><span class="tk" style="left:100%;transform:translateX(-100%)">1,000,000</span>
+      </div>
+      <ul class="lims b cmp" style="margin-top:0">
+        <li><b>Sends:</b> customer 92,500, Swiss address</li>
+        <li><b>Receives:</b> customer 907,500, Ukrainian address</li>
+        <li>Account, bank and money stay the same. <b>Only the profile shown changes.</b></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">[Q&amp;A] In IBAN countries the last 14 digits of an account are a customer number n, and the two check digits are n mod 97, in all 111,194 sending and 1,355,669 receiving IBAN accounts (the dataset's own rule, not the real IBAN checksum). Sending customers sit in one list of a million numbers in country blocks A to Z: 391,132 sending accounts, 228 countries, no overlaps, none out of order. When an account receives, the name, address and type shown are those of customer 1,000,000 − n. 999,999 − n gets countries 99.97% right but types only 59%, barely above no mirror (53%); 1,000,000 − n gets 36,298 of 36,298 countries and 41,293 of 41,293 types, counted once per testable receiver, not per payment. Our program keeps no customer list: it draws each receiver's address country from a count table of bank country by address country; turning it off costs 0.42 points. The mirror changes the profile shown, not who gets paid.</aside>
+</section>
+
+<!-- ---------------------------------------------------------------- Anomaly levels -->
+<section class="slide qa-apx">
+  <div class="top"><span class="sec">Appendix · <i>Anomaly levels</i></span><span class="logos"><img class="logo umdac" src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img class="logo" src="../../shared/assets/swift-logo.png" alt="Swift"></span>
+    <div class="src">Source: <b>final/deck/evidence/</b>appendix_checks.py (fraud) · appendix_checks.json · <b>submission/</b>gen/time_currency_amount.py (generate_amounts_and_anomalies) · ref/world_calendar_anom.json</div></div>
+  <h1>Anomalies are made <span class="b">at three levels</span></h1>
+  <div class="lv">
+    <div class="viz"><div class="lvh"><span class="n">1</span><h3>One payment is changed<small>Level 1</small></h3></div>
+      <p class="stat3">Change the <b>amount</b>, the <b>receiver</b>, or just the <b>label</b>.</p>
+      <div class="tags"><span>Fat finger 1,940</span><span>CEO scam 945</span><span>Account replacement 649</span><span>Customer recall 317</span></div></div>
+    <div class="viz"><div class="lvh"><span class="n">2</span><h3>One payment is copied<small>Level 2</small></h3></div>
+      <div class="rows3 dup" style="margin-top:0">
+        <div class="pm3 org"><span class="t">10:02</span><span><b>$500 → A</b> · first</span></div>
+        <div class="pm3"><span class="t">10:47</span><span><b>$500 → A</b> · copy</span></div>
+        <div class="pm3"><span class="t">11:31</span><span><b>$500 → A</b> · copy</span></div>
+      </div>
+      <p class="stat3"><b>185 groups</b> of 2–5 rows, all within 2 hours.</p>
+      <div class="tags"><span>Duplicate payment 679</span></div></div>
+    <div class="viz"><div class="lvh"><span class="n">3</span><h3>A victim gets a series<small>Level 3</small></h3></div>
+      <div class="seq" data-nocount>
+        <div class="p"><em>$100</em><i style="height:29.6%"></i></div><span class="x">×1.5</span>
+        <div class="p"><em>$150</em><i style="height:44.4%"></i></div><span class="x">×1.5</span>
+        <div class="p"><em>$225</em><i style="height:66.7%"></i></div><span class="x">×1.5</span>
+        <div class="p"><em>$338</em><i style="height:100%"></i></div>
+      </div>
+      <p class="stat3"><b>500 victims</b>, 2–8 payments each, one mule account.</p>
+      <div class="tags"><span>Romance scam 2,476</span></div></div>
+  </div>
+  <div class="viz" style="margin-top:24px">
+    <h3>Why romance scams need their own process <span class="ev obs">Seen in data</span></h3>
+    <div class="tiles cmp">
+      <div><b>0</b><span class="s">bank swaps in 2,476 payments (normal: 4.99%)</span></div>
+      <div><b>2.2%</b><span class="s">whole-dollar amounts (normal: 38.6%)</span></div>
+      <div><b>×1.50</b><span class="s">typical step from one payment to the next</span></div>
+      <div><b>68.8%</b><span class="s">of victims send nothing else</span></div>
+    </div>
+  </div>
+  <aside class="notes">[Q&amp;A] Counts are rows in the 10M data; the three levels are our explanation, checked against our code; the example rows and amounts are made up. Level 1 changes one payment: fat finger multiplies the amount by a power of ten, account replacement swaps the receiver for a mule, CEO scams come from a business sender with their own three-peak amount pattern and a mule receiver, recall is a label only (no pattern found, not proven random). Level 2 copies a payment: 185 groups, 679 rows, 2 to 5 rows each, all labelled including the first, all within 2 hours (longest 1 h 57 min), same route, timing and currency. Level 3 starts from a victim: 500 victims, 2,476 payments, 2 to 8 each, one mule each, typical step ×1.50 (83% of steps go up). Romance differs from normal payments: no bank swaps (normal 4.99%), 2.2% whole-dollar amounts among USD payments (4 of 181; normal 38.6%), ×1.5 growth, and 68.8% of victims (344 of 500) send nothing else. In our program all six types rewrite rows already made, so the file stays at 1,000,000 rows; because our 1M rows act like a 1-in-10 sample, romance series show 1 to 4 rows and duplicate groups 1 to 3.</aside>
 </section>
 
 <script>

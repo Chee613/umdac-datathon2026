@@ -377,3 +377,30 @@ aside.notes { display: none; }
 .t-qr .cap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .t-qr .cap b { font-size: 27px; font-weight: 750; color: var(--ink); }
 .t-qr .cap span { font: 500 15.5px/1.2 var(--mono); color: var(--blue-deep); white-space: nowrap; }
+
+/* ---------- slide 27 (the proof): official leaderboard card fills its height ---------- */
+.lb-card { display: flex; flex-direction: column; gap: 20px; }
+.lb-card h3 { font-size: 30px; }
+.lb-score { display: flex; align-items: center; gap: 22px; }
+.lb-score .big { font-family: var(--font); font-size: 112px; font-weight: 800; line-height: .95; letter-spacing: -0.03em; color: var(--blue); }
+.lb-score .of { font-size: 26px; line-height: 1.35; color: var(--ink-3); }
+.lb-score .of b { color: var(--ink); }
+.lb-score .of span { display: block; font-size: 21px; }
+.lb-mix .k { display: block; font-size: 18px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.lb-w { display: flex; height: 40px; border-radius: 12px; overflow: hidden; }
+.lb-w i { display: flex; align-items: center; padding: 0 14px; font-style: normal; font-size: 20px; font-weight: 700; color: #fff; white-space: nowrap; }
+.lb-w .w1, .lb-parts .p1 { --c: var(--blue); } .lb-w .w2, .lb-parts .p2 { --c: var(--sky); } .lb-w .w3, .lb-parts .p3 { --c: var(--cyan); }
+.lb-w i { background: var(--c); }
+.lb-parts { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 14px; }
+.lb-parts > div { background: var(--tint); border-radius: 18px; border-top: 6px solid var(--c); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.lb-parts b { font-family: var(--font); font-size: 46px; line-height: 1.05; color: var(--ink); }
+.lb-parts span { font-size: 21px; line-height: 1.25; color: var(--ink-2); }
+.lb-parts em { font-style: normal; font-size: 18px; font-weight: 700; color: var(--ink-3); margin-top: auto; padding-top: 6px; }
+.lb-held { margin-top: auto; background: var(--ok-bg); border-radius: 18px; padding: 16px 20px; font-size: 21px; line-height: 1.4; color: var(--ink-2); }
+.lb-held b { color: var(--ink); }
+.lb-parts { flex: 1; }
+.lb-parts > div { padding: 20px 22px; gap: 8px; }
+.lb-parts b { font-size: 60px; }
+.lb-parts span { font-size: 23px; }
+.lb-parts em { font-size: 19px; }
+.lb-held { margin-top: 0; }

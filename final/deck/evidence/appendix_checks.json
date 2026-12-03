@@ -1,0 +1,806 @@
+{
+ "amount": {
+  "median_by_pair": {
+   "B->B": {
+    "n": 2270945,
+    "median_all": 22887.71,
+    "median_normal": 22883.0
+   },
+   "B->C": {
+    "n": 5603692,
+    "median_all": 3119.0,
+    "median_normal": 3117.51
+   },
+   "C->B": {
+    "n": 610605,
+    "median_all": 3229.06,
+    "median_normal": 3236.315
+   },
+   "C->C": {
+    "n": 1514758,
+    "median_all": 463.17,
+    "median_normal": 463.65
+   }
+  },
+  "within_bank_gap": {
+   "B->C": {
+    "ln_gap_vs_CC": 1.9966165396592774,
+    "multiplier": 7.364097767237108,
+    "banks": 2850
+   },
+   "C->B": {
+    "ln_gap_vs_CC": 1.9986894968615603,
+    "multiplier": 7.3793790600027975,
+    "banks": 2131
+   },
+   "B->B": {
+    "ln_gap_vs_CC": 3.998949457557578,
+    "multiplier": 54.54082247704452,
+    "banks": 2570
+   }
+  },
+  "tier_grid": [
+   {
+    "min_payments": 15,
+    "min_banks": 8,
+    "countries": 118,
+    "mean_gap": 1.0381329252618494,
+    "sd_gap": 0.10788742320230969,
+    "high_share": 0.4928999144568007,
+    "banks": 5845
+   },
+   {
+    "min_payments": 300,
+    "min_banks": 8,
+    "countries": 59,
+    "mean_gap": 1.000896843788611,
+    "sd_gap": 0.03543021456834875,
+    "high_share": 0.49539748953974894,
+    "banks": 2390
+   },
+   {
+    "min_payments": 300,
+    "min_banks": 15,
+    "countries": 36,
+    "mean_gap": 0.9968600838800524,
+    "sd_gap": 0.023004066278745555,
+    "high_share": 0.49135109864422627,
+    "banks": 2139
+   },
+   {
+    "min_payments": 1000,
+    "min_banks": 8,
+    "countries": 38,
+    "mean_gap": 1.001702079737545,
+    "sd_gap": 0.02997113442176847,
+    "high_share": 0.5016,
+    "banks": 1250
+   },
+   {
+    "min_payments": 1500,
+    "min_banks": 15,
+    "countries": 17,
+    "mean_gap": 1.0029356675654324,
+    "sd_gap": 0.006760077746106363,
+    "high_share": 0.49753086419753084,
+    "banks": 810
+   }
+  ],
+  "tiers": {
+   "countries": 36,
+   "mean_gap_ln": 0.9968600838800524,
+   "sd_gap_ln": 0.023004066278745555,
+   "min_gap": 0.9497866395573595,
+   "max_gap": 1.0322281553738777,
+   "banks": 2139,
+   "high_banks": 1051,
+   "high_share": 0.49135109864422627,
+   "countries_rejected": []
+  },
+  "tier_hist": {
+   "edges": [
+    -0.5,
+    -0.4,
+    -0.3,
+    -0.2,
+    -0.1,
+    -0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5
+   ],
+   "counts": [
+    0,
+    0,
+    7,
+    52,
+    478,
+    491,
+    53,
+    7,
+    0,
+    0,
+    0,
+    0,
+    10,
+    64,
+    452,
+    470,
+    48,
+    7,
+    0,
+    0
+   ]
+  },
+  "tier_vs": {
+   "lnsize": 0.0031323445853818827,
+   "biz": 0.04455110703320871
+  }
+ },
+ "fx": {
+  "eur_20jun_ladder": {
+   "payments": 65337,
+   "top": [
+    [
+     1148.13,
+     1424
+    ],
+    [
+     11481.32,
+     1224
+    ],
+    [
+     5740.66,
+     810
+    ],
+    [
+     114.81,
+     686
+    ],
+    [
+     574.07,
+     681
+    ],
+    [
+     114813.2,
+     492
+    ],
+    [
+     57406.6,
+     406
+    ],
+    [
+     57.41,
+     256
+    ]
+   ]
+  },
+  "eur_20jun_rate_mantissa_from_ladder": 1.148132,
+  "eur_scale_test": {
+   "0.1148132": {
+    "whole_share": 0.4383273560283155,
+    "last_digit_shares_of_whole": [
+     20385,
+     342,
+     320,
+     348,
+     341,
+     292,
+     293,
+     354,
+     341,
+     328
+    ],
+    "last_digit_0_share_of_whole": 0.8732436600411241
+   },
+   "1.148132": {
+    "whole_share": 0.3827665846743151,
+    "last_digit_shares_of_whole": [
+     10161,
+     1129,
+     1164,
+     1123,
+     1126,
+     1142,
+     1165,
+     1113,
+     1171,
+     1091
+    ],
+    "last_digit_0_share_of_whole": 0.49845474613686536
+   },
+   "11.48132": {
+    "whole_share": 0.1907918207935107,
+    "last_digit_shares_of_whole": [
+     7929,
+     155,
+     225,
+     209,
+     206,
+     613,
+     231,
+     193,
+     200,
+     200
+    ],
+    "last_digit_0_share_of_whole": 0.7803365810451727
+   }
+  },
+  "daily_change": {
+   "currencies": {
+    "EUR": {
+     "changes": 91,
+     "sd_pct": 0.8092023366102482,
+     "max_abs_pct": 1.5137721130330517
+    },
+    "GBP": {
+     "changes": 90,
+     "sd_pct": 0.9518750807486045,
+     "max_abs_pct": 1.492212749045807
+    },
+    "CHF": {
+     "changes": 90,
+     "sd_pct": 0.9215137201021496,
+     "max_abs_pct": 1.5199407662208175
+    },
+    "SGD": {
+     "changes": 91,
+     "sd_pct": 0.8673973104685386,
+     "max_abs_pct": 1.5116831764009575
+    },
+    "CNY": {
+     "changes": 91,
+     "sd_pct": 0.7988007797189938,
+     "max_abs_pct": 1.5118483412322137
+    },
+    "HKD": {
+     "changes": 91,
+     "sd_pct": 0.7722603966574013,
+     "max_abs_pct": 1.5059792261160831
+    },
+    "JPY": {
+     "changes": 91,
+     "sd_pct": 0.8529562377806447,
+     "max_abs_pct": 1.5051553825077502
+    },
+    "AUD": {
+     "changes": 91,
+     "sd_pct": 0.8861679346976635,
+     "max_abs_pct": 1.4918051455451664
+    },
+    "CAD": {
+     "changes": 91,
+     "sd_pct": 0.8632607698278755,
+     "max_abs_pct": 1.4897753558403393
+    },
+    "KRW": {
+     "changes": 91,
+     "sd_pct": 0.8536085232980057,
+     "max_abs_pct": 1.5063837490591814
+    },
+    "AED": {
+     "changes": 88,
+     "sd_pct": 0.9465122907145962,
+     "max_abs_pct": 1.5074661877641615
+    },
+    "SAR": {
+     "changes": 86,
+     "sd_pct": 0.8486340957261476,
+     "max_abs_pct": 1.4933450780451052
+    }
+   },
+   "n": 1082,
+   "sd_pct": 0.8676447384290156,
+   "theory_sd_uniform_pct": 0.8660254037844386,
+   "max_abs_pct": 1.5199407662208175,
+   "ks_uniform_p": 0.19647009934802118,
+   "ks_normal_p": 1.1534583910845584e-05,
+   "hist_edges_pct": [
+    -1.8,
+    -1.5,
+    -1.2,
+    -0.9,
+    -0.6,
+    -0.3,
+    0.0,
+    0.3,
+    0.6,
+    0.9,
+    1.2,
+    1.5,
+    1.8
+   ],
+   "hist_counts": [
+    0,
+    107,
+    102,
+    105,
+    96,
+    106,
+    106,
+    122,
+    118,
+    112,
+    97,
+    11
+   ]
+  },
+  "midnight": {
+   "tested_eur100k_near_midnight": 846,
+   "utc_day_rate": 846,
+   "other_day_rate": 0,
+   "other_day_rows": [],
+   "method": "EUR 100,000 rate per UTC day = modal USD amount (105k-125k band) from 02:00-22:00 UTC payments only; tested: 23:00-01:00 UTC payments whose USD amount equals exactly (to the cent) either neighbouring day's value"
+  }
+ },
+ "mirror": {
+  "iban_check_ordering": {
+   "accounts": 111194,
+   "check_digits_eq_n_mod_97": 111194
+  },
+  "iban_check_beneficiary": {
+   "accounts": 1355669,
+   "check_digits_eq_n_mod_97": 1355669
+  },
+  "numbers_vs_accounts_ordering": {
+   "iban_accounts": 111194,
+   "distinct_numbers": 111194,
+   "numbers_on_2plus_accounts": 0,
+   "max_accounts_per_number": 1
+  },
+  "numbers_vs_accounts_beneficiary": {
+   "iban_accounts": 1355669,
+   "distinct_numbers": 277734,
+   "numbers_on_2plus_accounts": 112385,
+   "max_accounts_per_number": 1347
+  },
+  "distinct_accounts": {
+   "senders": 391132,
+   "receivers": 2590877,
+   "either_role": 2728889
+  },
+  "iban_sender_blocks": [
+   {
+    "cc": "AE",
+    "lo": 16,
+    "hi": 1595,
+    "accounts": 1552
+   },
+   {
+    "cc": "AL",
+    "lo": 6997,
+    "hi": 7300,
+    "accounts": 299
+   },
+   {
+    "cc": "AT",
+    "lo": 18164,
+    "hi": 19386,
+    "accounts": 1201
+   },
+   {
+    "cc": "AZ",
+    "lo": 22930,
+    "hi": 24202,
+    "accounts": 713
+   },
+   {
+    "cc": "BA",
+    "lo": 24203,
+    "hi": 24607,
+    "accounts": 334
+   },
+   {
+    "cc": "BE",
+    "lo": 46218,
+    "hi": 47835,
+    "accounts": 1591
+   },
+   {
+    "cc": "BG",
+    "lo": 50799,
+    "hi": 51611,
+    "accounts": 658
+   },
+   {
+    "cc": "BH",
+    "lo": 51612,
+    "hi": 51866,
+    "accounts": 245
+   },
+   {
+    "cc": "BR",
+    "lo": 57126,
+    "hi": 83262,
+    "accounts": 6724
+   },
+   {
+    "cc": "BY",
+    "lo": 83779,
+    "hi": 84904,
+    "accounts": 615
+   },
+   {
+    "cc": "CH",
+    "lo": 91699,
+    "hi": 93157,
+    "accounts": 1428
+   },
+   {
+    "cc": "CR",
+    "lo": 282614,
+    "hi": 283258,
+    "accounts": 399
+   },
+   {
+    "cc": "CY",
+    "lo": 284713,
+    "hi": 284928,
+    "accounts": 209
+   },
+   {
+    "cc": "CZ",
+    "lo": 284929,
+    "hi": 286302,
+    "accounts": 1330
+   },
+   {
+    "cc": "DE",
+    "lo": 286304,
+    "hi": 297023,
+    "accounts": 10521
+   },
+   {
+    "cc": "DK",
+    "lo": 297183,
+    "hi": 297988,
+    "accounts": 790
+   },
+   {
+    "cc": "DO",
+    "lo": 298002,
+    "hi": 299441,
+    "accounts": 1012
+   },
+   {
+    "cc": "EE",
+    "lo": 307527,
+    "hi": 307702,
+    "accounts": 168
+   },
+   {
+    "cc": "EG",
+    "lo": 307709,
+    "hi": 322240,
+    "accounts": 3517
+   },
+   {
+    "cc": "ES",
+    "lo": 322686,
+    "hi": 328970,
+    "accounts": 5923
+   },
+   {
+    "cc": "FI",
+    "lo": 345585,
+    "hi": 346316,
+    "accounts": 727
+   },
+   {
+    "cc": "FR",
+    "lo": 346465,
+    "hi": 355414,
+    "accounts": 8818
+   },
+   {
+    "cc": "GB",
+    "lo": 355739,
+    "hi": 364991,
+    "accounts": 9103
+   },
+   {
+    "cc": "GE",
+    "lo": 365012,
+    "hi": 365508,
+    "accounts": 294
+   },
+   {
+    "cc": "GR",
+    "lo": 372350,
+    "hi": 373650,
+    "accounts": 887
+   },
+   {
+    "cc": "GT",
+    "lo": 373652,
+    "hi": 375955,
+    "accounts": 1591
+   },
+   {
+    "cc": "HR",
+    "lo": 378889,
+    "hi": 379388,
+    "accounts": 452
+   },
+   {
+    "cc": "HU",
+    "lo": 380853,
+    "hi": 382059,
+    "accounts": 1149
+   },
+   {
+    "cc": "IE",
+    "lo": 417115,
+    "hi": 417881,
+    "accounts": 739
+   },
+   {
+    "cc": "IL",
+    "lo": 417882,
+    "hi": 419147,
+    "accounts": 1244
+   },
+   {
+    "cc": "IQ",
+    "lo": 598513,
+    "hi": 604321,
+    "accounts": 2394
+   },
+   {
+    "cc": "IT",
+    "lo": 615703,
+    "hi": 623125,
+    "accounts": 7246
+   },
+   {
+    "cc": "JO",
+    "lo": 623520,
+    "hi": 624948,
+    "accounts": 891
+   },
+   {
+    "cc": "KW",
+    "lo": 660378,
+    "hi": 661030,
+    "accounts": 622
+   },
+   {
+    "cc": "KZ",
+    "lo": 661105,
+    "hi": 663685,
+    "accounts": 2049
+   },
+   {
+    "cc": "LB",
+    "lo": 664676,
+    "hi": 665449,
+    "accounts": 692
+   },
+   {
+    "cc": "LT",
+    "lo": 669197,
+    "hi": 669578,
+    "accounts": 379
+   },
+   {
+    "cc": "LU",
+    "lo": 669579,
+    "hi": 669867,
+    "accounts": 264
+   },
+   {
+    "cc": "LV",
+    "lo": 669868,
+    "hi": 670107,
+    "accounts": 236
+   },
+   {
+    "cc": "MD",
+    "lo": 675805,
+    "hi": 676102,
+    "accounts": 228
+   },
+   {
+    "cc": "MK",
+    "lo": 680213,
+    "hi": 680449,
+    "accounts": 219
+   },
+   {
+    "cc": "MR",
+    "lo": 690876,
+    "hi": 691541,
+    "accounts": 305
+   },
+   {
+    "cc": "MT",
+    "lo": 691545,
+    "hi": 691657,
+    "accounts": 111
+   },
+   {
+    "cc": "MU",
+    "lo": 691658,
+    "hi": 691834,
+    "accounts": 175
+   },
+   {
+    "cc": "NL",
+    "lo": 753582,
+    "hi": 756003,
+    "accounts": 2381
+   },
+   {
+    "cc": "NO",
+    "lo": 756004,
+    "hi": 756736,
+    "accounts": 715
+   },
+   {
+    "cc": "PK",
+    "lo": 782349,
+    "hi": 813612,
+    "accounts": 1954
+   },
+   {
+    "cc": "PL",
+    "lo": 813613,
+    "hi": 818143,
+    "accounts": 3380
+   },
+   {
+    "cc": "PS",
+    "lo": 818556,
+    "hi": 819231,
+    "accounts": 315
+   },
+   {
+    "cc": "PT",
+    "lo": 819232,
+    "hi": 820614,
+    "accounts": 1131
+   },
+   {
+    "cc": "QA",
+    "lo": 821496,
+    "hi": 821907,
+    "accounts": 404
+   },
+   {
+    "cc": "RO",
+    "lo": 821911,
+    "hi": 824276,
+    "accounts": 1970
+   },
+   {
+    "cc": "RS",
+    "lo": 824277,
+    "hi": 825098,
+    "accounts": 444
+   },
+   {
+    "cc": "SA",
+    "lo": 844586,
+    "hi": 849226,
+    "accounts": 4324
+   },
+   {
+    "cc": "SE",
+    "lo": 855715,
+    "hi": 857086,
+    "accounts": 1327
+   },
+   {
+    "cc": "SI",
+    "lo": 858067,
+    "hi": 858341,
+    "accounts": 272
+   },
+   {
+    "cc": "SK",
+    "lo": 858342,
+    "hi": 859030,
+    "accounts": 555
+   },
+   {
+    "cc": "TL",
+    "lo": 884452,
+    "hi": 884631,
+    "accounts": 153
+   },
+   {
+    "cc": "TN",
+    "lo": 885573,
+    "hi": 887109,
+    "accounts": 805
+   },
+   {
+    "cc": "TR",
+    "lo": 887128,
+    "hi": 897717,
+    "accounts": 6583
+   },
+   {
+    "cc": "UA",
+    "lo": 906648,
+    "hi": 911470,
+    "accounts": 4139
+   }
+  ],
+  "iban_block_checks": {
+   "countries": 61,
+   "inversions": 0,
+   "overlaps": 0
+  }
+ },
+ "fraud": {
+  "romance": {
+   "rows": 2476,
+   "victims": 500,
+   "victim_mule_pairs": 500,
+   "sequence_lengths": {
+    "2": 61,
+    "3": 95,
+    "4": 64,
+    "5": 71,
+    "6": 74,
+    "7": 66,
+    "8": 69
+   },
+   "step_ratio_median": 1.5,
+   "step_ratio_geo_mean": 1.4953288208726965,
+   "share_steps_up": 0.8309716599190283,
+   "victims_no_other_sent": 344,
+   "victims_no_other_any_role": 326
+  },
+  "romance_vs_normal": {
+   "normal": {
+    "rows": 9992994,
+    "sender_swap_share": 0.04985072541822801,
+    "usd_whole_share": 0.38636247465539864,
+    "usd_rows": 1702039
+   },
+   "romance": {
+    "rows": 2476,
+    "sender_swap_share": 0.0,
+    "usd_whole_share": 0.022099447513812154,
+    "usd_rows": 181,
+    "sender_swaps": 0
+   }
+  },
+  "duplicates": {
+   "group_sizes": {
+    "2": 37,
+    "3": 43,
+    "4": 49,
+    "5": 56
+   },
+   "rows": 679,
+   "groups": 185,
+   "max_span_s": 7043,
+   "median_span_s": 4023.0,
+   "groups_same_path_duration_currency": 185,
+   "unlabelled_rows_matching_a_group": 0
+  },
+  "anomaly_counts": {
+   "ROMANCE_SCAM": 2476,
+   "FAT_FINGER_MISTAKE": 1940,
+   "CEO_SCAM": 945,
+   "DUPLICATE_PAYMENT": 679,
+   "ACCOUNT_REPLACEMENT_SCAM": 649,
+   "CUSTOMER_RECALL": 317
+  }
+ }
+}
