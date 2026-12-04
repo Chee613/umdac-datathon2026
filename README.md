@@ -12,7 +12,7 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Deploy-success?style=for-the-badge&logo=github)](https://chee613.github.io/umdac-datathon2026/)
 [![Competition](https://img.shields.io/badge/UMDAC%20Datathon-2026%20Grand%20Finale-0b5cff?style=for-the-badge)](https://chee613.github.io/umdac-datathon2026/)
 [![Team](https://img.shields.io/badge/Team-DDoS-1450a8?style=for-the-badge)](https://github.com/Chee613/umdac-datathon2026)
-[![Score](https://img.shields.io/badge/Generator%20Score-99.26%20%2F%20100-00b894?style=for-the-badge)](final/PITCH_STORYLINE.md)
+[![Score](https://img.shields.io/badge/Leaderboard-95.96%20%C2%B7%205th%20of%2010-00b894?style=for-the-badge)](final/PITCH_STORYLINE.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](final/generator/)
 
 <p align="center">
@@ -40,22 +40,25 @@ This repository holds **Team DDoS**'s work for the **UMDAC Datathon 2026 (Swift 
 ## 🏁 Grand Finale (final round)
 
 We turned the reconstructed rules into a generator that writes **1,000,000 brand-new payments** without copying any
-real record. On our local scorer (Jensen–Shannon distance and Theil's U, the measures named in the brief) it scores
-**99.26 / 100** on the practice sample and **99.31** on a fresh sample it never saw. Two real samples score 99.31
-against each other, so that is the best possible.
+real record. The final submission (**v57**) scored **95.95** on the official leaderboard; our best there was **95.96**
+(v53), **5th of 10 teams**. On our local scorer (Jensen–Shannon distance and Theil's U, the measures named in the brief)
+v57 scores **99.31 / 100** on the practice sample and **99.34** on a fresh sample it never saw. Two real samples score
+99.31 against each other, so that is level with real data.
 
 | Deliverable | Location | Notes |
 | :--- | :--- | :--- |
-| **Final pitch deck** | [`final/deck/`](final/deck/index.html) · [live](https://chee613.github.io/umdac-datathon2026/final/deck/) | 29 slides in plain language with analogies; arrow keys, F for fullscreen, `?print=1` for PDF |
+| **Final pitch deck** | [`final/deck/`](final/deck/index.html) · [live](https://chee613.github.io/umdac-datathon2026/final/deck/) | 29 slides plus an appendix, in plain language with analogies; arrow keys, F for fullscreen, `?print=1` for PDF |
+| **Final deck PDF** | [`final/submission/DDoS_Final_SlideDeck.pdf`](final/submission/DDoS_Final_SlideDeck.pdf) | PDF export of the final pitch (14.5 MB) |
 | **Pitch storyline** | [`final/PITCH_STORYLINE.md`](final/PITCH_STORYLINE.md) | Verified facts, rubric map, slide-by-slide script, likely judge questions |
-| **Submission (v37)** | [`final/generator/dist/submission.zip`](final/generator/dist/submission.zip) | 4.39 MB unpacked (limit 5 MB); `main.py` with `__main__()` writes `output.csv` |
+| **Final submission (v57)** | [`final/generator/dist/submission_v57.zip`](final/generator/dist/submission_v57.zip) | 4.70 MB unpacked (limit 5 MB); `main.py` with `__main__()` writes `output.csv`. Source in [`experiments/v57/`](final/generator/experiments/v57/) |
+| **Changelog** | [`final/generator/CHANGELOG.md`](final/generator/CHANGELOG.md) | Every version v37 → v57 with local and leaderboard scores |
 | **Generator source** | [`final/generator/submission/`](final/generator/submission/) | 7 steps in causal order: banks and route, customers, time, currency, amount, fraud, names and addresses |
 | **Local scorer** | [`final/generator/scorer/`](final/generator/scorer/) | `score.py`, `score_plus.py`, sample builder and all score reports |
 | **Rule ranking** | [`final/generator/ablation/`](final/generator/ablation/ablation_ranking.md) | Each rule switched off one at a time to measure what it is worth |
 | **Competition documents** | [`final/competition_docs/`](final/competition_docs/) | Final-round case study and finalists' briefing |
 
-**Hard limits, all checked:** 4.39 of 5 MB, about 8 minutes in the official Docker image (limit 60), 0 of our rows
-identical to any of the 10M real rows, the same output on every run.
+**Hard limits, all checked:** 4.70 of 5 MB, about 30 minutes in the official Docker image on a busy laptop (limit 60),
+0 of our rows identical to any of the 10M real rows, the same output on every run.
 
 ---
 
@@ -64,7 +67,7 @@ identical to any of the 10M real rows, the same output on every run.
 | Endpoint | Link | Description |
 | :--- | :--- | :--- |
 | **🌐 Central Portal** | [`/`](https://chee613.github.io/umdac-datathon2026/) | Landing page with links to every deliverable |
-| **🏁 Final Pitch** | [`/final/deck/`](https://chee613.github.io/umdac-datathon2026/final/deck/) | 29-slide Grand Finale presentation |
+| **🏁 Final Pitch** | [`/final/deck/`](https://chee613.github.io/umdac-datathon2026/final/deck/) | 29-slide Grand Finale presentation plus appendix |
 | **🖥️ Preliminary Deck** | [`/preliminary/deck/`](https://chee613.github.io/umdac-datathon2026/preliminary/deck/) | 20-slide detective-narrative presentation |
 | **📊 Rules Dashboard** | [`/preliminary/dashboard/`](https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/) | 15-page executive dashboard with charts |
 | **📑 Technical Appendix** | [`/preliminary/dashboard/appendix.html`](https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/appendix.html) | 20-column claim traceability matrix |
@@ -121,15 +124,16 @@ umdac-datathon2026/
 │   └── COMPETITION_SUMMARY.md   # Competition brief and domain guide
 └── final/                       # 📁 Grand Finale
     ├── PITCH_STORYLINE.md       # Pitch script, facts and Q&A
-    ├── deck/                    # 29-slide final pitch (/final/deck/)
+    ├── deck/                    # 29-slide final pitch + appendix (/final/deck/)
+    ├── submission/              # Final deck PDF
     ├── competition_docs/        # Final-round case study and finalists' briefing
     └── generator/               # Dataset generator
-        ├── submission/          # main.py, gen/ (7 steps), ref/ (reference tables)
-        ├── dist/submission.zip  # The submitted zip (v37)
+        ├── submission/          # v37 source: main.py, gen/ (7 steps), ref/ (reference tables)
+        ├── dist/                # Every zip; submission_v57.zip is the final one
         ├── build_ref/           # Builds ref/ from the 10M rows (aggregate counts only)
         ├── scorer/              # Local scorer and score reports
         ├── ablation/            # Rule ranking by switching rules off
-        ├── experiments/         # Notes on v35 (dropped), v36 and v37
+        ├── experiments/         # Source and notes for each version, v35 to v57
         └── tools/               # Submission checker and Docker runner
 ```
 
