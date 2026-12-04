@@ -41,10 +41,7 @@
   .logos img { height: 22px; width: auto; }
   h1 { margin-top: 36px; font: 800 clamp(64px, 22vw, 168px)/0.88 var(--font-display); letter-spacing: -0.055em; color: var(--finding); }
   h1 small { display: block; margin-top: 10px; font-size: clamp(24px, 7.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; color: var(--ink-1); text-wrap: balance; }
-  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-  .facts span { padding: 5px 11px; border-radius: 999px; background: var(--plane); font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
-  .facts b { color: var(--ink-1); }
-  .hint { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 26px; padding: 12px 14px; border-radius: 16px; background: var(--blue-wash); color: var(--blue-ink); font-size: 14.5px; font-weight: 600; }
+  .hint { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 12px 14px; border-radius: 16px; background: var(--blue-wash); color: var(--blue-ink); font-size: 14.5px; font-weight: 600; }
   .hint button { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--white); color: var(--blue-ink); font-weight: 700; cursor: pointer; }
 
   /* ---------- Steps ---------- */
@@ -79,7 +76,7 @@
   .note { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
 
   /* small HTML charts */
-  .hb { display: grid; grid-template-columns: minmax(56px, auto) minmax(0, 1fr) 44px; align-items: center; gap: 5px 8px; font-size: 13px; }
+  .hb { display: grid; grid-template-columns: minmax(56px, auto) minmax(0, 1fr) 52px; align-items: center; gap: 5px 8px; font-size: 13px; }
   .hb .l { color: var(--ink-2); }
   .hb .t { height: 12px; border-radius: 4px; background: var(--plane); overflow: hidden; }
   .hb .t i { display: block; height: 100%; border-radius: 4px; background: var(--finding); }
@@ -163,12 +160,6 @@
     <span class="logos"><img src="../../shared/assets/umdac-logo.png" alt="UMDAC"><img src="../../shared/assets/swift-logo.png" alt="Swift"></span>
   </div>
   <h1>37 rules<small>behind 10 million Swift payments</small></h1>
-  <p class="facts">
-    <span><b>7</b> steps</span>
-    <span>tested on <b>10M</b> real rows</span>
-    <span>our score <b>99.31</b> = real data</span>
-    <span>leaderboard <b>95.96</b> · 5th of 10</span>
-  </p>
   <p class="hint">Tap a card to flip it<button type="button" id="all" aria-pressed="false">Flip all</button></p>
 </header>
 
@@ -211,6 +202,30 @@ const VIZ = {
       <div><b>Account replacement</b><span>Normal payment to a brand-new payee</span></div>
       <div><b>Customer recall</b><span>No visible fingerprint; rate only</span></div>
     </div>`,
+  pairs: `<div class="hb">${bar('Bank pairs shuffled', 0.94, 0.94, '−0.94')}${bar('Swaps/“…” off', 0.87, 0.94, '−0.87')}${bar('Stops off', 0.63, 0.94, '−0.63')}${bar('Just luck', 0.01, 0.94, '±0.01', 'g')}</div>
+    <p class="note">Points lost when each rule is switched off. Bank pairs matter most.</p>`,
+  mirror: `<div class="hb">${bar('Country', 100, 100, '100%')}${bar('Type', 100, 100, '100%')}</div>
+    <p class="note">Receivers checked against customer 1,000,000 − n: 36,298 countries and 41,293 types, every one a match.</p>`,
+  old: `<div class="hb">${bar('Accounts', 28, 100, '28%', 'g')}${bar('Payments', 86, 100, '86%')}</div>
+    <p class="note">The oldest accounts (shortest numbers) in one bank, as a share of its accounts and of its payments.</p>`,
+  home: `<div class="stack"><span style="width:95%;background:var(--finding);color:#fff">95% sender’s own bank</span><span style="width:5%;background:var(--contrast)"></span></div>
+    <p class="note">Orange: the 5% that start at another bank (rule 1.3).</p>`,
+  eurusd: `<div class="hb">${bar('EUR or USD', 11, 11, '×11')}${bar('Any other', 1, 11, '×1', 'g')}</div>
+    <p class="note">How likely each is when the payment isn’t in the home currency.</p>`,
+  oncur: `<div class="hb">${bar('On the route', 100, 100, '×100')}${bar('Off the route', 1, 100, '×1', 'g')}</div>
+    <p class="note">A currency belonging to a later bank on the route is about 100 times likelier.</p>`,
+  conv: `<div class="stack"><span style="width:100%;background:var(--finding);color:#fff">9,999,998 match the route</span></div>
+    <p class="note">Only 2 of 10,000,000 rows differ from the conversion count the route predicts.</p>`,
+  tier: `<div class="hb">${bar('Other banks', 1, 2.7, '×1.0', 'g')}${bar('High-tier bank', 2.7, 2.7, '×2.7')}</div>
+    <p class="note">Typical amount, same country, relative to other banks.</p>`,
+  dec: `<div class="hb">${['USD', 'EUR', 'GBP', 'JPY'].map(c => bar(c, 100, 100, '100%')).join('')}</div>
+    <p class="note">Share of amounts written with exactly two decimals, e.g. JPY 1,234.00.</p>`,
+  numbered: `<div class="hb">${bar('Senders', 16.0, 20, '16.0%')}${bar('Receivers', 15.0, 20, '15.0%')}</div>
+    <p class="note">Share whose lines are numbered 1/ 2/ 3/.</p>`,
+  len35: `<div class="hb">${bar('Senders', 99.97, 100, '99.97%')}${bar('Receivers', 99.93, 100, '99.93%')}</div>
+    <p class="note">Share of lines at 35 characters or fewer.</p>`,
+  bic: `<div class="hb">${bar('Senders', 4.96, 6, '4.96%')}${bar('Receivers', 5.00, 6, '5.00%')}</div>
+    <p class="note">Share with only a bank code: no name or address (with or without an account number).</p>`,
   text: `<div class="mono">/DE00 1234 5678 9012 3456 78
 1/ANNA SCHMIDT
 2/HAUPTSTRASSE 12 10115
@@ -221,7 +236,7 @@ const VIZ = {
 const C = (f, cap) => [f, cap];
 const STEPS = [
   { n: 1, name: 'Banks & route', sum: 'Pick a bank pair that really works together, then add stops.', rules: [
-    ['Real bank pairs', '0.94', 'points lost if the pairs are shuffled, the most of any rule. Pairs come from counts of real pairs, not distance.', 1],
+    ['Real bank pairs', '0.94', 'points lost if the pairs are shuffled, the most of any rule. Pairs come from counts of real pairs, not distance.', 1, 'pairs'],
     ['Stops: 1-in-e coin flip', '1/e ≈ 37%', 'chance of one more stop after each bank.', 1, 'route', [C('33_middle_bank_size', 'Middle banks drawn by size')]],
     ['5% end banks swapped', '4.985%', 'of payments start, and 4.995% end, at a bank other than the customer’s. Currency, clock and speed follow the route; the amount follows the customer.', 1, 0, [C('13_who_decides', 'The route decides all but the amount')]],
     ['5% links hidden as “…”', '5%', 'per link, each on its own: the share with “…” is 1 − 0.95^links.', 1, 0, [C('32_gap_by_links', 'Each link hidden independently at 5%')]],
@@ -230,12 +245,12 @@ const STEPS = [
       [C('01_delay_prediction', 'Duration = sum of fixed bank delays'), C('02_delay_steps', 'Each slow bank adds about 25 minutes'), C('19_slow_bank_gamma', 'Slow-bank delays follow Gamma(2)')]],
   ] },
   { n: 2, name: 'Customers', sum: 'Pick the sender and receiver from one customer list.', rules: [
-    ['Receiver = 1M − sender', '100%', 'of testable receivers match customer 1,000,000 − n: country 36,298 / 36,298, type 41,293 / 41,293.', 1],
+    ['Receiver = 1M − sender', '100%', 'of testable receivers match customer 1,000,000 − n: country 36,298 / 36,298, type 41,293 / 41,293.', 1, 'mirror'],
     ['Top 2,000 senders → 36%', '36%', 'of payments come from the top 2,000 of ~150,000 sending accounts (1.3%).', 1, 0, [C('35_sender_concentration', 'Top 1% of senders make 45.9% of payments')]],
     ['Repeat payees', '9.7%', 'of payments go to a payee the sender uses again. Ours: 9.5%, up from 6.9%.', 1, 'repeat', [C('29_one_off_payees_weekly', '20.2% of each week’s payments go to a one-off payee')]],
-    ['Old customers: short IDs', '86%', 'of one bank’s payments come from its oldest 28% of accounts, which have shorter account numbers.', 1],
+    ['Old customers: short IDs', '86%', 'of one bank’s payments come from its oldest 28% of accounts, which have shorter account numbers.', 1, 'old'],
     ['~1M customers, one list', '~1M', 'customers in one list, with country blocks sized by real population (about 1 per 8,000 people).', 0, 0, [C('10_population_blocks', 'Customer blocks follow real population')]],
-    ['Sender at a home bank', '95%', 'of payments start at the sender’s own bank; the other 5% are rule 1.3.'],
+    ['Sender at a home bank', '95%', 'of payments start at the sender’s own bank; the other 5% are rule 1.3.', 0, 'home'],
   ] },
   { n: 3, name: 'Time', sum: 'Mostly weekdays, in office hours of the first bank.', rules: [
     ['Weekdays 18%, weekend 10%', '18%', 'of payments on each weekday (17–19%); Saturday 3.5%, Sunday 6.5%.', 1, 'days'],
@@ -246,17 +261,17 @@ const STEPS = [
   ] },
   { n: 4, name: 'Currency', sum: 'Usually the first bank’s own currency.', rules: [
     ['93.4% home currency', '93.4%', 'of payments use the currency of the route’s first bank.', 1, 'ccy', [C('13_who_decides', 'Currency follows the route bank')]],
-    ['Else EUR or USD ×11', '×11', 'more likely for EUR and USD than any other currency when it isn’t the home one.', 1],
-    ['Route currencies ×100', '×100', 'more likely for the currency of a bank later on the route.'],
-    ['Conversions on the route', '9,999,998', 'of 10,000,000 rows: the conversion count follows the route exactly.'],
+    ['Else EUR or USD ×11', '×11', 'more likely for EUR and USD than any other currency when it isn’t the home one.', 1, 'eurusd'],
+    ['Route currencies ×100', '×100', 'more likely for the currency of a bank later on the route.', 0, 'oncur'],
+    ['Conversions on the route', '9,999,998', 'of 10,000,000 rows: the conversion count follows the route exactly.', 0, 'conv'],
   ] },
   { n: 5, name: 'Amount', sum: 'Bigger for companies, then rounded like people do.', rules: [
     ['×7.4 per company side', '×7.4', 'for each side that is a company.', 1, 'amt', [C('24_amount_staircase', 'Each company side multiplies the amount')]],
     ['Human rounding', '62 · 22 · 16', 'percent exact, whole and round-step amounts.', 1, 'round', [C('17_rounding_digits', 'Rounded amounts start with 1 or 5'), C('09_round_number_digits', 'Exact $1,000–$9,000 amounts by first digit')]],
     ['Base level by country', 'r = 0.98', 'between a country’s level and its GDP per head.', 0, 0, [C('11_wealth_chain', 'Richer countries pay bigger amounts')]],
-    ['×2.7 for a big bank', '×2.70', 'higher amounts from high-tier banks (47 countries).'],
+    ['×2.7 for a big bank', '×2.70', 'higher amounts from high-tier banks (47 countries).', 0, 'tier'],
     ['Exchange rate ±1.5% a day', '±1.5%', 'uniform daily moves, switching at midnight UTC: 849 / 849 checks agree.', 0, 0, [C('04_hidden_fx_rate', 'The hidden daily rate, read off round amounts'), C('34_fx_whole_share', '~40% of amounts are whole at the day’s rate')]],
-    ['Always 2 decimals', '0.00', 'Every currency keeps two decimals, even the yen.'],
+    ['Always 2 decimals', '0.00', 'Every currency keeps two decimals, even the yen.', 0, 'dec'],
   ] },
   { n: 6, name: 'Fraud', sum: '6 fraud types, each with its own pattern.', rules: [
     ['6 types, 0.07% of rows', '7,006', 'labelled payments in 10 million: 7 in every 10,000.', 1, 'fraud', [C('21_injection_level', 'Most labels per payment; romance per customer')]],
@@ -268,11 +283,11 @@ const STEPS = [
   ] },
   { n: 7, name: 'Names & addresses', sum: 'Made-up names in each country’s style.', rules: [
     ['Faker names by country', 'Faker', 'The data’s own disclaimer names this fake-name library; names follow each country’s style.', 1, 'text'],
-    ['16% numbered lines', '16%', 'of senders (15% of receivers) number their lines 1/ 2/ 3/.', 1],
-    ['Max 35 characters a line', '35', 'characters per line at most, like real bank messages: 99.97% / 99.93% of lines fit.', 1],
+    ['16% numbered lines', '16%', 'of senders (15% of receivers) number their lines 1/ 2/ 3/.', 1, 'numbered'],
+    ['Max 35 characters a line', '35', 'characters per line at most, like real bank messages: 99.97% / 99.93% of lines fit.', 1, 'len35'],
     ['Sender text fixed', '100%', 'of an account’s payments carry the same sender text.', 0, 0, [C('31_text_retyped', 'Sender details fixed; payee details re-entered')]],
     ['Receiver text redrawn', '0.75%', 'of receiver texts repeat exactly; the rest are rewritten for each payment.', 0, 0, [C('31_text_retyped', 'Sender details fixed; payee details re-entered')]],
-    ['~5% bank code only', '5%', 'show only the bank code, with no name or address (4.96% of senders, 5.00% of receivers).'],
+    ['~5% bank code only', '5%', 'show only the bank code, with no name or address (4.96% of senders, 5.00% of receivers).', 0, 'bic'],
   ] },
 ];
 const ABL = [['Which bank pays which bank', 1, 0.94], ['Some banks swapped or hidden', 1, 0.87], ['How many stops a route has', 1, 0.63],
