@@ -19,7 +19,7 @@
   <a href="https://chee613.github.io/umdac-datathon2026/"><strong>Landing Portal »</strong></a> •
   <a href="https://chee613.github.io/umdac-datathon2026/final/deck/"><strong>Final Pitch »</strong></a> •
   <a href="https://chee613.github.io/umdac-datathon2026/preliminary/deck/"><strong>Preliminary Deck »</strong></a> •
-  <a href="https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/"><strong>Rules Dashboard »</strong></a>
+  <a href="https://chee613.github.io/umdac-datathon2026/final/dashboard/"><strong>Rules Dashboard »</strong></a>
 </p>
 
 </div>
@@ -69,7 +69,8 @@ v57 scores **99.31 / 100** on the practice sample and **99.34** on a fresh sampl
 | **🌐 Central Portal** | [`/`](https://chee613.github.io/umdac-datathon2026/) | Landing page with links to every deliverable |
 | **🏁 Final Pitch** | [`/final/deck/`](https://chee613.github.io/umdac-datathon2026/final/deck/) | 29-slide Grand Finale presentation plus appendix |
 | **🖥️ Preliminary Deck** | [`/preliminary/deck/`](https://chee613.github.io/umdac-datathon2026/preliminary/deck/) | 20-slide detective-narrative presentation |
-| **📊 Rules Dashboard** | [`/preliminary/dashboard/`](https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/) | 15-page executive dashboard with charts |
+| **📊 Rules Dashboard** | [`/final/dashboard/`](https://chee613.github.io/umdac-datathon2026/final/dashboard/) | The 37 rules by generator step, with evidence charts; works on phones |
+| **📊 Round-one Dashboard** | [`/preliminary/dashboard/`](https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/) | 15-page executive dashboard with charts |
 | **📑 Technical Appendix** | [`/preliminary/dashboard/appendix.html`](https://chee613.github.io/umdac-datathon2026/preliminary/dashboard/appendix.html) | 20-column claim traceability matrix |
 
 ---
@@ -125,6 +126,7 @@ umdac-datathon2026/
 └── final/                       # 📁 Grand Finale
     ├── PITCH_STORYLINE.md       # Pitch script, facts and Q&A
     ├── deck/                    # 29-slide final pitch + appendix (/final/deck/)
+    ├── dashboard/               # The 37 rules by step, with evidence charts (/final/dashboard/)
     ├── submission/              # Final deck PDF
     ├── competition_docs/        # Final-round case study and finalists' briefing
     └── generator/               # Dataset generator
