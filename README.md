@@ -50,9 +50,9 @@ v57 scores **99.31 / 100** on the practice sample and **99.34** on a fresh sampl
 | **Final pitch deck** | [`final/deck/`](final/deck/index.html) · [live](https://chee613.github.io/umdac-datathon2026/final/deck/) | 29 slides plus an appendix, in plain language with analogies; arrow keys, F for fullscreen, `?print=1` for PDF |
 | **Final deck PDF** | [`final/submission/DDoS_Final_SlideDeck.pdf`](final/submission/DDoS_Final_SlideDeck.pdf) | PDF export of the final pitch (14.5 MB) |
 | **Pitch storyline** | [`final/PITCH_STORYLINE.md`](final/PITCH_STORYLINE.md) | Verified facts, rubric map, slide-by-slide script, likely judge questions |
-| **Final submission (v57)** | [`final/generator/dist/submission_v57.zip`](final/generator/dist/submission_v57.zip) | 4.70 MB unpacked (limit 5 MB); `main.py` with `__main__()` writes `output.csv`. Source in [`experiments/v57/`](final/generator/experiments/v57/) |
+| **Final submission (v57)** | [`final/generator/dist/submission_v57.zip`](final/generator/dist/submission_v57.zip) | 4.70 MB unpacked (limit 5 MB); `main.py` with `__main__()` writes `output.csv`. Source in [`submission/`](final/generator/submission/) and [`experiments/v57/`](final/generator/experiments/v57/) |
 | **Changelog** | [`final/generator/CHANGELOG.md`](final/generator/CHANGELOG.md) | Every version v37 → v57 with local and leaderboard scores |
-| **Generator source** | [`final/generator/submission/`](final/generator/submission/) | 7 steps in causal order: banks and route, customers, time, currency, amount, fraud, names and addresses |
+| **Generator source** | [`final/generator/submission/`](final/generator/submission/) | Final `v57` source (`gen/` + `ref/`): 7 rule domains across banks & routes, accounts, calendar, currency, amounts, fraud, and MT103 text |
 | **Local scorer** | [`final/generator/scorer/`](final/generator/scorer/) | `score.py`, `score_plus.py`, sample builder and all score reports |
 | **Rule ranking** | [`final/generator/ablation/`](final/generator/ablation/ablation_ranking.md) | Each rule switched off one at a time to measure what it is worth |
 | **Competition documents** | [`final/competition_docs/`](final/competition_docs/) | Final-round case study and finalists' briefing |
@@ -113,30 +113,32 @@ flowchart LR
 ```text
 umdac-datathon2026/
 ├── index.html                   # 🌐 GitHub Pages root portal
+├── links/                       # 🔗 Team link page (/links/)
 ├── shared/                      # 🎨 Shared logos, tokens and motion script (used by both rounds)
-├── links/                       # 🔗 Team link page
-├── keychain/                    # 🔑 QR keychain model
+├── data/                        # 💾 Source 10M dataset (gitignored; place Swift CSV/parquet here)
 ├── preliminary/                 # 📁 Preliminary round
 │   ├── deck/                    # 20-slide presentation (/preliminary/deck/)
 │   ├── dashboard/               # 15-page rules dashboard + technical appendix
-│   ├── submission/final/        # Official preliminary PDFs
-│   ├── analysis/                # Python analysis and verification charts
+│   ├── submission/final/        # Official preliminary PDFs (SlideDeck, Dashboard, Technical Appendix)
+│   ├── analysis/                # DuckDB analysis scripts (00..37), charts and ecosystem engine
 │   ├── competition_docs/        # Preliminary rules, handbook and rubrics
 │   └── COMPETITION_SUMMARY.md   # Competition brief and domain guide
 └── final/                       # 📁 Grand Finale
     ├── PITCH_STORYLINE.md       # Pitch script, facts and Q&A
     ├── deck/                    # 29-slide final pitch + appendix (/final/deck/)
-    ├── dashboard/               # The 37 rules by step, with evidence charts (/final/dashboard/)
-    ├── submission/              # Final deck PDF
+    ├── dashboard/               # The 37 rules by generator step, with evidence charts (/final/dashboard/)
+    ├── submission/              # Final deck PDF (DDoS_Final_SlideDeck.pdf)
     ├── competition_docs/        # Final-round case study and finalists' briefing
     └── generator/               # Dataset generator
-        ├── submission/          # v37 source: main.py, gen/ (7 steps), ref/ (reference tables)
-        ├── dist/                # Every zip; submission_v57.zip is the final one
+        ├── submission/          # Final v57 source: main.py, gen/ (7 modules), ref/ (17 ref tables)
+        ├── dist/                # Versioned submission ZIPs; submission.zip & submission_v57.zip are final
         ├── build_ref/           # Builds ref/ from the 10M rows (aggregate counts only)
-        ├── scorer/              # Local scorer and score reports
+        ├── scorer/              # Local scorer (score.py, score_plus.py, acct_graph_check.py) & reports
         ├── ablation/            # Rule ranking by switching rules off
         ├── experiments/         # Source and notes for each version, v35 to v57
-        └── tools/               # Submission checker and Docker runner
+        ├── tools/               # Submission checker and offline Docker evaluator
+        ├── CHANGELOG.md         # Version history (v37 → v57) with local & leaderboard scores
+        └── GEMINI_PROMPT.md     # Generator specification and build constraints
 ```
 
 ---
@@ -147,21 +149,25 @@ umdac-datathon2026/
 ```bash
 git clone https://github.com/Chee613/umdac-datathon2026.git
 cd umdac-datathon2026
-pip install duckdb polars numpy anyascii faker pycountry matplotlib pypdf
+pip install duckdb polars numpy scipy pandas anyascii faker pycountry psutil matplotlib pypdf
 ```
-The 10M-row source data goes in `data/` (not committed): `data/payments.parquet`.
+The 10M-row source data goes in `data/` (not committed): `data/payments.parquet` (plus `swift_umdac_datathon_2026_fictitious_payment_data.csv` / `payments_ordered.parquet` for preliminary scripts).
 
-### 2. Final round: run, check and score the generator
+### 2. Final round: run, verify (Windows / Docker) and score the generator (`v57`)
 ```powershell
 # Generate 1,000,000 rows into final/generator/submission/output.csv
 cd final/generator/submission; python -c "import main; main.__main__()"; cd ../../..
 
-# Full checks: zip size, fresh-unzip run, format, zero copied rows, determinism
+# Full local checks: zip size (<5 MB), fresh-unzip run, format, zero copied rows, determinism
 python final/generator/tools/check_submission.py --check-determinism
 
-# Score against the real samples (build them once with build_samples.py)
+# Offline grader simulation inside Jupyter SciPy Docker (--network none)
+powershell -ExecutionPolicy Bypass -File final/generator/tools/run_in_docker.ps1
+
+# Score against disjoint real samples (build cache once with build_samples.py)
 python final/generator/scorer/build_samples.py
-python final/generator/scorer/score.py --target final/generator/submission/output.csv --name my_run
+python final/generator/scorer/score.py --target final/generator/submission/output.csv --name final_v57
+python final/generator/scorer/score_plus.py --target final/generator/submission/output.csv --name final_v57
 ```
 
 ### 3. Preliminary round: verification pipeline and PDFs
