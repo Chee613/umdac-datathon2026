@@ -71,6 +71,8 @@ class World:
         self.mid_probs = self._norm(self.mid_cnt)
         self.h1_probs = self._norm(self.h1_cnt)
         self.hl_probs = self._norm(self.hl_cnt)
+        self.es_probs = self._norm(b_npz["es_cnt"].astype(np.float64)) if "es_cnt" in b_npz.files else self.ben_probs
+        self.ss_probs = self._norm(b_npz["ss_cnt"].astype(np.float64)) if "ss_cnt" in b_npz.files else self.ord_probs
 
         # 2. Countries & currencies
         with open(os.path.join(ref_dir, "world_countries.json"), "r", encoding="utf-8") as f:

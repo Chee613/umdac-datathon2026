@@ -19,12 +19,14 @@ Upgrades in v13:
 from __future__ import annotations
 
 from bisect import bisect_right
+import gc
 import json
 import lzma
 from pathlib import Path
 import os
 import re
 import numpy as np
+import polars as pl
 from anyascii import anyascii
 
 from .world import World
@@ -83,6 +85,52 @@ def _transliterate_swift(s: str, cjk_space: bool) -> str:
     return out
 
 
+# v49: two characters Swift's transliteration keeps and anyascii does not. Real DETAILS spell Arabic alef maqsura
+# (ى) as "~" ("MWS~", "YHY~", "BSHR~") where anyascii gives "a", and the Japanese repeat mark (々) as '"'
+# ('ZUO "MU', 'JUN JIU "JING TING') where anyascii gives "-" (then a CJK space). Neither character appeared in
+# v47 output, which made them the largest parts of the DETAILS character-mix gap. Anyascii drops plain alef (ا),
+# so in Arabic-script pools a word whose only vowel is a final A came from ى; Latin words (VISTA, PLAZA) are kept.
+SWIFT_TRANSLIT_FIX = True
+_AR_FINAL_A = re.compile(r"(?<![A-Z`'@~])([^AEIOU\s]*[^AEIOU\s])A(?![A-Z`'@~])")
+_JA_REPEAT = re.compile(r"(?<= )- (?=[A-Z])")
+
+
+# Hebrew: anyascii writes both alef and ayin as "'" and bet as "V"; Swift's text has A, ` and B (v47 Israeli rows had
+# 1,823 apostrophes per 300k rows vs 28 real, and 7 backticks vs 385). ref/world_translit_fix.json maps each
+# anyascii-spelled Faker he_IL word to the spelling that matches real Israeli DETAILS (letter map chosen as the one
+# that reproduces the most real words: alef A, bet B, vav V, het H, kaf KH, ayin `, qof K, shin SH, tsadi TS).
+_WORD_FIX: dict[str, dict[str, str]] = {}
+_WORD_SPLIT = re.compile(r"([A-Z`'\"~@]+)")
+
+
+def _load_word_fix(ref_dir: Path) -> None:
+    p = ref_dir / "world_translit_fix.json"
+    if p.is_file() and not _WORD_FIX:
+        with open(p, encoding="utf-8") as f_w:
+            _WORD_FIX.update(json.load(f_w))
+
+
+def _swift_fix_str(loc: str, s: str) -> str:
+    if loc.startswith("ar_"):
+        return _AR_FINAL_A.sub(r"\1~", s)
+    if loc == "ja_JP":
+        return _JA_REPEAT.sub('"', s)
+    wf = _WORD_FIX.get(loc)
+    if wf:
+        return _WORD_SPLIT.sub(lambda m: wf.get(m.group(1), m.group(1)), s)
+    return s
+
+
+def _apply_swift_translit_fix(loc: str, bp: dict) -> None:
+    if not (loc.startswith("ar_") or loc == "ja_JP" or loc in _WORD_FIX):
+        return
+    for k in ("fn", "ln", "biz", "st", "ci"):
+        bp[k] = [_swift_fix_str(loc, s) for s in bp[k]]
+    bp["biz_kw"] = [tuple(_swift_fix_str(loc, x) for x in p) for p in bp["biz_kw"]]
+    bp["kw_by_len"] = {L: [_swift_fix_str(loc, x) if isinstance(x, str) else x for x in v]
+                       for L, v in bp["kw_by_len"].items()}
+
+
 def _clean_ascii(s: str, fallback: str, cjk_space: bool = False) -> str:
     t = _transliterate_swift(s, cjk_space=cjk_space)
     return t if t.strip() else fallback
@@ -114,14 +162,15 @@ def _wrap_mt103_continuous(text: str, tok_str: str, width: int = 35) -> tuple[st
     """Swift's exact continuous 35-char hard-wrapper over (body + '\\n' + noise)."""
     n = len(text)
     if n <= width:
-        return text, tok_str
+        # v56: an empty trailing noise line leaves no trailing newline unless a hard break lands on it
+        return text.rstrip("\n") if text.endswith("\n") else text, tok_str
     lines: list[str] = []
     lb_tags: list[str] = []
     pos = 0
     step = 1
     while pos < n:
         if pos + width >= n:
-            lines.append(text[pos:])
+            lines.append(text[pos:].rstrip("\n"))
             break
         end = pos + width
         c_end = text[end]
@@ -132,8 +181,14 @@ def _wrap_mt103_continuous(text: str, tok_str: str, width: int = 35) -> tuple[st
             while pos < n and text[pos] == " ":
                 pos += 1
         elif c_end == "\n":
+            # v56: Swift counts a newline landing exactly on the 35-char boundary as a hard break (tag),
+            # and keeps the trailing newline when that newline ends the text (empty <numerical:0> line).
             lines.append(text[pos:end].rstrip(" "))
+            if step <= 4:
+                lb_tags.append(f"<line_break:{step * width}>")
             pos = end + 1
+            if pos >= n:
+                lines.append("")
         elif c_prev == " ":
             lines.append(text[pos:end].rstrip(" "))
             pos = end
@@ -153,7 +208,7 @@ def _wrap_mt103_continuous(text: str, tok_str: str, width: int = 35) -> tuple[st
 
 ROW_HERD_CANDIDATES = 3  # v36: renders per row for per-row target herding
 
-_FIT_LETTERS = "EANRIOTSLDCHMUBGK"
+_FIT_LETTERS = "EEAAARRRIIIOOOOTTTNNNSSSLLLDDCCUUMMMHHBBPPGGKKFFWWVVYYZZJXQ"
 
 
 def _char_cls(ch: str) -> str:
@@ -190,6 +245,9 @@ def _fit_editable(chars: list[str], bic_s: str) -> list[bool]:
             for k in range(pos, pos + min(prot, ln)):
                 editable[k] = False
         pos += ln + 1
+    for k, ch in enumerate(chars):
+        if ch in "<>":
+            editable[k] = False
     return editable
 
 
@@ -253,6 +311,12 @@ def _fit_char_mix(ad: str, bd: str, bt: str, md: int, tgt: tuple, bic_s: str, sa
                 cand.append(k)
             if not cand:
                 continue
+            if dst in ("D", "L"):
+                # v56: grow an existing number / word instead of planting a digit (or letter) inside the other
+                # kind; v53 made 'CHHII0STOEEEE0R'-style words and inflated digit/letter run counts.
+                same = (lambda ch: "0" <= ch <= "9") if dst == "D" else (lambda ch: ch.isascii() and ch.isalpha())
+                near = [k for k in cand if (k > 0 and same(chars[k - 1])) or (k + 1 < n and same(chars[k + 1]))]
+                cand = near or cand
             if dst == "P":
                 ends = [k for k in cand if (k + 1 >= n or chars[k + 1] in " \n")]
                 cand = ends or cand
@@ -261,7 +325,16 @@ def _fit_char_mix(ad: str, bd: str, bt: str, md: int, tgt: tuple, bic_s: str, sa
             if dst == "S":
                 chars[k] = " "
             elif dst == "P":
-                chars[k] = "." if (k + 1 >= n or chars[k + 1] in " \n") else "-"
+                if k + 1 >= n or chars[k + 1] in " \n":
+                    # v56: real ORDERING_DETAILS never carries 2+ commas (14 / 1M rows); v53 made 4.6k such rows
+                    # and ~13.5k surplus commas while short of ` & > + ). Allow one comma, else draw the rest.
+                    if ("," not in chars) and ("," not in ad) and ((x >> 8) % 100) < 22:
+                        chars[k] = ","
+                    else:
+                        # v56b: '>' '&' '+' ')' overshot per-row counts (heavy accounts repeat); use '.' / '`' only
+                        chars[k] = "." if ((x >> 16) % 100) < 45 else "`"
+                else:
+                    chars[k] = "-"
             elif dst == "D":
                 chars[k] = str(x % 10)
             else:
@@ -427,6 +500,79 @@ def _stratify_pool_by_len(
             out.append(bucket[int(b_perm[k % nb])])
 
     return out
+
+
+TAG_COUNT_MAX = {"stop_word": 4, "finance_word": 3, "other_word": 3, "other_words": 4}  # v42: real per-row maxima
+TAIL_MAX = 64      # v40: max length-tail items appended after the pool_size stratified items per field
+P_TAIL_CAND = 0.04  # v40: chance that a herding candidate's field draws from the tail
+TAIL_DIMS = (0, 1, 2, 3, 4, 6, 7)  # fn, ln, fn2, ln2, biz, st, ci (not company keyword, dim 5)
+TAIL_RANGES = {"fn": (1, 24), "ln": (1, 41), "biz": (2, 90), "st": (2, 65), "ci": (2, 54)}
+
+
+def _make_len_tails(
+    items: list,
+    lo: int,
+    hi: int,
+    rng: np.random.Generator,
+    cap: int,
+    real_short: dict[int, list] | None = None,
+) -> list:
+    """v40/v51: one synthetic item for each length in [lo, hi] that the stratified pool lacks. Long ones join two
+    pool items with a space; short ones use genuine real short items across pools instead of prefix chops."""
+    if not items:
+        return []
+    by_len: dict[int, list] = {}
+    for x in dict.fromkeys(items):
+        by_len.setdefault(len(x), []).append(x)
+    shortest = min(by_len)
+    out: list = []
+    for L in range(lo, hi + 1):
+        if L in by_len:
+            continue
+        if L < shortest:
+            cand_s = real_short.get(L) if real_short else None
+            if cand_s:
+                s = cand_s[int(rng.integers(len(cand_s)))]
+            else:
+                src = by_len[shortest][int(rng.integers(len(by_len[shortest])))]
+                s = src[:L]
+        else:
+            s = None
+            has_lt_a = False
+            for _ in range(40):
+                a = items[int(rng.integers(len(items)))]
+                has_lt_a = "<" in a
+                rest = L - len(a) - 1
+                if rest in by_len:
+                    cands_b = [x for x in by_len[rest] if not (has_lt_a and "<" in x)]
+                    if cands_b:
+                        s = f"{a} {cands_b[int(rng.integers(len(cands_b)))]}"
+                        break
+            if s is None:
+                s = items[int(rng.integers(len(items)))]
+                while len(s) < L:
+                    add_s = items[int(rng.integers(len(items)))]
+                    if "<" in s and "<" in add_s:
+                        add_s = add_s.replace("<", "").replace(">", "")
+                    s = f"{s} {add_s}"
+                s = s[:L].rstrip()
+        if s:
+            out.append(s)
+        if len(out) >= cap:
+            break
+    return out
+
+
+def _cand_profiles(rng: np.random.Generator, n: int, ps: int, dtype=np.uint16) -> np.ndarray:
+    """v40: (n, 8) candidate profile indices; each tail-capable field draws a tail slot with P_TAIL_CAND."""
+    arr = rng.integers(0, ps, size=(n, 8)).astype(dtype)
+    if n:
+        m = rng.random((n, 8)) < P_TAIL_CAND
+        m[:, [d for d in range(8) if d not in TAIL_DIMS]] = False
+        k = int(m.sum())
+        if k:
+            arr[m] = (ps + rng.integers(0, TAIL_MAX, size=k)).astype(dtype)
+    return arr
 
 
 def _parse_scpk_entry(entry: dict) -> tuple[list[tuple[bool, bool, bool, int]], list[float]]:
@@ -850,6 +996,10 @@ class TextEngine:
                     )
         if base_pools is None:
             base_pools = _build_live_base_pools(unique_locales, raw_pool, seed)
+        if SWIFT_TRANSLIT_FIX:
+            _load_word_fix(ref_dir)
+            for loc, bp in zip(unique_locales, base_pools):
+                _apply_swift_translit_fix(loc, bp)
 
         # Build global genuine cross-locale Faker donor buckets by length (fills rare zero-support tail lengths!)
         donors: dict[str, dict[int, list]] = {
@@ -1173,6 +1323,61 @@ class TextEngine:
                 self.o_text_target = tt["ordering"]
                 self.b_text_target = tt.get("beneficiary")
 
+        # v40: append rare-length tail items after the pool_size stratified items (own RNG stream). Normal draws
+        # (indices < pool_size) never reach them; only herding candidates do, when the real histograms ask.
+        # v41: only lengths with >= 3 expected real rows per 1M (per side), so herding cannot place lengths a
+        # 1M real sample almost never contains.
+        tail_rng = np.random.default_rng(seed + 4040)
+        fld_tag = {"fn": "first_name", "ln": "last_name", "biz": "business", "st": "street", "ci": "city"}
+        for plist, tgt in ((self.cc_pools_O, self.o_text_target), (self.cc_pools_B, self.b_text_target)):
+            ok_lens: dict[str, set | None] = {}
+            for fld, tag in fld_tag.items():
+                if tgt is None or f"len[{tag}]" not in _TC.OFFS:
+                    ok_lens[fld] = None
+                    continue
+                o_b = _TC.OFFS[f"len[{tag}]"]
+                cap_b = dict(_TC.GROUPS)[f"len[{tag}]"] - 1
+                ok_lens[fld] = {L for L in range(cap_b) if tgt[o_b + L] >= 3e-6}
+            short_map: dict[str, dict[int, list]] = {f: {} for f in TAIL_RANGES}
+            for pool_d in plist:
+                for f in TAIL_RANGES:
+                    for x in pool_d[f]:
+                        lx = len(x)
+                        if lx <= 6:
+                            short_map[f].setdefault(lx, []).append(x)
+            for pool_d in plist:
+                for fld, (lo_t, hi_t) in TAIL_RANGES.items():
+                    tl_items = _make_len_tails(pool_d[fld], lo_t, hi_t, tail_rng, TAIL_MAX, short_map[fld])
+                    if ok_lens[fld] is not None:
+                        tl_items = [x for x in tl_items if len(x) in ok_lens[fld]]
+                    pool_d[fld] = list(pool_d[fld]) + tl_items
+
+        # v46: the unstructured <other_words> length tables were trimmed (ordering <= 52, beneficiary <= 48, real up
+        # to ~75). Extend each with the held-out real tail, scaled to the table where the two overlap.
+        for side, tgt in (("O", self.o_text_target), ("B", self.b_text_target)):
+            if tgt is None or "len[other_words]" not in _TC.OFFS:
+                continue
+            vals = self.ow_unstr_O if side == "O" else self.ow_unstr_B
+            cdf = self.ow_unstr_O_cdf if side == "O" else self.ow_unstr_B_cdf
+            probs = [cdf[0]] + [cdf[i] - cdf[i - 1] for i in range(1, len(cdf))]
+            pm = dict(zip(vals, probs))
+            o_b = _TC.OFFS["len[other_words]"]
+            cap_b = dict(_TC.GROUPS)["len[other_words]"] - 1
+            vmax = max(vals)
+            ov = [L for L in range(max(3, vmax - 7), vmax + 1) if L in pm and tgt[o_b + L] > 0]
+            if not ov:
+                continue
+            r = sum(pm[L] for L in ov) / sum(tgt[o_b + L] for L in ov)
+            new = {L: r * tgt[o_b + L] for L in range(vmax + 1, cap_b) if tgt[o_b + L] >= 3e-6}
+            if not new:
+                continue
+            v2 = list(vals) + list(new.keys())
+            c2 = _to_cdf_list(probs + list(new.values()))
+            if side == "O":
+                self.ow_unstr_O, self.ow_unstr_O_cdf = v2, c2
+            else:
+                self.ow_unstr_B, self.ow_unstr_B_cdf = v2, c2
+
     def _render_ord_row(self, ad: str, at: str, bd: str, bt: str, md: int, is_b: bool,
                         u_noise: float, u_pat: float, seed: int) -> tuple[str, str]:
         """One ordering row exactly as render_ordering_chunk would emit it."""
@@ -1209,7 +1414,9 @@ class TextEngine:
         ALL rows together match the real population histograms of row-level text features (char classes,
         words, lines, tag counts and tag lengths). The fixed part (skeleton and small accounts) is measured
         from their own renders, so the heavy accounts absorb the rest of the model's bias."""
-        herd_min, n_cand, n_draw, floor = 15, 24, 3, 200.0
+        # v47: herd non-skeleton ordering accounts down to 6 rows (was 15), 16 candidates (was 24), so many more
+        # ordering rows can reach the rare-length tails added in v40/v41.
+        herd_min, n_cand, n_draw, floor = 6, 16, 3, 200.0
         vol = o_acct_vol.astype(np.float64)
         n_rows = float(vol.sum())
         herd_mask = (o_acct_vol >= herd_min) & (~skel_matched)
@@ -1247,7 +1454,7 @@ class TextEngine:
             txts = [(acct_det[aid], acct_tok[aid], body_det[aid], body_tok[aid], int(modes[aid]))]
             u_c = rng_c.random((n_cand - 1, 17)).tolist()
             up_c = rng_c.random(n_cand - 1).tolist()
-            pr_c = rng_c.integers(0, ps, size=(n_cand - 1, 8)).tolist()
+            pr_c = _cand_profiles(rng_c, n_cand - 1, ps, np.int64).tolist()
             sd_c = rng_c.integers(1, 0x7FFFFFFF, size=n_cand - 1, dtype=np.int64).tolist()
             for k in range(n_cand - 1):
                 ad, at, bd, bt, md = self._build_party_base(
@@ -1305,6 +1512,10 @@ class TextEngine:
             ad, at, bd, bt, md = cand_txt[h][chosen[h]]
             acct_det[aid], acct_tok[aid], body_det[aid], body_tok[aid] = ad, at, bd, bt
             modes[aid] = md
+        cand_txt.clear()
+        cand_idx.clear()
+        cand_val.clear()
+        gc.collect()
 
     def _make_kw_fallback(self, target_len: int, salt: int) -> str:
         words = self._ow_filler_words
@@ -1720,7 +1931,10 @@ class TextEngine:
                 l2_t = f"<other_words:{len(bic_str)}>" if (ab_st & 1) else f"<chr:{_mask_chr(bic_str)}>"
                 return "", "", f"{a_det}\n{bic_str}", f"{l1_t}\n{l2_t}", 0
             is_123 = u13 < cfg["struct_123"]
-            has_acct = u1 < (tr.get("s123_has_acct", 0.960) if is_123 else cfg["has_acct_line"])
+            p_ha = tr.get("s123_has_acct", 0.960) if is_123 else cfg["has_acct_line"]
+            if is_iban:
+                p_ha -= 0.0021
+            has_acct = u1 < p_ha
 
         # 2. Strictly role-separated exact stratified per-country Faker pool
         pool = (self.cc_pools_O if is_ord else self.cc_pools_B)[addr_cc_id]
@@ -1730,16 +1944,18 @@ class TextEngine:
 
         i_fn, i_ln, i_fn2, i_ln2, i_biz, i_kw, i_st, i_ci = prof_idxs
         ps = self.pool_size
-        fn = pool["fn"][i_fn % ps]
-        ln = pool["ln"][i_ln % ps]
-        fn2 = pool["fn"][i_fn2 % ps]
-        ln2 = pool["ln"][i_ln2 % ps]
-        biz = pool["biz"][i_biz % ps]
+        # v40: indices >= ps address the rare-length tail (falls back to % ps when the tail is shorter)
+        p_fn, p_ln, p_biz, p_st, p_ci = pool["fn"], pool["ln"], pool["biz"], pool["st"], pool["ci"]
+        fn = p_fn[i_fn] if i_fn < len(p_fn) else p_fn[i_fn % ps]
+        ln = p_ln[i_ln] if i_ln < len(p_ln) else p_ln[i_ln % ps]
+        fn2 = p_fn[i_fn2] if i_fn2 < len(p_fn) else p_fn[i_fn2 % ps]
+        ln2 = p_ln[i_ln2] if i_ln2 < len(p_ln) else p_ln[i_ln2 % ps]
+        biz = p_biz[i_biz] if i_biz < len(p_biz) else p_biz[i_biz % ps]
         bk_stem, _ = pool["biz_kw"][i_biz % ps]
         kw_by_len = pool["kw_by_len"]
-        st = pool["st"][i_st % ps]
-        ci = pool["ci"][i_ci % ps]
-        pc = pool["pc"][(i_ci * 7 + i_st) % ps]
+        st = p_st[i_st] if i_st < len(p_st) else p_st[i_st % ps]
+        ci = p_ci[i_ci] if i_ci < len(p_ci) else p_ci[i_ci % ps]
+        pc = pool["pc"][((i_ci % ps) * 7 + (i_st % ps)) % ps]
 
         # 3. Account line
         dbl = u2 < cfg["double_slash"]
@@ -1827,10 +2043,13 @@ class TextEngine:
                 else:
                     name_d, name_t = ln, f"<last_name:{len(ln)}>"
             elif u3 < c4:
-                # Real <first_name> is always followed by <last_name> or <other_words>: never a lone first name.
-                name_d = f"{fn} {ln}"
-                L_ow = ow_vals[min(bisect_right(ow_cdf, u_ow_nm), len(ow_vals) - 1)]
-                name_t = f"<first_name:{len(fn)}> <other_words:{L_ow}>"
+                if is_123:
+                    name_d, name_t = f"{fn} {ln}", f"<first_name:{len(fn)}> <last_name:{len(ln)}>"
+                else:
+                    # Real <first_name> is always followed by <last_name> or <other_words>: never a lone first name.
+                    name_d = f"{fn} {ln}"
+                    L_ow = ow_vals[min(bisect_right(ow_cdf, u_ow_nm), len(ow_vals) - 1)]
+                    name_t = f"<first_name:{len(fn)}> <other_words:{L_ow}>"
             elif u3 < c5:
                 sd = cfg["sep_dist"]
                 sep_c = "+" if u4 < sd["+"] else ("-" if u4 < sd["+"] + sd["-"] else ",")
@@ -1959,7 +2178,7 @@ class TextEngine:
                 L_sm = ow_vals[min(bisect_right(ow_cdf, u6), len(ow_vals) - 1)]
                 st_tok_core = f"<other_words:{L_sm}>"
                 hnum_tok_use = hnum_t
-            elif (not is_123) and (not full_multi) and u_mid_m < p_mid_base * (1.44 if is_ord else 1.28):
+            elif (not is_123) and (not full_multi) and u_mid_m < p_mid_base * (1.42 if is_ord else 1.28):
                 L_md = ow_vals[min(bisect_right(ow_cdf, u6), len(ow_vals) - 1)]
                 if hnum_d and ((s3 >> 16) % 100 < 8):
                     hnum_tok_use = f"<other_words:{L_md}>"
@@ -1982,7 +2201,10 @@ class TextEngine:
             if hnum_d:
                 if u12 < cr_nb:
                     st_d = f"{extra_suf_d}{hnum_d} {st}"
-                    st_t = f"{pre_ow_tok}{hnum_tok_use} {st_tok_core}"
+                    if pre_ow_tok and ((s3 >> 19) % 100 < 12):
+                        st_t = f"{hnum_tok_use} {pre_ow_tok}{st_tok_core}"
+                    else:
+                        st_t = f"{pre_ow_tok}{hnum_tok_use} {st_tok_core}"
                 else:
                     st_d = f"{extra_suf_d}{st} {hnum_d}"
                     st_t = f"{pre_ow_tok}{st_tok_core} {hnum_tok_use}"
@@ -1996,7 +2218,7 @@ class TextEngine:
                 st_t = f"{pre_ow_tok}{st_tok_core}"
 
             # Post-street <other_words:L> (never stack to 8 words on multi-token name + full SCPK!)
-            if (not is_123) and (not full_multi) and u_tail_m < p_tail_base * (1.50 if is_ord else 1.45):
+            if (not is_123) and (not full_multi) and u_tail_m < p_tail_base * (1.48 if is_ord else 1.44):
                 L_tl = ow_vals[min(bisect_right(ow_cdf, ((s4 >> 16) & 0x7FFF) / 32768.0), len(ow_vals) - 1)]
                 st_t = f"{st_t} <other_words:{L_tl}>"
         else:
@@ -2539,6 +2761,69 @@ class TextEngine:
                 for hi_b, aid in enumerate(heavy_b.tolist()):
                     arr[aid, 4] = np.uint16(cand_idx_l[hi_b][ch_b[hi_b]])
 
+            # v52: Self-consistent expected-marginal Kernel Herding on heavy Beneficiary last_name (vol >= 15)
+            heavy_ln = np.where(b_acct_vol >= 15)[0]
+            if len(heavy_ln) >= 8:
+                heavy_ln = heavy_ln[np.argsort(-b_acct_vol[heavy_ln], kind="mergesort")]
+                n_hl = len(heavy_ln)
+                n_cl = 16
+                max_ll = 42
+                lh_rng = np.random.default_rng(20260401 + 1993)
+                hl_vols = b_acct_vol[heavy_ln].astype(np.float64)
+                hl_ccs = b_acct_addr_cc[heavy_ln].tolist()
+                cand_il: list[list[int]] = []
+                cand_ll: list[list[int]] = []
+                T_l = np.zeros(max_ll, dtype=np.float64)
+                for hi_l, _ in enumerate(heavy_ln.tolist()):
+                    pool_ln = self.cc_pools_B[hl_ccs[hi_l]]["ln"]
+                    v_h = float(hl_vols[hi_l])
+                    inv_cl = v_h / n_cl
+                    c_ix = lh_rng.integers(0, ps, size=n_cl).tolist()
+                    c_ln = [min(max_ll - 1, len(pool_ln[ci_i])) for ci_i in c_ix]
+                    for lv in c_ln:
+                        T_l[lv] += inv_cl
+                    cand_il.append(c_ix)
+                    cand_ll.append(c_ln)
+                wl = (1.0 / np.maximum(T_l, 80.0)).tolist()
+                Tl_l = T_l.tolist()
+                Sl_l = [0.0] * max_ll
+                Vl_tot = float(hl_vols.sum())
+                Vl_pl = 0.0
+                ch_l = [0] * n_hl
+                for hi_l in range(n_hl):
+                    v_h = float(hl_vols[hi_l])
+                    frac = (Vl_pl + v_h) / Vl_tot
+                    best_k = 0
+                    best_sc = 1e30
+                    cl_row = cand_ll[hi_l]
+                    for k_c in range(n_cl):
+                        lv = cl_row[k_c]
+                        sc = wl[lv] * (2.0 * (Sl_l[lv] - frac * Tl_l[lv]) + v_h)
+                        if sc < best_sc:
+                            best_sc = sc
+                            best_k = k_c
+                    ch_l[hi_l] = best_k
+                    Sl_l[cl_row[best_k]] += v_h
+                    Vl_pl += v_h
+                for _ in range(3):
+                    for hi_l in range(n_hl):
+                        v_h = float(hl_vols[hi_l])
+                        cl_row = cand_ll[hi_l]
+                        old_k = ch_l[hi_l]
+                        Sl_l[cl_row[old_k]] -= v_h
+                        best_k = old_k
+                        best_sc = 1e30
+                        for k_c in range(n_cl):
+                            lv = cl_row[k_c]
+                            sc = wl[lv] * (2.0 * (Sl_l[lv] - Tl_l[lv]) + v_h)
+                            if sc < best_sc:
+                                best_sc = sc
+                                best_k = k_c
+                        ch_l[hi_l] = best_k
+                        Sl_l[cl_row[best_k]] += v_h
+                for hi_l, aid in enumerate(heavy_ln.tolist()):
+                    arr[aid, 1] = np.uint16(cand_il[hi_l][ch_l[hi_l]])
+
         return arr
 
     def _render_ord_rows(
@@ -2639,9 +2924,25 @@ class TextEngine:
         hb = self._row_herd_state("b", self.b_text_target, 5151)
         c_rng = hb["rng"]
         all_d, all_t = list(dets), list(toks)
+        # v39: rows whose account appears only once may also swap profile (name, street, city...) between
+        # candidates: no other row shows that account, so per-account consistency is unaffected.
+        b_vol = getattr(self, "b_acct_vol", None)
+        single = None if b_vol is None else np.flatnonzero(b_vol[ba_ids] == 1)
+        if single is not None and len(single):
+            ps = self.pool_size
+            loc = np.arange(m, dtype=np.int64)
+            c_strs = [b_acct_strs[int(a)] for a in ba_ids.tolist()]
+            c_bank, c_isb, c_cc = b_acct_bank[ba_ids], b_acct_is_B[ba_ids], b_acct_addr_cc[ba_ids]
         for _k in range(n_cand - 1):
+            if single is not None and len(single):
+                prof_k = b_prof_idxs[ba_ids].copy()
+                prof_k[single, :8] = _cand_profiles(c_rng, len(single), ps)
+                prof_k[single, 8] = c_rng.integers(0, 1000, size=len(single), dtype=np.uint16)
+                args_k = (loc, c_strs, c_bank, c_isb, c_cc, prof_k)
+            else:
+                args_k = args
             d_k, t_k = self._render_ben_rows(
-                *args, c_rng.random((m, 17)).tolist(), c_rng.random(m).tolist(), c_rng.random(m).tolist(),
+                *args_k, c_rng.random((m, 17)).tolist(), c_rng.random(m).tolist(), c_rng.random(m).tolist(),
                 c_rng.integers(1, 0x7FFFFFFF, size=m, dtype=np.int64).tolist())
             all_d.extend(d_k)
             all_t.extend(t_k)
@@ -2662,6 +2963,17 @@ class TextEngine:
         """v36 per-row target herding: all_d/all_t hold n_cand renders of the same m rows (candidate-major);
         for each row keep the render that moves the running feature histogram closest to the real one."""
         e_row, e_bin = _TC.bins_long(all_d, all_t)
+        # v42: Swift's noise lines never carry more than 4 stop words / 3 finance words / 3 single other words,
+        # and rows never more than 4 <other_words> spans; a candidate above any of these is only kept if every
+        # candidate of that row is (count values real data never has cost a lot of JSD).
+        viol = None
+        if TAG_COUNT_MAX:
+            ts = pl.Series(all_t, dtype=pl.String)
+            v_any = np.zeros(len(all_t), dtype=bool)
+            for tg, mx in TAG_COUNT_MAX.items():
+                v_any |= (ts.str.count_matches(f"<{tg}:").fill_null(0).to_numpy() > mx)
+            if v_any.any():
+                viol = v_any.reshape(n_cand, m).astype(np.float64)
         cand_k = e_row // m
         r_in = e_row % m
         order = np.argsort(r_in, kind="stable")
@@ -2678,6 +2990,8 @@ class TextEngine:
             vals = w[bb] * (2.0 * (S[bb] - frac * T[bb]) + 1.0)
             key = cand_k[lo:hi] * (r1 - r0) + (r_in[lo:hi] - r0)
             sc = np.bincount(key, weights=vals, minlength=n_cand * (r1 - r0)).reshape(n_cand, r1 - r0)
+            if viol is not None:
+                sc = sc + viol[:, r0:r1] * 1e12
             best = np.argmin(sc, axis=0)
             pick[r0:r1] = best
             keep = cand_k[lo:hi] == best[r_in[lo:hi] - r0]
@@ -2687,14 +3001,154 @@ class TextEngine:
         out_t = [all_t[int(k) * m + i] for i, k in enumerate(pick.tolist())]
         return out_d, out_t
 
+    def _ben_expected_bins(self, rng_h, ids, b_acct_strs, b_acct_bank, b_acct_is_B, b_acct_addr_cc, prof,
+                           n_draw: int):
+        """Render n_draw rows per account id (profiles from `prof`) and return (row->id index, bin) pairs."""
+        rep = np.repeat(np.asarray(ids, dtype=np.int64), n_draw)
+        m = len(rep)
+        d, t = self._render_ben_rows(
+            rep, b_acct_strs, b_acct_bank, b_acct_is_B, b_acct_addr_cc, prof,
+            rng_h.random((m, 17)).tolist(), rng_h.random(m).tolist(), rng_h.random(m).tolist(),
+            rng_h.integers(1, 0x7FFFFFFF, size=m, dtype=np.int64).tolist())
+        e_row, e_bin = _TC.bins_long(d, t)
+        return e_row // n_draw, e_bin
+
+    def herd_beneficiary_profiles(self, b_prof_idxs, b_acct_strs, b_acct_bank, b_acct_is_B, b_acct_addr_cc,
+                                  b_acct_vol, herd_min: int = 8, n_cand: int = 16, n_draw: int = 2) -> None:
+        """v38 target herding for beneficiary accounts (in place on b_prof_idxs).
+
+        A beneficiary account keeps one Faker profile (name, street, city, business...) for all its rows, so
+        per-row herding cannot move tag lengths. Heavy accounts (vol >= herd_min) therefore choose among
+        n_cand profiles (current one first) so that ALL beneficiary rows together match the real row-share
+        histograms in world_text_targets.json. Light accounts form the fixed part, measured from one render
+        each. Uses its own RNG streams, so no other column changes."""
+        if self.b_text_target is None:
+            return
+        vol = np.asarray(b_acct_vol, dtype=np.int64)
+        n_rows = float(vol.sum())
+        heavy = np.where(vol >= herd_min)[0]
+        if len(heavy) < 8:
+            return
+        heavy = heavy[np.argsort(-vol[heavy], kind="mergesort")]
+        light = np.where((vol > 0) & (vol < herd_min))[0]
+        rng_h = np.random.default_rng(20260401 + 3838)
+        NB = _TC.N_BINS
+        batch = 40_000
+
+        # Fixed part: light accounts, one render each, weighted by volume
+        F = np.zeros(NB, dtype=np.float64)
+        for b0 in range(0, len(light), batch):
+            ids = light[b0:b0 + batch]
+            r_i, b_i = self._ben_expected_bins(rng_h, ids, b_acct_strs, b_acct_bank, b_acct_is_B, b_acct_addr_cc,
+                                               b_prof_idxs, 1)
+            F += np.bincount(b_i, weights=vol[ids][r_i].astype(np.float64), minlength=NB)
+        T_all = np.asarray(self.b_text_target, dtype=np.float64) * n_rows
+        T = T_all - F
+        w = np.asarray(_TC.weight_vector(T_all.tolist(), 200.0), dtype=np.float64)
+
+        # Candidate profiles for heavy accounts: candidate 0 = current profile
+        n_h = len(heavy)
+        ps = self.pool_size
+        cand = np.empty((n_h, n_cand, 9), dtype=np.uint16)
+        cand[:, 0, :] = b_prof_idxs[heavy]
+        cand[:, 1:, :8] = _cand_profiles(rng_h, n_h * (n_cand - 1), ps).reshape(n_h, n_cand - 1, 8)
+        cand[:, 1:, 8] = rng_h.integers(0, 1000, size=(n_h, n_cand - 1), dtype=np.uint16)
+        # v52: prevent any heavy account from taking a rare long-business slot (L>=49) whose global
+        # 1M budget T_all is smaller than 1.2 * account volume (stops single-account L=56 JSD spikes).
+        off_biz, mx_biz = _TC._LEN_IDX["business"]
+        guard_rng = np.random.default_rng(20260401 + 3839)
+        for hi_g, aid_g in enumerate(heavy.tolist()):
+            pb_g = self.cc_pools_B[int(b_acct_addr_cc[aid_g])]["biz"]
+            nb_g = len(pb_g)
+            v_g = float(vol[aid_g])
+            lim_g = 1.2 * v_g
+            hi_pool = min(ps, nb_g)
+            for kc_g in range(n_cand):
+                cur_g = int(cand[hi_g, kc_g, 4])
+                lb_g = len(pb_g[cur_g % nb_g])
+                if lb_g >= 49 and T_all[off_biz + min(mx_biz, lb_g)] < lim_g:
+                    for _tg in range(40):
+                        ci_g = int(guard_rng.integers(0, hi_pool))
+                        lc_g = len(pb_g[ci_g])
+                        if lc_g < 49 or T_all[off_biz + min(mx_biz, lc_g)] >= lim_g:
+                            cand[hi_g, kc_g, 4] = ci_g
+                            break
+        flat_prof = cand.reshape(n_h * n_cand, 9)
+        p_of = np.repeat(heavy, n_cand)  # pseudo-account -> real account
+        p_strs = [b_acct_strs[int(a)] for a in p_of.tolist()]
+        p_bank, p_isb, p_cc = b_acct_bank[p_of], b_acct_is_B[p_of], b_acct_addr_cc[p_of]
+
+        # Sparse expected bin counts per pseudo-account, stored flat (offsets) to keep memory low
+        n_p = n_h * n_cand
+        bins_parts, vals_parts, pid_parts = [], [], []
+        pb = max(1, batch // n_draw)
+        for p0 in range(0, n_p, pb):
+            ids = np.arange(p0, min(n_p, p0 + pb), dtype=np.int64)
+            r_i, b_i = self._ben_expected_bins(rng_h, ids, p_strs, p_bank, p_isb, p_cc, flat_prof, n_draw)
+            uk, cnt = np.unique(ids[r_i] * NB + b_i, return_counts=True)
+            pid = uk // NB
+            pid_parts.append(pid)
+            bins_parts.append((uk % NB).astype(np.int32))
+            vals_parts.append((cnt * (vol[p_of[pid]] / n_draw)).astype(np.float64))
+        all_pid = np.concatenate(pid_parts)
+        all_bins = np.concatenate(bins_parts)
+        all_vals = np.concatenate(vals_parts)
+        del pid_parts, bins_parts, vals_parts, p_strs
+        offs = np.searchsorted(all_pid, np.arange(n_p + 1)).tolist()
+        del all_pid
+        cand_idx = [all_bins[offs[p]:offs[p + 1]] for p in range(n_p)]
+        cand_val = [all_vals[offs[p]:offs[p + 1]] for p in range(n_p)]
+
+        # Greedy herding toward the residual target, then coordinate-descent polishing
+        S = np.zeros(NB, dtype=np.float64)
+        V_h = float(vol[heavy].sum())
+        placed = 0.0
+        chosen = [0] * n_h
+        for h in range(n_h):
+            v = float(vol[heavy[h]])
+            frac = (placed + v) / V_h
+            best, best_sc = 0, 1e300
+            for k in range(n_cand):
+                ix = cand_idx[h * n_cand + k]
+                a = cand_val[h * n_cand + k]
+                sc = float(np.dot(w[ix], a * (2.0 * (S[ix] - frac * T[ix]) + a)))
+                if sc < best_sc:
+                    best, best_sc = k, sc
+            chosen[h] = best
+            S[cand_idx[h * n_cand + best]] += cand_val[h * n_cand + best]
+            placed += v
+        for _ in range(6):
+            n_changed = 0
+            for h in range(n_h):
+                old_k = chosen[h]
+                S[cand_idx[h * n_cand + old_k]] -= cand_val[h * n_cand + old_k]
+                best, best_sc = old_k, 1e300
+                for k in range(n_cand):
+                    ix = cand_idx[h * n_cand + k]
+                    a = cand_val[h * n_cand + k]
+                    sc = float(np.dot(w[ix], a * (2.0 * (S[ix] - T[ix]) + a)))
+                    if sc < best_sc:
+                        best, best_sc = k, sc
+                chosen[h] = best
+                n_changed += best != old_k
+                S[cand_idx[h * n_cand + best]] += cand_val[h * n_cand + best]
+            if n_changed == 0:
+                break
+        ch = np.asarray(chosen, dtype=np.int64)
+        b_prof_idxs[heavy] = cand[np.arange(n_h), ch]
+        self.b_herd_stats = (n_h, int((ch != 0).sum()))
+        del cand, flat_prof, cand_idx, cand_val
+        gc.collect()
+
     def _render_ben_rows(self, ba_ids, b_acct_strs, b_acct_bank, b_acct_is_B, b_acct_addr_cc, b_prof_idxs,
                          u_all, u_noise, u_pat, seeds) -> tuple[list[str], list[str]]:
         m = len(ba_ids)
         bic_list = self.world.bic_list
         bank_is_iban = self.world.bank_is_iban.tolist()
         bank_cc_list = self.world.bank_cc.tolist()
-        p_n_B = self.role_cfg["B_B"]["has_noise_line"]
+        p_n_B = min(0.95, self.role_cfg["B_B"]["has_noise_line"] + 0.0075)
         p_n_C = self.role_cfg["B_C"]["has_noise_line"]
+        p_n_C_nonib = min(0.95, p_n_C + 0.0055)
 
         ba_l = ba_ids.tolist()
         bb_l = b_acct_bank[ba_ids].tolist()
@@ -2728,7 +3182,7 @@ class TextEngine:
                 dets[i] = bd
                 toks[i] = bt
             else:
-                p_n = p_n_B if is_b else p_n_C
+                p_n = p_n_B if is_b else (p_n_C if bank_is_iban[bi] else p_n_C_nonib)
                 d, t = self._finalize_unstructured(ad, at, bd, bt, u_noise[i], p_n, u_pat[i], seeds[i] ^ 0x5A3C19, is_ord=False)
                 dets[i] = d
                 toks[i] = t

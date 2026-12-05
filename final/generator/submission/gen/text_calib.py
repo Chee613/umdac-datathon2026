@@ -24,9 +24,11 @@ _TOK_STATS = (("t_len", 219), ("t_let", 139), ("t_dig", 44), ("t_sp", 14), ("t_p
 _CNT_TAGS = ("other_words", "numerical", "line_break", "chr", "business", "first_name", "last_name", "street",
              "city", "post_code", "company_keyword", "iban", "country_code", "country_name", "separator",
              "truncation", "finance_word", "other_word", "stop_word")
-_LEN_TAGS = (("other_words", 60), ("numerical", 20), ("line_break", 140), ("chr", 40), ("business", 40),
-             ("first_name", 20), ("last_name", 20), ("street", 40), ("city", 30), ("post_code", 12),
-             ("company_keyword", 14), ("iban", 34), ("truncation", 40), ("finance_word", 30),
+# v38: caps raised to cover the real maxima (v36 caps lumped 1-3% of business / company_keyword / city
+# lengths into the top bin, so herding could not see those lengths and over-filled them)
+_LEN_TAGS = (("other_words", 75), ("numerical", 20), ("line_break", 140), ("chr", 40), ("business", 90),
+             ("first_name", 24), ("last_name", 41), ("street", 65), ("city", 54), ("post_code", 12),
+             ("company_keyword", 30), ("iban", 34), ("truncation", 40), ("finance_word", 30),
              ("other_word", 30), ("stop_word", 12))
 
 GROUPS: list[tuple[str, int]] = []
