@@ -1,9 +1,25 @@
+# Source datasets & generated outputs
 data/
 *.parquet
 *.csv
+final/generator/scorer/cache/
+
+# Python caches
 __pycache__/
-.tmp/
+*.py[cod]
+
+# Preliminary duplicate root PDFs (official copies in preliminary/submission/final/)
 preliminary/submission/*.pdf
 !preliminary/submission/final/*.pdf
-final/generator/scorer/cache/
+
+# Local environment, scratch & OS metadata
+.tmp/
+.claude/
+.superpowers/
+.env
+.env*.local
+.DS_Store
+Thumbs.db
+*.swp
+
 
